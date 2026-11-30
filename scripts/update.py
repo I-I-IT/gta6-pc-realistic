@@ -230,7 +230,8 @@ def grade_vuyp(p):
 def grade_manual(e):
     """Hand-checked entry written by the scheduled Claude check from a project's own README or a report."""
     med, low, vram, ram = (num(e.get(k)) for k in ("medianFps", "low1", "vram", "ram"))
-    m = {"route": e.get("route") or "Project's own report", "medianFps": med, "low1": low, "vram": vram, "ram": ram,
+    m = {"route": e.get("route") or "Project's own README (self-reported, unverified)", "selfReported": True,
+         "skeptic": e.get("skeptic"), "medianFps": med, "low1": low, "vram": vram, "ram": ram,
          "note": e.get("note"), "sourceUrl": e.get("sourceUrl")}
     checks = {}
     if med is None:
@@ -257,11 +258,12 @@ def grade_manual(e):
     return m, checks
 
 
-def summarise(checks):
+def summarise(checks, source=None):
     passed = sum(1 for c in checks.values() if c["state"] == "pass")
     failed = sum(1 for c in checks.values() if c["state"] == "fail")
     if passed == len(RULES):
-        status = "playable"
+        # A project's own README is read with skepticism: it can claim the bar, never prove it.
+        status = "claimed" if source == "manual" else "playable"
     elif failed:
         status = "not-playable"
     else:
@@ -269,8 +271,12 @@ def summarise(checks):
     return passed, failed, status
 
 
+ALIASES = {}
+
+
 def key_of(name, repo):
-    return (repo or name or "").strip().lower()
+    k = (repo or name or "").strip().lower()
+    return ALIASES.get(k, k)
 
 
 def main():
@@ -287,17 +293,22 @@ def main():
 
     vuyp = load(os.path.join(DATA, "sources", "vuyp-final.json"), {"projects": [], "watching": []})
     manual = load(os.path.join(DATA, "manual.json"), {"entries": [], "watchlist": []})
+    for e in manual.get("entries", []):
+        for a in e.get("aliases") or []:
+            ALIASES[a.strip().lower()] = key_of(e["name"], e.get("repo"))
 
     projects = {}
 
     def add(name, repo, source, metrics, checks, extra=None, platforms=None):
         k = key_of(name, repo)
-        passed, failed, status = summarise(checks)
+        passed, failed, status = summarise(checks, source)
         ev = {"source": source, "metrics": metrics, "checks": checks, "passed": passed, "failed": failed, "status": status,
               "lanes": timeline.lanes_for(metrics) if source == "portwatch" else None}
         if extra:
             ev.update(extra)
         p = projects.setdefault(k, {"id": k, "name": name, "repo": repo, "evaluations": [], "platforms": {"os": [], "gpu": []}})
+        if source == "manual":
+            p["name"], p["repo"] = name, repo or p.get("repo")   # hand-checked entry holds the current name
         for kind in ("os", "gpu"):
             for v in (platforms or {}).get(kind) or []:
                 if v and v not in p["platforms"][kind]:
@@ -325,11 +336,12 @@ def main():
         add(e["name"], e.get("repo"), "manual", m, c, {"asOf": e.get("checkedAt"), "stage": e.get("stage")},
             e.get("platforms"))
 
-    order = {"manual": 0, "portwatch": 1, "vuyp": 2}
+    order = {"portwatch": 0, "manual": 1, "vuyp": 2}
     out = []
     for p in projects.values():
-        # Primary evaluation: newest first; on a tie prefer hand-checked, then PortWatch, then vuyp.
-        p["evaluations"].sort(key=lambda ev: (ev.get("asOf") or "", -order[ev["source"]]), reverse=True)
+        # Primary evaluation: community testing first; a project's README only when there is none; vuyp last.
+        p["evaluations"].sort(key=lambda ev: ev.get("asOf") or "", reverse=True)
+        p["evaluations"].sort(key=lambda ev: order[ev["source"]])
         best = p["evaluations"][0]
         p.update(passed=best["passed"], failed=best["failed"], status=best["status"], primary=best["source"])
         # A platform named in the project's own name or repo counts too (e.g. "VIctory-NVIDIA-HWRT").

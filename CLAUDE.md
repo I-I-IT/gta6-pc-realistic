@@ -35,7 +35,12 @@ Grading lives in `scripts/update.py`. Do not edit thresholds or grading logic un
       "note": "One plain sentence on what was measured, on what hardware, and that it is unverified."}
      ```
      `platforms` lists only systems and GPU makers the project or its testers report running it on ("tested on",
-     not "supported"). Use `null` for anything not stated. Never estimate, round up, or infer a number. RT counts as `full`
+     not "supported"). Use `null` for anything not stated. Never estimate, round up, or infer a number.
+     **README skepticism (site owner's rule):** a README is used only for builds with no community testing,
+     and always with skepticism. Take the worst stated figure (slowest scene, weakest machine, play session over
+     bench), never a peak. Installed RAM/VRAM is not usage. Frame-generated fps never count. Say in `skeptic`
+     what you chose and why. A README can never make a build playable on its own (the script marks it "claimed").
+     Use `aliases` when a project is renamed or moved, so its history merges. RT counts as `full`
      only if the project says the RT lighting matches the console. Frame generation output does not count as fps;
      use rendered fps.
    - Add a short dated line to `notes` (`{"t": "<UTC ISO>", "text": "..."}`) only for real changes worth

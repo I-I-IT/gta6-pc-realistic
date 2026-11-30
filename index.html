@@ -151,7 +151,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     {key:'stability', name:'Stability', rules:['stability']}
   ];
   var RULE_NAME={fps:'Frame rate',rt:'Ray-traced lighting',image:'Clean image',vram:'VRAM',ram:'RAM',stability:'Crashes'};
-  var SRC={portwatch:'PortWatch reports',vuyp:'vuyp, frozen 28 Nov',manual:'Checked by hand'};
+  var SRC={portwatch:'PortWatch reports',vuyp:'vuyp, frozen 28 Nov',manual:'Own README, unverified'};
   var STATE={pass:'Pass',fail:'Fail',unknown:'No proof'};
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -206,7 +206,8 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     if(m.sourceUrl&&/^https:\/\//.test(m.sourceUrl))facts.push('<a href="'+esc(m.sourceUrl)+'" target="_blank" rel="noopener">Source</a>');
     return '<div class="facts">'+facts.join('')+'</div><div class="reasons">'+GROUPS.map(function(g){
       return '<div class="reason"><span class="label">'+g.name+'</span>'+g.rules.map(function(r){var c=ev.checks[r];return '<p>'+sq(c.state)+'<span><b>'+RULE_NAME[r]+'</b>: '+esc(c.why)+'</span></p>';}).join('')+'</div>';
-    }).join('')+'</div>'+(m.note?'<p class="muted">'+esc(m.note)+'</p>':'');
+    }).join('')+'</div>'+(m.note?'<p class="muted">'+esc(m.note)+'</p>':'')+
+      (m.skeptic?'<p class="muted"><b>Read with skepticism:</b> '+esc(m.skeptic)+'</p>':'');
   }
 
   function rowHtml(p,i){
@@ -285,6 +286,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
         '<li>Picture: RT and lighting rated at least '+thr.rtRating+' of 1; clean image needs a picture rating of '+thr.renderRating+' and no feature below '+thr.featureFloor+'.</li>'+
         '<li>Stability: at most '+thr.crashesPerHour+' crashes per hour. Fewer than '+thr.minReports+' RT-on reports cannot pass a rule.</li>'+
         '<li>Platforms list what a project or its testers report running it on, not what it supports.</li>'+
+        '<li>A project\'s own README is used only when there is no community testing, and read with skepticism: the worst stated figure, blanks for anything not stated, and it can never make a build playable on its own.</li>'+
         '<li>Timeline estimates use the best figure any build has reached, a slow assumed rate of progress and a 50% margin. A date moves later only if it passes unmet.</li>'+
         '<li>A scheduled Claude check updates this page every 6 hours. Checked '+when(d.generated)+'. No builds or downloads are linked.</li>'+
       '</ul></footer>';
