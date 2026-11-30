@@ -12,7 +12,7 @@ measurements are read: fps, VRAM, RAM, crashes per hour, render/feature ratings.
 
 Standard library only. Run from the repo root:  python3 scripts/update.py
 """
-import json, os, subprocess, sys, datetime
+import json, os, re, subprocess, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import timeline
 
@@ -309,7 +309,7 @@ def main():
     if pw:
         for bid, b in (pw.get("builds") or {}).items():
             m, c = grade_portwatch(b)
-            vend = [v for v, x in (b.get("byVendor") or {}).items() if (x or {}).get("reports", 0) >= 3]
+            vend = [v for v, x in (b.get("byVendor") or {}).items() if (x or {}).get("reports", 0) >= 1]
             add(b.get("name") or bid, b.get("repo"), "portwatch", m, c, {"asOf": pw.get("updated")},
                 {"gpu": vend})
     for p in vuyp.get("projects", []):
@@ -332,7 +332,21 @@ def main():
         p["evaluations"].sort(key=lambda ev: (ev.get("asOf") or "", -order[ev["source"]]), reverse=True)
         best = p["evaluations"][0]
         p.update(passed=best["passed"], failed=best["failed"], status=best["status"], primary=best["source"])
-        order_os, order_gpu = ["Windows", "Linux", "macOS", "Mac"], ["NVIDIA", "AMD", "Intel", "Apple"]
+        # A platform named in the project's own name or repo counts too (e.g. "VIctory-NVIDIA-HWRT").
+        label = (p["name"] + " " + (p.get("repo") or "")).lower()
+        implied = {"gpu": [], "os": []}
+        if re.search(r"nvidia|rtx|geforce", label): implied["gpu"].append("NVIDIA")
+        if re.search(r"amd|rdna|radeon|7900xtx|9070|9060", label): implied["gpu"].append("AMD")
+        if re.search(r"intel|\barc\b", label): implied["gpu"].append("Intel")
+        if re.search(r"macos|\bmac\b", label): implied["os"].append("macOS"); implied["gpu"].append("Apple")
+        if re.search(r"linux|proton|tuxbox", label): implied["os"].append("Linux")
+        p["platforms"]["os"] = ["macOS" if v == "Mac" else v for v in p["platforms"]["os"]]
+        for kind in ("os", "gpu"):
+            for v in implied[kind]:
+                if v not in p["platforms"][kind]:
+                    p["platforms"][kind].append(v)
+            p["platforms"][kind] = list(dict.fromkeys(p["platforms"][kind]))
+        order_os, order_gpu = ["Windows", "Linux", "macOS"], ["NVIDIA", "AMD", "Intel", "Apple"]
         p["platforms"]["os"].sort(key=lambda v: order_os.index(v) if v in order_os else 9)
         p["platforms"]["gpu"].sort(key=lambda v: order_gpu.index(v) if v in order_gpu else 9)
         out.append(p)
