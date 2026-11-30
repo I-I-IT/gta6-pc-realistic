@@ -56,6 +56,13 @@ Grading lives in `scripts/update.py`. Do not edit thresholds or grading logic un
 move later only when a date passes unmet (shown as a miss). Never edit `timeline-state.json` or the priors by
 hand, and never delete history files: that would let dates jump around.
 
+## Hardware estimator
+`scripts/hardware.py` runs inside `update.py`: per-card RT-on fps estimates, a logistic optimisation curve,
+lowest specs today / by the rumoured official PC launch (31 Mar 2027) / fully optimised. Per-card dates and the
+"fully optimised" date are ratcheted in `data/timeline-state.json` like the timeline. Do not edit the GPU table,
+indexes or assumptions on your own. If Rockstar officially announces a PC date or system requirements, add a
+note to `manual.json` → `notes` and tell the site owner in the commit message; do not change the date yourself.
+
 ## Never
 - Use PortWatch's or vuyp's own scores, stages-as-scores, or "playable" labels as ours.
 - Link to builds, downloads, game files or instructions for getting them. Repo links only.

@@ -15,6 +15,7 @@ Standard library only. Run from the repo root:  python3 scripts/update.py
 import json, os, re, subprocess, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import timeline
+import hardware
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -398,6 +399,7 @@ def main():
     hist = load(os.path.join(DATA, "history.json"), {"snapshots": []})
     tl_state = load(os.path.join(DATA, "timeline-state.json"), {})
     best = timeline.update(tracker, hist, tl_state)
+    hardware.update(tracker, tl_state)
     save(os.path.join(DATA, "timeline-state.json"), tl_state)
     save(os.path.join(DATA, "tracker.json"), tracker)
 

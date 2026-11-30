@@ -133,6 +133,23 @@ details.fold > summary{cursor:pointer;font-size:.9rem;color:var(--teal);margin-b
 .wtable{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--surface);border:1px solid var(--line)}
 .wtable td{padding:7px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .notice{border:1px solid var(--fail);padding:10px 14px;font-size:.9rem}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-top:-24px}
+.tabs a{font-family:var(--f-data);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:10px 16px;border:1px solid transparent;border-bottom:0;margin-bottom:-1px}
+.tabs a[aria-current="page"]{color:var(--ink);background:var(--surface);border-color:var(--line)}
+.tabs a:hover{color:var(--ink)}
+.pc{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.pc label{background:var(--surface);padding:12px 14px;display:grid;gap:6px;font-size:.78rem}
+.pc select{font:inherit;font-size:.95rem;color:inherit;background:var(--bg);border:1px solid var(--line);padding:7px 8px;width:100%;border-radius:0}
+@media (max-width:620px){.pc{grid-template-columns:1fr}}
+.ok{color:var(--pass)} .bad{color:var(--fail)}
+.spec{display:grid;gap:4px;font-size:.9rem}
+.spec b{font-weight:600}
+.gtable{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--surface)}
+.gtable th,.gtable td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.gtable th{font-family:var(--f-data);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.gtable td.n{font-family:var(--f-data);font-variant-numeric:tabular-nums}
+.gtable tr.me td{background:var(--teal-soft);font-weight:600}
+.tablewrap{overflow-x:auto;border:1px solid var(--line)}
 footer{display:grid;gap:12px;font-size:.86rem;color:var(--muted);max-width:74ch;border-top:1px solid var(--line);padding-top:20px}
 footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
 @media (prefers-reduced-motion:no-preference){.row > summary{transition:background .12s}}
@@ -164,7 +181,9 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     if(!o.length&&!g.length)return 'Platforms not reported';
     return 'Tested on '+[o.join(' · '),g.join(' · ')].filter(Boolean).map(esc).join(' | ');}
 
-  var D=null,H=null,q='',showZero=false;
+  var D=null,H=null,q='',showZero=false,tab=(location.hash==='#hardware'?'hardware':'tracker');
+  var pcGpu='RTX 4070',pcCpu='ref',pcRam=32;
+  try{var saved=JSON.parse(localStorage.getItem('pc')||'null');if(saved){pcGpu=saved.g||pcGpu;pcCpu=saved.c||pcCpu;pcRam=saved.r||pcRam;}}catch(e){}
 
   function statsHtml(d){
     var v=d.verdict, pw=(d.sources||{}).portwatch||{};
@@ -237,11 +256,17 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     var tl=d.timeline;if(!tl)return '';
     var rank={reached:0,pending:1,estimated:2,'no-estimate':3};
     var ms=tl.milestones.slice().sort(function(a,b){return (rank[a.state]-rank[b.state])||String(a.reachedAt||a.estimate||'9').localeCompare(String(b.reachedAt||b.estimate||'9'));});
+    var hw=d.hardware||{};
+    var extra=[];
+    if(hw.officialLaunch)extra.push({state:'estimated',estimate:hw.officialLaunch.date+'T00:00:00Z',name:hw.officialLaunch.label,rule:hw.officialLaunch.note,ext:'Rumour'});
+    if(hw.optimised&&hw.optimised.date)extra.push({state:'estimated',estimate:hw.optimised.date,name:'Ports fully optimised',rule:'Best build at 90% of what a fully optimised port could reach. Then '+(hw.lowest.optimised.NVIDIA||{}).name+' / '+(hw.lowest.optimised.AMD||{}).name+'-class cards are enough. See the Hardware tab.'});
+    ms=ms.concat(extra).sort(function(a,b){return (rank[a.state]-rank[b.state])||String(a.reachedAt||a.estimate||'9').localeCompare(String(b.reachedAt||b.estimate||'9'));});
     var rows=tl.earlier.map(function(e){return '<li class="done"><span class="when">'+day(e.date)+'<small>Reached</small></span><span class="what"><h3>'+esc(e.name)+'</h3><p>'+esc(e.note)+'</p></span><span class="state">'+sq('pass')+'Done</span></li>';});
     ms.forEach(function(m){
       var w,st;
       if(m.state==='reached'){w=day(m.reachedAt)+'<small>Reached</small>';st=sq('pass')+'Done';}
       else if(m.state==='pending'){w='Now<small>Confirming</small>';st=sq('unknown')+'Confirming';}
+      else if(m.ext){w=day(m.estimate)+'<small>'+m.ext+'</small>';st=sq('unknown')+m.ext;}
       else if(m.estimate){w=day(m.estimate)+'<small>Estimate</small>';st=sq('unknown')+'Ahead';}
       else{w='Not in sight<small>No data</small>';st=sq('unknown')+'Ahead';}
       var bits=[esc(m.rule)];
@@ -270,10 +295,77 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
       '<text x="'+L+'" y="'+(H-6)+'" font-size="10" fill="var(--muted)" font-family="IBM Plex Mono,monospace">'+esc(when(s[0].t))+'</text><text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end" font-size="10" fill="var(--muted)" font-family="IBM Plex Mono,monospace">'+esc(when(last.t))+'</text></svg></div></section>';
   }
 
+  function cardByName(n){return (D.hardware.gpus||[]).filter(function(c){return c.name===n;})[0]||D.hardware.gpus[0];}
+  function cpuFactor(){var t=(D.hardware.cpuTiers||[]).filter(function(t){return t.id===pcCpu;})[0];return t?t.factor:1;}
+  function refFpsAt(dateIso){
+    var a=D.hardware.assumptions,P=a.ceilingRefFps,f0=a.bestRefFps,k=a.rate/a.margin;
+    var t=(new Date(dateIso)-new Date(D.generated))/864e5; if(t<=0)return f0;
+    return P/(1+(P/f0-1)*Math.exp(-k*t));
+  }
+  function playableDate(c,cpu){
+    var a=D.hardware.assumptions;
+    if(cpu===1)return c.reaches35;
+    var need=a.targetFps*a.refIndex/(c.index*cpu),P=a.ceilingRefFps,f0=a.bestRefFps,k=a.rate;
+    if(need>=P*a.optimisedShare)return need>P?null:D.hardware.optimised.date;
+    var days=f0>=need?0:Math.log((P/f0-1)/(P/need-1))/k*a.margin;
+    var dt=new Date(new Date(D.generated).getTime()+Math.ceil(Math.max(days,1))*864e5).toISOString();
+    var g=[D.hardware.gate,c.reaches35].filter(Boolean);g.push(dt);g.sort();return g[g.length-1];
+  }
+
+  function hardwareHtml(d){
+    var hw=d.hardware;if(!hw)return '<p class="muted">The hardware estimate appears after the next check.</p>';
+    var c=cardByName(pcGpu),cpu=cpuFactor(),a=hw.assumptions,mem=hw.memory;
+    var fpsNow=Math.round(c.fpsToday*cpu*10)/10;
+    var launch=hw.officialLaunch.date+'T00:00:00Z';
+    var fpsLaunch=Math.round(refFpsAt(launch)*c.index/a.refIndex*cpu*10)/10;
+    var pd=playableDate(c,cpu);
+    var vOk=mem.vramNow==null||c.vram>=mem.vramNow, rOk=mem.ramNow==null||pcRam>=mem.ramNow;
+    var groups={};hw.gpus.forEach(function(g){(groups[g.maker]=groups[g.maker]||[]).push(g);});
+    var gsel='<select id="pc-gpu">'+Object.keys(groups).map(function(m){return '<optgroup label="'+m+'">'+groups[m].map(function(g){return '<option'+(g.name===c.name?' selected':'')+'>'+esc(g.name)+'</option>';}).join('')+'</optgroup>';}).join('')+'</select>';
+    var csel='<select id="pc-cpu">'+hw.cpuTiers.map(function(t){return '<option value="'+t.id+'"'+(t.id===pcCpu?' selected':'')+'>'+esc(t.name)+'</option>';}).join('')+'</select>';
+    var rsel='<select id="pc-ram">'+[16,24,32,48,64,96].map(function(r){return '<option value="'+r+'"'+(r===+pcRam?' selected':'')+'>'+r+' GB</option>';}).join('')+'</select>';
+    function lowestTile(label,sub,obj,vram,ram){
+      var ms=['NVIDIA','AMD','Intel'].filter(function(m){return obj[m];});
+      return '<div class="tile"><span class="label">'+label+'</span><span class="muted">'+sub+'</span><div class="spec">'+
+        (ms.length?ms.map(function(m){return '<span><b>'+esc(obj[m].name)+'</b> <span class="muted">'+m+', '+obj[m].vram+' GB</span></span>';}).join(''):'<span><b>No card yet</b></span>')+
+        '</div><span class="muted">'+(vram?'At least '+vram+' GB of VRAM and '+ram+' GB of RAM':'')+'</span></div>';
+    }
+    return '<section><div class="head"><h2>Your PC</h2><span class="label">Ray tracing on · 35 fps bar</span></div>'+
+      '<div class="pc"><label for="pc-gpu"><span class="label">Graphics card</span>'+gsel+'</label><label for="pc-cpu"><span class="label">Processor</span>'+csel+'</label><label for="pc-ram"><span class="label">System RAM</span>'+rsel+'</label></div>'+
+      '<div class="tiles stats" style="border-top:0">'+
+        '<div class="tile"><span class="label">Today, best build</span><span class="big '+(fpsNow>=a.targetFps?'yes':'no')+'">'+fpsNow+' fps</span><span class="muted">Estimated, RT on. Needs '+a.targetFps+'</span></div>'+
+        '<div class="tile"><span class="label">Playable around</span><span class="big">'+(pd?day(pd):'Not in sight')+'</span><span class="muted">'+(pd?'Frame rate plus the picture and crash rules':'This card stays under 35 fps even fully optimised')+'</span></div>'+
+        '<div class="tile"><span class="label">At the official launch</span><span class="big">'+fpsLaunch+' fps</span><span class="muted">Port estimate on '+day(launch)+' (rumoured date)</span></div>'+
+        '<div class="tile"><span class="label">Memory today</span><span class="big '+(vOk&&rOk?'yes':'no')+'">'+(vOk&&rOk?'Enough':'Short')+'</span><span class="muted"><span class="'+(vOk?'ok':'bad')+'">'+c.vram+' GB VRAM</span> vs '+(mem.vramNow||'?')+' GB used · <span class="'+(rOk?'ok':'bad')+'">'+pcRam+' GB RAM</span> vs '+(mem.ramNow||'?')+' GB used</span></div>'+
+      '</div></section>'+
+      '<section><div class="head"><h2>Lowest specs to reach playable</h2><span class="label">Slowest card per maker that clears the bar</span></div><div class="tiles stats" style="grid-template-columns:repeat(3,1fr)">'+
+        lowestTile('Today','No build is playable yet',hw.lowest.today,mem.cardVramNow,Math.ceil((mem.ramNow||32)/8)*8)+
+        lowestTile('By the official launch',day(launch)+', rumoured',hw.lowest.launch,mem.cardVramNow,Math.ceil((mem.ramNow||32)/8)*8)+
+        lowestTile('Fully optimised','Around '+day(hw.optimised.date),hw.lowest.optimised,mem.vramOptimised,mem.ramOptimised)+
+      '</div></section>'+
+      '<section><div class="head"><h2>Every card</h2><span class="label">Estimated, RT on, '+esc(a.reference.split(' (')[0])+' = 100</span></div><div class="tablewrap"><table class="gtable"><thead><tr><th>Card</th><th>VRAM</th><th>RT index</th><th>Fps today</th><th>Fps optimised</th><th>Playable around</th></tr></thead><tbody>'+
+        hw.gpus.slice().sort(function(x,y){return y.index-x.index;}).map(function(g){
+          return '<tr'+(g.name===c.name?' class="me"':'')+'><td>'+esc(g.name)+'</td><td class="n">'+g.vram+' GB</td><td class="n">'+g.index+'</td><td class="n">'+g.fpsToday+'</td><td class="n">'+g.fpsOptimised+'</td><td class="n">'+(g.reaches35?day(g.reaches35):'Never')+'</td></tr>';}).join('')+
+      '</tbody></table></div></section>'+
+      '<footer><h2>How the estimate works</h2><ul>'+
+        '<li>PortWatch\'s community figures stand for its reference PC, an '+esc(a.reference.split(' (')[0])+'. Today the best build reaches '+a.bestRefFps+' fps there with RT on.</li>'+
+        '<li>Other cards scale by a rough ray-tracing performance index from public 1440p benchmarks, not from this game. Slower processors lower the frame rate by a fixed share.</li>'+
+        '<li>Ports improve fast now and slow down near a ceiling: what a fully optimised port could reach. The Xbox Series S runs the game at '+a.consoleFps+' fps with an index of about '+a.seriesSIndex+'; a translated port is assumed to keep '+Math.round(a.portEfficiency*100)+'% of that efficiency, so the reference PC tops out near '+a.ceilingRefFps+' fps.</li>'+
+        '<li>"Fully optimised" is the date the best build reaches '+Math.round(a.optimisedShare*100)+'% of that ceiling. Fully optimised, about '+mem.vramOptimised+' GB of VRAM and '+mem.ramOptimised+' GB of RAM should do, like the console.</li>'+
+        '<li>A card is playable only once a build also meets the picture and crash rules. Every date carries a 50% margin and only moves earlier once published.</li>'+
+        '<li>The official PC release date is a rumour (Q1 2027, taken as 31 March). Rockstar has not confirmed it, and the official game\'s own requirements may differ.</li>'+
+      '</ul></footer>';
+  }
+
   function render(){
     var d=D,thr=d.thresholds;
     var html='<header class="mast"><img src="assets/logo.svg" alt=""><div><h1>GTA VI PC <span>Realistic</span></h1><p class="sub">Every community PC port, held to one strict bar. Baseline: Xbox Series S.</p></div></header>'+
-      statsHtml(d)+
+      '<nav class="tabs" aria-label="Sections"><a href="#tracker"'+(tab==='tracker'?' aria-current="page"':'')+'>Tracker</a><a href="#hardware"'+(tab==='hardware'?' aria-current="page"':'')+'>Hardware</a></nav>'+
+      (tab==='hardware'?hardwareHtml(d):trackerBody(d,thr));
+    html=html; renderOut(html);
+  }
+  function trackerBody(d,thr){
+    return statsHtml(d)+
       ((d.errors&&d.errors.length)?'<div class="notice" role="status">The last check could not reach every source: '+esc(d.errors.join('; '))+'. Figures from that source come from its last good copy.</div>':'')+
       groupsHtml(d)+standingsHtml(d)+timelineHtml(d)+chartHtml(H,thr)+
       ((d.notes&&d.notes.length)?'<section><div class="head"><h2>Check notes</h2></div><ul class="lede">'+d.notes.map(function(n){return '<li><span class="mono">'+esc(when(n.t))+'</span> '+esc(n.text||n)+'</li>';}).join('')+'</ul></section>':'')+
@@ -290,6 +382,8 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
         '<li>Timeline estimates use the best figure any build has reached, a slow assumed rate of progress and a 50% margin. A date moves later only if it passes unmet.</li>'+
         '<li>A scheduled Claude check updates this page every 6 hours. Checked '+when(d.generated)+'. No builds or downloads are linked.</li>'+
       '</ul></footer>';
+  }
+  function renderOut(html){
     var app=document.getElementById('app'),f=document.activeElement&&document.activeElement.id==='q',pos=f?document.activeElement.selectionStart:0;
     var open=[].map.call(document.querySelectorAll('details.row[open] b'),function(b){return b.textContent;});
     app.innerHTML=html;
@@ -298,7 +392,13 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
   }
 
   document.addEventListener('input',function(e){if(e.target.id==='q'){q=e.target.value;render();}});
-  document.addEventListener('change',function(e){if(e.target.id==='zero'){showZero=e.target.checked;render();}});
+  document.addEventListener('change',function(e){
+    if(e.target.id==='zero'){showZero=e.target.checked;render();return;}
+    if(e.target.id==='pc-gpu')pcGpu=e.target.value; else if(e.target.id==='pc-cpu')pcCpu=e.target.value; else if(e.target.id==='pc-ram')pcRam=+e.target.value; else return;
+    try{localStorage.setItem('pc',JSON.stringify({g:pcGpu,c:pcCpu,r:pcRam}));}catch(x){}
+    render();
+  });
+  window.addEventListener('hashchange',function(){var t=location.hash==='#hardware'?'hardware':'tracker';if(t!==tab){tab=t;if(D)render();window.scrollTo(0,0);}});
 
   var bust='?t='+Math.floor(Date.now()/6e5);
   Promise.all([
