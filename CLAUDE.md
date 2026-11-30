@@ -15,8 +15,8 @@ A project is playable only when ONE evaluation passes all six:
 Grading lives in `scripts/update.py`. Do not edit thresholds or grading logic unless the site owner asks.
 
 ## Each run
-1. `python3 scripts/update.py`. It fetches PortWatch Lab (`https://portwatch-vi.xyz/data/community.json`;
-   it falls back to DNS-over-HTTPS because some resolvers block the domain), grades it, and writes the data files.
+1. `python3 scripts/update.py`. It fetches PortWatch Lab (the site, which may return 403 from cloud machines, and the copy PortWatch commits to
+   github.com/4lwayz/portwatch-vi; the newest wins), grades it, and writes the data files.
    If it prints a WARNING, carry on; the page shows the error and uses the last good copy.
 2. Hand-check projects (budget: about 15 repo reads per run, biggest movers first):
    - Projects in `data/manual.json` → `watchlist` without a repo (e.g. Hyphenn): search GitHub
@@ -31,9 +31,11 @@ Grading lives in `scripts/update.py`. Do not edit thresholds or grading logic un
       "medianFps": 21.1, "low1": null, "vram": null, "ram": null,
       "rt": "full|partial|off|null", "artefacts": "none|minor|breaking|null", "artefactNote": "...",
       "stability": "none|rare|occasional|frequent|null", "stabilityNote": "...",
+      "platforms": {"os": ["Windows", "Linux", "macOS"], "gpu": ["NVIDIA", "AMD", "Intel"]},
       "note": "One plain sentence on what was measured, on what hardware, and that it is unverified."}
      ```
-     Use `null` for anything not stated. Never estimate, round up, or infer a number. RT counts as `full`
+     `platforms` lists only systems and GPU makers the project or its testers report running it on ("tested on",
+     not "supported"). Use `null` for anything not stated. Never estimate, round up, or infer a number. RT counts as `full`
      only if the project says the RT lighting matches the console. Frame generation output does not count as fps;
      use rendered fps.
    - Add a short dated line to `notes` (`{"t": "<UTC ISO>", "text": "..."}`) only for real changes worth

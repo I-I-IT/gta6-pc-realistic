@@ -66,7 +66,23 @@ def curl(url, extra=()):
     return out.stdout
 
 
+PORTWATCH_RAW = "https://raw.githubusercontent.com/4lwayz/portwatch-vi/main/data/community.json"
+
+
 def fetch_portwatch():
+    """Newest of: the site itself (may be blocked) and the copy PortWatch commits to GitHub."""
+    got, errs = [], []
+    for fn in (fetch_portwatch_site, lambda: (json.loads(curl(PORTWATCH_RAW)), "github")):
+        try:
+            got.append(fn())
+        except Exception as e:
+            errs.append(str(e)[:200])
+    if not got:
+        raise RuntimeError("; ".join(errs))
+    return max(got, key=lambda g: g[0].get("updated") or "")
+
+
+def fetch_portwatch_site():
     """Fetch PortWatch data. Some DNS resolvers block the domain, so fall back to
     resolving it through Cloudflare DNS-over-HTTPS and pinning the address."""
     try:
@@ -274,14 +290,18 @@ def main():
 
     projects = {}
 
-    def add(name, repo, source, metrics, checks, extra=None):
+    def add(name, repo, source, metrics, checks, extra=None, platforms=None):
         k = key_of(name, repo)
         passed, failed, status = summarise(checks)
         ev = {"source": source, "metrics": metrics, "checks": checks, "passed": passed, "failed": failed, "status": status,
               "lanes": timeline.lanes_for(metrics) if source == "portwatch" else None}
         if extra:
             ev.update(extra)
-        p = projects.setdefault(k, {"id": k, "name": name, "repo": repo, "evaluations": []})
+        p = projects.setdefault(k, {"id": k, "name": name, "repo": repo, "evaluations": [], "platforms": {"os": [], "gpu": []}})
+        for kind in ("os", "gpu"):
+            for v in (platforms or {}).get(kind) or []:
+                if v and v not in p["platforms"][kind]:
+                    p["platforms"][kind].append(v)
         if repo and not p.get("repo"):
             p["repo"] = repo
         p["evaluations"].append(ev)
@@ -289,17 +309,21 @@ def main():
     if pw:
         for bid, b in (pw.get("builds") or {}).items():
             m, c = grade_portwatch(b)
-            add(b.get("name") or bid, b.get("repo"), "portwatch", m, c, {"asOf": pw.get("updated")})
+            vend = [v for v, x in (b.get("byVendor") or {}).items() if (x or {}).get("reports", 0) >= 3]
+            add(b.get("name") or bid, b.get("repo"), "portwatch", m, c, {"asOf": pw.get("updated")},
+                {"gpu": vend})
     for p in vuyp.get("projects", []):
         m, c = grade_vuyp(p)
         stage = p.get("stage")
         stages = vuyp.get("stages") or []
         add(p["name"], p.get("repo"), "vuyp", m, c,
             {"asOf": p.get("changed") or vuyp.get("ended"),
-             "stage": stages[stage] if isinstance(stage, int) and stage < len(stages) else None})
+             "stage": stages[stage] if isinstance(stage, int) and stage < len(stages) else None},
+            p.get("tested"))
     for e in manual.get("entries", []):
         m, c = grade_manual(e)
-        add(e["name"], e.get("repo"), "manual", m, c, {"asOf": e.get("checkedAt"), "stage": e.get("stage")})
+        add(e["name"], e.get("repo"), "manual", m, c, {"asOf": e.get("checkedAt"), "stage": e.get("stage")},
+            e.get("platforms"))
 
     order = {"manual": 0, "portwatch": 1, "vuyp": 2}
     out = []
@@ -308,6 +332,9 @@ def main():
         p["evaluations"].sort(key=lambda ev: (ev.get("asOf") or "", -order[ev["source"]]), reverse=True)
         best = p["evaluations"][0]
         p.update(passed=best["passed"], failed=best["failed"], status=best["status"], primary=best["source"])
+        order_os, order_gpu = ["Windows", "Linux", "macOS", "Mac"], ["NVIDIA", "AMD", "Intel", "Apple"]
+        p["platforms"]["os"].sort(key=lambda v: order_os.index(v) if v in order_os else 9)
+        p["platforms"]["gpu"].sort(key=lambda v: order_gpu.index(v) if v in order_gpu else 9)
         out.append(p)
     out.sort(key=lambda p: (p["status"] != "playable", p["status"] == "no-data", -p["passed"], p["failed"],
                             -(p["evaluations"][0]["metrics"].get("medianFps") or 0), p["name"].lower()))
