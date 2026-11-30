@@ -1,0 +1,359 @@
+#!/usr/bin/env python3
+"""Pull GTA VI PC port data from the sources, grade every project with OUR rules,
+and write data/tracker.json plus a history snapshot in data/history.json.
+
+Sources
+  - PortWatch Lab community data (live):  https://portwatch-vi.xyz/data/community.json
+  - vuyp/gta6-pc-race final data (frozen 2026-11-28): data/sources/vuyp-final.json
+  - Hand-checked entries kept by the scheduled Claude check: data/manual.json
+
+PortWatch's own scores (siteScore, lab.score, need, ...) are never used. Only raw
+measurements are read: fps, VRAM, RAM, crashes per hour, render/feature ratings.
+
+Standard library only. Run from the repo root:  python3 scripts/update.py
+"""
+import json, os, subprocess, sys, datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+PORTWATCH_URL = "https://portwatch-vi.xyz/data/community.json"
+PORTWATCH_HOST = "portwatch-vi.xyz"
+
+# ---- Our rules -------------------------------------------------------------
+RULES = {
+    "fps":       "Median of at least 35 fps, with 1% lows of at least 25 fps",
+    "rt":        "Ray-traced lighting on, at Xbox Series S quality or better",
+    "image":     "No immersion-breaking artefacts",
+    "vram":      "16 GB of VRAM or less",
+    "ram":       "40 GB of system RAM or less",
+    "stability": "No crashes, or very rare ones (at most 1 per 5 hours)",
+}
+MEDIAN_MIN, LOW_MIN, VRAM_MAX, RAM_MAX = 35.0, 25.0, 16.0, 40.0
+CRASH_MAX_PER_HOUR = 0.2          # "very rare" = at most one crash per 5 hours
+MIN_REPORTS = 10                  # fewer community reports than this = not enough data
+RT_FEATURE_MIN = 0.8              # crowd rating of RT + lighting needed to call it console-quality
+RENDER_MIN = 0.9                  # crowd render rating needed for "no immersion-breaking artefacts"
+FEATURE_FLOOR = 0.7               # any single feature rated below this counts as an immersion-breaking artefact
+
+
+def now_iso():
+    return datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def load(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return default
+
+
+def save(path, obj):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    os.replace(tmp, path)
+
+
+def curl(url, extra=()):
+    out = subprocess.run(["curl", "-sS", "-f", "-L", "-m", "40", *extra, url],
+                         capture_output=True, timeout=60)
+    if out.returncode != 0:
+        raise RuntimeError(out.stderr.decode(errors="replace").strip())
+    return out.stdout
+
+
+def fetch_portwatch():
+    """Fetch PortWatch data. Some DNS resolvers block the domain, so fall back to
+    resolving it through Cloudflare DNS-over-HTTPS and pinning the address."""
+    try:
+        return json.loads(curl(PORTWATCH_URL)), "direct"
+    except Exception as first:
+        ans = json.loads(curl(f"https://cloudflare-dns.com/dns-query?name={PORTWATCH_HOST}&type=A",
+                              ["-H", "accept: application/dns-json"]))
+        ips = [a["data"] for a in ans.get("Answer", []) if a.get("type") == 1]
+        if not ips:
+            raise RuntimeError(f"PortWatch unreachable ({first}); DoH gave no address")
+        for ip in ips:
+            try:
+                return json.loads(curl(PORTWATCH_URL, ["--resolve", f"{PORTWATCH_HOST}:443:{ip}"])), f"doh:{ip}"
+            except Exception:
+                continue
+        raise RuntimeError(f"PortWatch unreachable on {ips}")
+
+
+def num(x):
+    try:
+        return None if x is None else float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def chk(state, why):
+    return {"state": state, "why": why}
+
+
+# ---- Graders: each returns {metrics, checks{key:{state,why}}} -------------
+def grade_portwatch(b):
+    on = (b.get("modes") or {}).get("on")
+    feats = b.get("features") or {}
+    m = {"route": "Community reports (PortWatch Lab)"}
+    checks = {}
+    n_on = (on or {}).get("reports") or 0
+    m.update(reportsTotal=b.get("reports"), reportsRtOn=n_on, withEvidence=b.get("withEvidence"))
+    off = (b.get("modes") or {}).get("off") or {}
+    m["fpsRtOff"] = num(off.get("fps"))
+
+    if not on or not n_on:
+        checks["rt"] = chk("fail", "No community runs with ray tracing on")
+        for k in ("fps", "image", "vram", "ram", "stability"):
+            checks[k] = chk("unknown", "Graded only on RT-on runs, and there are none")
+        return m, checks
+
+    g = on.get("gta") or {}
+    med, vram, ram = num(on.get("fps")), num(g.get("vramGb")), num(g.get("ramGb"))
+    cph, render = num(on.get("crashesPerHour")), num(on.get("render"))
+    m.update(medianFps=med, low1=None, fpsRange=on.get("fpsRange"), vram=vram, ram=ram,
+             crashesPerHour=cph, render=render,
+             rtRating=num(feats.get("raytracing")), lightingRating=num(feats.get("lighting")))
+    thin = n_on < MIN_REPORTS
+    thin_note = f" (only {n_on} RT-on reports)" if thin else ""
+
+    def gate(state, why):
+        # Not enough reports: a pass is not trusted, a clear fail still stands for speed.
+        if thin and state == "pass":
+            return chk("unknown", why + thin_note)
+        return chk(state, why)
+
+    if med is None:
+        checks["fps"] = chk("unknown", "No frame rate reported with RT on")
+    elif med < MEDIAN_MIN:
+        checks["fps"] = chk("fail", f"Median {med:g} fps with RT on, needs {MEDIAN_MIN:g}")
+    else:
+        checks["fps"] = chk("unknown", f"Median {med:g} fps passes, but 1% lows are not reported")
+
+    rt, li = m["rtRating"], m["lightingRating"]
+    mixed = b.get("rt") != "on"   # build defaults to RT off: its picture ratings mostly come from RT-off runs
+    if mixed:
+        checks["rt"] = chk("unknown", f"{n_on} runs with RT on, but picture ratings mix them with RT-off runs")
+    elif rt is None or li is None:
+        checks["rt"] = chk("unknown", "Runs with RT on exist, but RT quality is not rated")
+    elif rt >= RT_FEATURE_MIN and li >= RT_FEATURE_MIN:
+        checks["rt"] = gate("pass", f"RT rated {rt:.2f}, lighting {li:.2f}")
+    else:
+        checks["rt"] = chk("fail", f"RT on but rated {rt:.2f} (lighting {li:.2f}); needs {RT_FEATURE_MIN} for console quality")
+
+    low_feats = sorted((k, v) for k, v in feats.items() if isinstance(v, (int, float)) and v < FEATURE_FLOOR
+                       and not (mixed and k in ("raytracing", "reflections")))
+    if render is None:
+        checks["image"] = chk("unknown", "Picture quality not rated")
+    elif render >= RENDER_MIN and not low_feats:
+        checks["image"] = gate("pass", f"Picture rated {render:.2f}")
+    else:
+        bad = ", ".join(f"{k} {v:.2f}" for k, v in low_feats[:4])
+        checks["image"] = chk("fail", f"Picture rated {render:.2f}" + (f"; weak: {bad}" if bad else ""))
+
+    for key, val, lim, label in (("vram", vram, VRAM_MAX, "VRAM"), ("ram", ram, RAM_MAX, "RAM")):
+        if val is None:
+            checks[key] = chk("unknown", f"{label} not reported")
+        elif val <= lim:
+            checks[key] = gate("pass", f"{val:g} GB {label}")
+        else:
+            checks[key] = chk("fail", f"{val:g} GB {label}, limit {lim:g}")
+
+    if cph is None:
+        checks["stability"] = chk("unknown", "Crash rate not reported")
+    elif cph <= CRASH_MAX_PER_HOUR:
+        checks["stability"] = gate("pass", f"{cph:g} crashes per hour")
+    else:
+        checks["stability"] = chk("fail", f"{cph:g} crashes per hour, limit {CRASH_MAX_PER_HOUR:g}")
+    return m, checks
+
+
+def grade_vuyp(p):
+    lanes = p.get("lanes") or {}
+    sp, pic, st = lanes.get("speed") or {}, lanes.get("picture") or {}, lanes.get("stability") or {}
+    hi = num(sp.get("high"))
+    m = {"route": "vuyp tracker (frozen 28 Nov)", "fpsRange": [num(sp.get("low")), hi] if hi is not None else None,
+         "medianFps": hi, "picture": pic.get("text"), "speedNote": sp.get("text"), "stabilityNote": st.get("text"),
+         "minutesTested": num(st.get("minutes")), "pictureStep": pic.get("step")}
+    checks = {}
+    if hi is None:
+        checks["fps"] = chk("unknown", "No frame rate reported")
+    elif hi < MEDIAN_MIN:
+        checks["fps"] = chk("fail", f"Best reported {hi:g} fps, needs a {MEDIAN_MIN:g} fps median")
+    else:
+        checks["fps"] = chk("unknown", f"{hi:g} fps reported, 1% lows not reported")
+    text = (pic.get("text") or "").lower()
+    if "ray tracing off" in text or "rt off" in text:
+        checks["rt"] = chk("fail", "Reported with ray tracing off")
+    else:
+        checks["rt"] = chk("unknown", "Ray-tracing state not measured")
+    step = pic.get("step")
+    if step is None:
+        checks["image"] = chk("unknown", "Picture not rated")
+    elif step >= 5:
+        checks["image"] = chk("pass", "Picture rated 5 of 5 by vuyp")
+    else:
+        checks["image"] = chk("fail", f"Picture {step} of 5 by vuyp: {pic.get('text') or 'known artefacts'}")
+    checks["vram"] = chk("unknown", "VRAM not reported")
+    checks["ram"] = chk("unknown", "RAM not reported")
+    mins = num(st.get("minutes"))
+    if mins is None:
+        checks["stability"] = chk("unknown", "No stability run reported")
+    elif mins >= 300:
+        checks["stability"] = chk("pass", f"{mins:g} minutes without a crash")
+    else:
+        checks["stability"] = chk("unknown", f"Only {mins:g} minutes tested; 5 hours needed to show crashes are rare")
+    return m, checks
+
+
+def grade_manual(e):
+    """Hand-checked entry written by the scheduled Claude check from a project's own README or a report."""
+    med, low, vram, ram = (num(e.get(k)) for k in ("medianFps", "low1", "vram", "ram"))
+    m = {"route": e.get("route") or "Project's own report", "medianFps": med, "low1": low, "vram": vram, "ram": ram,
+         "note": e.get("note"), "sourceUrl": e.get("sourceUrl")}
+    checks = {}
+    if med is None:
+        checks["fps"] = chk("unknown", "No frame rate reported")
+    elif med < MEDIAN_MIN or (low is not None and low < LOW_MIN):
+        checks["fps"] = chk("fail", f"Median {med:g} fps" + (f", 1% lows {low:g}" if low is not None else "") + f"; needs {MEDIAN_MIN:g}/{LOW_MIN:g}")
+    elif low is None:
+        checks["fps"] = chk("unknown", f"Median {med:g} fps, 1% lows not reported")
+    else:
+        checks["fps"] = chk("pass", f"Median {med:g} fps, 1% lows {low:g}")
+    rt = e.get("rt")
+    checks["rt"] = {"full": chk("pass", "Full RT lighting"), "partial": chk("fail", "Reduced or partial RT"),
+                    "off": chk("fail", "RT off")}.get(rt, chk("unknown", "RT state not reported"))
+    art = e.get("artefacts")
+    checks["image"] = {"none": chk("pass", "No artefacts reported"), "minor": chk("pass", "Minor artefacts only"),
+                       "breaking": chk("fail", e.get("artefactNote") or "Immersion-breaking artefacts")}.get(art, chk("unknown", "Picture not described"))
+    for key, val, lim, label in (("vram", vram, VRAM_MAX, "VRAM"), ("ram", ram, RAM_MAX, "RAM")):
+        checks[key] = chk("unknown", f"{label} not reported") if val is None else (
+            chk("pass", f"{val:g} GB {label}") if val <= lim else chk("fail", f"{val:g} GB {label}, limit {lim:g}"))
+    stab = e.get("stability")
+    checks["stability"] = {"none": chk("pass", "No crashes reported"), "rare": chk("pass", "Very rare crashes"),
+                           "occasional": chk("fail", "Crashes about once every 1 to 5 hours"),
+                           "frequent": chk("fail", "Crashes more than once an hour")}.get(stab, chk("unknown", e.get("stabilityNote") or "Stability not reported"))
+    return m, checks
+
+
+def summarise(checks):
+    passed = sum(1 for c in checks.values() if c["state"] == "pass")
+    failed = sum(1 for c in checks.values() if c["state"] == "fail")
+    if passed == len(RULES):
+        status = "playable"
+    elif failed:
+        status = "not-playable"
+    else:
+        status = "no-data" if passed == 0 else "unproven"
+    return passed, failed, status
+
+
+def key_of(name, repo):
+    return (repo or name or "").strip().lower()
+
+
+def main():
+    errors = []
+    pw, pw_via = None, None
+    try:
+        pw, pw_via = fetch_portwatch()
+    except Exception as e:
+        errors.append(f"PortWatch: {e}")
+        pw = load(os.path.join(DATA, "sources", "portwatch-last.json"), None)
+        pw_via = "cached copy" if pw else None
+    if pw and pw_via != "cached copy":
+        save(os.path.join(DATA, "sources", "portwatch-last.json"), pw)
+
+    vuyp = load(os.path.join(DATA, "sources", "vuyp-final.json"), {"projects": [], "watching": []})
+    manual = load(os.path.join(DATA, "manual.json"), {"entries": [], "watchlist": []})
+
+    projects = {}
+
+    def add(name, repo, source, metrics, checks, extra=None):
+        k = key_of(name, repo)
+        passed, failed, status = summarise(checks)
+        ev = {"source": source, "metrics": metrics, "checks": checks, "passed": passed, "failed": failed, "status": status}
+        if extra:
+            ev.update(extra)
+        p = projects.setdefault(k, {"id": k, "name": name, "repo": repo, "evaluations": []})
+        if repo and not p.get("repo"):
+            p["repo"] = repo
+        p["evaluations"].append(ev)
+
+    if pw:
+        for bid, b in (pw.get("builds") or {}).items():
+            m, c = grade_portwatch(b)
+            add(b.get("name") or bid, b.get("repo"), "portwatch", m, c, {"asOf": pw.get("updated")})
+    for p in vuyp.get("projects", []):
+        m, c = grade_vuyp(p)
+        stage = p.get("stage")
+        stages = vuyp.get("stages") or []
+        add(p["name"], p.get("repo"), "vuyp", m, c,
+            {"asOf": p.get("changed") or vuyp.get("ended"),
+             "stage": stages[stage] if isinstance(stage, int) and stage < len(stages) else None})
+    for e in manual.get("entries", []):
+        m, c = grade_manual(e)
+        add(e["name"], e.get("repo"), "manual", m, c, {"asOf": e.get("checkedAt"), "stage": e.get("stage")})
+
+    order = {"manual": 0, "portwatch": 1, "vuyp": 2}
+    out = []
+    for p in projects.values():
+        # Primary evaluation: newest first; on a tie prefer hand-checked, then PortWatch, then vuyp.
+        p["evaluations"].sort(key=lambda ev: (ev.get("asOf") or "", -order[ev["source"]]), reverse=True)
+        best = p["evaluations"][0]
+        p.update(passed=best["passed"], failed=best["failed"], status=best["status"], primary=best["source"])
+        out.append(p)
+    out.sort(key=lambda p: (p["status"] != "playable", p["status"] == "no-data", -p["passed"], p["failed"],
+                            -(p["evaluations"][0]["metrics"].get("medianFps") or 0), p["name"].lower()))
+
+    playable = [p for p in out if p["status"] == "playable"]
+    tracked = {key_of(p["name"], p.get("repo")) for p in out}
+    watch = []
+    for w in (manual.get("watchlist") or []) + (vuyp.get("watching") or []):
+        k = key_of(w.get("name"), w.get("repo"))
+        if k not in tracked and k not in {key_of(x.get("name"), x.get("repo")) for x in watch}:
+            watch.append({"name": w.get("name"), "repo": w.get("repo"), "note": w.get("note")})
+
+    best_fps = max((p["evaluations"][0]["metrics"].get("medianFps") or 0 for p in out
+                    if p["evaluations"][0]["source"] == "portwatch"), default=0)
+    t = now_iso()
+    tracker = {
+        "generated": t,
+        "rules": RULES,
+        "thresholds": {"medianFps": MEDIAN_MIN, "low1Fps": LOW_MIN, "vramGb": VRAM_MAX, "ramGb": RAM_MAX,
+                       "crashesPerHour": CRASH_MAX_PER_HOUR, "minReports": MIN_REPORTS,
+                       "rtRating": RT_FEATURE_MIN, "renderRating": RENDER_MIN, "featureFloor": FEATURE_FLOOR},
+        "verdict": {"playable": bool(playable), "playableCount": len(playable),
+                    "leader": out[0]["name"] if out else None, "leaderPassed": out[0]["passed"] if out else 0},
+        "sources": {
+            "portwatch": {"url": "https://portwatch-vi.xyz/lab/", "updated": (pw or {}).get("updated"),
+                          "totals": (pw or {}).get("totals"), "via": pw_via},
+            "vuyp": {"url": "https://github.com/vuyp/gta6-pc-race", "ended": vuyp.get("ended")},
+            "manual": {"entries": len(manual.get("entries", [])), "lastCheck": manual.get("lastCheck")},
+        },
+        "errors": errors,
+        "notes": manual.get("notes") or [],
+        "projects": out,
+        "watching": watch,
+    }
+    save(os.path.join(DATA, "tracker.json"), tracker)
+
+    hist = load(os.path.join(DATA, "history.json"), {"snapshots": []})
+    snap = {"t": t, "playable": len(playable), "bestPassed": out[0]["passed"] if out else 0,
+            "bestRtOnFps": best_fps, "projects": len(out)}
+    hist["snapshots"].append(snap)
+    hist["snapshots"] = hist["snapshots"][-1500:]
+    save(os.path.join(DATA, "history.json"), hist)
+
+    print(f"{len(out)} projects graded; playable: {len(playable)}; leader: {tracker['verdict']['leader']} "
+          f"({tracker['verdict']['leaderPassed']}/6); PortWatch via {pw_via}")
+    for e in errors:
+        print("WARNING:", e, file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

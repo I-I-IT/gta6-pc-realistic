@@ -1,0 +1,4180 @@
+{
+ "generated": "2026-11-30T21:55:29Z",
+ "rules": {
+  "fps": "Median of at least 35 fps, with 1% lows of at least 25 fps",
+  "rt": "Ray-traced lighting on, at Xbox Series S quality or better",
+  "image": "No immersion-breaking artefacts",
+  "vram": "16 GB of VRAM or less",
+  "ram": "40 GB of system RAM or less",
+  "stability": "No crashes, or very rare ones (at most 1 per 5 hours)"
+ },
+ "thresholds": {
+  "medianFps": 35.0,
+  "low1Fps": 25.0,
+  "vramGb": 16.0,
+  "ramGb": 40.0,
+  "crashesPerHour": 0.2,
+  "minReports": 10,
+  "rtRating": 0.8,
+  "renderRating": 0.9,
+  "featureFloor": 0.7
+ },
+ "verdict": {
+  "playable": false,
+  "playableCount": 0,
+  "leader": "Eikkapine's AMD Victory Build",
+  "leaderPassed": 3
+ },
+ "sources": {
+  "portwatch": {
+   "url": "https://portwatch-vi.xyz/lab/",
+   "updated": "2026-11-30T21:39:17.623Z",
+   "totals": {
+    "testers": 1137,
+    "reports": 1530
+   },
+   "via": "doh:104.21.5.209"
+  },
+  "vuyp": {
+   "url": "https://github.com/vuyp/gta6-pc-race",
+   "ended": "2026-11-28T00:47:00Z"
+  },
+  "manual": {
+   "entries": 0,
+   "lastCheck": null
+  }
+ },
+ "errors": [],
+ "notes": [],
+ "projects": [
+  {
+   "id": "eikkapine/victory-amd",
+   "name": "Eikkapine's AMD Victory Build",
+   "repo": "eikkapine/victory-amd",
+   "evaluations": [
+    {
+     "source": "portwatch",
+     "metrics": {
+      "route": "Community reports (PortWatch Lab)",
+      "reportsTotal": 122,
+      "reportsRtOn": 35,
+      "withEvidence": 33,
+      "fpsRtOff": 14.1,
+      "medianFps": 7.1,
+      "low1": null,
+      "fpsRange": [
+       6,
+       8.3
+      ],
+      "vram": 14.7,
+      "ram": 27.0,
+      "crashesPerHour": 0.11,
+      "render": 0.74,
+      "rtRating": 0.15,
+      "lightingRating": 0.63
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Median 7.1 fps with RT on, needs 35"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "35 runs with RT on, but picture ratings mix them with RT-off runs"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture rated 0.74; weak: lighting 0.63, shadows 0.63, textures 0.62"
+      },
+      "vram": {
+       "state": "pass",
+       "why": "14.7 GB VRAM"
+      },
+      "ram": {
+       "state": "pass",
+       "why": "27 GB RAM"
+      },
+      "stability": {
+       "state": "pass",
+       "why": "0.11 crashes per hour"
+      }
+     },
+     "passed": 3,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-30T21:39:17.623Z"
+    }
+   ],
+   "passed": 3,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "portwatch"
+  },
+  {
+   "id": "readmet3xt-lab/foxhound",
+   "name": "foxhound",
+   "repo": "readmet3xt-lab/foxhound",
+   "evaluations": [
+    {
+     "source": "portwatch",
+     "metrics": {
+      "route": "Community reports (PortWatch Lab)",
+      "reportsTotal": 315,
+      "reportsRtOn": 67,
+      "withEvidence": 66,
+      "fpsRtOff": 14.7,
+      "medianFps": 11.5,
+      "low1": null,
+      "fpsRange": [
+       10.3,
+       12.9
+      ],
+      "vram": 15.0,
+      "ram": 25.0,
+      "crashesPerHour": 0.56,
+      "render": 0.76,
+      "rtRating": 0.06,
+      "lightingRating": 0.78
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Median 11.5 fps with RT on, needs 35"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "67 runs with RT on, but picture ratings mix them with RT-off runs"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture rated 0.76; weak: textures 0.64"
+      },
+      "vram": {
+       "state": "pass",
+       "why": "15 GB VRAM"
+      },
+      "ram": {
+       "state": "pass",
+       "why": "25 GB RAM"
+      },
+      "stability": {
+       "state": "fail",
+       "why": "0.56 crashes per hour, limit 0.2"
+      }
+     },
+     "passed": 2,
+     "failed": 3,
+     "status": "not-playable",
+     "asOf": "2026-11-30T21:39:17.623Z"
+    }
+   ],
+   "passed": 2,
+   "failed": 3,
+   "status": "not-playable",
+   "primary": "portwatch"
+  },
+  {
+   "id": "trustno1-coder/victory-nvidia",
+   "name": "VIctory-NVIDIA",
+   "repo": "trustno1-coder/VIctory-NVIDIA",
+   "evaluations": [
+    {
+     "source": "portwatch",
+     "metrics": {
+      "route": "Community reports (PortWatch Lab)",
+      "reportsTotal": 547,
+      "reportsRtOn": 139,
+      "withEvidence": 79,
+      "fpsRtOff": 12.0,
+      "medianFps": 9.7,
+      "low1": null,
+      "fpsRange": [
+       8.8,
+       10.6
+      ],
+      "vram": 13.6,
+      "ram": 28.0,
+      "crashesPerHour": 2.46,
+      "render": 0.72,
+      "rtRating": 0.08,
+      "lightingRating": 0.68
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Median 9.7 fps with RT on, needs 35"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "139 runs with RT on, but picture ratings mix them with RT-off runs"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture rated 0.72; weak: lighting 0.68, shadows 0.67, textures 0.57"
+      },
+      "vram": {
+       "state": "pass",
+       "why": "13.6 GB VRAM"
+      },
+      "ram": {
+       "state": "pass",
+       "why": "28 GB RAM"
+      },
+      "stability": {
+       "state": "fail",
+       "why": "2.46 crashes per hour, limit 0.2"
+      }
+     },
+     "passed": 2,
+     "failed": 3,
+     "status": "not-playable",
+     "asOf": "2026-11-30T21:39:17.623Z"
+    },
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       26.0,
+       30.0
+      ],
+      "medianFps": 30.0,
+      "picture": "estimated light and reflections, ray tracing off, no heat haze",
+      "speedNote": "26 to 30 fps in the opening rooms and on the first boat ride",
+      "stabilityNote": "no run length reported",
+      "minutesTested": null,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 30 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "fail",
+       "why": "Reported with ray tracing off"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: estimated light and reflections, ray tracing off, no heat haze"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 3,
+     "status": "not-playable",
+     "asOf": "2026-11-27T05:25:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 2,
+   "failed": 3,
+   "status": "not-playable",
+   "primary": "portwatch"
+  },
+  {
+   "id": "whiplash-nvidia",
+   "name": "Whiplash-NVIDIA",
+   "repo": null,
+   "evaluations": [
+    {
+     "source": "portwatch",
+     "metrics": {
+      "route": "Community reports (PortWatch Lab)",
+      "reportsTotal": 45,
+      "reportsRtOn": 45,
+      "withEvidence": 11,
+      "fpsRtOff": 13.1,
+      "medianFps": 12.4,
+      "low1": null,
+      "fpsRange": [
+       11.2,
+       13.8
+      ],
+      "vram": 11.1,
+      "ram": 28.0,
+      "crashesPerHour": 1.39,
+      "render": 0.7,
+      "rtRating": 0.78,
+      "lightingRating": 0.77
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Median 12.4 fps with RT on, needs 35"
+      },
+      "rt": {
+       "state": "fail",
+       "why": "RT on but rated 0.78 (lighting 0.77); needs 0.8 for console quality"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture rated 0.70; weak: textures 0.67, water 0.27"
+      },
+      "vram": {
+       "state": "pass",
+       "why": "11.1 GB VRAM"
+      },
+      "ram": {
+       "state": "pass",
+       "why": "28 GB RAM"
+      },
+      "stability": {
+       "state": "fail",
+       "why": "1.39 crashes per hour, limit 0.2"
+      }
+     },
+     "passed": 2,
+     "failed": 4,
+     "status": "not-playable",
+     "asOf": "2026-11-30T21:39:17.623Z"
+    }
+   ],
+   "passed": 2,
+   "failed": 4,
+   "status": "not-playable",
+   "primary": "portwatch"
+  },
+  {
+   "id": "dexnom/victory",
+   "name": "DexNom",
+   "repo": "DexNom/VIctory",
+   "evaluations": [
+    {
+     "source": "portwatch",
+     "metrics": {
+      "route": "Community reports (PortWatch Lab)",
+      "reportsTotal": 56,
+      "reportsRtOn": 29,
+      "withEvidence": 15,
+      "fpsRtOff": 3.2,
+      "medianFps": null,
+      "low1": null,
+      "fpsRange": null,
+      "vram": null,
+      "ram": null,
+      "crashesPerHour": 0.39,
+      "render": null,
+      "rtRating": 0.06,
+      "lightingRating": 0.45
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported with RT on"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "29 runs with RT on, but picture ratings mix them with RT-off runs"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture quality not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "fail",
+       "why": "0.39 crashes per hour, limit 0.2"
+      }
+     },
+     "passed": 0,
+     "failed": 1,
+     "status": "not-playable",
+     "asOf": "2026-11-30T21:39:17.623Z"
+    },
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       1.0,
+       4.0
+      ],
+      "medianFps": 4.0,
+      "picture": "lit; ray tracing runs as an experiment",
+      "speedNote": "1 fps with ray tracing, 3.5 to 4 without",
+      "stabilityNote": "no run length reported",
+      "minutesTested": null,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 4 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: lit; ray tracing runs as an experiment"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-26T15:26:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 1,
+   "status": "not-playable",
+   "primary": "portwatch"
+  },
+  {
+   "id": "lobomfz/victory-xmem",
+   "name": "VIctory-xmem",
+   "repo": "lobomfz/VIctory-xmem",
+   "evaluations": [
+    {
+     "source": "portwatch",
+     "metrics": {
+      "route": "Community reports (PortWatch Lab)",
+      "reportsTotal": 1,
+      "reportsRtOn": 0,
+      "withEvidence": 0,
+      "fpsRtOff": null
+     },
+     "checks": {
+      "rt": {
+       "state": "fail",
+       "why": "No community runs with ray tracing on"
+      },
+      "fps": {
+       "state": "unknown",
+       "why": "Graded only on RT-on runs, and there are none"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Graded only on RT-on runs, and there are none"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "Graded only on RT-on runs, and there are none"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "Graded only on RT-on runs, and there are none"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Graded only on RT-on runs, and there are none"
+      }
+     },
+     "passed": 0,
+     "failed": 1,
+     "status": "not-playable",
+     "asOf": "2026-11-30T21:39:17.623Z"
+    }
+   ],
+   "passed": 0,
+   "failed": 1,
+   "status": "not-playable",
+   "primary": "portwatch"
+  },
+  {
+   "id": "edsuuu/vi-br-port",
+   "name": "VI-BR-PORT",
+   "repo": "edsuuu/VI-BR-PORT",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       26.6,
+       29.1
+      ],
+      "medianFps": 29.1,
+      "picture": "faces, glass right; squares on clothes sometimes, nights flat",
+      "speedNote": "26.6 to 29.1 fps, scripted prison walk and boat, smaller profile, 1080p",
+      "stabilityNote": "12 minutes; one crash 4 minutes in; an hour on earlier base",
+      "minutesTested": 12.0,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 29.1 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: faces, glass right; squares on clothes sometimes, nights flat"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 12 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-27T14:30:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "voidopcode/vilocity",
+   "name": "vilocity",
+   "repo": "voidopcode/vilocity",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       25.0,
+       29.0
+      ],
+      "medianFps": 29.0,
+      "picture": "shade, faces, water, sky right; draws dropped, late textures",
+      "speedNote": "25 fps at 9,000 draws, 28 to 29 at 5,000, open world, unattended",
+      "stabilityNote": "12 min unattended, no loss; cold start checked, no crash",
+      "minutesTested": 12.0,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 29 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: shade, faces, water, sky right; draws dropped, late textures"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 12 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-27T17:39:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "randomguy12000/victorious",
+   "name": "VIctorious",
+   "repo": "randomguy12000/VIctorious",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       23.0,
+       26.0
+      ],
+      "medianFps": 26.0,
+      "picture": "lit; lamps flicker, trees pop, road textures late or black",
+      "speedNote": "about 23 to 26 fps driving, smaller console's profile",
+      "stabilityNote": "43, 14 and 11 min sessions reported, no crash statement",
+      "minutesTested": null,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 26 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: lit; lamps flicker, trees pop, road textures late or black"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-28T00:17:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "loopersalty/anyxboxx",
+   "name": "AnyXboxX",
+   "repo": "LooperSalty/AnyXboxX",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       24.0,
+       24.0
+      ],
+      "medianFps": 24.0,
+      "picture": "indoor and shadowed areas dark, some graphics missing",
+      "speedNote": "median about 24 fps over 14 minutes at Full HD output",
+      "stabilityNote": "14 minutes on the new base; 45 relayed on its earlier base",
+      "minutesTested": 14.0,
+      "pictureStep": 2
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 24 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 2 of 5 by vuyp: indoor and shadowed areas dark, some graphics missing"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 14 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-27T00:50:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "darkworldhm",
+   "name": "darkworldhm",
+   "repo": "",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       5.0,
+       24.0
+      ],
+      "medianFps": 24.0,
+      "picture": "some texture or ray-tracing glitches, relayed",
+      "speedNote": "5 to 24 fps on a stream, relayed, unconfirmed",
+      "stabilityNote": "no run length reported",
+      "minutesTested": null,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 24 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: some texture or ray-tracing glitches, relayed"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-25T20:40:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "xavifortes/victory-rdna",
+   "name": "VIctory-RDNA",
+   "repo": "XaviFortes/VIctory-RDNA",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       19.1,
+       23.1
+      ],
+      "medianFps": 23.1,
+      "picture": "not scored by its README; missing pipelines can drop draws",
+      "speedNote": "19.1 to 23.1 fps medians in captures of 9 min 38 s and 23 min 50 s, 4K",
+      "stabilityNote": "about 40 minutes by hand on earlier builds, by its estimate",
+      "minutesTested": 40.0,
+      "pictureStep": 2
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 23.1 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 2 of 5 by vuyp: not scored by its README; missing pipelines can drop draws"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 40 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-27T09:17:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "taynangt/vice-tay",
+   "name": "Vice-Tay",
+   "repo": "TaynanGT/Vice-Tay",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       21.1,
+       21.1
+      ],
+      "medianFps": 21.1,
+      "picture": "colour banding, flat surfaces, blocky clouds and reflections",
+      "speedNote": "21.1 fps median over 30 minutes played by hand, smaller profile",
+      "stabilityNote": "70 minutes on an earlier build; 30 on the current one",
+      "minutesTested": 70.0,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 21.1 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: colour banding, flat surfaces, blocky clouds and reflections"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 70 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-27T23:19:00Z",
+     "stage": "Playable"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "op-lite/victory-scarlett",
+   "name": "Scarlett fork",
+   "repo": "Op-lite/victory-scarlett",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       11.0,
+       21.0
+      ],
+      "medianFps": 21.0,
+      "picture": "lit, with purple patches, streaks and missing faces in places",
+      "speedNote": "16 to 21 in heavy hand-played scenes, 11 driving in the open world",
+      "stabilityNote": "no run length reported",
+      "minutesTested": null,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 21 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: lit, with purple patches, streaks and missing faces in places"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-27T19:49:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "mavis140/mavis-9070xt",
+   "name": "mavis-9070xt",
+   "repo": "mavis140/mavis-9070xt",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       18.9,
+       18.9
+      ],
+      "medianFps": 18.9,
+      "picture": "lit in light and shade; sun too bright, models wrong at times",
+      "speedNote": "18.9 fps median over a 27-minute play session",
+      "stabilityNote": "a 27-minute play session in the open world",
+      "minutesTested": 27.0,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 18.9 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: lit in light and shade; sun too bright, models wrong at times"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 27 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-27T04:43:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "codec-d/cool_fox",
+   "name": "CGBJ",
+   "repo": "codec-d/cool_fox",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       17.3,
+       18.4
+      ],
+      "medianFps": 18.4,
+      "picture": "textured and lit in its journal, material coverage still open",
+      "speedNote": "17 to 18 fps medians in its journal; 25 relayed by PortWatch",
+      "stabilityNote": "a 135-second harness run; no session of play reported",
+      "minutesTested": 2.0,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 18.4 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: textured and lit in its journal, material coverage still open"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 2 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-26T20:56:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "avatarmanz/victory-7900xtx",
+   "name": "VIctory-7900XTX",
+   "repo": "avatarmanz/VIctory-7900XTX",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       5.0,
+       17.0
+      ],
+      "medianFps": 17.0,
+      "picture": "models and textures at low detail for long while streaming",
+      "speedNote": "13 to 17 fps in a city street; 16 to 23 with patches off by default",
+      "stabilityNote": "41 minutes, reported on 25 Nov, no longer in its README",
+      "minutesTested": 41.0,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 17 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: models and textures at low detail for long while streaming"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 41 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-27T20:10:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "cocainebunnylaboratories/cblvictoryvi",
+   "name": "CBL VIctory",
+   "repo": "cocainebunnylaboratories/cblvictoryvi",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       14.5,
+       14.5
+      ],
+      "medianFps": 14.5,
+      "picture": "pink tint, very dark low-light shadows, dark rectangles on water",
+      "speedNote": "median 14.5 in a 73-minute session played by hand, 1440p",
+      "stabilityNote": "72 min 53 s played by hand, clean exit",
+      "minutesTested": 72.0,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 14.5 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: pink tint, very dark low-light shadows, dark rectangles on water"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 72 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-27T19:49:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "pastiijay/klbf-lab",
+   "name": "klbf-lab",
+   "repo": "PastiiJay/klbf-lab",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       14.0,
+       14.0
+      ],
+      "medianFps": 14.0,
+      "picture": "faces and hair right; water surfaces and car glass not drawn",
+      "speedNote": "14.0 fps average over 37 minutes of play so far",
+      "stabilityNote": "37 minutes so far, still running; 77 on an earlier build",
+      "minutesTested": 37.0,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 14 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: faces and hair right; water surfaces and car glass not drawn"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 37 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-27T22:47:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "vitutu1/victory-perf",
+   "name": "victory-perf",
+   "repo": "vitutu1/victory-perf",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       4.5,
+       14.0
+      ],
+      "medianFps": 14.0,
+      "picture": "shade lit by stand-ins",
+      "speedNote": "4.5 to 14 fps by scene, unconfirmed",
+      "stabilityNote": "no run length reported",
+      "minutesTested": null,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 14 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: shade lit by stand-ins"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-27T08:17:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "fxceless/victory-fork",
+   "name": "victory-fork",
+   "repo": "fxceless/victory-fork",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       10.0,
+       12.6
+      ],
+      "medianFps": 12.6,
+      "picture": "ray tracing on, unfinished; flat lime vehicle paint, ray pages lag",
+      "speedNote": "about 10 to 12.6 fps with ray tracing on, its default, at 1920x1080",
+      "stabilityNote": "25 min with ray tracing off; none reported with it on",
+      "minutesTested": 25.0,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 12.6 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: ray tracing on, unfinished; flat lime vehicle paint, ray pages lag"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 25 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-27T20:44:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "stellarr-studio/kelvaroq",
+   "name": "Kelvaroq",
+   "repo": "stellarr-studio/kelvaroq",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       10.0,
+       10.0
+      ],
+      "medianFps": 10.0,
+      "picture": "whole in its captures, 7% of draws dropped",
+      "speedNote": "10 fps average, an unnamed tester's 36 minutes",
+      "stabilityNote": "36 minutes, an unnamed tester's session",
+      "minutesTested": 36.0,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 10 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: whole in its captures, 7% of draws dropped"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 36 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-27T09:53:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "realblastex/flamingo",
+   "name": "Flamingo",
+   "repo": "realblastex/flamingo",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       8.6,
+       8.6
+      ],
+      "medianFps": 8.6,
+      "picture": "shade lit by a stand-in floor of light; far trees left out",
+      "speedNote": "8.6 fps average over a 24-minute session on 25 Nov, unconfirmed",
+      "stabilityNote": "a 24 minute play session",
+      "minutesTested": 24.0,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 8.6 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: shade lit by a stand-in floor of light; far trees left out"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 24 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-26T16:15:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "zigzagboi1/scarlettport",
+   "name": "ScarlettPort",
+   "repo": "ZigZagBoi1/ScarlettPort",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       7.0,
+       8.0
+      ],
+      "medianFps": 8.0,
+      "picture": "lit rooms, ambient and sky light, complete textures since 0.4.6",
+      "speedNote": "about 7 to 8 fps in the world on 0.5.2, an RTX 3060, warm cache",
+      "stabilityNote": "no run length reported",
+      "minutesTested": null,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 8 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: lit rooms, ambient and sky light, complete textures since 0.4.6"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-27T08:36:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "belobug/victory-belobug-amd",
+   "name": "VIctory-Belobug-AMD",
+   "repo": "Belobug/VIctory-Belobug-AMD",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       5.0,
+       8.0
+      ],
+      "medianFps": 8.0,
+      "picture": "lit and whole, stand-in light follows the sky",
+      "speedNote": "5 to 8 fps, less while driving",
+      "stabilityNote": "a 15 minute drive",
+      "minutesTested": 15.0,
+      "pictureStep": 4
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 8 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 4 of 5 by vuyp: lit and whole, stand-in light follows the sky"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 15 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-27T19:04:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "lovercatys/ruff-lab",
+   "name": "ruff-lab",
+   "repo": "LoverCatys/ruff-lab",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       6.1,
+       7.0
+      ],
+      "medianFps": 7.0,
+      "picture": "natural lighting and textures by its README, no magenta",
+      "speedNote": "6 to 7 fps by scene, 720p upscaled, on an 8 GB card",
+      "stabilityNote": "runs of 30 to 39 minutes without a crash",
+      "minutesTested": 39.0,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 7 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: natural lighting and textures by its README, no magenta"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 39 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-26T21:26:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "proneonn/vertex",
+   "name": "Vertex",
+   "repo": "proneonn/Vertex",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       6.9,
+       6.9
+      ],
+      "medianFps": 6.9,
+      "picture": "stand-in light, black boxes on water, late textures",
+      "speedNote": "6.9 fps median in its 25-minute run",
+      "stabilityNote": "25 minutes, closed by the player",
+      "minutesTested": 25.0,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 6.9 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: stand-in light, black boxes on water, late textures"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 25 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-27T19:49:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "veria70/danziloader-cpp",
+   "name": "DanziLoader-Cpp",
+   "repo": "Veria70/DanziLoader-Cpp",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       6.05,
+       6.05
+      ],
+      "medianFps": 6.05,
+      "picture": "water and lighting faults named; shading not described",
+      "speedNote": "6.05 fps average over 30 minutes at half render scale",
+      "stabilityNote": "30 minutes by hand, still running when it ended",
+      "minutesTested": 30.0,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 6.05 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: water and lighting faults named; shading not described"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 30 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-27T05:25:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "uiliannn/vitoriabr",
+   "name": "VItoriaBr",
+   "repo": "uiliannn/VItoriaBr",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       4.0,
+       6.0
+      ],
+      "medianFps": 6.0,
+      "picture": "lit with a shaded stand-in light",
+      "speedNote": "4 to 6 fps on its current settings",
+      "stabilityNote": "2 h 12 min of process uptime, one example",
+      "minutesTested": 132.0,
+      "pictureStep": 4
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 6 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 4 of 5 by vuyp: lit with a shaded stand-in light"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 132 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-26T04:31:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "komanderdg88/vinividivici",
+   "name": "VIniVIdiVIci",
+   "repo": "KomanderDG88/VIniVIdiVIci",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       1.8,
+       5.99
+      ],
+      "medianFps": 5.99,
+      "picture": "dark, wrong textures, shadows black",
+      "speedNote": "6.0 fps median in the first room on its defaults, dips while a zone loads",
+      "stabilityNote": "38 minutes in the world, not shown continuous",
+      "minutesTested": 38.0,
+      "pictureStep": 1
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 5.99 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 1 of 5 by vuyp: dark, wrong textures, shadows black"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 38 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-26T06:03:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "doomsday",
+   "name": "Doomsday",
+   "repo": "",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       3.0,
+       5.0
+      ],
+      "medianFps": 5.0,
+      "picture": "ray-traced lighting; textures worse than DexNom's, relayed",
+      "speedNote": "about 3 to 5 fps, relayed",
+      "stabilityNote": "no run length reported",
+      "minutesTested": null,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 5 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: ray-traced lighting; textures worse than DexNom's, relayed"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-26T15:26:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "omonkey",
+   "name": "omonkey",
+   "repo": "",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       5.0,
+       5.0
+      ],
+      "medianFps": 5.0,
+      "picture": "lit, major effects missing",
+      "speedNote": "about 5 fps",
+      "stabilityNote": "no run length reported",
+      "minutesTested": null,
+      "pictureStep": 2
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 5 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 2 of 5 by vuyp: lit, major effects missing"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-25T18:36:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "ka1qux/brvictory-ka1qux",
+   "name": "BRVIctory-ka1qux",
+   "repo": "ka1qux/BRVIctory-ka1qux",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       4.0,
+       4.7
+      ],
+      "medianFps": 4.7,
+      "picture": "ray-traced light, one street checked, on its earlier base",
+      "speedNote": "4 to 4.7 fps on its earlier base; 10.5 on the new with patches on",
+      "stabilityNote": "25 minutes on its earlier base; none reported on the new one",
+      "minutesTested": 25.0,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 4.7 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: ray-traced light, one street checked, on its earlier base"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 25 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-26T15:26:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "3cvil/m1lk",
+   "name": "M1LK",
+   "repo": "3cvil/M1LK",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       4.5,
+       4.5
+      ],
+      "medianFps": 4.5,
+      "picture": "outdoor and window light lit; interiors near black",
+      "speedNote": "4.5 fps walking median in the latest scripted runs",
+      "stabilityNote": "20 minutes, no crash; 40-minute run not done yet",
+      "minutesTested": 20.0,
+      "pictureStep": 2
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 4.5 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 2 of 5 by vuyp: outdoor and window light lit; interiors near black"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 20 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-27T15:02:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "halfwave50/victory-macos-halfwave50",
+   "name": "VIctory-macOS-halfwave50",
+   "repo": "halfwave50/VIctory-macOS-halfwave50",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       2.0,
+       3.4
+      ],
+      "medianFps": 3.4,
+      "picture": "sun, shadows and room light right; black flicker and patches",
+      "speedNote": "2.0 fps driving the boat, 3.1 to 3.4 at the prison checkpoint",
+      "stabilityNote": "9-minute play run reported, no crash statement",
+      "minutesTested": null,
+      "pictureStep": 4
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 3.4 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 4 of 5 by vuyp: sun, shadows and room light right; black flicker and patches"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-28T00:17:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "suri",
+   "name": "suri",
+   "repo": "",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       3.0,
+       3.0
+      ],
+      "medianFps": 3.0,
+      "picture": "re-rated lower by PortWatch on 26 Nov, relayed",
+      "speedNote": "about 3 fps",
+      "stabilityNote": "no run length reported",
+      "minutesTested": null,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 3 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: re-rated lower by PortWatch on 26 Nov, relayed"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-26T15:26:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "myokex/victory-amd",
+   "name": "victory-amd",
+   "repo": "myokex/victory-amd",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       2.0,
+       3.0
+      ],
+      "medianFps": 3.0,
+      "picture": "walls or lamps missing at times",
+      "speedNote": "2 to 3 fps",
+      "stabilityNote": "8 minute runs",
+      "minutesTested": 8.0,
+      "pictureStep": 2
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 3 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 2 of 5 by vuyp: walls or lamps missing at times"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 8 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-25T11:32:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "itsbatt/victory-unified",
+   "name": "victory-unified",
+   "repo": "Itsbatt/victory-unified",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       2.0,
+       3.0
+      ],
+      "medianFps": 3.0,
+      "picture": "shade lit by a stand-in light",
+      "speedNote": "2 to 3 fps",
+      "stabilityNote": "about 58 minutes, no crash",
+      "minutesTested": 58.0,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 3 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: shade lit by a stand-in light"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 58 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-25T20:40:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "zettrox/ztrx",
+   "name": "ztrx",
+   "repo": "Zettrox/ztrx",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       1.0,
+       3.0
+      ],
+      "medianFps": 3.0,
+      "picture": "shadows black",
+      "speedNote": "1 to 3 fps",
+      "stabilityNote": "over 90 minutes",
+      "minutesTested": 90.0,
+      "pictureStep": 2
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 3 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 2 of 5 by vuyp: shadows black"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 90 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-25T17:50:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "marvisak/victory",
+   "name": "VIctory",
+   "repo": "marvisak/VIctory",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       1.0,
+       1.0
+      ],
+      "medianFps": 1.0,
+      "picture": "lit, no ray-traced shadows or bounce light",
+      "speedNote": "about 1 fps",
+      "stabilityNote": "6 to 8 minutes",
+      "minutesTested": 8.0,
+      "pictureStep": 2
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 1 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 2 of 5 by vuyp: lit, no ray-traced shadows or bounce light"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 8 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-25T23:48:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "whiplash-amd",
+   "name": "Whiplash-AMD",
+   "repo": null,
+   "evaluations": [
+    {
+     "source": "portwatch",
+     "metrics": {
+      "route": "Community reports (PortWatch Lab)",
+      "reportsTotal": 25,
+      "reportsRtOn": 36,
+      "withEvidence": 2,
+      "fpsRtOff": 11.3,
+      "medianFps": null,
+      "low1": null,
+      "fpsRange": null,
+      "vram": null,
+      "ram": null,
+      "crashesPerHour": 1.22,
+      "render": 0.69,
+      "rtRating": 0.24,
+      "lightingRating": 0.77
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported with RT on"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "36 runs with RT on, but picture ratings mix them with RT-off runs"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture rated 0.69; weak: sky 0.61, textures 0.59, vegetation 0.52, vehicles 0.68"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "fail",
+       "why": "1.22 crashes per hour, limit 0.2"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "asOf": "2026-11-30T21:39:17.623Z"
+    }
+   ],
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "portwatch"
+  },
+  {
+   "id": "fayberr/victory-united",
+   "name": "Victory-United",
+   "repo": "Fayberr/Victory-United",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       10.0,
+       10.0
+      ],
+      "medianFps": 10.0,
+      "picture": "lit night street, no white or black blocks; ray tracing off",
+      "speedNote": "10.0 fps in a 36-minute session played by hand",
+      "stabilityNote": "40-minute session played by hand on its new tree, no crashes",
+      "minutesTested": 40.0,
+      "pictureStep": 2
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 10 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "fail",
+       "why": "Reported with ray tracing off"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 2 of 5 by vuyp: lit night street, no white or black blocks; ray tracing off"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 40 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 3,
+     "status": "not-playable",
+     "asOf": "2026-11-27T18:37:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "passed": 0,
+   "failed": 3,
+   "status": "not-playable",
+   "primary": "vuyp"
+  },
+  {
+   "id": "thatrecompdev/five-star-recomp",
+   "name": "five-star-recomp",
+   "repo": "ThatRecompDev/five-star-recomp",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": null,
+      "medianFps": null,
+      "picture": null,
+      "speedNote": null,
+      "stabilityNote": null,
+      "minutesTested": null,
+      "pictureStep": null
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-28T00:17:00Z",
+     "stage": "Recognisable picture"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "vuyp"
+  },
+  {
+   "id": "gookie-dev/g6shim",
+   "name": "g6shim",
+   "repo": "gookie-dev/g6shim",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": null,
+      "medianFps": null,
+      "picture": null,
+      "speedNote": null,
+      "stabilityNote": null,
+      "minutesTested": null,
+      "pictureStep": null
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-24T18:34:00Z",
+     "stage": "Recognisable picture"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "vuyp"
+  },
+  {
+   "id": "onlymoisties/gta6-boottest",
+   "name": "GTA6-BootTest",
+   "repo": "OnlyMoisties/GTA6-BootTest",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": null,
+      "medianFps": null,
+      "picture": null,
+      "speedNote": null,
+      "stabilityNote": null,
+      "minutesTested": null,
+      "pictureStep": null
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-24T01:09:00Z",
+     "stage": "Recognisable picture"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "vuyp"
+  },
+  {
+   "id": "stanixf/gta6-engine",
+   "name": "GTA6-Engine",
+   "repo": "StanixF/GTA6-Engine",
+   "evaluations": [
+    {
+     "source": "portwatch",
+     "metrics": {
+      "route": "Community reports (PortWatch Lab)",
+      "reportsTotal": 20,
+      "reportsRtOn": 10,
+      "withEvidence": 5,
+      "fpsRtOff": null,
+      "medianFps": null,
+      "low1": null,
+      "fpsRange": null,
+      "vram": null,
+      "ram": null,
+      "crashesPerHour": null,
+      "render": null,
+      "rtRating": 0.0,
+      "lightingRating": 0.62
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported with RT on"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "10 runs with RT on, but picture ratings mix them with RT-off runs"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture quality not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Crash rate not reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-30T21:39:17.623Z"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "portwatch"
+  },
+  {
+   "id": "mewiof/holy-interoperability",
+   "name": "Holy-Interoperability",
+   "repo": "mewiof/Holy-Interoperability",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": null,
+      "medianFps": null,
+      "picture": null,
+      "speedNote": null,
+      "stabilityNote": null,
+      "minutesTested": null,
+      "pictureStep": null
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-27T23:43:00Z",
+     "stage": "Recognisable picture"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "vuyp"
+  },
+  {
+   "id": "ethan00013/keylime",
+   "name": "keylime",
+   "repo": "ethan00013/keylime",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": null,
+      "medianFps": null,
+      "picture": null,
+      "speedNote": null,
+      "stabilityNote": null,
+      "minutesTested": null,
+      "pictureStep": null
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-25T23:05:00Z",
+     "stage": "Recognisable picture"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "vuyp"
+  },
+  {
+   "id": "projectleonida/leonida",
+   "name": "Leonida",
+   "repo": "ProjectLeonida/Leonida",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": null,
+      "medianFps": null,
+      "picture": null,
+      "speedNote": null,
+      "stabilityNote": null,
+      "minutesTested": null,
+      "pictureStep": null
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-24T18:34:00Z",
+     "stage": "First frames"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "vuyp"
+  },
+  {
+   "id": "ubiquitarianism/leonida",
+   "name": "Leonida Continued",
+   "repo": "ubiquitarianism/leonida",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": null,
+      "medianFps": null,
+      "picture": null,
+      "speedNote": null,
+      "stabilityNote": null,
+      "minutesTested": null,
+      "pictureStep": null
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-27T23:19:00Z",
+     "stage": "Recognisable picture"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "vuyp"
+  },
+  {
+   "id": "n-romanovich/nvictory",
+   "name": "NVIctory",
+   "repo": "n-romanovich/NVIctory",
+   "evaluations": [
+    {
+     "source": "portwatch",
+     "metrics": {
+      "route": "Community reports (PortWatch Lab)",
+      "reportsTotal": 4,
+      "reportsRtOn": 5,
+      "withEvidence": 1,
+      "fpsRtOff": null,
+      "medianFps": null,
+      "low1": null,
+      "fpsRange": null,
+      "vram": null,
+      "ram": null,
+      "crashesPerHour": null,
+      "render": null,
+      "rtRating": 0.0,
+      "lightingRating": 0.49
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported with RT on"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "5 runs with RT on, but picture ratings mix them with RT-off runs"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture quality not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Crash rate not reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-30T21:39:17.623Z"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "portwatch"
+  },
+  {
+   "id": "californiaalmonds/openscarlett",
+   "name": "OpenScarlett",
+   "repo": "californiaAlmonds/OpenScarlett",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": null,
+      "medianFps": null,
+      "picture": null,
+      "speedNote": null,
+      "stabilityNote": null,
+      "minutesTested": null,
+      "pictureStep": null
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-26T05:41:00Z",
+     "stage": "Recognisable picture"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "vuyp"
+  },
+  {
+   "id": "opencommunityedition/openscarlett",
+   "name": "OpenScarlett (Community Edition)",
+   "repo": "OpenCommunityEdition/OpenScarlett",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": null,
+      "medianFps": null,
+      "picture": null,
+      "speedNote": null,
+      "stabilityNote": null,
+      "minutesTested": null,
+      "pictureStep": null
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-24T06:54:00Z",
+     "stage": "Recognisable picture"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "vuyp"
+  },
+  {
+   "id": "luizwidmer/palmetto",
+   "name": "palmetto",
+   "repo": "luizwidmer/palmetto",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": null,
+      "medianFps": null,
+      "picture": null,
+      "speedNote": null,
+      "stabilityNote": null,
+      "minutesTested": null,
+      "pictureStep": null
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-25T01:49:00Z",
+     "stage": "First frames"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "vuyp"
+  },
+  {
+   "id": "rpatty-dev/percyscarlett",
+   "name": "PercyScarlett",
+   "repo": "rpatty-dev/PercyScarlett",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": null,
+      "medianFps": null,
+      "picture": null,
+      "speedNote": null,
+      "stabilityNote": null,
+      "minutesTested": null,
+      "pictureStep": null
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-25T10:16:00Z",
+     "stage": "Recognisable picture"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "vuyp"
+  },
+  {
+   "id": "steinkoloss/port-of-the-americas",
+   "name": "Port of the Americas",
+   "repo": "Steinkoloss/port-of-the-americas",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": null,
+      "medianFps": null,
+      "picture": null,
+      "speedNote": null,
+      "stabilityNote": null,
+      "minutesTested": null,
+      "pictureStep": null
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-27T21:42:00Z",
+     "stage": "Recognisable picture"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "vuyp"
+  },
+  {
+   "id": "crossducking/razda4a-xen",
+   "name": "RAZDA4A-XEN",
+   "repo": "crossducking/RAZDA4A-XEN",
+   "evaluations": [
+    {
+     "source": "portwatch",
+     "metrics": {
+      "route": "Community reports (PortWatch Lab)",
+      "reportsTotal": 1,
+      "reportsRtOn": 1,
+      "withEvidence": 0,
+      "fpsRtOff": null,
+      "medianFps": null,
+      "low1": null,
+      "fpsRange": null,
+      "vram": null,
+      "ram": null,
+      "crashesPerHour": null,
+      "render": null,
+      "rtRating": null,
+      "lightingRating": null
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported with RT on"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Runs with RT on exist, but RT quality is not rated"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture quality not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Crash rate not reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-30T21:39:17.623Z"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "portwatch"
+  },
+  {
+   "id": "reterrydavis/revictory",
+   "name": "ReVIctory",
+   "repo": "ReTerryDavis/ReVIctory",
+   "evaluations": [
+    {
+     "source": "portwatch",
+     "metrics": {
+      "route": "Community reports (PortWatch Lab)",
+      "reportsTotal": 4,
+      "reportsRtOn": 1,
+      "withEvidence": 0,
+      "fpsRtOff": null,
+      "medianFps": null,
+      "low1": null,
+      "fpsRange": null,
+      "vram": null,
+      "ram": null,
+      "crashesPerHour": null,
+      "render": null,
+      "rtRating": 0.0,
+      "lightingRating": 0.92
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported with RT on"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "1 runs with RT on, but picture ratings mix them with RT-off runs"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture quality not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Crash rate not reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-30T21:39:17.623Z"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "portwatch"
+  },
+  {
+   "id": "pablogonz12/scarlight",
+   "name": "Scarlight",
+   "repo": "pablogonz12/Scarlight",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": null,
+      "medianFps": null,
+      "picture": null,
+      "speedNote": null,
+      "stabilityNote": null,
+      "minutesTested": null,
+      "pictureStep": null
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-25T17:50:00Z",
+     "stage": "Recognisable picture"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "vuyp"
+  },
+  {
+   "id": "slaktarn700/slaktarnvi",
+   "name": "SlaktarnVI",
+   "repo": "Slaktarn700/SlaktarnVI",
+   "evaluations": [
+    {
+     "source": "portwatch",
+     "metrics": {
+      "route": "Community reports (PortWatch Lab)",
+      "reportsTotal": 16,
+      "reportsRtOn": 8,
+      "withEvidence": 7,
+      "fpsRtOff": null,
+      "medianFps": null,
+      "low1": null,
+      "fpsRange": null,
+      "vram": null,
+      "ram": null,
+      "crashesPerHour": null,
+      "render": null,
+      "rtRating": 0.0,
+      "lightingRating": 0.99
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported with RT on"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "8 runs with RT on, but picture ratings mix them with RT-off runs"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture quality not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Crash rate not reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-30T21:39:17.623Z"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "portwatch"
+  },
+  {
+   "id": "brcly/tuxbox",
+   "name": "TuxBox",
+   "repo": "brcly/TuxBox",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": null,
+      "medianFps": null,
+      "picture": null,
+      "speedNote": null,
+      "stabilityNote": null,
+      "minutesTested": null,
+      "pictureStep": null
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-27T12:58:00Z",
+     "stage": "Recognisable picture"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "vuyp"
+  },
+  {
+   "id": "monte-alt/vesper",
+   "name": "vesper",
+   "repo": "monte-alt/vesper",
+   "evaluations": [
+    {
+     "source": "portwatch",
+     "metrics": {
+      "route": "Community reports (PortWatch Lab)",
+      "reportsTotal": 4,
+      "reportsRtOn": 4,
+      "withEvidence": 1,
+      "fpsRtOff": null,
+      "medianFps": null,
+      "low1": null,
+      "fpsRange": null,
+      "vram": null,
+      "ram": null,
+      "crashesPerHour": null,
+      "render": null,
+      "rtRating": 0.87,
+      "lightingRating": 0.93
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported with RT on"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "RT rated 0.87, lighting 0.93 (only 4 RT-on reports)"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture quality not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Crash rate not reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-30T21:39:17.623Z"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "portwatch"
+  },
+  {
+   "id": "pragyaangaur/victory-macos",
+   "name": "VIctory-macOS",
+   "repo": "pragyaangaur/VIctory-macOS",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": null,
+      "medianFps": null,
+      "picture": null,
+      "speedNote": null,
+      "stabilityNote": null,
+      "minutesTested": null,
+      "pictureStep": null
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-27T06:27:00Z",
+     "stage": "Recognisable picture"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "vuyp"
+  },
+  {
+   "id": "leslie-d-a/victory-nvidia-hwrt",
+   "name": "VIctory-NVIDIA-HWRT",
+   "repo": "Leslie-d-a/VIctory-NVIDIA-HWRT",
+   "evaluations": [
+    {
+     "source": "portwatch",
+     "metrics": {
+      "route": "Community reports (PortWatch Lab)",
+      "reportsTotal": 1,
+      "reportsRtOn": 1,
+      "withEvidence": 1,
+      "fpsRtOff": null,
+      "medianFps": null,
+      "low1": null,
+      "fpsRange": null,
+      "vram": null,
+      "ram": null,
+      "crashesPerHour": null,
+      "render": null,
+      "rtRating": 1.0,
+      "lightingRating": 1.0
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported with RT on"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "RT rated 1.00, lighting 1.00 (only 1 RT-on reports)"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture quality not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Crash rate not reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-30T21:39:17.623Z"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "portwatch"
+  },
+  {
+   "id": "omonkeyz/xbox-emulator",
+   "name": "xbox-emulator",
+   "repo": "omonkeyz/xbox-emulator",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": null,
+      "medianFps": null,
+      "picture": null,
+      "speedNote": null,
+      "stabilityNote": null,
+      "minutesTested": null,
+      "pictureStep": null
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-23T16:56:00Z",
+     "stage": "Graphics device"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "vuyp"
+  },
+  {
+   "id": "r0y00/xbox2windows",
+   "name": "Xbox2Windows",
+   "repo": "R0Y00/Xbox2Windows",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": null,
+      "medianFps": null,
+      "picture": null,
+      "speedNote": null,
+      "stabilityNote": null,
+      "minutesTested": null,
+      "pictureStep": null
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-24T07:33:00Z",
+     "stage": "Recognisable picture"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "vuyp"
+  },
+  {
+   "id": "xcl-dev/xcl",
+   "name": "XCL",
+   "repo": "xcl-dev/xcl",
+   "evaluations": [
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": null,
+      "medianFps": null,
+      "picture": null,
+      "speedNote": null,
+      "stabilityNote": null,
+      "minutesTested": null,
+      "pictureStep": null
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No stability run reported"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "asOf": "2026-11-25T06:42:00Z",
+     "stage": "Recognisable picture"
+    }
+   ],
+   "passed": 0,
+   "failed": 0,
+   "status": "no-data",
+   "primary": "vuyp"
+  }
+ ],
+ "watching": [
+  {
+   "name": "Hyphenn",
+   "repo": null,
+   "note": "Named by the site owner. Not yet found in PortWatch or vuyp data; the scheduled check should locate its repo."
+  },
+  {
+   "name": "Palmwave",
+   "repo": "fablinoo/palmwave",
+   "note": null
+  },
+  {
+   "name": "project-flamingo",
+   "repo": "JMAN730/project-flamingo",
+   "note": null
+  },
+  {
+   "name": "G6Recomp",
+   "repo": "Kajcsi/G6Recomp",
+   "note": null
+  },
+  {
+   "name": "XValkyrie",
+   "repo": "sammwyy/xvalkyrie",
+   "note": null
+  },
+  {
+   "name": "ScarlettX",
+   "repo": "Freminet/ScarlettX",
+   "note": null
+  },
+  {
+   "name": "scarlett-layer",
+   "repo": "jadeowaowa/scarlett-layer",
+   "note": null
+  },
+  {
+   "name": "AnyPS5",
+   "repo": "boykopovar/AnyPS5",
+   "note": null
+  },
+  {
+   "name": "XSXEmu",
+   "repo": "daeken/XSXEmu",
+   "note": null
+  },
+  {
+   "name": "Xenstride",
+   "repo": "mkr2tl/xenstride-public",
+   "note": null
+  },
+  {
+   "name": "gta-vi-astral",
+   "repo": "Archivist-Atlas/gta-vi-astral",
+   "note": null
+  },
+  {
+   "name": "victory-world-runtime",
+   "repo": "ZSlayerHQ/victory-world-runtime",
+   "note": null
+  },
+  {
+   "name": "VIctory-forkAMD",
+   "repo": "AntoninMichelq/VIctory-forkAMD",
+   "note": null
+  },
+  {
+   "name": "HybridGt",
+   "repo": "LowBacon/HybridGt",
+   "note": null
+  },
+  {
+   "name": "Sixth Star",
+   "repo": "ihaterockstargames/sixth-star",
+   "note": null
+  },
+  {
+   "name": "ScarlettCompat",
+   "repo": "SSTGxf/ScarlettCompat",
+   "note": null
+  },
+  {
+   "name": "victory-nvidia-8gb",
+   "repo": "soldsawn/victory-nvidia-8gb",
+   "note": null
+  },
+  {
+   "name": "CCS03",
+   "repo": "JozefDeTremmerie/CCS03",
+   "note": null
+  },
+  {
+   "name": "VKarameloVI",
+   "repo": "lucas-TagDev/VKarameloVI",
+   "note": null
+  },
+  {
+   "name": "XTP",
+   "repo": "MiamiGame/XTP",
+   "note": null
+  },
+  {
+   "name": "ShakiraRED(dt)",
+   "repo": "reddxd-byte/ShakiraRED-dt",
+   "note": null
+  },
+  {
+   "name": "Native VIctory for macOS",
+   "repo": "LakshanSivakumar/Native-Victory-macOS",
+   "note": null
+  },
+  {
+   "name": "Neptune + GDeflate",
+   "repo": "dudegio/Neptune-GDeflate",
+   "note": null
+  },
+  {
+   "name": "VIctory-reloaded",
+   "repo": "Biskwit/VIctory-reloaded",
+   "note": null
+  },
+  {
+   "name": "Kitty6",
+   "repo": "kitty-core/Kitty6",
+   "note": null
+  },
+  {
+   "name": "ApexVI",
+   "repo": "KevinPratap/ApexVI",
+   "note": null
+  },
+  {
+   "name": "VIcky",
+   "repo": "xeltax/vicky",
+   "note": null
+  },
+  {
+   "name": "VIctory Polaris build",
+   "repo": "kalinizer/victory-polaris",
+   "note": null
+  },
+  {
+   "name": "playablegames-peppa",
+   "repo": "Peppacodes/playablegames-peppa",
+   "note": null
+  },
+  {
+   "name": "Victory Grimkaaah",
+   "repo": "Grimkaaah/Victory-Grimkaaah",
+   "note": null
+  },
+  {
+   "name": "Tequesta",
+   "repo": "0v3rr/Tequesta",
+   "note": null
+  },
+  {
+   "name": "victory-rtx3060",
+   "repo": "Maykzera/victory-rtx3060",
+   "note": null
+  },
+  {
+   "name": "VIctory-AMD-4K",
+   "repo": "elaboratecl/VIctory-AMD-4K",
+   "note": null
+  },
+  {
+   "name": "El1xr",
+   "repo": "kylepelham/El1xr",
+   "note": null
+  }
+ ]
+}
