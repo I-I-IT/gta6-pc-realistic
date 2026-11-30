@@ -13,6 +13,8 @@ measurements are read: fps, VRAM, RAM, crashes per hour, render/feature ratings.
 Standard library only. Run from the repo root:  python3 scripts/update.py
 """
 import json, os, subprocess, sys, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import timeline
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -275,7 +277,8 @@ def main():
     def add(name, repo, source, metrics, checks, extra=None):
         k = key_of(name, repo)
         passed, failed, status = summarise(checks)
-        ev = {"source": source, "metrics": metrics, "checks": checks, "passed": passed, "failed": failed, "status": status}
+        ev = {"source": source, "metrics": metrics, "checks": checks, "passed": passed, "failed": failed, "status": status,
+              "lanes": timeline.lanes_for(metrics) if source == "portwatch" else None}
         if extra:
             ev.update(extra)
         p = projects.setdefault(k, {"id": k, "name": name, "repo": repo, "evaluations": []})
@@ -339,11 +342,14 @@ def main():
         "projects": out,
         "watching": watch,
     }
+    hist = load(os.path.join(DATA, "history.json"), {"snapshots": []})
+    tl_state = load(os.path.join(DATA, "timeline-state.json"), {})
+    best = timeline.update(tracker, hist, tl_state)
+    save(os.path.join(DATA, "timeline-state.json"), tl_state)
     save(os.path.join(DATA, "tracker.json"), tracker)
 
-    hist = load(os.path.join(DATA, "history.json"), {"snapshots": []})
     snap = {"t": t, "playable": len(playable), "bestPassed": out[0]["passed"] if out else 0,
-            "bestRtOnFps": best_fps, "projects": len(out)}
+            "bestRtOnFps": best.get("fps") or best_fps, "projects": len(out), "best": best}
     hist["snapshots"].append(snap)
     hist["snapshots"] = hist["snapshots"][-1500:]
     save(os.path.join(DATA, "history.json"), hist)

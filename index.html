@@ -104,6 +104,22 @@ tr:last-child td{border-bottom:0}
 .notice{border:1px solid var(--fail);background:var(--fail-bg);border-radius:8px;padding:10px 14px}
 .notes{display:grid;gap:8px}
 .notes li{max-width:75ch}
+.timeline{list-style:none;margin:0;padding:0;display:grid;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.tl{display:grid;grid-template-columns:9.5rem 1fr auto;gap:6px 18px;padding:14px 18px;border-bottom:1px solid var(--line);align-items:start}
+.tl:last-child{border-bottom:0}
+.tl-date{font-family:var(--f-data);font-variant-numeric:tabular-nums;font-size:.9rem;display:grid;gap:2px}
+.tl-date small{color:var(--muted);font-size:.74rem}
+.tl-body{display:grid;gap:6px;min-width:0}
+.tl-body h3{font-size:1.1rem}
+.tl-body p{font-size:.86rem;color:var(--muted)}
+.tl.reached .tl-date{color:var(--pass)}
+.tl.bar{background:var(--accent-soft)}
+.tl.bar h3{color:var(--accent)}
+.prog{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted)}
+.prog span b{font-family:var(--f-data);font-weight:500;color:var(--ink)}
+.lanes{display:flex;flex-wrap:wrap;gap:6px}
+.lane{font-family:var(--f-data);font-size:.72rem;padding:2px 8px;border-radius:4px;background:var(--track);color:var(--ink);white-space:nowrap}
+@media (max-width:620px){.tl{grid-template-columns:1fr}.tl > .pill{justify-self:start}}
 footer{display:grid;gap:10px;font-size:.88rem;color:var(--muted);max-width:78ch}
 footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
 .empty{padding:20px;text-align:center;color:var(--muted)}
@@ -174,10 +190,54 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     var link = safeUrl(m.sourceUrl);
     return '<div class="meta"><span class="pill src">'+esc(SRC_LABEL[ev.source]||ev.source)+'</span><span>as of '+when(ev.asOf)+'</span>'+
       facts.map(function(f){return '<span>'+esc(f)+'</span>';}).join('')+(link?'<a href="'+esc(link)+'" target="_blank" rel="noopener">Source</a>':'')+'</div>'+
-      bar+
+      lanesHtml(ev.lanes)+bar+
       '<div class="checks">'+RULE_ORDER.map(function(k){ var c=ev.checks[k];
         return '<div class="check"><span class="pill '+c.state+'">'+RULE_NAME[k]+': '+STATE_LABEL[c.state]+'</span><p>'+esc(c.why)+'</p></div>'; }).join('')+'</div>'+
       (m.note?'<p class="muted">'+esc(m.note)+'</p>':'');
+  }
+
+  function lanesHtml(l){
+    if(!l) return '';
+    var parts=[];
+    if(l.speed!=null) parts.push('Speed '+l.speed+'/6');
+    if(l.picture!=null) parts.push('Picture '+l.picture+'/5');
+    if(l.stability!=null) parts.push('Stability '+l.stability+'/3');
+    return parts.length?'<div class="lanes" title="Lane steps from issue #8 on vuyp/gta6-pc-race, RT on">'+parts.map(function(x){return '<span class="lane">'+x+'</span>';}).join('')+'</div>':'';
+  }
+
+  var METRIC={fps:['Best fps, RT on',function(v){return v+' fps';}],render:['Best picture rating',function(v){return v.toFixed(2);}],
+    lighting:['Best lighting rating',function(v){return v.toFixed(2);}],rt:['Best RT rating',function(v){return v.toFixed(2);}],
+    crash:['Lowest crash rate',function(v){return v+'/h';}]};
+  function day(iso){ if(!iso) return ''; var d=new Date(iso); return d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}); }
+
+  function timelineHtml(d){
+    var tl=d.timeline; if(!tl) return '';
+    var rank={reached:0,pending:1,estimated:2,'no-estimate':3};
+    var ms=tl.milestones.slice().sort(function(a,b){
+      return (rank[a.state]-rank[b.state]) || String(a.reachedAt||a.estimate||'9').localeCompare(String(b.reachedAt||b.estimate||'9')); });
+    var rows=tl.earlier.map(function(e){
+      return '<li class="tl reached"><div class="tl-date">'+day(e.date)+'<small>Reached</small></div><div class="tl-body"><h3>'+esc(e.name)+'</h3><p>'+esc(e.note)+'</p></div><span class="pill pass">Reached</span></li>';
+    });
+    ms.forEach(function(m){
+      var cls='tl'+(m.state==='reached'?' reached':'')+(m.id==='playable'?' bar':'');
+      var date, pill;
+      if(m.state==='reached'){ date=day(m.reachedAt)+'<small>Reached</small>'; pill='<span class="pill pass">Reached</span>'; }
+      else if(m.state==='pending'){ date='Now<small>Needs one more check</small>'; pill='<span class="pill unknown">Confirming</span>'; }
+      else if(m.estimate){ date='By '+day(m.estimate)+'<small>Estimate</small>'; pill='<span class="pill src">Estimated</span>'; }
+      else { date='Not in sight<small>No data to estimate</small>'; pill='<span class="pill unknown">No estimate</span>'; }
+      var notes=[];
+      if(m.by) notes.push((m.state==='reached'?'First reached by ':'Met by ')+m.by);
+      if(m.firstEstimate && m.estimate && m.firstEstimate!==m.estimate) notes.push('First estimated for '+day(m.firstEstimate));
+      if(m.missed) notes.push('Missed an earlier estimate '+m.missed+' time'+(m.missed===1?'':'s'));
+      if(m.extra) notes.push(m.extra);
+      if(m.credit) notes.push('Step from issue #'+m.credit+' on vuyp/gta6-pc-race');
+      var prog=(m.progress||[]).map(function(p){ var M=METRIC[p.metric]; return '<span>'+M[0]+': <b>'+(p.best==null?'none yet':M[1](p.best))+'</b> of '+(p.op==='>='?'':'≤ ')+M[1](p.target)+'</span>'; }).join('');
+      rows.push('<li class="'+cls+'"><div class="tl-date">'+date+'</div><div class="tl-body"><h3>'+esc(m.name)+'</h3><p>'+esc(m.rule)+'</p>'+
+        (prog?'<div class="prog">'+prog+'</div>':'')+(notes.length?'<p>'+esc(notes.join('. '))+'.</p>':'')+'</div>'+pill+'</li>');
+    });
+    return '<section><div class="section-head"><h2>Timeline</h2><span class="eyebrow">Conservative estimates, RT on only</span></div>'+
+      '<p class="lede muted" style="margin-bottom:14px">Estimates use the best figure any build has reached and how fast that figure has been rising, then add a 50% margin. Once published, a date only moves earlier. It moves later only if it passes without the milestone, and the miss is shown here.</p>'+
+      '<ol class="timeline">'+rows.join('')+'</ol></section>';
   }
 
   function cardHtml(p, i, thr){
@@ -223,7 +283,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     var html='<header><div><span class="eyebrow">Community PC ports · Baseline: Xbox Series S</span><h1>GTA VI PC Realistic</h1></div>'+verdictHtml(d)+
       '<p class="lede muted">This page grades every known community port by one strict bar. Community scores are not used, only the raw measurements behind them. A rule shows "No proof" when the data needed to check it does not exist yet.</p></header>'+
       ((d.errors&&d.errors.length)?'<div class="notice" role="status">The last check could not reach every source: '+esc(d.errors.join('; '))+'. Figures from that source are from its last good copy.</div>':'')+
-      rulesHtml(d)+
+      rulesHtml(d)+timelineHtml(d)+
       '<section><div class="section-head"><h2>Standings</h2><div class="toolbar"><label class="eyebrow" for="q">Find</label><input id="q" type="search" placeholder="Project or repo" value="'+esc(query)+'"></div></div>'+
       '<div class="board">'+(shown.length?shown.map(function(p,i){return cardHtml(p,i,thr);}).join(''):'<div class="empty">No measured project matches that search.</div>')+'</div></section>'+
       '<section><div class="section-head"><h2>Best frame rate over time</h2><span class="eyebrow">Best median fps with RT on</span></div>'+chartHtml(HIST,thr)+'</section>'+
@@ -234,7 +294,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
       '<section><div class="section-head"><h2>Watching</h2><span class="eyebrow">'+d.watching.length+' projects, not graded yet</span></div><div class="tablewrap"><table><thead><tr><th>Project</th><th>Repo</th><th>Note</th></tr></thead><tbody>'+
         d.watching.filter(match).map(function(w){ return '<tr><td>'+esc(w.name)+'</td><td>'+repoLink(w.repo)+'</td><td class="muted">'+esc(w.note||'')+'</td></tr>'; }).join('')+
       '</tbody></table></div></section>'+
-      '<footer><h2>How grading works</h2><ul>'+
+      '<footer><h2>Credits</h2><p>The idea of a live race tracker for GTA VI PC ports, and its stage ladder, come from <a href="https://vuyp.github.io/gta6-pc-race/" target="_blank" rel="noopener">vuyp\'s GTA VI PC race</a> (<a href="https://github.com/vuyp/gta6-pc-race" target="_blank" rel="noopener">repo</a>). This site keeps its history after it stopped on 28 Nov. The picture, speed and stability lanes come from <a href="https://github.com/vuyp/gta6-pc-race/issues/8" target="_blank" rel="noopener">issue #8</a>, and stages 8 and 9 from <a href="https://github.com/vuyp/gta6-pc-race/issues/24" target="_blank" rel="noopener">issue #24</a> there. Community measurements come from <a href="https://portwatch-vi.xyz/lab/" target="_blank" rel="noopener">PortWatch Lab</a> testers.</p><h2>How grading works</h2><ul>'+
         '<li>PortWatch Lab: only runs with ray tracing on are graded, since turning RT off breaks the game\'s lighting. PortWatch\'s own scores are ignored.</li>'+
         '<li>PortWatch does not publish 1% lows, so the frame-rate rule can fail on the median but can only pass once 1% lows are known.</li>'+
         '<li>Ray tracing passes when testers rate RT and lighting at least '+thr.rtRating+' of 1. Clean image passes when the picture is rated at least '+thr.renderRating+' and no feature falls below '+thr.featureFloor+'.</li>'+

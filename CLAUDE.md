@@ -43,6 +43,12 @@ Grading lives in `scripts/update.py`. Do not edit thresholds or grading logic un
 4. Commit and push to `main`: message `Check <UTC time>: <one-line summary>`. Only commit `data/` changes
    unless the site owner asked for something else.
 
+## Timeline estimator
+`scripts/timeline.py` runs inside `update.py`. Milestones come from the site owner's vuyp issues #8 (lanes) and
+#24 (stages 8 and 9). Published dates are ratcheted in `data/timeline-state.json`: they only move earlier, and
+move later only when a date passes unmet (shown as a miss). Never edit `timeline-state.json` or the priors by
+hand, and never delete history files: that would let dates jump around.
+
 ## Never
 - Use PortWatch's or vuyp's own scores, stages-as-scores, or "playable" labels as ours.
 - Link to builds, downloads, game files or instructions for getting them. Repo links only.
