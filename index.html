@@ -379,7 +379,12 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
       (tab==='hardware'?hardwareHtml(d):tab==='watch'?watchHtml(d,thr):trackerBody(d,thr));
     html=html; renderOut(html);
   }
-  var CL=[];
+  var CL=[],TD=null;
+  function takedownHtml(){
+    if(!TD||!TD.text)return '';
+    return '<section><div class="notice" role="status"><strong>Repositories are being taken down.</strong> '+esc(TD.text)+
+      ' <span class="muted">Named: '+TD.namedProjects.map(esc).join(', ')+'. This only reports the notices; it does not confirm any single repository is offline. Source: <a href="'+esc(TD.source.url)+'" target="_blank" rel="noopener">'+esc(TD.source.name)+'</a>, checked '+esc(when(TD.updated))+'.</span></div></section>';
+  }
   function changelogHtml(){
     if(!CL.length)return '';
     return '<section><details class="fold"><summary>Changelog</summary><ul class="lede">'+CL.map(function(n){return '<li><span class="mono">'+esc(when(n.t))+'</span> '+(n.kind==='site'?'<span class="muted">Site</span> ':'<span class="muted">Data</span> ')+esc(n.text)+'</li>';}).join('')+'</ul></details></section>';
@@ -387,7 +392,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
   function trackerBody(d,thr){
     return statsHtml(d)+
       ((d.errors&&d.errors.length)?'<div class="notice" role="status">The last check could not reach every source: '+esc(d.errors.join('; '))+'. Figures from that source come from its last good copy.</div>':'')+
-      groupsHtml(d)+standingsHtml(d)+timelineHtml(d)+chartHtml(H,thr)+
+      takedownHtml()+groupsHtml(d)+standingsHtml(d)+timelineHtml(d)+chartHtml(H,thr)+
       ((d.notes&&d.notes.length)?'<section><div class="head"><h2>Check notes</h2></div><ul class="lede">'+d.notes.map(function(n){return '<li><span class="mono">'+esc(when(n.t))+'</span> '+esc(n.text||n)+'</li>';}).join('')+'</ul></section>':'')+
       changelogHtml()+
       ((d.inactive&&d.inactive.length)?'<section><details class="fold"><summary>'+d.inactive.length+' projects excluded: no update in '+(thr.activeHours||48)+' hours, or taken down</summary><table class="wtable"><tbody>'+
@@ -431,8 +436,9 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
   Promise.all([
     fetch('data/tracker.json'+bust).then(function(r){if(!r.ok)throw new Error('tracker.json returned '+r.status);return r.json();}),
     fetch('data/history.json'+bust).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
-    fetch('data/changelog.json'+bust).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
-  ]).then(function(r){D=r[0];H=r[1];CL=(r[2]&&r[2].entries)||[];render();})
+    fetch('data/changelog.json'+bust).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+    fetch('data/takedowns.json'+bust).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
+  ]).then(function(r){D=r[0];H=r[1];CL=(r[2]&&r[2].entries)||[];TD=r[3];render();})
     .catch(function(e){document.querySelector('.sub').textContent='The data did not load ('+e.message+'). Reload the page; if it keeps failing, the last check may have broken.';});
 })();
 </script>
