@@ -476,6 +476,7 @@ def main():
         best["passed"], best["failed"], best["status"] = summarise(best["checks"], "buildwatch")
 
     out, to_watch, too_few, inactive = [], [], [], []
+    takedown_repos = {r.lower() for r in (load(os.path.join(DATA, "takedowns.json"), {}).get("repos") or [])}
     act = repo_activity([p["repo"] for p in projects.values() if p.get("repo") and "/" in p["repo"]], errors)
     cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=ACTIVE_HOURS)
     for p in projects.values():
@@ -496,11 +497,17 @@ def main():
             why = "Repo not found (deleted, renamed or private)"
         elif parse_t(a["pushedAt"]) < cutoff:
             why = "No update in 48 hours"
+        # Site owner (1 Dec): builds taken down by DMCA notices stay listed, as they are expected back elsewhere.
+        down = (p.get("repo") or "").lower() in takedown_repos
+        if down:
+            why = None
         if why:
             inactive.append({"name": p["name"], "repo": p.get("repo"), "pushedAt": (a or {}).get("pushedAt"),
                              "why": why, "passed": best["passed"]})
             continue
         p["pushedAt"] = (a or {}).get("pushedAt")
+        if down:
+            p["takenDown"] = True
         if best["source"] == "buildwatch":
             cross_check(p, best)
         if best["source"] == "portwatch" and n_on(best) < WATCH_MIN:

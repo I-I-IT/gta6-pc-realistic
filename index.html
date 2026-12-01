@@ -238,7 +238,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     var older=p.evaluations.slice(1);
     return '<details class="row"><summary><span class="rank">'+(i+1)+'</span><span class="who"><b>'+esc(p.name)+'</b><span class="plat">'+plat(p)+'</span></span>'+
       cellsHtml(ev)+'<span class="score">'+p.passed+'/6</span><span class="fps">'+(fps!=null?fps+' fps':'—')+'</span></summary>'+
-      '<div class="detail"><div class="facts"><span>'+repo(p.repo)+'</span>'+(p.pushedAt?'<span>Repo updated '+ago(p.pushedAt)+'</span>':(p.repo?'':'<span>On PortWatch, no repo to check</span>'))+'</div>'+evalDetail(ev)+
+      '<div class="detail"><div class="facts"><span>'+repo(p.repo)+'</span>'+(p.takenDown?'<span>Repo taken down after a DMCA notice, kept here for now</span>':'')+(p.pushedAt?'<span>Repo updated '+ago(p.pushedAt)+'</span>':(p.repo?'':'<span>On PortWatch, no repo to check</span>'))+'</div>'+evalDetail(ev)+
       (older.length?'<div class="older"><span class="label">Older evaluations</span>'+older.map(evalDetail).join('')+'</div>':'')+'</div></details>';
   }
 
