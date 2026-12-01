@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-01T06:12:00Z",
+ "lastCheck": "2026-12-01T08:30:00Z",
  "notes": [
   {
    "t": "2026-11-30T23:30:00Z",
@@ -8,6 +8,10 @@
   {
    "t": "2026-12-01T06:12:00Z",
    "text": "New leader foxhound (2/6) after Eikkapine's AMD Victory Build dropped from 3/6 to 2/6 on fresh PortWatch reports. Still no playable project. Hyphenn not found on GitHub search."
+  },
+  {
+   "t": "2026-12-01T08:30:00Z",
+   "text": "Read foxhound's own README: ray tracing is off (lighting is an estimate), frame rate not stable at 30 fps and 16 to 21 fps in heavy scenes. Its repo is readmet3xt-lab/foxhound. VIctory-xmem now leads at 3/6."
   }
  ],
  "entries": [
@@ -73,6 +77,36 @@
    },
    "skeptic": "The lowest stated rendered rate is used: 14 fps walking downtown on an RX 6800, not 16 to 18 fps standing still on an RTX 4060 Ti. Frame-generated frames are not counted. RT is off by default; an optional real RT mode exists but no frame rate is given for it. The 32 GB in the test PCs is installed RAM, not usage, so RAM stays blank.",
    "note": "Self-reported by the maintainer with RT off at Series X settings. Unverified by community testers. Linux runs through Wine/Proton per its README."
+  },
+  {
+   "name": "foxhound",
+   "repo": "readmet3xt-lab/foxhound",
+   "aliases": [
+    "t3xt-lab/foxhound"
+   ],
+   "checkedAt": "2026-12-01T08:30:00Z",
+   "sourceUrl": "https://github.com/readmet3xt-lab/foxhound#where-it-stands",
+   "route": "Project's own report",
+   "stage": "In-game",
+   "medianFps": 16,
+   "low1": null,
+   "vram": 11.7,
+   "ram": 27,
+   "rt": "off",
+   "artefacts": "breaking",
+   "artefactNote": "README: no ray tracing (indirect light and reflections are estimates, rooms can be too dark, water reflects only the sky), small in-world screens black, objects and faces missing for about a minute in each new scene on first run",
+   "stability": null,
+   "stabilityNote": "README lists fixed crashes and out-of-memory hangs but gives no crash rate",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "skeptic": "Worst stated figure used: 16 fps, the low end of the 16 to 21 fps heavy scene the README describes (four minutes, measured before the latest release), not the 33.3 ms (30 fps) median of the 20-minute driving run, which sits at the title's own 30 fps cap. The README itself says it is not a stable 30 fps. RAM is the 27 GB committed, not the 14 to 21 GB in use. VRAM 11.7 GB is on a 12 GB card, so it may be capped by the card. Frame Generation was off in these runs. One PC only.",
+   "note": "Self-reported by the maintainer on one RTX 4070 SUPER 12 GB with RT off (README: ray tracing off, estimated lighting), DLSS Quality. Unverified by community testers."
   }
  ],
  "watchlist": [
