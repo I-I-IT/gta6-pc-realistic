@@ -2,6 +2,10 @@
  "lastCheck": "2026-12-01T12:09:36Z",
  "notes": [
   {
+   "t": "2026-12-01T13:10:00Z",
+   "text": "Added BuildWatch as a source for builds with fewer than 25 PortWatch RT-on reports, cross-checked with PortWatch's few reports and each repo's README, issues and PRs. Hyphenn matched to fxceless/victory-fork, which BuildWatch lists as \"hyphen\"."
+  },
+  {
    "t": "2026-11-30T23:30:00Z",
    "text": "Added klbf-lab and mandy from their own READMEs. Leonida Continued (ubiquitarianism/leonida) now redirects to ProjectLeonida/mandy, so they are one project. No repo named xlbf-lab exists; klbf-lab is the match."
   },
@@ -107,6 +111,33 @@
    },
    "skeptic": "Worst stated figure used: 16 fps, the low end of the 16 to 21 fps heavy scene the README describes (four minutes, measured before the latest release), not the 33.3 ms (30 fps) median of the 20-minute driving run, which sits at the title's own 30 fps cap. The README itself says it is not a stable 30 fps. RAM is the 27 GB committed, not the 14 to 21 GB in use. VRAM 11.7 GB is on a 12 GB card, so it may be capped by the card. Frame Generation was off in these runs. One PC only.",
    "note": "Self-reported by the maintainer on one RTX 4070 SUPER 12 GB with RT off (README: ray tracing off, estimated lighting), DLSS Quality. Unverified by community testers."
+  },
+  {
+   "name": "VIvidia",
+   "repo": "RedLightDOWN/VIvidia",
+   "checkedAt": "2026-12-01T13:10:00Z",
+   "sourceUrl": "https://github.com/RedLightDOWN/VIvidia#readme",
+   "route": "Project's own README (self-reported, unverified)",
+   "stage": "In-game",
+   "medianFps": 14,
+   "low1": null,
+   "vram": null,
+   "ram": null,
+   "rt": null,
+   "artefacts": "breaking",
+   "artefactNote": "README (via BuildWatch's summary of the developer's report): black pixel clusters near fog, gray mosaic on water, rainbow skin on some NPCs",
+   "stability": null,
+   "stabilityNote": "Not reported",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "skeptic": "Slowest stated figure (14 fps in heavy scenes, RTX 4090, native 720p, RT off) is used; RT is optional and slower. BuildWatch lists it but has not tested it, and its 12 fps figure is an estimate, so it is not used.",
+   "note": "Self-reported on one RTX 4090 with an i9-13900K, RT off. No community testing."
   }
  ],
  "watchlist": [

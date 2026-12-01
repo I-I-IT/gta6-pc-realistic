@@ -5,10 +5,13 @@ and write data/tracker.json plus a history snapshot in data/history.json.
 Sources
   - PortWatch Lab community data (live):  https://portwatch-vi.xyz/data/community.json
   - vuyp/gta6-pc-race final data (frozen 2026-11-28): data/sources/vuyp-final.json
+  - BuildWatch (live list of its own hands-on tests): https://buildwatch.online/builds.js
+    Raw copy kept in data/sources/buildwatch-last.json; graded BY HAND in data/buildwatch.json
   - Hand-checked entries kept by the scheduled Claude check: data/manual.json
 
 PortWatch's own scores (siteScore, lab.score, need, ...) are never used. Only raw
 measurements are read: fps, VRAM, RAM, crashes per hour, render/feature ratings.
+BuildWatch's scores and status labels are never used either.
 
 Standard library only. Run from the repo root:  python3 scripts/update.py
 """
@@ -82,6 +85,19 @@ def fetch_portwatch():
     if not got:
         raise RuntimeError("; ".join(errs))
     return max(got, key=lambda g: g[0].get("updated") or "")
+
+
+BUILDWATCH_URL = "https://buildwatch.online/builds.js"
+
+
+def fetch_buildwatch():
+    """builds.js is a JS file holding one object literal. It is parsed as JSON, never run."""
+    text = curl(BUILDWATCH_URL, ["-A", "Mozilla/5.0 (compatible; gta6-pc-realistic tracker)"]).decode("utf-8")
+    start = text.index("{", text.index("BUILDWATCH_DATA"))
+    data, _ = json.JSONDecoder().raw_decode(text[start:])
+    keep = ("name", "url", "updated", "verified", "vendor", "desc", "details", "metrics", "pros", "cons")
+    return {"updated": data.get("updated"),
+            "projects": [{k: p.get(k) for k in keep} for p in data.get("projects") or []]}
 
 
 def fetch_portwatch_site():
@@ -230,12 +246,15 @@ def grade_vuyp(p):
     return m, checks
 
 
-def grade_manual(e):
-    """Hand-checked entry written by the scheduled Claude check from a project's own README or a report."""
+def grade_manual(e, bw=False):
+    """Hand-checked entry written by the scheduled Claude check from a project's own README or a report,
+    or (bw=True) from BuildWatch's test cross-checked with PortWatch and the repo."""
     med, low, vram, ram = (num(e.get(k)) for k in ("medianFps", "low1", "vram", "ram"))
-    m = {"route": e.get("route") or "Project's own README (self-reported, unverified)", "selfReported": True,
+    route = "BuildWatch test, cross-checked" if bw else (e.get("route") or "Project's own README (self-reported, unverified)")
+    m = {"route": route, "selfReported": not bw,
          "skeptic": e.get("skeptic"), "medianFps": med, "low1": low, "vram": vram, "ram": ram,
-         "note": e.get("note"), "sourceUrl": e.get("sourceUrl")}
+         "note": e.get("note"), "crossCheck": e.get("crossCheck"),
+         "sourceUrl": e.get("sourceUrl") or ("https://buildwatch.online/" if bw else None)}
     checks = {}
     if med is None:
         checks["fps"] = chk("unknown", "No frame rate reported")
@@ -246,8 +265,9 @@ def grade_manual(e):
     else:
         checks["fps"] = chk("pass", f"Median {med:g} fps, 1% lows {low:g}")
     rt = e.get("rt")
-    checks["rt"] = {"full": chk("pass", "Full RT lighting"), "partial": chk("fail", "Reduced or partial RT"),
-                    "off": chk("fail", "RT off")}.get(rt, chk("unknown", "RT state not reported"))
+    rn = e.get("rtNote")
+    checks["rt"] = {"full": chk("pass", rn or "Full RT lighting"), "partial": chk("fail", rn or "Reduced or partial RT"),
+                    "off": chk("fail", rn or "RT off")}.get(rt, chk("unknown", rn or "RT state not reported"))
     art = e.get("artefacts")
     checks["image"] = {"none": chk("pass", "No artefacts reported"), "minor": chk("pass", "Minor artefacts only"),
                        "breaking": chk("fail", e.get("artefactNote") or "Immersion-breaking artefacts")}.get(art, chk("unknown", "Picture not described"))
@@ -258,6 +278,15 @@ def grade_manual(e):
     checks["stability"] = {"none": chk("pass", "No crashes reported"), "rare": chk("pass", "Very rare crashes"),
                            "occasional": chk("fail", "Crashes about once every 1 to 5 hours"),
                            "frequent": chk("fail", "Crashes more than once an hour")}.get(stab, chk("unknown", e.get("stabilityNote") or "Stability not reported"))
+    if e.get("stabilityNote") and stab in ("occasional", "frequent"):
+        checks["stability"]["why"] += ": " + e["stabilityNote"]
+    if bw and checks["fps"]["state"] == "pass" and checks["rt"]["state"] != "pass":
+        # BuildWatch tests mostly run with RT off: such a frame rate can fail the rule, never pass it.
+        checks["fps"] = chk("unknown", checks["fps"]["why"] + ", but not measured with console-quality RT on")
+    if bw and stab in ("none", "rare"):
+        # One BuildWatch session cannot show at most one crash per 5 hours.
+        checks["stability"] = chk("unknown", (e.get("stabilityNote") or "No crashes in BuildWatch's test") +
+                                  "; one session cannot show at most one crash per 5 hours")
     return m, checks
 
 
@@ -266,7 +295,8 @@ def summarise(checks, source=None):
     failed = sum(1 for c in checks.values() if c["state"] == "fail")
     if passed == len(RULES):
         # A project's own README is read with skepticism: it can claim the bar, never prove it.
-        status = "claimed" if source == "manual" else "playable"
+        # A BuildWatch test is one tester, so it can only claim the bar too, until 25 community reports confirm it.
+        status = "claimed" if source in ("manual", "buildwatch") else "playable"
     elif failed:
         status = "not-playable"
     else:
@@ -294,9 +324,19 @@ def main():
     if pw and pw_via != "cached copy":
         save(os.path.join(DATA, "sources", "portwatch-last.json"), pw)
 
+    bw_raw, bw_via = None, None
+    try:
+        bw_raw, bw_via = fetch_buildwatch(), "direct"
+        save(os.path.join(DATA, "sources", "buildwatch-last.json"), bw_raw)
+    except Exception as e:
+        errors.append(f"BuildWatch: {str(e)[:200]}")
+        bw_raw = load(os.path.join(DATA, "sources", "buildwatch-last.json"), None)
+        bw_via = "cached copy" if bw_raw else None
+    bwg = load(os.path.join(DATA, "buildwatch.json"), {"entries": []})
+
     vuyp = load(os.path.join(DATA, "sources", "vuyp-final.json"), {"projects": [], "watching": []})
     manual = load(os.path.join(DATA, "manual.json"), {"entries": [], "watchlist": []})
-    for e in manual.get("entries", []):
+    for e in manual.get("entries", []) + bwg.get("entries", []):
         for a in e.get("aliases") or []:
             ALIASES[a.strip().lower()] = key_of(e["name"], e.get("repo"))
 
@@ -338,17 +378,47 @@ def main():
         m, c = grade_manual(e)
         add(e["name"], e.get("repo"), "manual", m, c, {"asOf": e.get("checkedAt"), "stage": e.get("stage")},
             e.get("platforms"))
+    for e in bwg.get("entries", []):
+        m, c = grade_manual(e, bw=True)
+        add(e["name"], e.get("repo"), "buildwatch", m, c, {"asOf": e.get("bwUpdated"), "checkedAt": e.get("checkedAt")},
+            e.get("platforms"))
 
-    order = {"portwatch": 0, "manual": 1, "vuyp": 2}
+    # BuildWatch tests that are new or changed since they were last hand-graded: the scheduled check grades these.
+    graded = {(e.get("repo") or "").lower(): e.get("bwUpdated") or "" for e in bwg.get("entries", [])}
+    skipped = {x.get("bwName") for x in bwg.get("skipped", [])}
+    bw_pending = []
+    for bp in (bw_raw or {}).get("projects", []):
+        r = re.sub(r"^https://github\.com/", "", bp.get("url") or "").strip("/").lower()
+        if bp.get("name") in skipped and r not in graded:
+            continue
+        if r not in graded or (bp.get("updated") or "") > graded[r]:
+            bw_pending.append({"name": bp.get("name"), "repo": r or None, "updated": bp.get("updated")})
+
+    order = {"portwatch": 0, "buildwatch": 1, "manual": 3, "vuyp": 4}
 
     def n_on(ev):
         return (ev["metrics"].get("reportsRtOn") or 0) if ev["source"] == "portwatch" else None
 
     def rank(ev):
-        # Community testing with 15+ RT-on reports comes first; under 15 it is not relied on (sorted last).
+        # PortWatch with 25+ RT-on reports first; then BuildWatch's cross-checked test (site owner, 1 Dec);
+        # then PortWatch with 15-24 (To watch); then the README, vuyp; PortWatch under 15 is not relied on.
         if ev["source"] == "portwatch":
-            return 0 if n_on(ev) >= WATCH_MIN else 9
+            n = n_on(ev)
+            return 0 if n >= MIN_REPORTS else 2 if n >= WATCH_MIN else 9
         return order[ev["source"]]
+
+    def cross_check(p, best):
+        # Worst figure wins: a fail in PortWatch's few RT-on reports or in the README entry stands over BuildWatch.
+        for ev in p["evaluations"][1:]:
+            if ev["source"] == "portwatch" and not n_on(ev):
+                continue
+            if ev["source"] not in ("portwatch", "manual"):
+                continue
+            label = (f"PortWatch's {n_on(ev)} RT-on reports" if ev["source"] == "portwatch" else "The project's README")
+            for k, c in ev["checks"].items():
+                if c["state"] == "fail" and best["checks"][k]["state"] != "fail":
+                    best["checks"][k] = chk("fail", f"{label}: {c['why']}")
+        best["passed"], best["failed"], best["status"] = summarise(best["checks"], "buildwatch")
 
     out, to_watch, too_few = [], [], []
     for p in projects.values():
@@ -356,6 +426,8 @@ def main():
         p["evaluations"].sort(key=lambda ev: ev.get("asOf") or "", reverse=True)
         p["evaluations"].sort(key=rank)
         best = p["evaluations"][0]
+        if best["source"] == "buildwatch":
+            cross_check(p, best)
         if best["source"] == "portwatch" and n_on(best) < WATCH_MIN:
             # Fewer than 15 RT-on reports and nothing else to go on: listed, not graded.
             too_few.append({"name": p["name"], "repo": p.get("repo"), "reportsRtOn": n_on(best),
@@ -410,6 +482,8 @@ def main():
             "portwatch": {"url": "https://portwatch-vi.xyz/lab/", "updated": (pw or {}).get("updated"),
                           "totals": (pw or {}).get("totals"), "via": pw_via},
             "vuyp": {"url": "https://github.com/vuyp/gta6-pc-race", "ended": vuyp.get("ended")},
+            "buildwatch": {"url": "https://buildwatch.online/", "updated": (bw_raw or {}).get("updated"), "via": bw_via,
+                           "graded": len(bwg.get("entries", [])), "gradedAt": bwg.get("checkedAt"), "pending": bw_pending},
             "manual": {"entries": len(manual.get("entries", [])), "lastCheck": manual.get("lastCheck")},
         },
         "errors": errors,
@@ -433,7 +507,9 @@ def main():
     save(os.path.join(DATA, "history.json"), hist)
 
     print(f"{len(out)} projects graded; playable: {len(playable)}; leader: {tracker['verdict']['leader']} "
-          f"({tracker['verdict']['leaderPassed']}/6); PortWatch via {pw_via}")
+          f"({tracker['verdict']['leaderPassed']}/6); PortWatch via {pw_via}; BuildWatch via {bw_via}")
+    if bw_pending:
+        print("BuildWatch tests to grade by hand:", ", ".join(f"{x['name']} ({x['repo']})" for x in bw_pending))
     for e in errors:
         print("WARNING:", e, file=sys.stderr)
     return 0

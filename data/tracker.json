@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T12:28:38Z",
+ "generated": "2026-12-01T12:39:07Z",
  "rules": {
   "fps": "Median of at least 35 fps, with 1% lows of at least 25 fps",
   "rt": "Ray-traced lighting on, at Xbox Series S quality or better",
@@ -34,19 +34,31 @@
     "testers": 1441,
     "reports": 2083
    },
-   "via": "doh:104.21.5.209"
+   "via": "doh:172.67.133.216"
   },
   "vuyp": {
    "url": "https://github.com/vuyp/gta6-pc-race",
    "ended": "2026-11-28T00:47:00Z"
   },
+  "buildwatch": {
+   "url": "https://buildwatch.online/",
+   "updated": "2026-12-01T06:05:00Z",
+   "via": "direct",
+   "graded": 11,
+   "gradedAt": "2026-12-01T13:10:00Z",
+   "pending": []
+  },
   "manual": {
-   "entries": 3,
+   "entries": 4,
    "lastCheck": "2026-12-01T12:09:36Z"
   }
  },
  "errors": [],
  "notes": [
+  {
+   "t": "2026-12-01T13:10:00Z",
+   "text": "Added BuildWatch as a source for builds with fewer than 25 PortWatch RT-on reports, cross-checked with PortWatch's few reports and each repo's README, issues and PRs. Hyphenn matched to fxceless/victory-fork, which BuildWatch lists as \"hyphen\"."
+  },
   {
    "t": "2026-11-30T23:30:00Z",
    "text": "Added klbf-lab and mandy from their own READMEs. Leonida Continued (ubiquitarianism/leonida) now redirects to ProjectLeonida/mandy, so they are one project. No repo named xlbf-lab exists; klbf-lab is the match."
@@ -122,6 +134,53 @@
       "stability": 0
      },
      "asOf": "2026-12-01T10:41:14.657Z"
+    },
+    {
+     "source": "buildwatch",
+     "metrics": {
+      "route": "BuildWatch test, cross-checked",
+      "selfReported": false,
+      "skeptic": "The low end (20 fps) is used.",
+      "medianFps": 20.0,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "note": null,
+      "crossCheck": "BuildWatch: 20-28 fps in Jason's neighbourhood, unstable with constant drops.",
+      "sourceUrl": "https://buildwatch.online/"
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Median 20 fps; needs 35/25"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "RT state of the test not stated"
+      },
+      "image": {
+       "state": "pass",
+       "why": "Minor artefacts only"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No crashes in BuildWatch's session, but freezes of 5 s or more under load"
+      }
+     },
+     "passed": 1,
+     "failed": 1,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-11-29T18:54:00Z",
+     "checkedAt": "2026-12-01T13:10:00Z"
     },
     {
      "source": "vuyp",
@@ -247,10 +306,59 @@
       "stability": 1
      },
      "asOf": "2026-12-01T10:41:14.657Z"
+    },
+    {
+     "source": "buildwatch",
+     "metrics": {
+      "route": "BuildWatch test, cross-checked",
+      "selfReported": false,
+      "skeptic": "The low end of BuildWatch's long open-world stretches (11 fps) is used.",
+      "medianFps": 11.0,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "note": null,
+      "crossCheck": "BuildWatch: 27 fps average on an RX 9070 XT, 37 in the prologue and 20 in the open world, with long open-world stretches at 11-14 fps; fits in 16 GB of video memory.",
+      "sourceUrl": "https://buildwatch.online/"
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Median 11 fps; needs 35/25"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "RT state of the test not stated (FSR 4, no frame generation)"
+      },
+      "image": {
+       "state": "pass",
+       "why": "Minor artefacts only"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours"
+      }
+     },
+     "passed": 1,
+     "failed": 1,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-11-30T21:49:00Z",
+     "checkedAt": "2026-12-01T13:10:00Z"
     }
    ],
    "platforms": {
-    "os": [],
+    "os": [
+     "Windows"
+    ],
     "gpu": [
      "NVIDIA",
      "AMD"
@@ -410,10 +518,303 @@
    "primary": "portwatch"
   },
   {
+   "id": "oberon-gg/miranda",
+   "name": "Miranda",
+   "repo": "OBERON-gg/miranda",
+   "evaluations": [
+    {
+     "source": "buildwatch",
+     "metrics": {
+      "route": "BuildWatch test, cross-checked",
+      "selfReported": false,
+      "skeptic": "BuildWatch's open-world figure (11 fps) is used over the README's best case.",
+      "medianFps": 11.0,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "note": null,
+      "crossCheck": "BuildWatch: about 15 fps in the prologue and 11 in the open world under load. The README claims 25-27 fps in play without frame generation on its own PC; issue #5 reports a failed run.",
+      "sourceUrl": "https://buildwatch.online/"
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Median 11 fps; needs 35/25"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "RT state of the test not stated"
+      },
+      "image": {
+       "state": "pass",
+       "why": "Minor artefacts only"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "fail",
+       "why": "Crashes about once every 1 to 5 hours: Ran out of memory and crashed once in BuildWatch's single session"
+      }
+     },
+     "passed": 1,
+     "failed": 2,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-11-29T20:16:00Z",
+     "checkedAt": "2026-12-01T13:10:00Z"
+    }
+   ],
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "passed": 1,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "buildwatch"
+  },
+  {
+   "id": "fxceless/victory-fork",
+   "name": "victory-fork",
+   "repo": "fxceless/victory-fork",
+   "evaluations": [
+    {
+     "source": "buildwatch",
+     "metrics": {
+      "route": "BuildWatch test, cross-checked",
+      "selfReported": false,
+      "skeptic": "README's slowest RT-on figure (3 fps) and highest stated VRAM use (14.7 GB) are used.",
+      "medianFps": 3.0,
+      "low1": null,
+      "vram": 14.7,
+      "ram": null,
+      "note": null,
+      "crossCheck": "BuildWatch: about 16 fps (12 in the open world) with RT off. README: 3-6 fps in the open world with its default RT on, 9-11 at night, about 15 at a pier; 11.5-14.7 GB of video memory counted on a 12 GB card. Open PR #1546 claims +33% fps, not merged.",
+      "sourceUrl": "https://buildwatch.online/"
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Median 3 fps; needs 35/25"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "RT on by default on the PC's RT hardware; the project does not say it matches the console"
+      },
+      "image": {
+       "state": "fail",
+       "why": "BuildWatch: glowing white-purple eyes in cutscenes, near-black face and hoodie, white speckle noise; about 13% of draws skipped"
+      },
+      "vram": {
+       "state": "pass",
+       "why": "14.7 GB VRAM"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours"
+      }
+     },
+     "passed": 1,
+     "failed": 2,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-11-29T18:54:00Z",
+     "checkedAt": "2026-12-01T13:10:00Z"
+    },
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       10.0,
+       12.6
+      ],
+      "medianFps": 12.6,
+      "picture": "ray tracing on, unfinished; flat lime vehicle paint, ray pages lag",
+      "speedNote": "about 10 to 12.6 fps with ray tracing on, its default, at 1920x1080",
+      "stabilityNote": "25 min with ray tracing off; none reported with it on",
+      "minutesTested": 25.0,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 12.6 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: ray tracing on, unfinished; flat lime vehicle paint, ray pages lag"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 25 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-11-27T20:44:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "passed": 1,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "buildwatch"
+  },
+  {
+   "id": "imtaneax/victory-rtx3050-4gb",
+   "name": "VIctory-RTX3050-4gb",
+   "repo": "ImTaneax/VIctory-RTX3050-4gb",
+   "evaluations": [
+    {
+     "source": "buildwatch",
+     "metrics": {
+      "route": "BuildWatch test, cross-checked",
+      "selfReported": false,
+      "skeptic": "Open-world figure (4.3 fps) and the top of the README's RAM range (17 GB) are used.",
+      "medianFps": 4.3,
+      "low1": null,
+      "vram": null,
+      "ram": 17.0,
+      "note": null,
+      "crossCheck": "BuildWatch: about 5 fps average, 4.3 in the open world on an 8 GB card. README: 14-17 GB of RAM held on a 16 GB laptop, 30 fps not reached.",
+      "sourceUrl": "https://buildwatch.online/"
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Median 4.3 fps; needs 35/25"
+      },
+      "rt": {
+       "state": "fail",
+       "why": "README: ray-tracing passes are disabled by default"
+      },
+      "image": {
+       "state": "fail",
+       "why": "BuildWatch: heads and faces not drawn, black picture for the first 90 s, see-through people, solid black branches"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "pass",
+       "why": "17 GB RAM"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours"
+      }
+     },
+     "passed": 1,
+     "failed": 3,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-11-30T17:33:00Z",
+     "checkedAt": "2026-12-01T13:10:00Z"
+    }
+   ],
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "passed": 1,
+   "failed": 3,
+   "status": "not-playable",
+   "primary": "buildwatch"
+  },
+  {
    "id": "pastiijay/klbf-lab",
    "name": "klbf-lab",
    "repo": "PastiiJay/klbf-lab",
    "evaluations": [
+    {
+     "source": "buildwatch",
+     "metrics": {
+      "route": "BuildWatch test, cross-checked",
+      "selfReported": false,
+      "skeptic": "BuildWatch's 7 fps and the README's worst 1% low (0.4 in a 37-minute session) are used.",
+      "medianFps": 7.0,
+      "low1": 0.4,
+      "vram": null,
+      "ram": 20.0,
+      "note": null,
+      "crossCheck": "BuildWatch: about 7-8 fps on average (up to 20 in the open world) on an 8 GB NVIDIA card, fits in 8 GB of video memory. Community bench issues on RX 6000 cards report 13.7-17.8 fps with 1% lows of 3.3-7.4. README: about 20 GB of RAM committed.",
+      "sourceUrl": "https://buildwatch.online/"
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Median 7 fps, 1% lows 0.4; needs 35/25"
+      },
+      "rt": {
+       "state": "fail",
+       "why": "Tested on Profile S without ray tracing; the README says rooms are too dark with no indirect light without RT"
+      },
+      "image": {
+       "state": "fail",
+       "why": "The project's README: README: rooms too dark and mirrors black without ray tracing"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "pass",
+       "why": "20 GB RAM"
+      },
+      "stability": {
+       "state": "fail",
+       "why": "Crashes about once every 1 to 5 hours: Several crash reports in issues (#405 Arc A750, #408, #410 after about 7 min on an RX 9060 XT). BuildWatch saw none in one session"
+      }
+     },
+     "passed": 1,
+     "failed": 4,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-11-30T11:55:00Z",
+     "checkedAt": "2026-12-01T13:10:00Z"
+    },
     {
      "source": "manual",
      "metrics": {
@@ -425,6 +826,7 @@
       "vram": null,
       "ram": 20.0,
       "note": "Self-reported on one RX 9070 XT with RT off, Series S profile and FSR upscaling. Unverified by community testers.",
+      "crossCheck": null,
       "sourceUrl": "https://github.com/PastiiJay/klbf-lab#readme"
      },
      "checks": {
@@ -515,13 +917,14 @@
     ],
     "gpu": [
      "NVIDIA",
-     "AMD"
+     "AMD",
+     "Intel"
     ]
    },
    "passed": 1,
-   "failed": 3,
+   "failed": 4,
    "status": "not-playable",
-   "primary": "manual"
+   "primary": "buildwatch"
   },
   {
    "id": "dexnom/victory",
@@ -1519,37 +1922,36 @@
    "primary": "vuyp"
   },
   {
-   "id": "fxceless/victory-fork",
-   "name": "victory-fork",
-   "repo": "fxceless/victory-fork",
+   "id": "redlightdown/vividia",
+   "name": "VIvidia",
+   "repo": "RedLightDOWN/VIvidia",
    "evaluations": [
     {
-     "source": "vuyp",
+     "source": "manual",
      "metrics": {
-      "route": "vuyp tracker (frozen 28 Nov)",
-      "fpsRange": [
-       10.0,
-       12.6
-      ],
-      "medianFps": 12.6,
-      "picture": "ray tracing on, unfinished; flat lime vehicle paint, ray pages lag",
-      "speedNote": "about 10 to 12.6 fps with ray tracing on, its default, at 1920x1080",
-      "stabilityNote": "25 min with ray tracing off; none reported with it on",
-      "minutesTested": 25.0,
-      "pictureStep": 3
+      "route": "Project's own README (self-reported, unverified)",
+      "selfReported": true,
+      "skeptic": "Slowest stated figure (14 fps in heavy scenes, RTX 4090, native 720p, RT off) is used; RT is optional and slower. BuildWatch lists it but has not tested it, and its 12 fps figure is an estimate, so it is not used.",
+      "medianFps": 14.0,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "note": "Self-reported on one RTX 4090 with an i9-13900K, RT off. No community testing.",
+      "crossCheck": null,
+      "sourceUrl": "https://github.com/RedLightDOWN/VIvidia#readme"
      },
      "checks": {
       "fps": {
        "state": "fail",
-       "why": "Best reported 12.6 fps, needs a 35 fps median"
+       "why": "Median 14 fps; needs 35/25"
       },
       "rt": {
        "state": "unknown",
-       "why": "Ray-tracing state not measured"
+       "why": "RT state not reported"
       },
       "image": {
        "state": "fail",
-       "why": "Picture 3 of 5 by vuyp: ray tracing on, unfinished; flat lime vehicle paint, ray pages lag"
+       "why": "README (via BuildWatch's summary of the developer's report): black pixel clusters near fog, gray mosaic on water, rainbow skin on some NPCs"
       },
       "vram": {
        "state": "unknown",
@@ -1561,14 +1963,14 @@
       },
       "stability": {
        "state": "unknown",
-       "why": "Only 25 minutes tested; 5 hours needed to show crashes are rare"
+       "why": "Not reported"
       }
      },
      "passed": 0,
      "failed": 2,
      "status": "not-playable",
      "lanes": null,
-     "asOf": "2026-11-27T20:44:00Z",
+     "asOf": "2026-12-01T13:10:00Z",
      "stage": "In-game"
     }
    ],
@@ -1583,74 +1985,7 @@
    "passed": 0,
    "failed": 2,
    "status": "not-playable",
-   "primary": "vuyp"
-  },
-  {
-   "id": "stellarr-studio/kelvaroq",
-   "name": "Kelvaroq",
-   "repo": "stellarr-studio/kelvaroq",
-   "evaluations": [
-    {
-     "source": "vuyp",
-     "metrics": {
-      "route": "vuyp tracker (frozen 28 Nov)",
-      "fpsRange": [
-       10.0,
-       10.0
-      ],
-      "medianFps": 10.0,
-      "picture": "whole in its captures, 7% of draws dropped",
-      "speedNote": "10 fps average, an unnamed tester's 36 minutes",
-      "stabilityNote": "36 minutes, an unnamed tester's session",
-      "minutesTested": 36.0,
-      "pictureStep": 3
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Best reported 10 fps, needs a 35 fps median"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "Ray-tracing state not measured"
-      },
-      "image": {
-       "state": "fail",
-       "why": "Picture 3 of 5 by vuyp: whole in its captures, 7% of draws dropped"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "Only 36 minutes tested; 5 hours needed to show crashes are rare"
-      }
-     },
-     "passed": 0,
-     "failed": 2,
-     "status": "not-playable",
-     "lanes": null,
-     "asOf": "2026-11-27T09:53:00Z",
-     "stage": "In-game"
-    }
-   ],
-   "platforms": {
-    "os": [
-     "Windows"
-    ],
-    "gpu": [
-     "NVIDIA"
-    ]
-   },
-   "passed": 0,
-   "failed": 2,
-   "status": "not-playable",
-   "primary": "vuyp"
+   "primary": "manual"
   },
   {
    "id": "realblastex/flamingo",
@@ -2453,6 +2788,120 @@
    "primary": "vuyp"
   },
   {
+   "id": "stellarr-studio/kelvaroq",
+   "name": "Kelvaroq",
+   "repo": "stellarr-studio/kelvaroq",
+   "evaluations": [
+    {
+     "source": "buildwatch",
+     "metrics": {
+      "route": "BuildWatch test, cross-checked",
+      "selfReported": false,
+      "skeptic": "BuildWatch's public-build figure (4 fps) is used; the README's private memory layer does not count.",
+      "medianFps": 4.0,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "note": null,
+      "crossCheck": "BuildWatch: about 4 fps in the prologue and open world on an 8 GB card. README: about 10 fps typical, 7-8 in heavy prologue scenes on an RTX 5080 at 4K; the faster memory layer is not public.",
+      "sourceUrl": "https://buildwatch.online/"
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Median 4 fps; needs 35/25"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "README: DXR ray tracing implemented; quality against the console not stated"
+      },
+      "image": {
+       "state": "fail",
+       "why": "BuildWatch: black screen in gameplay in all three runs; README: about 7% of draws dropped"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No crashes in BuildWatch's runs; issues report start-up crashes on several PCs (#12, #20, #21, #25)"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-11-29T18:38:00Z",
+     "checkedAt": "2026-12-01T13:10:00Z"
+    },
+    {
+     "source": "vuyp",
+     "metrics": {
+      "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRange": [
+       10.0,
+       10.0
+      ],
+      "medianFps": 10.0,
+      "picture": "whole in its captures, 7% of draws dropped",
+      "speedNote": "10 fps average, an unnamed tester's 36 minutes",
+      "stabilityNote": "36 minutes, an unnamed tester's session",
+      "minutesTested": 36.0,
+      "pictureStep": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Best reported 10 fps, needs a 35 fps median"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray-tracing state not measured"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 3 of 5 by vuyp: whole in its captures, 7% of draws dropped"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Only 36 minutes tested; 5 hours needed to show crashes are rare"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-11-27T09:53:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "passed": 0,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "buildwatch"
+  },
+  {
    "id": "halfwave50/victory-macos-halfwave50",
    "name": "VIctory-macOS-halfwave50",
    "repo": "halfwave50/VIctory-macOS-halfwave50",
@@ -2857,6 +3306,53 @@
    "repo": "ProjectLeonida/mandy",
    "evaluations": [
     {
+     "source": "buildwatch",
+     "metrics": {
+      "route": "BuildWatch test, cross-checked",
+      "selfReported": false,
+      "skeptic": "Slowest stated figure (about 13 fps driving on an RX 6800, RT off) is used; RT on can only be slower.",
+      "medianFps": 13.0,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "note": null,
+      "crossCheck": "BuildWatch: 18 fps average, 16 in the open world, RT off, DLSS Quality. README: 16-18 fps on an RTX 4060 Ti, 14-16 walking and about 13 driving on an RX 6800, RT off.",
+      "sourceUrl": "https://buildwatch.online/"
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Median 13 fps; needs 35/25"
+      },
+      "rt": {
+       "state": "fail",
+       "why": "BuildWatch tested with no ray tracing, the build's default; the README says RT light is stood in for. Its -RayTracing switch is slower, and PortWatch's 3 RT-on reports rate RT 0.04"
+      },
+      "image": {
+       "state": "fail",
+       "why": "The project's README: README: one-frame flashes, plants flickering in and out, darker water, ray-traced light replaced by an estimate"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No crashes in BuildWatch's session, one freeze of 5 s or more; one session cannot show at most one crash per 5 hours"
+      }
+     },
+     "passed": 0,
+     "failed": 3,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-12-01T06:05:00Z",
+     "checkedAt": "2026-12-01T13:10:00Z"
+    },
+    {
      "source": "manual",
      "metrics": {
       "route": "Project's own README (self-reported, unverified)",
@@ -2867,6 +3363,7 @@
       "vram": null,
       "ram": null,
       "note": "Self-reported by the maintainer with RT off at Series X settings. Unverified by community testers. Linux runs through Wine/Proton per its README.",
+      "crossCheck": null,
       "sourceUrl": "https://github.com/ProjectLeonida/mandy#readme"
      },
      "checks": {
@@ -3015,7 +3512,7 @@
    "passed": 0,
    "failed": 3,
    "status": "not-playable",
-   "primary": "manual"
+   "primary": "buildwatch"
   },
   {
    "id": "fayberr/victory-united",
@@ -3083,6 +3580,248 @@
    "failed": 3,
    "status": "not-playable",
    "primary": "vuyp"
+  },
+  {
+   "id": "reterrydavis/revictory",
+   "name": "ReVIctory",
+   "repo": "ReTerryDavis/ReVIctory",
+   "evaluations": [
+    {
+     "source": "buildwatch",
+     "metrics": {
+      "route": "BuildWatch test, cross-checked",
+      "selfReported": false,
+      "skeptic": "BuildWatch's RT-off figure does not count; the README's RT-on figure (about 15 fps) is used.",
+      "medianFps": 15.0,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "note": null,
+      "crossCheck": "BuildWatch measured about 37 fps on an RX 9070 XT with RT off (40 prologue, 35.5 open world). The README says turning ray tracing on halves that, to about 15 fps.",
+      "sourceUrl": "https://buildwatch.online/"
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Median 15 fps; needs 35/25"
+      },
+      "rt": {
+       "state": "fail",
+       "why": "README: ray tracing works at about 15 fps; PortWatch's 13 RT-on reports rate RT 0.75 (needs 0.8)"
+      },
+      "image": {
+       "state": "fail",
+       "why": "PortWatch's 13 RT-on reports: Picture rated 0.83"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "fail",
+       "why": "Crashes more than once an hour: PortWatch's 13 RT-on reports average 2.58 crashes an hour; BuildWatch saw none in one session"
+      }
+     },
+     "passed": 0,
+     "failed": 4,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-11-29T18:58:00Z",
+     "checkedAt": "2026-12-01T13:10:00Z"
+    },
+    {
+     "source": "portwatch",
+     "metrics": {
+      "route": "Community reports (PortWatch Lab)",
+      "reportsTotal": 13,
+      "reportsRtOn": 13,
+      "withEvidence": 5,
+      "fpsRtOff": null,
+      "medianFps": null,
+      "low1": null,
+      "fpsRange": null,
+      "vram": null,
+      "ram": null,
+      "crashesPerHour": 2.58,
+      "render": 0.83,
+      "rtRating": 0.75,
+      "lightingRating": 0.87
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported with RT on"
+      },
+      "rt": {
+       "state": "fail",
+       "why": "RT on but rated 0.75 (lighting 0.87); needs 0.8 for console quality"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture rated 0.83"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "fail",
+       "why": "2.58 crashes per hour, limit 0.2"
+      }
+     },
+     "passed": 0,
+     "failed": 3,
+     "status": "not-playable",
+     "lanes": {
+      "speed": null,
+      "picture": 4,
+      "stability": 0
+     },
+     "asOf": "2026-12-01T10:41:14.657Z"
+    }
+   ],
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA",
+     "AMD"
+    ]
+   },
+   "passed": 0,
+   "failed": 4,
+   "status": "not-playable",
+   "primary": "buildwatch"
+  },
+  {
+   "id": "monte-alt/vesper",
+   "name": "vesper",
+   "repo": "monte-alt/vesper",
+   "evaluations": [
+    {
+     "source": "buildwatch",
+     "metrics": {
+      "route": "BuildWatch test, cross-checked",
+      "selfReported": false,
+      "skeptic": "The slowest README scene with RT on is used, not BuildWatch's average, because BuildWatch's figure does not say RT was on.",
+      "medianFps": 9.63,
+      "low1": 3.35,
+      "vram": null,
+      "ram": null,
+      "note": null,
+      "crossCheck": "BuildWatch measured about 38 fps on an RX 9070 XT (RT state not stated). The README's own HW RT benchmark is far lower: 9.63 fps in dense downtown and 1% lows of 3.35 in the Series S profile; community telemetry issues (#27-#29) report 14-23 fps with RT on.",
+      "sourceUrl": "https://buildwatch.online/"
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Median 9.63 fps, 1% lows 3.35; needs 35/25"
+      },
+      "rt": {
+       "state": "fail",
+       "why": "Hardware RT works, but PortWatch's 16 RT-on reports rate RT 0.67 (needs 0.8) and issue #7 reports ghosting trails on HW RT shadows"
+      },
+      "image": {
+       "state": "fail",
+       "why": "BuildWatch: about 11% of draws skipped and grass renders purple in one open-world area"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "fail",
+       "why": "Crashes more than once an hour: PortWatch's 16 RT-on reports average 1.85 crashes an hour; issue #30 reports a crash after setup. BuildWatch saw none in one session"
+      }
+     },
+     "passed": 0,
+     "failed": 4,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-11-29T18:58:00Z",
+     "checkedAt": "2026-12-01T13:10:00Z"
+    },
+    {
+     "source": "portwatch",
+     "metrics": {
+      "route": "Community reports (PortWatch Lab)",
+      "reportsTotal": 16,
+      "reportsRtOn": 16,
+      "withEvidence": 4,
+      "fpsRtOff": null,
+      "medianFps": null,
+      "low1": null,
+      "fpsRange": null,
+      "vram": null,
+      "ram": null,
+      "crashesPerHour": 1.85,
+      "render": null,
+      "rtRating": 0.67,
+      "lightingRating": 0.75
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported with RT on"
+      },
+      "rt": {
+       "state": "fail",
+       "why": "RT on but rated 0.67 (lighting 0.75); needs 0.8 for console quality"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture quality not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "fail",
+       "why": "1.85 crashes per hour, limit 0.2"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "lanes": {
+      "speed": null,
+      "picture": null,
+      "stability": 1
+     },
+     "asOf": "2026-12-01T10:41:14.657Z"
+    }
+   ],
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA",
+     "AMD"
+    ]
+   },
+   "passed": 0,
+   "failed": 4,
+   "status": "not-playable",
+   "primary": "buildwatch"
   },
   {
    "id": "whiplash-amd",
@@ -3221,6 +3960,53 @@
      "asOf": "2026-12-01T10:41:14.657Z"
     },
     {
+     "source": "buildwatch",
+     "metrics": {
+      "route": "BuildWatch test, cross-checked",
+      "selfReported": false,
+      "skeptic": "BuildWatch's average is the only figure given.",
+      "medianFps": 16.0,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "note": null,
+      "crossCheck": "BuildWatch: about 16 fps, Series X profile, DLSS Quality, no frame generation.",
+      "sourceUrl": "https://buildwatch.online/"
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Median 16 fps; needs 35/25"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "RT state of the test not stated; its README says RT is off"
+      },
+      "image": {
+       "state": "fail",
+       "why": "BuildWatch: faces and heads not drawn on some mid-range PCs; the player has no head in the open world"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-11-30T15:20:00Z",
+     "checkedAt": "2026-12-01T13:10:00Z"
+    },
+    {
      "source": "manual",
      "metrics": {
       "route": "Project's own report",
@@ -3231,6 +4017,7 @@
       "vram": 11.7,
       "ram": 27.0,
       "note": "Self-reported by the maintainer on one RTX 4070 SUPER 12 GB with RT off (README: ray tracing off, estimated lighting), DLSS Quality. Unverified by community testers.",
+      "crossCheck": null,
       "sourceUrl": "https://github.com/readmet3xt-lab/foxhound#where-it-stands"
      },
      "checks": {
@@ -4425,78 +5212,6 @@
    "failed": 3,
    "status": "not-playable",
    "primary": "portwatch"
-  },
-  {
-   "id": "monte-alt/vesper",
-   "name": "vesper",
-   "repo": "monte-alt/vesper",
-   "evaluations": [
-    {
-     "source": "portwatch",
-     "metrics": {
-      "route": "Community reports (PortWatch Lab)",
-      "reportsTotal": 16,
-      "reportsRtOn": 16,
-      "withEvidence": 4,
-      "fpsRtOff": null,
-      "medianFps": null,
-      "low1": null,
-      "fpsRange": null,
-      "vram": null,
-      "ram": null,
-      "crashesPerHour": 1.85,
-      "render": null,
-      "rtRating": 0.67,
-      "lightingRating": 0.75
-     },
-     "checks": {
-      "fps": {
-       "state": "unknown",
-       "why": "No frame rate reported with RT on"
-      },
-      "rt": {
-       "state": "fail",
-       "why": "RT on but rated 0.67 (lighting 0.75); needs 0.8 for console quality"
-      },
-      "image": {
-       "state": "unknown",
-       "why": "Picture quality not rated"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "fail",
-       "why": "1.85 crashes per hour, limit 0.2"
-      }
-     },
-     "passed": 0,
-     "failed": 2,
-     "status": "not-playable",
-     "lanes": {
-      "speed": null,
-      "picture": null,
-      "stability": 1
-     },
-     "asOf": "2026-12-01T10:41:14.657Z"
-    }
-   ],
-   "platforms": {
-    "os": [],
-    "gpu": [
-     "NVIDIA",
-     "AMD"
-    ]
-   },
-   "passed": 0,
-   "failed": 2,
-   "status": "not-playable",
-   "primary": "portwatch"
   }
  ],
  "tooFew": [
@@ -4505,12 +5220,6 @@
    "repo": "Slaktarn700/SlaktarnVI",
    "reportsRtOn": 14,
    "reportsTotal": 26
-  },
-  {
-   "name": "ReVIctory",
-   "repo": "ReTerryDavis/ReVIctory",
-   "reportsRtOn": 13,
-   "reportsTotal": 13
   },
   {
    "name": "VIctory-NVIDIA-HWRT",
@@ -4550,11 +5259,6 @@
   }
  ],
  "watching": [
-  {
-   "name": "Hyphenn",
-   "repo": null,
-   "note": "Named by the site owner. Not yet found in PortWatch, vuyp or GitHub search; the scheduled check should keep looking."
-  },
   {
    "name": "Palmwave",
    "repo": "fablinoo/palmwave",

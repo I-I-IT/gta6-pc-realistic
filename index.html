@@ -154,6 +154,8 @@ details.fold > summary{cursor:pointer;font-size:.9rem;color:var(--teal);margin-b
 footer{display:grid;gap:12px;font-size:.86rem;color:var(--muted);max-width:74ch;border-top:1px solid var(--line);padding-top:20px}
 footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
 @media (prefers-reduced-motion:no-preference){.row > summary{transition:background .12s}}
+.shoulders{margin:6px 0 0;font-size:.85rem;color:var(--muted)}
+.shoulders a{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -169,7 +171,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     {key:'stability', name:'Stability', rules:['stability']}
   ];
   var RULE_NAME={fps:'Frame rate',rt:'Ray-traced lighting',image:'Clean image',vram:'VRAM',ram:'RAM',stability:'Crashes'};
-  var SRC={portwatch:'PortWatch reports',vuyp:'vuyp, frozen 28 Nov',manual:'Own README, unverified'};
+  var SRC={portwatch:'PortWatch reports',buildwatch:'BuildWatch test, cross-checked',vuyp:'vuyp, frozen 28 Nov',manual:'Own README, unverified'};
   var STATE={pass:'Pass',fail:'Fail',unknown:'No proof'};
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -227,7 +229,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     if(m.sourceUrl&&/^https:\/\//.test(m.sourceUrl))facts.push('<a href="'+esc(m.sourceUrl)+'" target="_blank" rel="noopener">Source</a>');
     return '<div class="facts">'+facts.join('')+'</div><div class="reasons">'+GROUPS.map(function(g){
       return '<div class="reason"><span class="label">'+g.name+'</span>'+g.rules.map(function(r){var c=ev.checks[r];return '<p>'+sq(c.state)+'<span><b>'+RULE_NAME[r]+'</b>: '+esc(c.why)+'</span></p>';}).join('')+'</div>';
-    }).join('')+'</div>'+(m.note?'<p class="muted">'+esc(m.note)+'</p>':'')+
+    }).join('')+'</div>'+(m.crossCheck?'<p class="muted"><b>Cross-check:</b> '+esc(m.crossCheck)+'</p>':'')+(m.note?'<p class="muted">'+esc(m.note)+'</p>':'')+
       (m.skeptic?'<p class="muted"><b>Read with skepticism:</b> '+esc(m.skeptic)+'</p>':'');
   }
 
@@ -372,7 +374,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
 
   function render(){
     var d=D,thr=d.thresholds;
-    var html='<header class="mast"><img src="assets/logo.svg" alt=""><div><h1>GTA VI PC <span>Realistic</span></h1><p class="sub">Every community PC port, held to one strict bar. Baseline: Xbox Series S.</p></div></header>'+
+    var html='<header class="mast"><img src="assets/logo.svg" alt=""><div><h1>GTA VI PC <span>Realistic</span></h1><p class="sub">Every community PC port, held to one strict bar. Baseline: Xbox Series S.</p><p class="shoulders">This site stands on the shoulders of <a href="https://buildwatch.online/" target="_blank" rel="noopener">BuildWatch</a> and <a href="https://portwatch-vi.xyz/lab/" target="_blank" rel="noopener">PortWatch</a>, whose testing makes it possible.</p></div></header>'+
       '<nav class="tabs" aria-label="Sections"><a href="#tracker"'+(tab==='tracker'?' aria-current="page"':'')+'>Tracker</a><a href="#watch"'+(tab==='watch'?' aria-current="page"':'')+'>To watch'+((d.toWatch||[]).length?' ('+d.toWatch.length+')':'')+'</a><a href="#hardware"'+(tab==='hardware'?' aria-current="page"':'')+'>Hardware</a></nav>'+
       (tab==='hardware'?hardwareHtml(d):tab==='watch'?watchHtml(d,thr):trackerBody(d,thr));
     html=html; renderOut(html);
@@ -390,13 +392,14 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
       changelogHtml()+
       '<section><details class="fold"><summary>Watching '+d.watching.length+' more projects, not graded yet</summary><table class="wtable"><tbody>'+
         d.watching.map(function(w){return '<tr><td>'+esc(w.name)+'</td><td>'+repo(w.repo)+'</td><td class="muted">'+esc(w.note||'')+'</td></tr>';}).join('')+'</tbody></table></details></section>'+
-      '<footer><h2>Credits</h2><p>The idea of a live race tracker for GTA VI PC ports, and its stage ladder, come from <a href="https://vuyp.github.io/gta6-pc-race/" target="_blank" rel="noopener">vuyp\'s GTA VI PC race</a> (<a href="https://github.com/vuyp/gta6-pc-race" target="_blank" rel="noopener">repo</a>), whose history this site keeps after it stopped on 28 Nov. The lanes come from <a href="https://github.com/vuyp/gta6-pc-race/issues/8" target="_blank" rel="noopener">issue #8</a> and stages 8 and 9 from <a href="https://github.com/vuyp/gta6-pc-race/issues/24" target="_blank" rel="noopener">issue #24</a> there. Community measurements come from <a href="https://portwatch-vi.xyz/lab/" target="_blank" rel="noopener">PortWatch Lab</a> testers.</p>'+
+      '<footer><h2>Credits</h2><p>The idea of a live race tracker for GTA VI PC ports, and its stage ladder, come from <a href="https://vuyp.github.io/gta6-pc-race/" target="_blank" rel="noopener">vuyp\'s GTA VI PC race</a> (<a href="https://github.com/vuyp/gta6-pc-race" target="_blank" rel="noopener">repo</a>), whose history this site keeps after it stopped on 28 Nov. The lanes come from <a href="https://github.com/vuyp/gta6-pc-race/issues/8" target="_blank" rel="noopener">issue #8</a> and stages 8 and 9 from <a href="https://github.com/vuyp/gta6-pc-race/issues/24" target="_blank" rel="noopener">issue #24</a> there. Community measurements come from <a href="https://portwatch-vi.xyz/lab/" target="_blank" rel="noopener">PortWatch Lab</a> testers, and hands-on tests of each build from <a href="https://buildwatch.online/" target="_blank" rel="noopener">BuildWatch</a>.</p>'+
       '<h2>Method</h2><ul>'+
         '<li>Only runs with ray tracing on are graded: turning RT off breaks the game\'s lighting. PortWatch\'s own scores are not used.</li>'+
         '<li>PortWatch does not publish 1% lows, so frame rate can fail on the median but passes only once a build publishes its lows.</li>'+
         '<li>Picture: RT and lighting rated at least '+thr.rtRating+' of 1; clean image needs a picture rating of '+thr.renderRating+' and no feature below '+thr.featureFloor+'.</li>'+
         '<li>Stability: at most '+thr.crashesPerHour+' crashes per hour. </li>'+
         '<li>The standings rely only on builds with at least '+thr.minReports+' RT-on reports. Builds with '+(thr.watchMinReports||15)+' to '+(thr.minReports-1)+' are on the To watch tab; fewer than that are listed there but not graded.</li>'+
+        '<li>Builds with fewer than '+thr.minReports+' PortWatch reports are graded from BuildWatch\'s own test instead, cross-checked against PortWatch\'s few reports and the project\'s README, issues and pull requests. The worst figure wins, and an fps measured with RT off can fail the frame-rate rule but never pass it. One test is one tester, so it can never make a build playable on its own. BuildWatch\'s scores and labels are not used.</li>'+
         '<li>Platforms list what a project or its testers report running it on, not what it supports.</li>'+
         '<li>A project\'s own README is used only when there is no community testing, and read with skepticism: the worst stated figure, blanks for anything not stated, and it can never make a build playable on its own.</li>'+
         '<li>Timeline estimates use the best figure any build has reached, a slow assumed rate of progress and a 50% margin. A date moves later only if it passes unmet.</li>'+

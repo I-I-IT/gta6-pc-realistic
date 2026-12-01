@@ -116,7 +116,7 @@ def samples(projects):
                 out.append({"name": p["name"], "fps": m.get("medianFps"), "render": m.get("render"),
                             "lighting": m.get("lightingRating"), "rt": m.get("rtRating") if rt_known else None,
                             "crash": m.get("crashesPerHour")})
-            elif ev["source"] == "manual" and ev["checks"]["rt"]["state"] == "pass":
+            elif ev["source"] in ("manual", "buildwatch") and ev["checks"]["rt"]["state"] == "pass":
                 out.append({"name": p["name"], "fps": m.get("medianFps"), "render": None, "lighting": None,
                             "rt": None, "crash": None})
     return out

@@ -1,0 +1,353 @@
+{
+ "updated": "2026-12-01T06:05:00Z",
+ "projects": [
+  {
+   "name": "VIctory-AMD",
+   "url": "https://github.com/eikkapine/victory-amd",
+   "updated": "2026-11-30T21:49:00Z",
+   "verified": true,
+   "vendor": "amd",
+   "desc": "AMD Radeon fork of VIctory (RX 6000 / 7000 / 9000) with a one-click launcher, FSR 4 and frame generation. Smooth in the prologue, slower in the open world.",
+   "details": "Built on VIctory and its AMD community forks. Ran the BuildWatch test (v2026.11.30.4) at 27 fps on average on an RX 9070 XT with a Ryzen 7 9800X3D: 37 fps in the prologue and 20 in the open world, with FSR 4 upscaling and no frame generation. The launcher picks settings for your GPU, VRAM and RAM, warms the shader cache, and supports mouse and keyboard and ultrawide.",
+   "metrics": {
+    "story": "20%",
+    "stability": "80%",
+    "graphics": "85%",
+    "fps": "27"
+   },
+   "pros": [
+    "27 fps on average on an RX 9070 XT: 37 in the prologue (up to 55), 20 in the open world (up to 47).",
+    "No crashes or freezes in testing; fits in 16 GB of video memory.",
+    "FSR 4 upscaling and frame generation, falling back to FSR 3 on cards without FSR 4.",
+    "One-click launcher that detects your hardware, warms shaders and checks for updates."
+   ],
+   "cons": [
+    "Open world drops to 11-14 fps for long stretches on an RX 9070 XT.",
+    "AMD only: NVIDIA and Intel GPUs are not supported.",
+    "Series X profile is heavier and can show stretched panels on damaged cars; Series S is recommended."
+   ]
+  },
+  {
+   "name": "Vesper",
+   "url": "https://github.com/monte-alt/vesper",
+   "updated": "2026-11-29T18:58:00Z",
+   "verified": true,
+   "vendor": "amd",
+   "desc": "AMD-focused VIctory fork for RDNA 4. Fast with a clean, well-lit picture on AMD cards; very slow on NVIDIA.",
+   "details": "Built on VIctory and its AMD RDNA 4 community fork, with GDKX memory semantics, enhanced barriers, ReBAR staging, optional FSR 4 and hardware ray tracing. Ran the BuildWatch test at about 38 fps on an RX 9070 XT with a Ryzen 7 9800X3D; the fps shown is scaled down for lower-end AMD PCs.",
+   "metrics": {
+    "story": "20%",
+    "stability": "80%",
+    "graphics": "90%",
+    "fps": "20"
+   },
+   "pros": [
+    "About 20 fps expected on lower-end AMD PCs (38 fps measured on an RX 9070 XT), no crashes or freezes in testing.",
+    "Clean, well-lit picture, especially indoors; the prologue plays through into the prison corridors."
+   ],
+   "cons": [
+    "About 3 fps on NVIDIA cards; NVIDIA support is still an open roadmap task.",
+    "About 11% of draws skipped (missing pipelines and indirect draws); grass renders purple in one open-world area.",
+    "No DLSS; upscaling is the game's own FSR."
+   ]
+  },
+  {
+   "name": "ReVIctory",
+   "url": "https://github.com/ReTerryDavis/ReVIctory",
+   "updated": "2026-11-29T18:58:00Z",
+   "verified": true,
+   "vendor": "amd",
+   "desc": "VIctory fork that runs fast with a clean picture on AMD cards. No crashes in testing.",
+   "details": "Ran the BuildWatch test at about 37 fps (40 in the prologue, 35.5 in the open world) on an RX 9070 XT with a Ryzen 7 9800X3D, with the game's own upscaling and no frame generation; the fps shown is scaled down for lower-end AMD PCs.",
+   "metrics": {
+    "story": "20%",
+    "stability": "80%",
+    "graphics": "86%",
+    "fps": "19"
+   },
+   "pros": [
+    "About 19 fps expected on lower-end AMD PCs (37 fps measured on an RX 9070 XT), with no drops, freezes or crashes in testing.",
+    "Clean picture at full size in both saves: correct faces and clothing in cutscenes; the prologue plays through into the prison corridors.",
+    "Fits in video memory, with only about 2% of draws skipped."
+   ],
+   "cons": [
+    "Not tested on NVIDIA cards yet.",
+    "Story progress not reported by the developer yet."
+   ]
+  },
+  {
+   "name": "mandy",
+   "url": "https://github.com/ProjectLeonida/mandy",
+   "updated": "2026-12-01T06:05:00Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "Leonida Continued: its own Direct3D 12 runtime grown from VIctory, with DLSS and frame generation. The fastest NVIDIA build tested, with a clean picture and no crashes.",
+   "details": "Continuation of NotRexed's Leonida project. Plays through its own d3d12 runtime (leonida.exe), which builds itself and translates every shader before the game starts. Tested on the Series S profile with DLSS Quality, no frame generation and no ray tracing.",
+   "metrics": {
+    "story": "20%",
+    "stability": "75%",
+    "graphics": "83%",
+    "fps": "18"
+   },
+   "pros": [
+    "Fastest NVIDIA build tested: about 18 fps on average, 20 in the prologue (up to 34) and 16 in the open world (up to 22).",
+    "Clean picture: correct faces and clothing in cutscenes, a well-lit prison and a sharp open world.",
+    "No crashes in testing; the prologue plays on into the prison corridors.",
+    "DLSS, frame generation, mods, a launcher window and keyboard, mouse and pad support."
+   ],
+   "cons": [
+    "One freeze of 5 s or more in the prologue.",
+    "First start builds pipelines for several minutes; the first few seconds after it still compile shaders.",
+    "Video memory nearly full on 8 GB cards; about 3% of draws skipped."
+   ]
+  },
+  {
+   "name": "VIctory-NVIDIA",
+   "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
+   "updated": "2026-11-29T18:54:00Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "NVIDIA fork of VIctory with DLSS and frame generation. Clean open world; prologue rendering broken in the latest build.",
+   "details": "VICTORY-NVIDIA is probably going to be the first fully playable build, it runs 20-28 fps in Jasons neighborhood.  The story/cut scenes aren't the best though. ",
+   "metrics": {
+    "story": "20%",
+    "stability": "64%",
+    "graphics": "80%",
+    "fps": "21"
+   },
+   "pros": [
+    "Open world renders cleanly with DLSS; no crashes in testing with high FPS",
+    "Built-in shader preload and F1/F3 menus.+ KBM support with KBM icons "
+   ],
+   "cons": [
+    "FPS isnt stable and drops constantly ",
+    "Freezes of 5 s or more under load.",
+    "Video memory nearly full on 8 GB cards; some textures don't fit."
+   ]
+  },
+  {
+   "name": "foxhound",
+   "url": "https://github.com/readmet3xt-lab/foxhound",
+   "updated": "2026-11-30T15:20:00Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "NVIDIA-tuned VIctory fork with DLSS and frame generation. Faces and heads are not drawn.",
+   "details": "Release v0.8.2, built from source. Tuned for NVIDIA RTX: DLSS replaces the game's own upscaling, with optional DLSS frame generation, a launcher and an F1 settings menu. Tested on the Series X  profile with DLSS Quality and no frame generation. Before the first start it translates shaders and builds about 60,000 pipelines (around 20 minutes).",
+   "metrics": {
+    "story": "20%",
+    "stability": "80%",
+    "graphics": "75%",
+    "fps": "16"
+   },
+   "pros": [
+    "No crashes or freezes in testing; the prologue plays on into the prison corridors.",
+    "Well-lit open world and prison interiors with DLSS."
+   ],
+   "cons": [
+    "Faces and heads are not drawn: only eyes, teeth and hair show in cutscenes, and the player has no head in the open world. (ON SOME MID END PCS)",
+    "The first starts stay on a blank loading screen for many minutes while pipelines are built.",
+    "Video memory nearly full on 8 GB cards."
+   ]
+  },
+  {
+   "name": "Miranda",
+   "url": "https://github.com/OBERON-gg/miranda",
+   "updated": "2026-11-29T20:16:00Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "Fork of VIctory-NVIDIA with crash fixes and offline shader checks. Fast, with a clean picture.",
+   "details": "Based on trustno1-coder's VIctory-NVIDIA with its history kept. Adds fixes for presenter lock-ups, an offline shader comparison tool and a frame recorder for diagnostics, with DLSS and frame generation from upstream.",
+   "metrics": {
+    "story": "20%",
+    "stability": "71%",
+    "graphics": "84%",
+    "fps": "17"
+   },
+   "pros": [
+    "Clean picture in the prologue and the open world, no broken textures seen.",
+    "About 15 fps in the prologue and 11 fps in the open world under load."
+   ],
+   "cons": [
+    "Ran out of memory and crashed once during testing.",
+    "Frequent frame drops in busy scenes; video memory nearly full on 8 GB cards."
+   ]
+  },
+  {
+   "name": "KLBF Lab",
+   "url": "https://github.com/PastiiJay/klbf-lab",
+   "updated": "2026-11-30T11:55:00Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "VIctory fork with a full launcher and every brand's upscaler and frame generation. Very clean picture and no crashes; slower than the fastest NVIDIA builds.",
+   "details": "Built from source (v26.11.17 branch). Has DLSS, FSR and XeSS upscaling and frame generation, presets, a save manager and a built-in benchmark. Tested on Profile S with DLSS Quality and no frame generation. Its launcher builds every graphics pipeline ahead of time: about 40 minutes on the first start. Note: the developer says it runs on lower-end PCs (8 GB of video memory and 16 GB of RAM, with its Low spec preset); that has not been tested here yet.",
+   "metrics": {
+    "story": "20%",
+    "stability": "80%",
+    "graphics": "98%",
+    "fps": "8"
+   },
+   "pros": [
+    "Very clean picture in both saves: correct faces, skin and clothing in cutscenes, a properly lit open world, cars keep their paint.",
+    "No crashes or freezes in testing; the prologue plays through into the prison corridors.",
+    "About 7-8 fps on average (up to 20 in the open world), fits in 8 GB of video memory, only about 2% of draws skipped.",
+    "DLSS works on Profile S."
+   ],
+   "cons": [
+    "Slower than the fastest NVIDIA builds, with frequent short drops.",
+    "First start builds about 88,000 pipelines before the game opens (around 40 minutes).",
+    "Claimed to run on lower-end PCs (8 GB of video memory, 16 GB of RAM); not tested yet."
+   ]
+  },
+  {
+   "name": "hyphen",
+   "url": "https://github.com/fxceless/victory-fork",
+   "updated": "2026-11-29T18:54:00Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "VIctory fork rebased on VIctory-NVIDIA with water fixes. Fastest NVIDIA build tested and no crashes, but the prologue has visible rendering faults.",
+   "details": "fxceless's fork now builds on trustno1-coder's VIctory-NVIDIA (959dcaf) plus five shader fixes that let the water's own lighting run on 32-lane cards. Its own launcher turns the game's ray tracing on by default; it was tested with ray tracing off, like the other builds.",
+   "metrics": {
+    "story": "5%",
+    "stability": "80%",
+    "graphics": "63%",
+    "fps": "19"
+   },
+   "pros": [
+    "Fastest NVIDIA build tested: about 16 fps on average, 17 in the prologue and 12 in the open world under load.",
+    "No crashes or freezes in testing; the prologue plays on past the cell into the prison corridors.",
+    "Open world renders cleanly apart from one odd shadow."
+   ],
+   "cons": [
+    "Prologue rendering faults: glowing white-purple eyes in cutscenes, a near-black hoodie and face, and white speckle noise in the bar scene.",
+    "About 13% of draws skipped in the prologue (missing pipelines).",
+    "Video memory nearly full on 8 GB cards; some textures don't fit.",
+    "Ray tracing (its own default) costs a lot of speed."
+   ]
+  },
+  {
+   "name": "Whiplash",
+   "url": "#",
+   "updated": "2026-11-29T16:23:00Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "High-end private build targeting 1:1 console parity.",
+   "details": "Project Whiplash is a restricted access effort focusing on reaching visual and performance parity with the Xbox Series X version. It targets 1440p native rendering with advanced ray tracing optimizations for both NVIDIA and AMD hardware.",
+   "metrics": {
+    "story": "20%",
+    "stability": "80%",
+    "graphics": "90%",
+    "fps": "12"
+   },
+   "pros": [
+    "Targeting 1:1 visual match with Xbox Series X version.",
+    "Unified optimizations for both NVIDIA and AMD architectures.",
+    "Experimental 1440p native rendering support."
+   ],
+   "cons": [
+    "shit fps",
+    "not ready yet at all."
+   ]
+  },
+  {
+   "name": "VIctory-RTX3050-4gb",
+   "url": "https://github.com/ImTaneax/VIctory-RTX3050-4gb",
+   "updated": "2026-11-30T17:33:00Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "Made for low-end PCs: a VIctory fork tuned for 4 GB NVIDIA laptops with 16 GB of RAM. Runs without crashing, but slowly, and people are missing their faces: only their hair is drawn, and the player has no head.",
+   "details": "Built on snre-fluar's RTX 3050 laptop fork with parts from VIctory-NVIDIA, Whiplash-NVIDIA, foxhound and other forks. Tested with the author's own DLSS start (no frame generation) on the Series S profile, DLSS Quality instead of the author's Balanced. Not tested on a low-end PC yet: on the 8 GB test card its low-memory settings (for 6 GB of video memory or less and 20 GB of RAM or less) do not switch on.",
+   "metrics": {
+    "story": "20%",
+    "stability": "80%",
+    "graphics": "70%",
+    "fps": "5"
+   },
+   "pros": [
+    "No crashes or freezes in testing; both saves load in about 70 to 80 seconds.",
+    "About 5 fps on average: 6.2 in the prologue (up to 13) and 4.3 in the open world.",
+    "DLSS works on the Series S profile."
+   ],
+   "cons": [
+    "Heads and faces are not drawn: only hair shows, and the player has no head in the open world.",
+    "The picture stays black for the first minute and a half in the world; people look see-through in later prologue scenes and some branches are solid black.",
+    "Slow: about 5 fps on an 8 GB card, with frequent drops.",
+    "Made for low-end PCs (4 GB of video memory, 16 GB of RAM), but not tested on one yet.",
+    "Video memory nearly full on 8 GB cards; about 4% of draws skipped."
+   ]
+  },
+  {
+   "name": "VIvidia",
+   "url": "https://github.com/RedLightDOWN/VIvidia",
+   "updated": "2026-11-30T19:56:15Z",
+   "verified": false,
+   "vendor": "nvidia",
+   "desc": "Experimental NVIDIA-focused VIctory runtime with its own Wave32 shader translation. Not tested by us yet.",
+   "details": "Research-oriented NVIDIA build with its own Wave64 to Wave32 shader lowering. The developer reports 24-31 fps (14-23 in heavy scenes) on an RTX 4090 with an i9-13900K and 64 GB of RAM, at native 720p with no DLSS or frame generation, limited by the CPU. The fps shown is our estimate for an RTX 5050 8 GB with 16 GB of RAM.",
+   "metrics": {
+    "story": "20%",
+    "stability": "60%",
+    "graphics": "55%",
+    "fps": "12"
+   },
+   "pros": [
+    "About 12 fps expected on an RTX 5050 8 GB with 16 GB of RAM (developer reports 24-31 fps on an RTX 4090).",
+    "Boots into the world: opening cutscenes, street traversal and water, with optional ray tracing.",
+    "All 25,787 runnable shaders translate in the developer's census."
+   ],
+   "cons": [
+    "Not tested by us yet: the score is an estimate from the developer's own numbers.",
+    "CPU-bound: dense scenes drop to 14-23 fps even on an RTX 4090; no DLSS or frame generation.",
+    "Visual glitches reported by the developer: black pixel clusters near fog, gray mosaic on water, a black phone screen and rainbow skin on some NPCs."
+   ]
+  },
+  {
+   "name": "DexNom",
+   "url": "https://github.com/DexNom/VIctory",
+   "updated": "2026-11-29T16:23:00Z",
+   "verified": false,
+   "vendor": "nvidia",
+   "desc": "Primary AMD effort. Ray-tracing shaders functional but slow.",
+   "details": "The main AMD project. Got ray-tracing shaders working, but it runs at a miserable 12 FPS. Currently fighting shader stutter to make it actually playable.",
+   "metrics": {
+    "story": "15%",
+    "stability": "65%",
+    "graphics": "60%",
+    "fps": "12"
+   },
+   "pros": [
+    "First AMD-focused build to successfully enable ray-traced lighting.",
+    "Highest verified shader translation accuracy (99.9% pass rate).",
+    "Superior image quality compared to other early builds."
+   ],
+   "cons": [
+    "Extremely low performance (1-4 FPS) even on high-end 7900 XTX hardware.",
+    "Experimental RT lighting causes overexposed doorways and dark artifacts.",
+    "Performance data is currently limited to a single AMD GPU configuration."
+   ]
+  },
+  {
+   "name": "Kelvaroq",
+   "url": "https://github.com/stellarr-studio/kelvaroq",
+   "updated": "2026-11-29T18:38:00Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "Rust-based runtime built on VIctory. Runs without crashing, but renders a black screen.",
+   "details": "Kelvaroq builds its engine on VIctory and victory-fork with its own patches. Its new memory layer, which gives the GPU the game's memory directly, is still private; the public build has an early opt-in version (VICTORY_UMA), which was turned on for this test. The picture stayed black in all three test runs, with the memory layer on and off.",
+   "metrics": {
+    "story": "10%",
+    "stability": "80%",
+    "graphics": "0%",
+    "fps": "4"
+   },
+   "pros": [
+    "No crashes or freezes in testing; reaches gameplay in the prologue and the open world.",
+    "Fits in video memory on an 8 GB card."
+   ],
+   "cons": [
+    "Renders a black screen in gameplay (three runs, with and without the memory layer); only the opening title card shows.",
+    "About 4 fps in both the prologue and the open world.",
+    "The memory layer that should remove the per-frame copying is not public yet; the public opt-in version changes little."
+   ]
+  }
+ ]
+}
