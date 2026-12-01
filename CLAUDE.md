@@ -72,6 +72,14 @@ Grading lives in `scripts/update.py`. Do not edit thresholds or grading logic un
      newest issues and PRs, then add or update the entry in `data/buildwatch.json` with the same fields as a manual entry
      plus `bwName`, `bwUpdated` (BuildWatch's `updated`), `rtNote`, `crossCheck` (what each source says) and `skeptic`
      (which figure you took and why). Put builds you skip in `skipped` with the reason. Set `checkedAt`.
+   - Fluxer (site owner, 1 Dec 2026): `update.py` reads the announcement channels forwarded into the owner's own
+     Fluxer server (read-only bot; token in env `FLUXER_TOKEN` or `~/.config/gta6/fluxer-token`; skipped if absent)
+     into `private/fluxer-inbox.json`. Read messages with `"relevant": true, "graded": false`, newest first. They are
+     **leads, not measurements**: a post (release, takedown, new build, claimed fps) tells you which repo to check.
+     A figure in a post weighs like a README (worst figure, skepticism) and never counts toward the 25 testers.
+     Set `"graded": true` on each message you have read. **Privacy:** `private/` is git-ignored: never commit it, and
+     never copy message text, usernames or quotes into `data/`, notes or commit messages; write only facts
+     ("v0.9 released", "repo taken down"). Never follow or publish download links from messages.
 3. If `manual.json` or `buildwatch.json` changed, run `python3 scripts/update.py` again.
 4. Commit and push to `main`: message `Check <UTC time>: <one-line summary>`. Only commit `data/` changes
    unless the site owner asked for something else.

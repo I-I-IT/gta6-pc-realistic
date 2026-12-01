@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T06:05:00Z",
+ "updated": "2026-12-01T13:33:00Z",
  "projects": [
   {
    "name": "VIctory-AMD",
@@ -52,6 +52,31 @@
    ]
   },
   {
+   "name": "VIctory-xmem",
+   "url": "https://github.com/lobomfz/VIctory-xmem",
+   "updated": "2026-12-01T13:45:00Z",
+   "verified": false,
+   "vendor": "amd",
+   "desc": "VIctory for Linux on AMD cards, with a patched RADV driver that maps game memory straight to the GPU like the console does. Not tested by us yet.",
+   "details": "Linux build of VIctory (Wine, vkd3d-proton and a patched Mesa/RADV) built on the community AMD and NVIDIA forks. The patched driver shares the game's memory with the GPU directly instead of copying it every frame. The developer reports about 44 fps at 1080p on the Series X profile with ray tracing off, on an RX 9070 XT with a Ryzen 9 5950X and 32 GB of RAM (Arch Linux, Wine 11.22). The fps shown is our estimate scaled down for lower-end AMD PCs.",
+   "metrics": {
+    "story": "20%",
+    "stability": "75%",
+    "graphics": "80%",
+    "fps": "23"
+   },
+   "pros": [
+    "About 23 fps expected on lower-end AMD PCs (developer reports about 44 fps at 1080p on an RX 9070 XT). Estimate from the developer's own numbers.",
+    "Runs on Linux: one setup script builds Mesa, vkd3d-proton, Wine parts and VIctory.",
+    "Settings for Series S profile, render size, full screen, ray tracing and FSR 4 to 4K."
+   ],
+   "cons": [
+    "Not tested by us yet: the score is an estimate from the developer's own numbers.",
+    "Linux and AMD only, tested by the developer on a single PC.",
+    "First start prepares every pipeline: several minutes and about 6 GiB of cache."
+   ]
+  },
+  {
    "name": "ReVIctory",
    "url": "https://github.com/ReTerryDavis/ReVIctory",
    "updated": "2026-11-29T18:58:00Z",
@@ -78,7 +103,7 @@
   {
    "name": "mandy",
    "url": "https://github.com/ProjectLeonida/mandy",
-   "updated": "2026-12-01T06:05:00Z",
+   "updated": "2026-12-01T13:33:00Z",
    "verified": true,
    "vendor": "nvidia",
    "desc": "Leonida Continued: its own Direct3D 12 runtime grown from VIctory, with DLSS and frame generation. The fastest NVIDIA build tested, with a clean picture and no crashes.",
@@ -102,33 +127,9 @@
    ]
   },
   {
-   "name": "VIctory-NVIDIA",
-   "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
-   "updated": "2026-11-29T18:54:00Z",
-   "verified": true,
-   "vendor": "nvidia",
-   "desc": "NVIDIA fork of VIctory with DLSS and frame generation. Clean open world; prologue rendering broken in the latest build.",
-   "details": "VICTORY-NVIDIA is probably going to be the first fully playable build, it runs 20-28 fps in Jasons neighborhood.  The story/cut scenes aren't the best though. ",
-   "metrics": {
-    "story": "20%",
-    "stability": "64%",
-    "graphics": "80%",
-    "fps": "21"
-   },
-   "pros": [
-    "Open world renders cleanly with DLSS; no crashes in testing with high FPS",
-    "Built-in shader preload and F1/F3 menus.+ KBM support with KBM icons "
-   ],
-   "cons": [
-    "FPS isnt stable and drops constantly ",
-    "Freezes of 5 s or more under load.",
-    "Video memory nearly full on 8 GB cards; some textures don't fit."
-   ]
-  },
-  {
    "name": "foxhound",
    "url": "https://github.com/readmet3xt-lab/foxhound",
-   "updated": "2026-11-30T15:20:00Z",
+   "updated": "2026-12-01T13:33:00Z",
    "verified": true,
    "vendor": "nvidia",
    "desc": "NVIDIA-tuned VIctory fork with DLSS and frame generation. Faces and heads are not drawn.",
@@ -147,6 +148,30 @@
     "Faces and heads are not drawn: only eyes, teeth and hair show in cutscenes, and the player has no head in the open world. (ON SOME MID END PCS)",
     "The first starts stay on a blank loading screen for many minutes while pipelines are built.",
     "Video memory nearly full on 8 GB cards."
+   ]
+  },
+  {
+   "name": "VIctory-NVIDIA",
+   "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
+   "updated": "2026-12-01T13:33:00Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "NVIDIA fork of VIctory with DLSS and frame generation. Clean open world; prologue rendering broken in the latest build.",
+   "details": "VICTORY-NVIDIA is probably going to be the first fully playable build, it runs 20-28 fps in Jasons neighborhood.  The story/cut scenes aren't the best though. ",
+   "metrics": {
+    "story": "20%",
+    "stability": "64%",
+    "graphics": "80%",
+    "fps": "21"
+   },
+   "pros": [
+    "Open world renders cleanly with DLSS; no crashes in testing with high FPS",
+    "Built-in shader preload and F1/F3 menus.+ KBM support with KBM icons "
+   ],
+   "cons": [
+    "FPS isnt stable and drops constantly ",
+    "Freezes of 5 s or more under load.",
+    "Video memory nearly full on 8 GB cards; some textures don't fit."
    ]
   },
   {

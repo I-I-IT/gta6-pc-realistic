@@ -19,6 +19,7 @@ import json, os, re, subprocess, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import timeline
 import hardware
+import fluxer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -570,6 +571,12 @@ def main():
         "inactive": inactive,
         "watching": watch,
     }
+    # Fluxer: posts forwarded into the site owner's server, kept in private/ (never committed). Leads only.
+    try:
+        fx = fluxer.update([p.get("repo") for p in out + to_watch + too_few + inactive])
+    except Exception as e:
+        fx = {"connected": True, "error": str(e)[:200]}
+    tracker["sources"]["fluxer"] = {k: fx.get(k) for k in ("connected", "checked")}
     hist = load(os.path.join(DATA, "history.json"), {"snapshots": []})
     tl_state = load(os.path.join(DATA, "timeline-state.json"), {})
     best = timeline.update(tracker, hist, tl_state)
@@ -585,6 +592,9 @@ def main():
 
     print(f"{len(out)} projects graded; playable: {len(playable)}; leader: {tracker['verdict']['leader']} "
           f"({tracker['verdict']['leaderPassed']}/6); PortWatch via {pw_via}; BuildWatch via {bw_via}")
+    if fx.get("connected"):
+        print(f"Fluxer: {fx.get('new', 0)} new messages, {fx.get('toRead', 0)} relevant to read in private/fluxer-inbox.json"
+              + (f" (error: {fx['error']})" if fx.get("error") else ""))
     if bw_pending:
         print("BuildWatch tests to grade by hand:", ", ".join(f"{x['name']} ({x['repo']})" for x in bw_pending))
     for e in errors:
