@@ -33,7 +33,8 @@ RULES = {
 }
 MEDIAN_MIN, LOW_MIN, VRAM_MAX, RAM_MAX = 35.0, 25.0, 16.0, 40.0
 CRASH_MAX_PER_HOUR = 0.2          # "very rare" = at most one crash per 5 hours
-MIN_REPORTS = 10                  # fewer community reports than this = not enough data
+MIN_REPORTS = 25                  # site owner (1 Dec): standings rely only on builds with 25+ RT-on reports
+WATCH_MIN = 15                    # 15-24 RT-on reports: shown on the To Watch tab, never in the standings
 RT_FEATURE_MIN = 0.8              # crowd rating of RT + lighting needed to call it console-quality
 RENDER_MIN = 0.9                  # crowd render rating needed for "no immersion-breaking artefacts"
 FEATURE_FLOOR = 0.7               # any single feature rated below this counts as an immersion-breaking artefact
@@ -136,7 +137,8 @@ def grade_portwatch(b):
     m.update(medianFps=med, low1=None, fpsRange=on.get("fpsRange"), vram=vram, ram=ram,
              crashesPerHour=cph, render=render,
              rtRating=num(feats.get("raytracing")), lightingRating=num(feats.get("lighting")))
-    thin = n_on < MIN_REPORTS
+    # Below WATCH_MIN the evaluation is never shown as primary; To Watch (15-24) shows its real pass/fail.
+    thin = n_on < WATCH_MIN
     thin_note = f" (only {n_on} RT-on reports)" if thin else ""
 
     def gate(state, why):
@@ -338,12 +340,28 @@ def main():
             e.get("platforms"))
 
     order = {"portwatch": 0, "manual": 1, "vuyp": 2}
-    out = []
+
+    def n_on(ev):
+        return (ev["metrics"].get("reportsRtOn") or 0) if ev["source"] == "portwatch" else None
+
+    def rank(ev):
+        # Community testing with 15+ RT-on reports comes first; under 15 it is not relied on (sorted last).
+        if ev["source"] == "portwatch":
+            return 0 if n_on(ev) >= WATCH_MIN else 9
+        return order[ev["source"]]
+
+    out, to_watch, too_few = [], [], []
     for p in projects.values():
         # Primary evaluation: community testing first; a project's README only when there is none; vuyp last.
         p["evaluations"].sort(key=lambda ev: ev.get("asOf") or "", reverse=True)
-        p["evaluations"].sort(key=lambda ev: order[ev["source"]])
+        p["evaluations"].sort(key=rank)
         best = p["evaluations"][0]
+        if best["source"] == "portwatch" and n_on(best) < WATCH_MIN:
+            # Fewer than 15 RT-on reports and nothing else to go on: listed, not graded.
+            too_few.append({"name": p["name"], "repo": p.get("repo"), "reportsRtOn": n_on(best),
+                            "reportsTotal": best["metrics"].get("reportsTotal")})
+            continue
+        tier = "watch" if best["source"] == "portwatch" and n_on(best) < MIN_REPORTS else "standings"
         p.update(passed=best["passed"], failed=best["failed"], status=best["status"], primary=best["source"])
         # A platform named in the project's own name or repo counts too (e.g. "VIctory-NVIDIA-HWRT").
         label = (p["name"] + " " + (p.get("repo") or "")).lower()
@@ -362,12 +380,15 @@ def main():
         order_os, order_gpu = ["Windows", "Linux", "macOS"], ["NVIDIA", "AMD", "Intel", "Apple"]
         p["platforms"]["os"].sort(key=lambda v: order_os.index(v) if v in order_os else 9)
         p["platforms"]["gpu"].sort(key=lambda v: order_gpu.index(v) if v in order_gpu else 9)
-        out.append(p)
-    out.sort(key=lambda p: (p["status"] != "playable", p["status"] == "no-data", -p["passed"], p["failed"],
-                            -(p["evaluations"][0]["metrics"].get("medianFps") or 0), p["name"].lower()))
+        (to_watch if tier == "watch" else out).append(p)
+    standing = lambda p: (p["status"] != "playable", p["status"] == "no-data", -p["passed"], p["failed"],
+                          -(p["evaluations"][0]["metrics"].get("medianFps") or 0), p["name"].lower())
+    out.sort(key=standing)
+    to_watch.sort(key=standing)
+    too_few.sort(key=lambda x: (-(x["reportsRtOn"] or 0), x["name"].lower()))
 
     playable = [p for p in out if p["status"] == "playable"]
-    tracked = {key_of(p["name"], p.get("repo")) for p in out}
+    tracked = {key_of(p["name"], p.get("repo")) for p in out + to_watch + too_few}
     watch = []
     for w in (manual.get("watchlist") or []) + (vuyp.get("watching") or []):
         k = key_of(w.get("name"), w.get("repo"))
@@ -381,7 +402,7 @@ def main():
         "generated": t,
         "rules": RULES,
         "thresholds": {"medianFps": MEDIAN_MIN, "low1Fps": LOW_MIN, "vramGb": VRAM_MAX, "ramGb": RAM_MAX,
-                       "crashesPerHour": CRASH_MAX_PER_HOUR, "minReports": MIN_REPORTS,
+                       "crashesPerHour": CRASH_MAX_PER_HOUR, "minReports": MIN_REPORTS, "watchMinReports": WATCH_MIN,
                        "rtRating": RT_FEATURE_MIN, "renderRating": RENDER_MIN, "featureFloor": FEATURE_FLOOR},
         "verdict": {"playable": bool(playable), "playableCount": len(playable),
                     "leader": out[0]["name"] if out else None, "leaderPassed": out[0]["passed"] if out else 0},
@@ -394,6 +415,8 @@ def main():
         "errors": errors,
         "notes": manual.get("notes") or [],
         "projects": out,
+        "toWatch": to_watch,
+        "tooFew": too_few,
         "watching": watch,
     }
     hist = load(os.path.join(DATA, "history.json"), {"snapshots": []})

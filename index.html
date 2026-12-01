@@ -182,7 +182,8 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     if(!o.length&&!g.length)return 'Platforms not reported';
     return 'Tested on '+[o.join(' · '),g.join(' · ')].filter(Boolean).map(esc).join(' | ');}
 
-  var D=null,H=null,q='',showZero=false,tab=(location.hash==='#hardware'?'hardware':'tracker');
+  var D=null,H=null,q='',showZero=false,tab=tabOf(location.hash);
+  function tabOf(h){return h==='#hardware'?'hardware':h==='#watch'?'watch':'tracker';}
   var pcGpu='RTX 4070',pcCpu='ref',pcRam=32;
   try{var saved=JSON.parse(localStorage.getItem('pc')||'null');if(saved){pcGpu=saved.g||pcGpu;pcCpu=saved.c||pcCpu;pcRam=saved.r||pcRam;}}catch(e){}
 
@@ -250,6 +251,17 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
       '<div class="table"><div class="cols"><span>#</span><span>Build</span>'+GROUPS.map(function(g){return '<span>'+g.name+'</span>';}).join('')+'<span>Score</span><span style="text-align:right" title="Median fps with ray tracing on">Fps</span></div>'+
       (list.length?list.map(rowHtml).join(''):'<div class="empty">'+(s?'No build matches that search.':'No build passes any rule yet.')+'</div>')+'</div>'+
       '<div class="legend" style="margin-top:10px"><span>'+sq('pass')+' Pass</span><span>'+sq('fail')+' Fail</span><span>'+sq('unknown')+' No proof yet</span><span>Select a row for the reasons.</span></div></section>';
+  }
+
+  function watchHtml(d,thr){
+    var w=d.toWatch||[],few=d.tooFew||[],lo=thr.watchMinReports||15,hi=thr.minReports;
+    return '<section><div class="head"><h2>To watch</h2><span class="label">'+lo+' to '+(hi-1)+' RT-on reports · provisional</span></div>'+
+      '<p class="lede muted">These builds have some community testing, but fewer than '+hi+' reports with ray tracing on. That is too few to rely on, so they are kept out of the standings, the verdict, the timeline and the hardware estimates. A build moves to the Tracker tab once it reaches '+hi+' reports.</p>'+
+      '<div class="table"><div class="cols"><span>#</span><span>Build</span>'+GROUPS.map(function(g){return '<span>'+g.name+'</span>';}).join('')+'<span>Score</span><span style="text-align:right" title="Median fps with ray tracing on">Fps</span></div>'+
+      (w.length?w.map(rowHtml).join(''):'<div class="empty">No build is in the '+lo+' to '+(hi-1)+' report range right now.</div>')+'</div>'+
+      '<div class="legend" style="margin-top:10px"><span>'+sq('pass')+' Pass</span><span>'+sq('fail')+' Fail</span><span>'+sq('unknown')+' No proof yet</span><span>Scores here are provisional.</span></div></section>'+
+      (few.length?'<section><details class="fold"><summary>'+few.length+' builds with fewer than '+lo+' RT-on reports, not graded</summary><table class="wtable"><tbody>'+
+        few.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+repo(x.repo)+'</td><td class="muted mono">'+(x.reportsRtOn||0)+' RT-on of '+(x.reportsTotal||0)+' reports</td></tr>';}).join('')+'</tbody></table></details></section>':'');
   }
 
   var METRIC={fps:['fps',function(v){return v+' fps';}],render:['picture',function(v){return v.toFixed(2);}],lighting:['lighting',function(v){return v.toFixed(2);}],rt:['RT',function(v){return v.toFixed(2);}],crash:['crashes',function(v){return (+v.toFixed(2))+'/h';}]};
@@ -361,8 +373,8 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
   function render(){
     var d=D,thr=d.thresholds;
     var html='<header class="mast"><img src="assets/logo.svg" alt=""><div><h1>GTA VI PC <span>Realistic</span></h1><p class="sub">Every community PC port, held to one strict bar. Baseline: Xbox Series S.</p></div></header>'+
-      '<nav class="tabs" aria-label="Sections"><a href="#tracker"'+(tab==='tracker'?' aria-current="page"':'')+'>Tracker</a><a href="#hardware"'+(tab==='hardware'?' aria-current="page"':'')+'>Hardware</a></nav>'+
-      (tab==='hardware'?hardwareHtml(d):trackerBody(d,thr));
+      '<nav class="tabs" aria-label="Sections"><a href="#tracker"'+(tab==='tracker'?' aria-current="page"':'')+'>Tracker</a><a href="#watch"'+(tab==='watch'?' aria-current="page"':'')+'>To watch'+((d.toWatch||[]).length?' ('+d.toWatch.length+')':'')+'</a><a href="#hardware"'+(tab==='hardware'?' aria-current="page"':'')+'>Hardware</a></nav>'+
+      (tab==='hardware'?hardwareHtml(d):tab==='watch'?watchHtml(d,thr):trackerBody(d,thr));
     html=html; renderOut(html);
   }
   var CL=[];
@@ -383,7 +395,8 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
         '<li>Only runs with ray tracing on are graded: turning RT off breaks the game\'s lighting. PortWatch\'s own scores are not used.</li>'+
         '<li>PortWatch does not publish 1% lows, so frame rate can fail on the median but passes only once a build publishes its lows.</li>'+
         '<li>Picture: RT and lighting rated at least '+thr.rtRating+' of 1; clean image needs a picture rating of '+thr.renderRating+' and no feature below '+thr.featureFloor+'.</li>'+
-        '<li>Stability: at most '+thr.crashesPerHour+' crashes per hour. Fewer than '+thr.minReports+' RT-on reports cannot pass a rule.</li>'+
+        '<li>Stability: at most '+thr.crashesPerHour+' crashes per hour. </li>'+
+        '<li>The standings rely only on builds with at least '+thr.minReports+' RT-on reports. Builds with '+(thr.watchMinReports||15)+' to '+(thr.minReports-1)+' are on the To watch tab; fewer than that are listed there but not graded.</li>'+
         '<li>Platforms list what a project or its testers report running it on, not what it supports.</li>'+
         '<li>A project\'s own README is used only when there is no community testing, and read with skepticism: the worst stated figure, blanks for anything not stated, and it can never make a build playable on its own.</li>'+
         '<li>Timeline estimates use the best figure any build has reached, a slow assumed rate of progress and a 50% margin. A date moves later only if it passes unmet.</li>'+
@@ -405,7 +418,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     try{localStorage.setItem('pc',JSON.stringify({g:pcGpu,c:pcCpu,r:pcRam}));}catch(x){}
     render();
   });
-  window.addEventListener('hashchange',function(){var t=location.hash==='#hardware'?'hardware':'tracker';if(t!==tab){tab=t;if(D)render();window.scrollTo(0,0);}});
+  window.addEventListener('hashchange',function(){var t=tabOf(location.hash);if(t!==tab){tab=t;if(D)render();window.scrollTo(0,0);}});
 
   var bust='?t='+Math.floor(Date.now()/6e5);
   Promise.all([

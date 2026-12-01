@@ -12,6 +12,12 @@ A project is playable only when ONE evaluation passes all six:
 5. ≤ 40 GB system RAM
 6. No crashes, or very rare ones (≤ 1 per 5 hours)
 
+**Minimum testing (site owner, 1 Dec 2026):** the standings, verdict, leader, timeline and hardware estimates rely only
+on builds with **at least 25 RT-on PortWatch reports**. Builds with 15 to 24 go on the To watch tab (provisional);
+under 15 they are listed there but not graded. Never name a To watch build as the leader or a "new leader" in notes or
+commit messages. Under 15 RT-on reports counts as no community testing, so a hand-checked README entry for that build
+(if any) is used instead, with the README skepticism below.
+
 Grading lives in `scripts/update.py`. Do not edit thresholds or grading logic unless the site owner asks.
 
 ## Each run

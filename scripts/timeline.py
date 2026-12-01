@@ -12,7 +12,7 @@ recorded on the page as a miss.
 import math, datetime
 
 DAY = 86400.0
-MIN_REPORTS = 10
+MIN_REPORTS = 25                  # site owner (1 Dec): only builds with 25+ RT-on reports feed the estimates
 WINDOW_DAYS = 4          # trend window
 MARGIN = 1.5             # +50% on every raw estimate
 CONVERGE_DAYS = 7        # extra time for one build to combine several achievements
