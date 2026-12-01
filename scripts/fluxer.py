@@ -14,7 +14,7 @@ import json, os, re, subprocess, sys, datetime
 API = "https://api.fluxer.app/v1"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRIV = os.path.join(ROOT, "private")
-STATE = os.path.join(PRIV, "fluxer-state.json")
+STATE = os.path.join(ROOT, "data", "sources", "fluxer-state.json")   # message ids only, no text: safe to commit
 INBOX = os.path.join(PRIV, "fluxer-inbox.json")
 KEEP = 300                       # newest messages kept in the inbox
 TEXT_TYPES = (0, 5)              # text and announcement channels
