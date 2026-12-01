@@ -27,6 +27,11 @@ session pass the crash rule. A BuildWatch-graded build can only be "claimed", ne
 PortWatch reports also get a BuildWatch entry, shown as a second evaluation. Never use BuildWatch's scores, its
 "Playable"/"In-Game" labels or its estimated (unverified) fps; skip builds BuildWatch has not tested itself.
 
+**Activity (site owner, 1 Dec 2026):** a project is excluded from everything when its GitHub repo has had no push in
+48 hours, or the repo is gone (taken down, renamed away or private). `update.py` checks this itself (gh GraphQL, else
+the REST API; cache in `data/sources/repo-activity.json`). Builds on PortWatch with no public repo are kept. Do not
+spend hand checks on excluded projects; if a taken-down project reappears under a new repo, add an alias.
+
 Grading lives in `scripts/update.py`. Do not edit thresholds or grading logic unless the site owner asks.
 
 ## Each run

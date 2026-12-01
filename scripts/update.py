@@ -38,6 +38,7 @@ MEDIAN_MIN, LOW_MIN, VRAM_MAX, RAM_MAX = 35.0, 25.0, 16.0, 40.0
 CRASH_MAX_PER_HOUR = 0.2          # "very rare" = at most one crash per 5 hours
 MIN_REPORTS = 25                  # site owner (1 Dec): standings rely only on builds with 25+ RT-on reports
 WATCH_MIN = 15                    # 15-24 RT-on reports: shown on the To Watch tab, never in the standings
+ACTIVE_HOURS = 48                 # site owner (1 Dec): a project whose repo had no push in 48 h is excluded
 RT_FEATURE_MIN = 0.8              # crowd rating of RT + lighting needed to call it console-quality
 RENDER_MIN = 0.9                  # crowd render rating needed for "no immersion-breaking artefacts"
 FEATURE_FLOOR = 0.7               # any single feature rated below this counts as an immersion-breaking artefact
@@ -85,6 +86,59 @@ def fetch_portwatch():
     if not got:
         raise RuntimeError("; ".join(errs))
     return max(got, key=lambda g: g[0].get("updated") or "")
+
+
+def parse_t(iso):
+    return datetime.datetime.fromisoformat(iso.replace("Z", "+00:00")) if iso else None
+
+
+def repo_activity(repos, errors):
+    """Last push time per repo ('owner/name' -> ISO or None if not found), cached in data/sources/repo-activity.json.
+    Tries gh's GraphQL (one call per 50 repos), then the REST API (GITHUB_TOKEN if set). A repo already known to
+    have pushed within ACTIVE_HOURS is not asked again until that push ages past the limit."""
+    path = os.path.join(DATA, "sources", "repo-activity.json")
+    cache = load(path, {"repos": {}})
+    now = datetime.datetime.now(datetime.timezone.utc)
+    fresh = lambda c: c and c.get("pushedAt") and (now - parse_t(c["pushedAt"])).total_seconds() < ACTIVE_HOURS * 3600
+    need = [r for r in sorted(set(repos)) if not fresh(cache["repos"].get(r.lower()))]
+    got, failed = {}, []
+    for i in range(0, len(need), 50):
+        chunk = need[i:i + 50]
+        q = "query{" + " ".join(
+            f'r{j}: repository(owner: {json.dumps(r.split("/")[0])}, name: {json.dumps(r.split("/")[1])}){{pushedAt}}'
+            for j, r in enumerate(chunk)) + "}"
+        try:
+            out = subprocess.run(["gh", "api", "graphql", "-f", f"query={q}"], capture_output=True, timeout=90)
+            data = (json.loads(out.stdout or b"{}").get("data") or {})
+            if not data:
+                raise RuntimeError(out.stderr.decode(errors="replace")[:200] or "no data")
+            for j, r in enumerate(chunk):
+                got[r] = (data.get(f"r{j}") or {}).get("pushedAt")   # None: not found or private
+        except Exception:
+            failed += chunk
+    tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    rest_errors = 0
+    for r in failed:
+        try:
+            extra = ["-H", "Accept: application/vnd.github+json"] + (["-H", f"Authorization: Bearer {tok}"] if tok else [])
+            out = subprocess.run(["curl", "-sS", "-L", "-m", "30", "-w", "\n%{http_code}", *extra,
+                                  f"https://api.github.com/repos/{r}"], capture_output=True, timeout=45)
+            body, code = out.stdout.decode(errors="replace").rsplit("\n", 1)
+            if code == "404":
+                got[r] = None
+            elif code == "200":
+                got[r] = json.loads(body).get("pushed_at")
+            else:
+                rest_errors += 1
+        except Exception:
+            rest_errors += 1
+    if rest_errors:
+        errors.append(f"GitHub: last push unknown for {rest_errors} repos, last known dates used")
+    t = now_iso()
+    for r, v in got.items():
+        cache["repos"][r.lower()] = {"pushedAt": v, "found": v is not None, "checked": t}
+    save(path, cache)
+    return {r.lower(): cache["repos"].get(r.lower()) for r in repos}
 
 
 BUILDWATCH_URL = "https://buildwatch.online/builds.js"
@@ -420,12 +474,32 @@ def main():
                     best["checks"][k] = chk("fail", f"{label}: {c['why']}")
         best["passed"], best["failed"], best["status"] = summarise(best["checks"], "buildwatch")
 
-    out, to_watch, too_few = [], [], []
+    out, to_watch, too_few, inactive = [], [], [], []
+    act = repo_activity([p["repo"] for p in projects.values() if p.get("repo") and "/" in p["repo"]], errors)
+    cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=ACTIVE_HOURS)
     for p in projects.values():
         # Primary evaluation: community testing first; a project's README only when there is none; vuyp last.
         p["evaluations"].sort(key=lambda ev: ev.get("asOf") or "", reverse=True)
         p["evaluations"].sort(key=rank)
         best = p["evaluations"][0]
+        # Site owner (1 Dec): a project whose repo saw no update in 48 hours is excluded from everything.
+        a = act.get((p.get("repo") or "").lower()) if p.get("repo") and "/" in p["repo"] else None
+        why = None
+        if not p.get("repo") or "/" not in p["repo"]:
+            # Site owner: keep a build with no repo as long as it is on PortWatch.
+            if not any(ev["source"] == "portwatch" for ev in p["evaluations"]):
+                why = "No public repo and not on PortWatch, so no update can be seen"
+        elif a is None:
+            why = "Last update not known yet"
+        elif not a.get("found"):
+            why = "Repo not found (deleted, renamed or private)"
+        elif parse_t(a["pushedAt"]) < cutoff:
+            why = "No update in 48 hours"
+        if why:
+            inactive.append({"name": p["name"], "repo": p.get("repo"), "pushedAt": (a or {}).get("pushedAt"),
+                             "why": why, "passed": best["passed"]})
+            continue
+        p["pushedAt"] = (a or {}).get("pushedAt")
         if best["source"] == "buildwatch":
             cross_check(p, best)
         if best["source"] == "portwatch" and n_on(best) < WATCH_MIN:
@@ -460,7 +534,8 @@ def main():
     too_few.sort(key=lambda x: (-(x["reportsRtOn"] or 0), x["name"].lower()))
 
     playable = [p for p in out if p["status"] == "playable"]
-    tracked = {key_of(p["name"], p.get("repo")) for p in out + to_watch + too_few}
+    inactive.sort(key=lambda x: (x["pushedAt"] or "", x["name"].lower()), reverse=True)
+    tracked = {key_of(p["name"], p.get("repo")) for p in out + to_watch + too_few + inactive}
     watch = []
     for w in (manual.get("watchlist") or []) + (vuyp.get("watching") or []):
         k = key_of(w.get("name"), w.get("repo"))
@@ -475,6 +550,7 @@ def main():
         "rules": RULES,
         "thresholds": {"medianFps": MEDIAN_MIN, "low1Fps": LOW_MIN, "vramGb": VRAM_MAX, "ramGb": RAM_MAX,
                        "crashesPerHour": CRASH_MAX_PER_HOUR, "minReports": MIN_REPORTS, "watchMinReports": WATCH_MIN,
+                       "activeHours": ACTIVE_HOURS,
                        "rtRating": RT_FEATURE_MIN, "renderRating": RENDER_MIN, "featureFloor": FEATURE_FLOOR},
         "verdict": {"playable": bool(playable), "playableCount": len(playable),
                     "leader": out[0]["name"] if out else None, "leaderPassed": out[0]["passed"] if out else 0},
@@ -491,6 +567,7 @@ def main():
         "projects": out,
         "toWatch": to_watch,
         "tooFew": too_few,
+        "inactive": inactive,
         "watching": watch,
     }
     hist = load(os.path.join(DATA, "history.json"), {"snapshots": []})

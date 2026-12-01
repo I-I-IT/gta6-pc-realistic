@@ -238,7 +238,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     var older=p.evaluations.slice(1);
     return '<details class="row"><summary><span class="rank">'+(i+1)+'</span><span class="who"><b>'+esc(p.name)+'</b><span class="plat">'+plat(p)+'</span></span>'+
       cellsHtml(ev)+'<span class="score">'+p.passed+'/6</span><span class="fps">'+(fps!=null?fps+' fps':'—')+'</span></summary>'+
-      '<div class="detail"><div class="facts"><span>'+repo(p.repo)+'</span></div>'+evalDetail(ev)+
+      '<div class="detail"><div class="facts"><span>'+repo(p.repo)+'</span>'+(p.pushedAt?'<span>Repo updated '+ago(p.pushedAt)+'</span>':(p.repo?'':'<span>On PortWatch, no repo to check</span>'))+'</div>'+evalDetail(ev)+
       (older.length?'<div class="older"><span class="label">Older evaluations</span>'+older.map(evalDetail).join('')+'</div>':'')+'</div></details>';
   }
 
@@ -390,6 +390,8 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
       groupsHtml(d)+standingsHtml(d)+timelineHtml(d)+chartHtml(H,thr)+
       ((d.notes&&d.notes.length)?'<section><div class="head"><h2>Check notes</h2></div><ul class="lede">'+d.notes.map(function(n){return '<li><span class="mono">'+esc(when(n.t))+'</span> '+esc(n.text||n)+'</li>';}).join('')+'</ul></section>':'')+
       changelogHtml()+
+      ((d.inactive&&d.inactive.length)?'<section><details class="fold"><summary>'+d.inactive.length+' projects excluded: no update in '+(thr.activeHours||48)+' hours, or taken down</summary><table class="wtable"><tbody>'+
+        d.inactive.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+repo(x.repo)+'</td><td class="muted">'+esc(x.why)+(x.pushedAt?', last update '+esc(day(x.pushedAt)):'')+'</td></tr>';}).join('')+'</tbody></table></details></section>':'')+
       '<section><details class="fold"><summary>Watching '+d.watching.length+' more projects, not graded yet</summary><table class="wtable"><tbody>'+
         d.watching.map(function(w){return '<tr><td>'+esc(w.name)+'</td><td>'+repo(w.repo)+'</td><td class="muted">'+esc(w.note||'')+'</td></tr>';}).join('')+'</tbody></table></details></section>'+
       '<footer><h2>Credits</h2><p>The idea of a live race tracker for GTA VI PC ports, and its stage ladder, come from <a href="https://vuyp.github.io/gta6-pc-race/" target="_blank" rel="noopener">vuyp\'s GTA VI PC race</a> (<a href="https://github.com/vuyp/gta6-pc-race" target="_blank" rel="noopener">repo</a>), whose history this site keeps after it stopped on 28 Nov. The lanes come from <a href="https://github.com/vuyp/gta6-pc-race/issues/8" target="_blank" rel="noopener">issue #8</a> and stages 8 and 9 from <a href="https://github.com/vuyp/gta6-pc-race/issues/24" target="_blank" rel="noopener">issue #24</a> there. Community measurements come from <a href="https://portwatch-vi.xyz/lab/" target="_blank" rel="noopener">PortWatch Lab</a> testers, and hands-on tests of each build from <a href="https://buildwatch.online/" target="_blank" rel="noopener">BuildWatch</a>.</p>'+
@@ -400,6 +402,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
         '<li>Stability: at most '+thr.crashesPerHour+' crashes per hour. </li>'+
         '<li>The standings rely only on builds with at least '+thr.minReports+' RT-on reports. Builds with '+(thr.watchMinReports||15)+' to '+(thr.minReports-1)+' are on the To watch tab; fewer than that are listed there but not graded.</li>'+
         '<li>Builds with fewer than '+thr.minReports+' PortWatch reports are graded from BuildWatch\'s own test instead, cross-checked against PortWatch\'s few reports and the project\'s README, issues and pull requests. The worst figure wins, and an fps measured with RT off can fail the frame-rate rule but never pass it. One test is one tester, so it can never make a build playable on its own. BuildWatch\'s scores and labels are not used.</li>'+
+        '<li>A project is excluded when its GitHub repo has had no update (push) in '+(thr.activeHours||48)+' hours, or the repo is gone. Builds on PortWatch with no public repo are kept.</li>'+
         '<li>Platforms list what a project or its testers report running it on, not what it supports.</li>'+
         '<li>A project\'s own README is used only when there is no community testing, and read with skepticism: the worst stated figure, blanks for anything not stated, and it can never make a build playable on its own.</li>'+
         '<li>Timeline estimates use the best figure any build has reached, a slow assumed rate of progress and a 50% margin. A date moves later only if it passes unmet.</li>'+
