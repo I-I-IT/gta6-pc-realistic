@@ -1,30 +1,28 @@
 {
- "updated": "2026-12-01T16:58:00Z",
+ "updated": "2026-12-01T21:02:00Z",
  "projects": [
   {
-   "name": "VIctory-AMD",
-   "url": "https://github.com/eikkapine/victory-amd",
-   "updated": "2026-12-01T16:58:00Z",
+   "name": "ReVIctory",
+   "url": "https://github.com/ReTerryDavis/ReVIctory",
+   "updated": "2026-12-01T18:11:00Z",
    "verified": true,
    "vendor": "amd",
-   "desc": "AMD Radeon fork of VIctory (RX 6000 / 7000 / 9000) with a one-click launcher, FSR 4 and frame generation. Smooth in the prologue, slower in the open world.",
-   "details": "Built on VIctory and its AMD community forks. Ran the BuildWatch test (v2026.11.30.4) at 27 fps on average on an RX 9070 XT with a Ryzen 7 9800X3D: 37 fps in the prologue and 20 in the open world, with FSR 4 upscaling and no frame generation. The launcher picks settings for your GPU, VRAM and RAM, warms the shader cache, and supports mouse and keyboard and ultrawide.",
+   "desc": "VIctory fork that runs fast with a clean picture on AMD cards. No crashes in testing.",
+   "details": "Ran the BuildWatch test at about 37 fps (40 in the prologue, 35.5 in the open world) on an RX 9070 XT with a Ryzen 7 9800X3D, with the game's own upscaling and no frame generation. The 25 fps card metric is the lower-end AMD estimate, not the measured RX 9070 XT result.",
    "metrics": {
     "story": "20%",
     "stability": "80%",
-    "graphics": "85%",
-    "fps": "27"
+    "graphics": "86%",
+    "fps": "25"
    },
    "pros": [
-    "27 fps on average on an RX 9070 XT: 37 in the prologue (up to 55), 20 in the open world (up to 47).",
-    "No crashes or freezes in testing; fits in 16 GB of video memory.",
-    "FSR 4 upscaling and frame generation, falling back to FSR 3 on cards without FSR 4.",
-    "One-click launcher that detects your hardware, warms shaders and checks for updates."
+    "About 25 fps expected on lower-end AMD PCs (37 fps measured on an RX 9070 XT), with no drops, freezes or crashes in testing.",
+    "Clean picture at full size in both saves: correct faces and clothing in cutscenes; the prologue plays through into the prison corridors.",
+    "Fits in video memory, with only about 2% of draws skipped."
    ],
    "cons": [
-    "Open world drops to 11-14 fps for long stretches on an RX 9070 XT.",
-    "AMD only: NVIDIA and Intel GPUs are not supported.",
-    "Series X profile is heavier and can show stretched panels on damaged cars; Series S is recommended."
+    "Not tested on NVIDIA cards yet.",
+    "Story progress not reported by the developer yet."
    ]
   },
   {
@@ -77,59 +75,9 @@
    ]
   },
   {
-   "name": "ReVIctory",
-   "url": "https://github.com/ReTerryDavis/ReVIctory",
-   "updated": "2026-11-29T18:58:00Z",
-   "verified": true,
-   "vendor": "amd",
-   "desc": "VIctory fork that runs fast with a clean picture on AMD cards. No crashes in testing.",
-   "details": "Ran the BuildWatch test at about 37 fps (40 in the prologue, 35.5 in the open world) on an RX 9070 XT with a Ryzen 7 9800X3D, with the game's own upscaling and no frame generation; the fps shown is scaled down for lower-end AMD PCs.",
-   "metrics": {
-    "story": "20%",
-    "stability": "80%",
-    "graphics": "86%",
-    "fps": "19"
-   },
-   "pros": [
-    "About 19 fps expected on lower-end AMD PCs (37 fps measured on an RX 9070 XT), with no drops, freezes or crashes in testing.",
-    "Clean picture at full size in both saves: correct faces and clothing in cutscenes; the prologue plays through into the prison corridors.",
-    "Fits in video memory, with only about 2% of draws skipped."
-   ],
-   "cons": [
-    "Not tested on NVIDIA cards yet.",
-    "Story progress not reported by the developer yet."
-   ]
-  },
-  {
-   "name": "VIctory Bogdy",
-   "url": "https://github.com/ByBogdy/victory-bogdy",
-   "updated": "2026-12-01T16:52:00Z",
-   "verified": false,
-   "vendor": "amd",
-   "desc": "AMD-focused VIctory fork. Beta.15 averaged 22.8 real FPS on a Ryzen 5 3600X and RX 9060 XT with Series S settings, FSR Quality and x2 Frame Generation; it is not yet 30 real FPS.",
-   "details": "Developer-reported short sessions on a Ryzen 5 3600X (6 cores), RX 9060 XT 16 GB, 64 GB RAM and Windows 11, using the Series S profile, AMD FSR Quality and FSR 3 Frame Generation x2. Real FPS excludes generated frames; the displayed FPS with frame generation is roughly double. Beta.15: 22.8 real FPS, 43.9 ms frame time, 70.7 ms p95, 26 frames over 100 ms in a roughly 4-5 minute session, and about 26 FPS in cutscenes. Beta.14: 18.8 FPS and 53.2 ms; beta.13: 16.5 FPS and 60.6 ms. With optional RT LITE, beta.15 reached 19.2 real FPS, 52.0 ms frame time, 84.3 ms p95, 66 frames over 100 ms and about 20-21 FPS in cutscenes. Zero crashes and GPU errors were reported in the supplied test runs. Beta.16 is described as adding sharper textures while in testing; no beta.16 performance benchmark was supplied. The CPU is reported as the current limit, with the GPU waiting about 25-30% of each frame. These results cover one PC and short sessions; performance will vary. <a href=\"https://github.com/ByBogdy/victory-bogdy/releases\" target=\"_blank\" rel=\"noopener noreferrer\">Official release downloads</a>.",
-   "metrics": {
-    "story": "20%",
-    "stability": "80%",
-    "graphics": "75%",
-    "fps": "22.8"
-   },
-   "pros": [
-    "Beta.15 averaged 22.8 real FPS, a 6.3 FPS (about 38%) gain over beta.13 in the supplied tests.",
-    "No crashes or GPU errors were reported in the tested runs.",
-    "FSR Quality and x2 Frame Generation are available; generated frames are not counted in the real-FPS results."
-   ],
-   "cons": [
-    "Beta.15 remains below 30 real FPS, averaging 22.8 FPS without ray tracing.",
-    "Frame pacing remains uneven: 70.7 ms p95 and 26 frames over 100 ms in a roughly 4-5 minute session.",
-    "Results are developer-reported from one PC and short sessions; the CPU is currently the reported performance limit.",
-    "Optional RT LITE lowers beta.15 to 19.2 real FPS and produced 66 frames over 100 ms in the supplied session."
-   ]
-  },
-  {
    "name": "foxhound",
    "url": "https://github.com/readmet3xt-lab/foxhound",
-   "updated": "2026-12-01T13:33:00Z",
+   "updated": "2026-12-01T21:02:00Z",
    "verified": true,
    "vendor": "nvidia",
    "desc": "NVIDIA-tuned VIctory fork with DLSS and frame generation. Faces and heads are not drawn.",
@@ -153,7 +101,7 @@
   {
    "name": "mandy",
    "url": "https://github.com/ProjectLeonida/mandy",
-   "updated": "2026-12-01T16:52:00Z",
+   "updated": "2026-12-01T21:02:00Z",
    "verified": true,
    "vendor": "nvidia",
    "desc": "Leonida Continued: its own Direct3D 12 runtime grown from VIctory, with DLSS and frame generation. The fastest NVIDIA build tested, with a clean picture and no crashes.",
@@ -178,12 +126,12 @@
   },
   {
    "name": "VIctory-NVIDIA",
-   "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
-   "updated": "2026-12-01T13:33:00Z",
+   "url": "https://anonymous.4open.science/r/nvidia-DC11/",
+   "updated": "2026-12-01T21:02:00Z",
    "verified": true,
    "vendor": "nvidia",
    "desc": "NVIDIA fork of VIctory with DLSS and frame generation. Clean open world; prologue rendering broken in the latest build.",
-   "details": "VICTORY-NVIDIA is probably going to be the first fully playable build, it runs 20-28 fps in Jasons neighborhood.  The story/cut scenes aren't the best though. ",
+   "details": "VICTORY-NVIDIA is probably going to be the first fully playable build, it runs 20-28 fps in Jasons neighborhood.  The story/cut scenes aren't the best though.",
    "metrics": {
     "story": "20%",
     "stability": "64%",
@@ -192,12 +140,84 @@
    },
    "pros": [
     "Open world renders cleanly with DLSS; no crashes in testing with high FPS",
-    "Built-in shader preload and F1/F3 menus.+ KBM support with KBM icons "
+    "Built-in shader preload and F1/F3 menus.+ KBM support with KBM icons"
    ],
    "cons": [
-    "FPS isnt stable and drops constantly ",
+    "FPS isnt stable and drops constantly",
     "Freezes of 5 s or more under load.",
     "Video memory nearly full on 8 GB cards; some textures don't fit."
+   ]
+  },
+  {
+   "name": "asda-nvidia",
+   "url": "https://anonymous.4open.science/r/asda-7E23/",
+   "updated": "2026-12-01T21:02:00Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "foxhound-based NVIDIA build with DLSS and a shader preload. The fastest NVIDIA build tested so far, with a clean picture.",
+   "details": "Tested at tag launcher-v1.3.0, built from source, through its own play-foxhound.ps1 with the Series S profile, DLSS Quality, no frame generation and its preload. 21.1 fps in the prologue and 15.5 in the open world (highest 29 and 27).",
+   "metrics": {
+    "story": "20%",
+    "stability": "80%",
+    "graphics": "85%",
+    "fps": "18"
+   },
+   "pros": [
+    "Fastest NVIDIA build tested: 21.1 fps in the prologue, 15.5 in the open world, few drops.",
+    "Clean picture in both saves: faces, clothing and the open world drawn correctly.",
+    "No crashes or freezes in testing."
+   ],
+   "cons": [
+    "Video memory nearly full on 8 GB cards.",
+    "The shader preload takes about 13 minutes before each start."
+   ]
+  },
+  {
+   "name": "VIvidia",
+   "url": "https://github.com/RedLightDOWN/VIvidia",
+   "updated": "2026-12-01T21:02:00Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "NVIDIA-focused VIctory runtime with its own Wave32 shader translation, on the foxhound launcher with DLSS. Clean picture, no crashes in testing.",
+   "details": "Tested at 17303ca, built from source, through its own play-foxhound.ps1 with the Series S profile, DLSS Quality, no frame generation and its preload. 18 fps in the prologue and 11.5 in the open world (highest 27 and 29).",
+   "metrics": {
+    "story": "20%",
+    "stability": "80%",
+    "graphics": "85%",
+    "fps": "14"
+   },
+   "pros": [
+    "18 fps in the prologue and 11.5 in the open world, with almost no drops.",
+    "Clean picture in both saves; faces and the open world drawn correctly.",
+    "No crashes or freezes in testing."
+   ],
+   "cons": [
+    "Video memory nearly full on 8 GB cards.",
+    "Slower in the open world than in the prologue."
+   ]
+  },
+  {
+   "name": "Leila",
+   "url": "https://github.com/tshadofr/Leila",
+   "updated": "2026-12-01T20:05:00Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "One-click launcher on VIctory-NVIDIA with its own engine patches, DLSS and a mod menu. Clean picture, no crashes in testing.",
+   "details": "Tested at v1.0.0: its engine built from source as its build script does (VIctory-NVIDIA plus 32 patches), started with its launcher's default settings (Series S, DLSS Quality, no frame generation) and its preload. 16.8 fps in the prologue and 12.7 in the open world (highest 25 and 18).",
+   "metrics": {
+    "story": "20%",
+    "stability": "80%",
+    "graphics": "85%",
+    "fps": "14"
+   },
+   "pros": [
+    "16.8 fps in the prologue and 12.7 in the open world.",
+    "Clean picture in both saves.",
+    "No crashes or freezes in testing."
+   ],
+   "cons": [
+    "Video memory nearly full on 8 GB cards.",
+    "Its launcher updates itself from the developer's releases."
    ]
   },
   {
@@ -247,6 +267,32 @@
     "Slower than the fastest NVIDIA builds, with frequent short drops.",
     "First start builds about 88,000 pipelines before the game opens (around 40 minutes).",
     "Claimed to run on lower-end PCs (8 GB of video memory, 16 GB of RAM); not tested yet."
+   ]
+  },
+  {
+   "name": "VIctory Bogdy",
+   "url": "https://github.com/ByBogdy/victory-bogdy",
+   "updated": "2026-12-01T20:29:00Z",
+   "verified": false,
+   "vendor": "amd",
+   "desc": "AMD-focused VIctory fork. The current average FPS is unavailable; historical Beta.15 results are retained in the benchmark details.",
+   "details": "The current BuildWatch average FPS metric is N/A. The following are historical developer-reported short sessions on a Ryzen 5 3600X (6 cores), RX 9060 XT 16 GB, 64 GB RAM and Windows 11, using the Series S profile, AMD FSR Quality and FSR 3 Frame Generation x2. Real FPS excludes generated frames; the displayed FPS with frame generation is roughly double. Beta.15: 22.8 real FPS, 43.9 ms frame time, 70.7 ms p95, 26 frames over 100 ms in a roughly 4-5 minute session, and about 26 FPS in cutscenes. Beta.14: 18.8 FPS and 53.2 ms; beta.13: 16.5 FPS and 60.6 ms. With optional RT LITE, beta.15 reached 19.2 real FPS, 52.0 ms frame time, 84.3 ms p95, 66 frames over 100 ms and about 20-21 FPS in cutscenes. Zero crashes and GPU errors were reported in the supplied test runs. Beta.16 is described as adding sharper textures while in testing; no beta.16 performance benchmark was supplied. The CPU is reported as the current limit, with the GPU waiting about 25-30% of each frame. These results cover one PC and short sessions; performance will vary. <a href=\"https://github.com/ByBogdy/victory-bogdy/releases\" target=\"_blank\" rel=\"noopener noreferrer\">Official release downloads</a>.",
+   "metrics": {
+    "story": "10%",
+    "stability": "50%",
+    "graphics": "70%",
+    "fps": "N/A"
+   },
+   "pros": [
+    "Historical Beta.15 testing reported 22.8 real FPS, a 6.3 FPS (about 38%) gain over beta.13; the current average FPS metric remains N/A.",
+    "No crashes or GPU errors were reported in the tested runs.",
+    "FSR Quality and x2 Frame Generation are available; generated frames are not counted in the real-FPS results."
+   ],
+   "cons": [
+    "Historical Beta.15 results remained below 30 real FPS; no comparable current average is available.",
+    "Frame pacing remains uneven: 70.7 ms p95 and 26 frames over 100 ms in a roughly 4-5 minute session.",
+    "Results are developer-reported from one PC and short sessions; the CPU is currently the reported performance limit.",
+    "Optional RT LITE lowers beta.15 to 19.2 real FPS and produced 66 frames over 100 ms in the supplied session."
    ]
   },
   {
@@ -324,31 +370,6 @@
     "Slow: about 5 fps on an 8 GB card, with frequent drops.",
     "Made for low-end PCs (4 GB of video memory, 16 GB of RAM), but not tested on one yet.",
     "Video memory nearly full on 8 GB cards; about 4% of draws skipped."
-   ]
-  },
-  {
-   "name": "VIvidia",
-   "url": "https://github.com/RedLightDOWN/VIvidia",
-   "updated": "2026-11-30T19:56:15Z",
-   "verified": false,
-   "vendor": "nvidia",
-   "desc": "Experimental NVIDIA-focused VIctory runtime with its own Wave32 shader translation. Not tested by us yet.",
-   "details": "Research-oriented NVIDIA build with its own Wave64 to Wave32 shader lowering. The developer reports 24-31 fps (14-23 in heavy scenes) on an RTX 4090 with an i9-13900K and 64 GB of RAM, at native 720p with no DLSS or frame generation, limited by the CPU. The fps shown is our estimate for an RTX 5050 8 GB with 16 GB of RAM.",
-   "metrics": {
-    "story": "20%",
-    "stability": "60%",
-    "graphics": "55%",
-    "fps": "12"
-   },
-   "pros": [
-    "About 12 fps expected on an RTX 5050 8 GB with 16 GB of RAM (developer reports 24-31 fps on an RTX 4090).",
-    "Boots into the world: opening cutscenes, street traversal and water, with optional ray tracing.",
-    "All 25,787 runnable shaders translate in the developer's census."
-   ],
-   "cons": [
-    "Not tested by us yet: the score is an estimate from the developer's own numbers.",
-    "CPU-bound: dense scenes drop to 14-23 fps even on an RTX 4090; no DLSS or frame generation.",
-    "Visual glitches reported by the developer: black pixel clusters near fog, gray mosaic on water, a black phone screen and rainbow skin on some NPCs."
    ]
   },
   {
