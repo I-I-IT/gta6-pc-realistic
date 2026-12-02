@@ -1,6 +1,31 @@
 {
- "updated": "2026-12-01T21:02:00Z",
+ "updated": "2026-12-02T13:45:00Z",
  "projects": [
+  {
+   "name": "VIctory-xmem",
+   "url": "https://github.com/lobomfz/VIctory-xmem",
+   "updated": "2026-12-02T13:45:00Z",
+   "verified": false,
+   "vendor": "amd",
+   "desc": "VIctory for Linux on AMD cards, with a patched RADV driver that maps game memory straight to the GPU like the console does. Not tested by us yet.",
+   "details": "Linux build of VIctory (Wine, vkd3d-proton and a patched Mesa/RADV) built on the community AMD and NVIDIA forks. The patched driver shares the game's memory with the GPU directly instead of copying it every frame. The developer reports about 44 fps at 1080p on the Series X profile with ray tracing off, on an RX 9070 XT with a Ryzen 9 5950X and 32 GB of RAM (Arch Linux, Wine 11.22). The fps shown is our estimate scaled down for lower-end AMD PCs.",
+   "metrics": {
+    "story": "20%",
+    "stability": "80%",
+    "graphics": "85%",
+    "fps": "23"
+   },
+   "pros": [
+    "About 23 fps expected on lower-end AMD PCs (developer reports about 44 fps at 1080p on an RX 9070 XT). Estimate from the developer's own numbers.",
+    "Runs on Linux: one setup script builds Mesa, vkd3d-proton, Wine parts and VIctory.",
+    "Settings for Series S profile, render size, full screen, ray tracing and FSR 4 to 4K."
+   ],
+   "cons": [
+    "Not tested by us yet: the score is an estimate from the developer's own numbers.",
+    "Linux and AMD only, tested by the developer on a single PC.",
+    "First start prepares every pipeline: several minutes and about 6 GiB of cache."
+   ]
+  },
   {
    "name": "ReVIctory",
    "url": "https://github.com/ReTerryDavis/ReVIctory",
@@ -47,31 +72,6 @@
     "About 3 fps on NVIDIA cards; NVIDIA support is still an open roadmap task.",
     "About 11% of draws skipped (missing pipelines and indirect draws); grass renders purple in one open-world area.",
     "No DLSS; upscaling is the game's own FSR."
-   ]
-  },
-  {
-   "name": "VIctory-xmem",
-   "url": "https://github.com/lobomfz/VIctory-xmem",
-   "updated": "2026-12-01T13:45:00Z",
-   "verified": false,
-   "vendor": "amd",
-   "desc": "VIctory for Linux on AMD cards, with a patched RADV driver that maps game memory straight to the GPU like the console does. Not tested by us yet.",
-   "details": "Linux build of VIctory (Wine, vkd3d-proton and a patched Mesa/RADV) built on the community AMD and NVIDIA forks. The patched driver shares the game's memory with the GPU directly instead of copying it every frame. The developer reports about 44 fps at 1080p on the Series X profile with ray tracing off, on an RX 9070 XT with a Ryzen 9 5950X and 32 GB of RAM (Arch Linux, Wine 11.22). The fps shown is our estimate scaled down for lower-end AMD PCs.",
-   "metrics": {
-    "story": "20%",
-    "stability": "75%",
-    "graphics": "80%",
-    "fps": "23"
-   },
-   "pros": [
-    "About 23 fps expected on lower-end AMD PCs (developer reports about 44 fps at 1080p on an RX 9070 XT). Estimate from the developer's own numbers.",
-    "Runs on Linux: one setup script builds Mesa, vkd3d-proton, Wine parts and VIctory.",
-    "Settings for Series S profile, render size, full screen, ray tracing and FSR 4 to 4K."
-   ],
-   "cons": [
-    "Not tested by us yet: the score is an estimate from the developer's own numbers.",
-    "Linux and AMD only, tested by the developer on a single PC.",
-    "First start prepares every pipeline: several minutes and about 6 GiB of cache."
    ]
   },
   {
