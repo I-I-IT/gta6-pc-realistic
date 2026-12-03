@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T16:47:32Z",
+ "generated": "2026-12-03T18:09:25Z",
  "rules": {
   "fps": "Median of at least 35 fps, with 1% lows of at least 25 fps",
   "rt": "Ray-traced lighting on, at Xbox Series S quality or better",
@@ -36,7 +36,7 @@
     "testers": 2309,
     "reports": 4026
    },
-   "via": "github"
+   "via": "direct"
   },
   "vuyp": {
    "url": "https://github.com/vuyp/gta6-pc-race",
@@ -44,23 +44,22 @@
   },
   "buildwatch": {
    "url": "https://buildwatch.online/",
-   "updated": "2026-12-03T05:10:00Z",
-   "via": "cached copy",
-   "graded": 18,
+   "updated": "2026-12-03T13:25:00Z",
+   "via": "direct",
+   "graded": 19,
    "gradedAt": "2026-12-03T06:10:00Z",
    "pending": []
   },
   "manual": {
    "entries": 4,
-   "lastCheck": "2026-12-03T12:09:56Z"
+   "lastCheck": "2026-12-03T18:15:00Z"
   },
   "fluxer": {
-   "connected": false,
-   "checked": null
+   "connected": true,
+   "checked": "2026-12-03T18:09:27Z"
   }
  },
  "errors": [
-  "BuildWatch: curl: (22) The requested URL returned error: 403",
   "GitHub: could not check activity for 3 repos, so they are kept in"
  ],
  "notes": [
@@ -776,7 +775,7 @@
       "vram": null,
       "ram": null,
       "note": null,
-      "crossCheck": "BuildWatch: 26 fps average on the Series X profile, drops to 4-5 fps while shooting and significantly while driving in dense areas. Repo README, issues and PRs not read this run.",
+      "crossCheck": "BuildWatch: 26 fps on the Series X profile, drops to 4-5 fps while shooting and significantly in dense driving; no crashes and fewer frame drops in its session. The README states no RT-on fps figures (it only mentions about 14 fps on the first start while shaders build). Issues and PRs not readable this run.",
       "sourceUrl": "https://buildwatch.online/"
      },
      "checks": {
@@ -809,8 +808,8 @@
      "failed": 1,
      "status": "not-playable",
      "lanes": null,
-     "asOf": "2026-12-03T00:12:00Z",
-     "checkedAt": "2026-12-03T06:10:00Z"
+     "asOf": "2026-12-03T13:16:00Z",
+     "checkedAt": "2026-12-03T18:15:00Z"
     }
    ],
    "platforms": {
@@ -1025,6 +1024,74 @@
    "pushedAt": "2026-12-01T21:09:30Z",
    "passed": 1,
    "failed": 2,
+   "status": "not-playable",
+   "primary": "buildwatch"
+  },
+  {
+   "id": "eikkapine/jaxe",
+   "name": "JAXE",
+   "repo": "eikkapine/jaxe",
+   "evaluations": [
+    {
+     "source": "buildwatch",
+     "metrics": {
+      "route": "BuildWatch test, cross-checked",
+      "selfReported": false,
+      "skeptic": "Took BuildWatch's overall 20 fps and the 1.7 fps open-world 1% low (worst figures) rather than the 27-30 fps prologue range.",
+      "medianFps": 20.0,
+      "low1": 1.7,
+      "vram": null,
+      "ram": null,
+      "note": null,
+      "crossCheck": "BuildWatch: 20 fps overall, a 1.7 fps 1% low in the open world, about 27-30 fps in the prologue, and high VRAM and RAM use (no figures). The README gives no measurements. Issues and PRs not readable this run.",
+      "sourceUrl": "https://buildwatch.online/"
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Median 20 fps, 1% lows 1.7; needs 35/25"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "RT state not stated by BuildWatch; the README says nothing about it"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not described"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No crashes or freezes in BuildWatch's two benchmarks; short sessions cannot show at most one crash per 5 hours"
+      }
+     },
+     "passed": 0,
+     "failed": 1,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-12-03T13:25:00Z",
+     "checkedAt": "2026-12-03T18:15:00Z"
+    }
+   ],
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA",
+     "AMD"
+    ]
+   },
+   "pushedAt": "2026-12-03T03:09:22Z",
+   "passed": 0,
+   "failed": 1,
    "status": "not-playable",
    "primary": "buildwatch"
   },
@@ -2562,13 +2629,6 @@
    "passed": 0
   },
   {
-   "name": "VIctory-RTX3050-4gb",
-   "repo": "ImTaneax/VIctory-RTX3050-4gb",
-   "pushedAt": "2026-12-01T07:08:24Z",
-   "why": "No update in 48 hours",
-   "passed": 1
-  },
-  {
    "name": "VIctory-LITE",
    "repo": "vix0e0e/VIctory-LITE",
    "pushedAt": "2026-12-01T06:14:35Z",
@@ -2586,20 +2646,6 @@
    "name": "PercyScarlett",
    "repo": "rpatty-dev/PercyScarlett",
    "pushedAt": "2026-11-29T15:28:50Z",
-   "why": "No update in 48 hours",
-   "passed": 0
-  },
-  {
-   "name": "Flamingo",
-   "repo": "realblastex/flamingo",
-   "pushedAt": "2026-11-29T04:32:08Z",
-   "why": "No update in 48 hours",
-   "passed": 0
-  },
-  {
-   "name": "ruff-lab",
-   "repo": "LoverCatys/ruff-lab",
-   "pushedAt": "2026-11-28T20:14:49Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
@@ -2758,6 +2804,13 @@
    "passed": 0
   },
   {
+   "name": "ruff-lab",
+   "repo": "LoverCatys/ruff-lab",
+   "pushedAt": null,
+   "why": "Repo not found (deleted, renamed or private)",
+   "passed": 0
+  },
+  {
    "name": "Port of the Americas",
    "repo": "Steinkoloss/port-of-the-americas",
    "pushedAt": null,
@@ -2774,6 +2827,13 @@
   {
    "name": "Leonida",
    "repo": "ProjectLeonida/Leonida",
+   "pushedAt": null,
+   "why": "Repo not found (deleted, renamed or private)",
+   "passed": 0
+  },
+  {
+   "name": "Flamingo",
+   "repo": "realblastex/flamingo",
    "pushedAt": null,
    "why": "Repo not found (deleted, renamed or private)",
    "passed": 0
@@ -2884,6 +2944,14 @@
    "passed": 2,
    "takenDown": false,
    "pushedAt": null
+  },
+  {
+   "name": "VIctory-RTX3050-4gb",
+   "repo": "ImTaneax/VIctory-RTX3050-4gb",
+   "medianFps": 4.3,
+   "passed": 1,
+   "takenDown": false,
+   "pushedAt": "2026-12-03T16:48:42Z"
   },
   {
    "name": "Kelvaroq",
@@ -3557,7 +3625,7 @@
     "basis": "trend"
    },
    "lighting": {
-    "value": 0.003598710462084423,
+    "value": 0.003526545006306151,
     "basis": "trend"
    },
    "rt": {
