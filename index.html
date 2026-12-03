@@ -395,6 +395,8 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
       takedownHtml()+groupsHtml(d)+standingsHtml(d)+timelineHtml(d)+chartHtml(H,thr)+
       ((d.notes&&d.notes.length)?'<section><div class="head"><h2>Check notes</h2></div><ul class="lede">'+d.notes.map(function(n){return '<li><span class="mono">'+esc(when(n.t))+'</span> '+esc(n.text||n)+'</li>';}).join('')+'</ul></section>':'')+
       changelogHtml()+
+      ((d.tooSlow&&d.tooSlow.length)?'<section><details class="fold"><summary>'+d.tooSlow.length+' projects under '+(thr.slowFps||10)+' fps, left out of the standings</summary><table class="wtable"><tbody>'+
+        d.tooSlow.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+repo(x.repo)+'</td><td class="muted">Median '+esc(x.medianFps)+' fps, '+esc(x.passed)+' of 6 rules'+(x.takenDown?', repo taken down':'')+'</td></tr>';}).join('')+'</tbody></table></details></section>':'')+
       ((d.inactive&&d.inactive.length)?'<section><details class="fold"><summary>'+d.inactive.length+' projects excluded: no update in '+(thr.activeHours||48)+' hours, or taken down</summary><table class="wtable"><tbody>'+
         d.inactive.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+repo(x.repo)+'</td><td class="muted">'+esc(x.why)+(x.pushedAt?', last update '+esc(day(x.pushedAt)):'')+'</td></tr>';}).join('')+'</tbody></table></details></section>':'')+
       '<section><details class="fold"><summary>Watching '+d.watching.length+' more projects, not graded yet</summary><table class="wtable"><tbody>'+

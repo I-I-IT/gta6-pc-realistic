@@ -40,6 +40,7 @@ MEDIAN_MIN, LOW_MIN, VRAM_MAX, RAM_MAX = 35.0, 25.0, 16.0, 40.0
 CRASH_MAX_PER_HOUR = 0.2          # "very rare" = at most one crash per 5 hours
 MIN_REPORTS = 25                  # site owner (1 Dec): standings rely only on builds with 25+ RT-on reports
 WATCH_MIN = 15                    # 15-24 RT-on reports: shown on the To Watch tab, never in the standings
+SLOW_FPS = 10                     # site owner (3 Dec): builds under 10 fps median leave the main list
 ACTIVE_HOURS = 48                 # site owner (1 Dec): a project whose repo had no push in 48 h is excluded
 RT_FEATURE_MIN = 0.8              # crowd rating of RT + lighting needed to call it console-quality
 RENDER_MIN = 0.9                  # crowd render rating needed for "no immersion-breaking artefacts"
@@ -513,7 +514,7 @@ def main():
                     best["checks"][k] = chk("fail", f"{label}: {c['why']}")
         best["passed"], best["failed"], best["status"] = summarise(best["checks"], "buildwatch")
 
-    out, to_watch, too_few, inactive = [], [], [], []
+    out, to_watch, too_few, inactive, too_slow = [], [], [], [], []
     takedown_repos = {r.lower() for r in (load(os.path.join(DATA, "takedowns.json"), {}).get("repos") or [])}
     act = repo_activity([p["repo"] for p in projects.values() if p.get("repo") and "/" in p["repo"]], errors)
     cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=ACTIVE_HOURS)
@@ -574,16 +575,23 @@ def main():
         order_os, order_gpu = ["Windows", "Linux", "macOS"], ["NVIDIA", "AMD", "Intel", "Apple"]
         p["platforms"]["os"].sort(key=lambda v: order_os.index(v) if v in order_os else 9)
         p["platforms"]["gpu"].sort(key=lambda v: order_gpu.index(v) if v in order_gpu else 9)
+        fps = best["metrics"].get("medianFps")
+        if tier == "standings" and fps is not None and fps < SLOW_FPS:
+            # Still listed, but in a fold of its own instead of the standings.
+            too_slow.append({"name": p["name"], "repo": p.get("repo"), "medianFps": fps, "passed": p["passed"],
+                             "takenDown": bool(p.get("takenDown")), "pushedAt": p.get("pushedAt")})
+            continue
         (to_watch if tier == "watch" else out).append(p)
     standing = lambda p: (p["status"] != "playable", p["status"] == "no-data", -p["passed"], p["failed"],
                           -(p["evaluations"][0]["metrics"].get("medianFps") or 0), p["name"].lower())
     out.sort(key=standing)
     to_watch.sort(key=standing)
+    too_slow.sort(key=lambda x: (-x["medianFps"], x["name"].lower()))
     too_few.sort(key=lambda x: (-(x["reportsRtOn"] or 0), x["name"].lower()))
 
     playable = [p for p in out if p["status"] == "playable"]
     inactive.sort(key=lambda x: (x["pushedAt"] or "", x["name"].lower()), reverse=True)
-    tracked = {key_of(p["name"], p.get("repo")) for p in out + to_watch + too_few + inactive}
+    tracked = {key_of(p["name"], p.get("repo")) for p in out + to_watch + too_few + inactive + too_slow}
     watch = []
     for w in (manual.get("watchlist") or []) + (vuyp.get("watching") or []):
         k = key_of(w.get("name"), w.get("repo"))
@@ -597,7 +605,7 @@ def main():
         "generated": t,
         "rules": RULES,
         "thresholds": {"medianFps": MEDIAN_MIN, "low1Fps": LOW_MIN, "vramGb": VRAM_MAX, "ramGb": RAM_MAX,
-                       "crashesPerHour": CRASH_MAX_PER_HOUR, "minReports": MIN_REPORTS, "watchMinReports": WATCH_MIN,
+                       "crashesPerHour": CRASH_MAX_PER_HOUR, "minReports": MIN_REPORTS, "slowFps": SLOW_FPS, "watchMinReports": WATCH_MIN,
                        "activeHours": ACTIVE_HOURS,
                        "rtRating": RT_FEATURE_MIN, "renderRating": RENDER_MIN, "featureFloor": FEATURE_FLOOR},
         "verdict": {"playable": bool(playable), "playableCount": len(playable),
@@ -616,11 +624,12 @@ def main():
         "toWatch": to_watch,
         "tooFew": too_few,
         "inactive": inactive,
+        "tooSlow": too_slow,
         "watching": watch,
     }
     # Fluxer: posts forwarded into the site owner's server, kept in private/ (never committed). Leads only.
     try:
-        fx = fluxer.update([p.get("repo") for p in out + to_watch + too_few + inactive])
+        fx = fluxer.update([p.get("repo") for p in out + to_watch + too_few + inactive + too_slow])
     except Exception as e:
         fx = {"connected": True, "error": str(e)[:200]}
     tracker["sources"]["fluxer"] = {k: fx.get(k) for k in ("connected", "checked")}
