@@ -119,6 +119,7 @@ def repo_activity(repos, errors):
             failed += chunk
     tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     rest_errors = 0
+    unreached = set()
     for r in failed:
         try:
             extra = ["-H", "Accept: application/vnd.github+json"] + (["-H", f"Authorization: Bearer {tok}"] if tok else [])
@@ -131,15 +132,23 @@ def repo_activity(repos, errors):
                 got[r] = json.loads(body).get("pushed_at")
             else:
                 rest_errors += 1
+                unreached.add(r.lower())
         except Exception:
             rest_errors += 1
+            unreached.add(r.lower())
     if rest_errors:
-        errors.append(f"GitHub: last push unknown for {rest_errors} repos, last known dates used")
+        errors.append(f"GitHub: could not check activity for {rest_errors} repos, so they are kept in")
     t = now_iso()
     for r, v in got.items():
         cache["repos"][r.lower()] = {"pushedAt": v, "found": v is not None, "checked": t}
     save(path, cache)
-    return {r.lower(): cache["repos"].get(r.lower()) for r in repos}
+    # A repo that could not be asked this time keeps its last known push date but is marked unverified, so an
+    # outdated cache never excludes a project that may well have been updated since.
+    res = {}
+    for r in repos:
+        c = cache["repos"].get(r.lower())
+        res[r.lower()] = dict(c or {}, unverified=True) if r.lower() in unreached else c
+    return res
 
 
 BUILDWATCH_URL = "https://buildwatch.online/builds.js"
@@ -487,7 +496,9 @@ def main():
         # Site owner (1 Dec): a project whose repo saw no update in 48 hours is excluded from everything.
         a = act.get((p.get("repo") or "").lower()) if p.get("repo") and "/" in p["repo"] else None
         why = None
-        if not p.get("repo") or "/" not in p["repo"]:
+        if a is not None and a.get("unverified"):
+            pass   # GitHub could not be reached for this repo: never exclude on an old or missing date
+        elif not p.get("repo") or "/" not in p["repo"]:
             # Site owner: keep a build with no repo as long as it is on PortWatch.
             if not any(ev["source"] == "portwatch" for ev in p["evaluations"]):
                 why = "No public repo and not on PortWatch, so no update can be seen"
