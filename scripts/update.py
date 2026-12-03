@@ -15,6 +15,7 @@ BuildWatch's scores and status labels are never used either.
 
 Standard library only. Run from the repo root:  python3 scripts/update.py
 """
+import tempfile
 import json, os, re, subprocess, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import timeline
@@ -120,22 +121,50 @@ def repo_activity(repos, errors):
     tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     rest_errors = 0
     unreached = set()
-    for r in failed:
+
+    def ask(r):
+        """REST first; if the API is closed to this machine (cloud sessions only reach their own repo), read the
+        date of the newest commit with a blobless shallow git fetch, which works for any public repo."""
         try:
             extra = ["-H", "Accept: application/vnd.github+json"] + (["-H", f"Authorization: Bearer {tok}"] if tok else [])
             out = subprocess.run(["curl", "-sS", "-L", "-m", "30", "-w", "\n%{http_code}", *extra,
                                   f"https://api.github.com/repos/{r}"], capture_output=True, timeout=45)
             body, code = out.stdout.decode(errors="replace").rsplit("\n", 1)
             if code == "404":
-                got[r] = None
-            elif code == "200":
-                got[r] = json.loads(body).get("pushed_at")
-            else:
-                rest_errors += 1
-                unreached.add(r.lower())
+                return r, "missing"
+            if code == "200":
+                return r, json.loads(body).get("pushed_at")
         except Exception:
-            rest_errors += 1
-            unreached.add(r.lower())
+            pass
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+                subprocess.run(["git", "init", "-q", "--bare", d], check=True, capture_output=True, timeout=30)
+                f = subprocess.run(["git", "-C", d, "fetch", "-q", "--depth=1", "--filter=blob:none",
+                                    f"https://github.com/{r}", "HEAD"], capture_output=True, timeout=90, env=env)
+                if f.returncode == 0:
+                    iso = subprocess.run(["git", "-C", d, "log", "-1", "--format=%cI", "FETCH_HEAD"],
+                                         capture_output=True, timeout=30, check=True).stdout.decode().strip()
+                    return r, parse_t(iso).astimezone(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
+                err = f.stderr.decode(errors="replace")
+                # GitHub answers a missing or private repo with a password prompt, which is disabled here.
+                if "could not read Username" in err or "not found" in err.lower():
+                    return r, "missing"
+        except Exception:
+            pass
+        return r, "error"
+
+    if failed:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            for r, v in ex.map(ask, failed):
+                if v == "missing":
+                    got[r] = None
+                elif v == "error":
+                    rest_errors += 1
+                    unreached.add(r.lower())
+                else:
+                    got[r] = v
     if rest_errors:
         errors.append(f"GitHub: could not check activity for {rest_errors} repos, so they are kept in")
     t = now_iso()
