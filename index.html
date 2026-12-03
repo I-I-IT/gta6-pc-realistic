@@ -379,7 +379,19 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
       (tab==='hardware'?hardwareHtml(d):tab==='watch'?watchHtml(d,thr):trackerBody(d,thr));
     html=html; renderOut(html);
   }
-  var CL=[],TD=null;
+  var CL=[],TD=null,DY=null;
+  function dailyHtml(){
+    if(!DY||!DY.days||!DY.days.length)return '';
+    var days=DY.days.slice(0,7);
+    return '<section><div class="head"><h2>Daily summary</h2><span class="label">From each project\'s merged PRs and issues, once a day</span></div>'+days.map(function(d,i){
+      var projs=(d.projects||[]).map(function(p){return '<li><strong>'+esc(p.name)+'</strong> '+(p.repo?'<span class="muted">'+repo(p.repo)+'</span> ':'')+
+        (p.improved&&p.improved.length?'<ul>'+p.improved.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':'<span class="muted">No notable improvement.</span>')+'</li>';}).join('');
+      var todo=(d.todo||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
+      return '<details class="fold"'+(i===0?' open':'')+'><summary>'+esc(day(d.date+'T12:00:00Z'))+'</summary>'+
+        (d.intro?'<p class="lede">'+esc(d.intro)+'</p>':'')+'<h3>Improved</h3><ul class="lede">'+(projs||'<li class="muted">Nothing notable.</li>')+'</ul>'+
+        '<h3>Still to work on</h3><ul class="lede">'+(todo||'<li class="muted">Nothing listed.</li>')+'</ul></details>';}).join('')+
+      '<p class="muted">Read from public pull requests and issues. Open pull requests are proposals, not improvements. Performance figures are the authors\' own.</p></section>';
+  }
   function takedownHtml(){
     if(!TD||!TD.text)return '';
     return '<section><div class="notice" role="status"><strong>Repositories are being taken down.</strong> '+esc(TD.text)+
@@ -394,7 +406,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
       ((d.errors&&d.errors.length)?'<div class="notice" role="status">The last check could not reach every source: '+esc(d.errors.join('; '))+'. Figures from that source come from its last good copy.</div>':'')+
       takedownHtml()+groupsHtml(d)+standingsHtml(d)+timelineHtml(d)+chartHtml(H,thr)+
       ((d.notes&&d.notes.length)?'<section><div class="head"><h2>Check notes</h2></div><ul class="lede">'+d.notes.map(function(n){return '<li><span class="mono">'+esc(when(n.t))+'</span> '+esc(n.text||n)+'</li>';}).join('')+'</ul></section>':'')+
-      changelogHtml()+
+      dailyHtml()+changelogHtml()+
       ((d.tooSlow&&d.tooSlow.length)?'<section><details class="fold"><summary>'+d.tooSlow.length+' projects under '+(thr.slowFps||10)+' fps, left out of the standings</summary><table class="wtable"><tbody>'+
         d.tooSlow.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+repo(x.repo)+'</td><td class="muted">Median '+esc(x.medianFps)+' fps, '+esc(x.passed)+' of 6 rules'+(x.takenDown?', repo taken down':'')+'</td></tr>';}).join('')+'</tbody></table></details></section>':'')+
       ((d.inactive&&d.inactive.length)?'<section><details class="fold"><summary>'+d.inactive.length+' projects excluded: no update in '+(thr.activeHours||48)+' hours, or taken down</summary><table class="wtable"><tbody>'+
@@ -439,8 +451,9 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     fetch('data/tracker.json'+bust).then(function(r){if(!r.ok)throw new Error('tracker.json returned '+r.status);return r.json();}),
     fetch('data/history.json'+bust).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
     fetch('data/changelog.json'+bust).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
-    fetch('data/takedowns.json'+bust).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
-  ]).then(function(r){D=r[0];H=r[1];CL=(r[2]&&r[2].entries)||[];TD=r[3];render();})
+    fetch('data/takedowns.json'+bust).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+    fetch('data/daily.json'+bust).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
+  ]).then(function(r){D=r[0];H=r[1];CL=(r[2]&&r[2].entries)||[];TD=r[3];DY=r[4];render();})
     .catch(function(e){document.querySelector('.sub').textContent='The data did not load ('+e.message+'). Reload the page; if it keeps failing, the last check may have broken.';});
 })();
 </script>
