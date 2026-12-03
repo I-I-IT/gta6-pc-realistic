@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T13:45:00Z",
+ "updated": "2026-12-03T05:10:00Z",
  "projects": [
   {
    "name": "VIctory-xmem",
@@ -75,6 +75,83 @@
    ]
   },
   {
+   "name": "Darner",
+   "url": "https://github.com/tyr0nsur/Darner",
+   "updated": "2026-12-03T00:12:00Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "NVIDIA build with very good visual parity, fewer frame drops, no crashes, and keyboard and mouse support.",
+   "details": "Tested on the Xbox Series X profile. Visual parity is very good. Frame drops are now much less frequent and there are no crashes. The new settings UI opens with F1, and keyboard and mouse are supported with their icons.",
+   "metrics": {
+    "story": "20%",
+    "stability": "75%",
+    "graphics": "85%",
+    "fps": "26"
+   },
+   "pros": [
+    "Very good visual parity; tested on Series X.",
+    "Far fewer frame drops and no crashes.",
+    "New settings UI (F1), with keyboard and mouse support and icons."
+   ],
+   "cons": [
+    "FPS drops to 4-5 while shooting.",
+    "FPS drops significantly while driving in dense areas."
+   ]
+  },
+  {
+   "name": "mandy",
+   "url": "https://github.com/ProjectLeonida/mandy",
+   "updated": "2026-12-03T00:55:00Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "Leonida Continued: its own Direct3D 12 runtime grown from VIctory, with DLSS and frame generation. The fastest NVIDIA build tested, with a clean picture and no crashes.",
+   "details": "Continuation of NotRexed's Leonida project. Plays through its own d3d12 runtime (leonida.exe), which builds itself and translates every shader before the game starts. Tested on the Series S profile with DLSS Quality, no frame generation and no ray tracing.",
+   "metrics": {
+    "story": "20%",
+    "stability": "75%",
+    "graphics": "83%",
+    "fps": "18"
+   },
+   "pros": [
+    "Fastest NVIDIA build tested: about 18 fps on average, 20 in the prologue (up to 34) and 16 in the open world (up to 22).",
+    "Clean picture: correct faces and clothing in cutscenes, a well-lit prison and a sharp open world.",
+    "No crashes in testing; the prologue plays on into the prison corridors.",
+    "DLSS, frame generation, mods, a launcher window and keyboard, mouse and pad support."
+   ],
+   "cons": [
+    "One freeze of 5 s or more in the prologue.",
+    "First start builds pipelines for several minutes; the first few seconds after it still compile shaders.",
+    "Video memory nearly full on 8 GB cards; about 3% of draws skipped."
+   ]
+  },
+  {
+   "name": "VIctory-MA",
+   "url": "https://github.com/MahanYTT/VIctory-MA",
+   "updated": "2026-12-03T04:19:00Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "VIctory-NVIDIA fork that brings in Darner's stability, speed and memory updates, with DLSS, frame generation and an in-game settings menu. No crashes in testing and a clean picture, a little slower than Darner.",
+   "details": "Fork of VIctory-NVIDIA (built on foxhound and VIctory) that ports Darner's stability, performance and memory updates plus fixes from Mandy and Neo. It adds DLSS, DLSS and FSR frame generation, an F1 settings menu and an F3 telemetry panel. Tested from source (release v2026.12.02-ma.3) on the Series S profile, DLSS Quality and no frame generation, on the 8 GB test card with 32 GB of RAM. Video memory peaked at 7.9 GB and RAM at 19 GB. Ray tracing is off by default, as the README says; heavy cutscenes can still hitch while new shaders stream in.",
+   "metrics": {
+    "story": "20%",
+    "stability": "80%",
+    "graphics": "82%",
+    "fps": "17"
+   },
+   "pros": [
+    "No crashes or freezes in testing; both saves load and run the full five minutes.",
+    "About 17 fps on average: 20.3 in the prologue (up to 32) and 14.5 in the open world.",
+    "Clean picture in the prologue and the open world, faces and foliage drawn.",
+    "F1 settings menu, F3 telemetry panel, keyboard, mouse and DualSense support."
+   ],
+   "cons": [
+    "Slower than Darner, whose updates it carries: on the same test Darner ran the open world at 16.7 fps.",
+    "A white frame at the start of the prologue and very dark scenes in the canteen and cell block.",
+    "Drops to 1-2 fps in busy prologue scenes.",
+    "Ray tracing off by default; the author says turning it on is slow and shows artefacts."
+   ]
+  },
+  {
    "name": "foxhound",
    "url": "https://github.com/readmet3xt-lab/foxhound",
    "updated": "2026-12-01T21:02:00Z",
@@ -99,77 +176,27 @@
    ]
   },
   {
-   "name": "mandy",
-   "url": "https://github.com/ProjectLeonida/mandy",
-   "updated": "2026-12-01T21:02:00Z",
+   "name": "Leila",
+   "url": "https://github.com/tshadofr/Leila",
+   "updated": "2026-12-03T00:55:00Z",
    "verified": true,
    "vendor": "nvidia",
-   "desc": "Leonida Continued: its own Direct3D 12 runtime grown from VIctory, with DLSS and frame generation. The fastest NVIDIA build tested, with a clean picture and no crashes.",
-   "details": "Continuation of NotRexed's Leonida project. Plays through its own d3d12 runtime (leonida.exe), which builds itself and translates every shader before the game starts. Tested on the Series S profile with DLSS Quality, no frame generation and no ray tracing.",
+   "desc": "One-click launcher on VIctory-NVIDIA with its own engine patches, DLSS and a mod menu. Clean picture, no crashes in testing.",
+   "details": "Tested at v1.0.0: its engine built from source as its build script does (VIctory-NVIDIA plus 32 patches), started with its launcher's default settings (Series S, DLSS Quality, no frame generation) and its preload. 16.8 fps in the prologue and 12.7 in the open world (highest 25 and 18).",
    "metrics": {
     "story": "20%",
-    "stability": "75%",
-    "graphics": "83%",
-    "fps": "18"
+    "stability": "65%",
+    "graphics": "75%",
+    "fps": "14"
    },
    "pros": [
-    "Fastest NVIDIA build tested: about 18 fps on average, 20 in the prologue (up to 34) and 16 in the open world (up to 22).",
-    "Clean picture: correct faces and clothing in cutscenes, a well-lit prison and a sharp open world.",
-    "No crashes in testing; the prologue plays on into the prison corridors.",
-    "DLSS, frame generation, mods, a launcher window and keyboard, mouse and pad support."
-   ],
-   "cons": [
-    "One freeze of 5 s or more in the prologue.",
-    "First start builds pipelines for several minutes; the first few seconds after it still compile shaders.",
-    "Video memory nearly full on 8 GB cards; about 3% of draws skipped."
-   ]
-  },
-  {
-   "name": "VIctory-NVIDIA",
-   "url": "https://anonymous.4open.science/r/nvidia-DC11/",
-   "updated": "2026-12-01T21:02:00Z",
-   "verified": true,
-   "vendor": "nvidia",
-   "desc": "NVIDIA fork of VIctory with DLSS and frame generation. Clean open world; prologue rendering broken in the latest build.",
-   "details": "VICTORY-NVIDIA is probably going to be the first fully playable build, it runs 20-28 fps in Jasons neighborhood.  The story/cut scenes aren't the best though.",
-   "metrics": {
-    "story": "20%",
-    "stability": "64%",
-    "graphics": "80%",
-    "fps": "21"
-   },
-   "pros": [
-    "Open world renders cleanly with DLSS; no crashes in testing with high FPS",
-    "Built-in shader preload and F1/F3 menus.+ KBM support with KBM icons"
-   ],
-   "cons": [
-    "FPS isnt stable and drops constantly",
-    "Freezes of 5 s or more under load.",
-    "Video memory nearly full on 8 GB cards; some textures don't fit."
-   ]
-  },
-  {
-   "name": "asda-nvidia",
-   "url": "https://anonymous.4open.science/r/asda-7E23/",
-   "updated": "2026-12-01T21:02:00Z",
-   "verified": true,
-   "vendor": "nvidia",
-   "desc": "foxhound-based NVIDIA build with DLSS and a shader preload. The fastest NVIDIA build tested so far, with a clean picture.",
-   "details": "Tested at tag launcher-v1.3.0, built from source, through its own play-foxhound.ps1 with the Series S profile, DLSS Quality, no frame generation and its preload. 21.1 fps in the prologue and 15.5 in the open world (highest 29 and 27).",
-   "metrics": {
-    "story": "20%",
-    "stability": "80%",
-    "graphics": "85%",
-    "fps": "18"
-   },
-   "pros": [
-    "Fastest NVIDIA build tested: 21.1 fps in the prologue, 15.5 in the open world, few drops.",
-    "Clean picture in both saves: faces, clothing and the open world drawn correctly.",
+    "16.8 fps in the prologue and 12.7 in the open world.",
+    "Clean picture in both saves.",
     "No crashes or freezes in testing."
    ],
    "cons": [
     "Video memory nearly full on 8 GB cards.",
-    "The shader preload takes about 13 minutes before each start."
+    "Its launcher updates itself from the developer's releases."
    ]
   },
   {
@@ -197,33 +224,36 @@
    ]
   },
   {
-   "name": "Leila",
-   "url": "https://github.com/tshadofr/Leila",
-   "updated": "2026-12-01T20:05:00Z",
+   "name": "victory-lowmem",
+   "url": "https://github.com/lmaoroflexe/victory-lowmem",
+   "updated": "2026-12-02T23:38:00Z",
    "verified": true,
    "vendor": "nvidia",
-   "desc": "One-click launcher on VIctory-NVIDIA with its own engine patches, DLSS and a mod menu. Clean picture, no crashes in testing.",
-   "details": "Tested at v1.0.0: its engine built from source as its build script does (VIctory-NVIDIA plus 32 patches), started with its launcher's default settings (Series S, DLSS Quality, no frame generation) and its preload. 16.8 fps in the prologue and 12.7 in the open world (highest 25 and 18).",
+   "desc": "Made for low-end PCs: a VIctory fork built and tested by its author on a 6 GB card with 16 GB of RAM. The steadiest low-end build so far: no crashes, few drops and a clean picture, with faces drawn.",
+   "details": "Fork of VIctory-NVIDIA for PCs with a 6 GB card and 16 GB of RAM. The author built and tested it on an RTX 3050 6 GB with 16 GB of RAM (Series S profile, DLSS Ultra Performance) and reports about 9 fps there, with a large page file and background programs closed; the fork's README says 16 GB is what it was made and tested on. Tested here with its own Play-lowmem.cmd settings on the Series S profile, DLSS Quality and no frame generation, on the 8 GB test card with 32 GB of RAM. The game averaged 7 to 12 GB of RAM, with short peaks of about 19 GB: with 32 GB free RAM never got low, so the fork's memory trim (which hands memory back to Windows when free RAM falls below 1.2 GB) never had to step in. On a 16 GB PC that trim keeps the game's use down. Video memory peaked at 7.4 GB here; the fork keeps a 6 GB card at its budget.",
    "metrics": {
     "story": "20%",
-    "stability": "80%",
-    "graphics": "85%",
-    "fps": "14"
+    "stability": "85%",
+    "graphics": "84%",
+    "fps": "16"
    },
    "pros": [
-    "16.8 fps in the prologue and 12.7 in the open world.",
-    "Clean picture in both saves.",
-    "No crashes or freezes in testing."
+    "No crashes or freezes in testing; both saves load and run the full five minutes.",
+    "About 16 fps on average: 19.1 in the prologue (up to 27) and 12.4 in the open world.",
+    "Steadiest frame rate of the low-end builds: the open world never dropped below 9 fps.",
+    "Clean picture in the prologue and the open world, faces and foliage drawn.",
+    "Memory settings for 16 GB PCs: hands unused memory back to Windows when free RAM runs low (author's test PC: RTX 3050 6 GB, 16 GB of RAM)."
    ],
    "cons": [
-    "Video memory nearly full on 8 GB cards.",
-    "Its launcher updates itself from the developer's releases."
+    "The 6 GB card / 16 GB of RAM results are the author's own; we tested on an 8 GB card with 32 GB of RAM.",
+    "On 16 GB the author recommends a large page file and closing other programs: stutter follows free RAM.",
+    "A few drops to about 5 fps in busy prologue scenes."
    ]
   },
   {
    "name": "Miranda",
    "url": "https://github.com/OBERON-gg/miranda",
-   "updated": "2026-11-29T20:16:00Z",
+   "updated": "2026-12-03T00:12:00Z",
    "verified": true,
    "vendor": "nvidia",
    "desc": "Fork of VIctory-NVIDIA with crash fixes and offline shader checks. Fast, with a clean picture.",
@@ -231,7 +261,7 @@
    "metrics": {
     "story": "20%",
     "stability": "71%",
-    "graphics": "84%",
+    "graphics": "70%",
     "fps": "17"
    },
    "pros": [
@@ -267,6 +297,34 @@
     "Slower than the fastest NVIDIA builds, with frequent short drops.",
     "First start builds about 88,000 pipelines before the game opens (around 40 minutes).",
     "Claimed to run on lower-end PCs (8 GB of video memory, 16 GB of RAM); not tested yet."
+   ]
+  },
+  {
+   "name": "Project Echidna",
+   "url": "https://github.com/fauxn9/Project-Echidna",
+   "updated": "2026-12-03T05:10:00Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "Made for low-end PCs: a Leonida fork tuned for a 6 GB RTX 2060 with 16 GB of RAM, aiming at a steady 30 fps on the Series S profile. The lightest on video memory of the low-end builds tested, no crashes, but shaders compiling during play cause white frames and stalls.",
+   "details": "Performance fork of the Leonida Direct3D 12 runtime (VIctory lineage), developed for one fixed PC: Core i7-10700K, RTX 2060 6 GB, 16 GB of RAM, PCIe 3.0. The author reports 24-26 fps in calm scenes and 14-19 fps in busy ones on that PC, with dips to 4-10 fps at loading transitions when Windows pages memory to the SSD; the stated goal, a steady 30 fps, is not reached yet. The README's rule is that no change may cost RAM for frame rate, and it says the game alone commits 17.4-17.8 GB. Tested from source (f360d50) with the author's 720p Series S launcher and the README's settings for 6 GB cards and 16 GB of RAM, the game's own upscaler, no frame generation, on the 8 GB test card with 32 GB of RAM. It ran without the launcher's shader precompile pass, so first-time shader compiles showed up during the measured prologue. Video memory peaked at 6.8 GB, the lowest of the low-end builds tested; RAM averaged about 20 GB, with a peak of 22.6 GB.",
+   "metrics": {
+    "story": "20%",
+    "stability": "70%",
+    "graphics": "72%",
+    "fps": "15"
+   },
+   "pros": [
+    "No crashes in testing; both saves load and run the full five minutes.",
+    "About 15 fps on average: 15.7 in the prologue (up to 31) and 13.9 in the open world (up to 21).",
+    "Lowest video memory of the low-end builds: peak 6.8 GB on the Series S profile at 720p.",
+    "Clean picture in the open world once the shaders are compiled, faces drawn.",
+    "Settings documented for 6 GB cards and 16 GB of RAM (texture budget, staging reserve, memory windows)."
+   ],
+   "cons": [
+    "Shaders compiling during play: white frames and stalls to 0 fps in the prologue.",
+    "High RAM use: about 20 GB on average here; on a 16 GB PC the author reports dips while Windows pages to the SSD.",
+    "720p with the game's own upscaler: softer picture than the DLSS builds.",
+    "The RTX 2060 6 GB / 16 GB results are the author's own; we tested on an 8 GB card with 32 GB of RAM."
    ]
   },
   {
