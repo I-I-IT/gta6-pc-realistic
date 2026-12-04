@@ -27,6 +27,12 @@ session pass the crash rule. A BuildWatch-graded build can only be "claimed", ne
 PortWatch reports also get a BuildWatch entry, shown as a second evaluation. Never use BuildWatch's scores, its
 "Playable"/"In-Game" labels or its estimated (unverified) fps; skip builds BuildWatch has not tested itself.
 
+**RT-on frame rates only (site owner, 4 Dec 2026):** every frame rate on the site is with RT on. A project whose only
+frame rates are with RT off, or with the RT state not stated, is excluded (listed in `rtOffOnly`). PortWatch figures
+are RT-on (from RT-on reports; they count from 15 reports). In `data/buildwatch.json` and `data/manual.json` entries set
+`"fpsRt": "on"` only when the source says the figure was measured with ray tracing on (RT LITE counts as on),
+`"off"` when it says RT was off, `null` when it does not say. vuyp's frozen figures never count.
+
 **Activity (site owner, 1 Dec 2026):** a project is excluded from everything when its GitHub repo has had no push in
 48 hours, or the repo is gone (taken down, renamed away or private). `update.py` checks this itself (gh GraphQL, else
 the REST API; cache in `data/sources/repo-activity.json`). Builds on PortWatch with no public repo are kept. Do not

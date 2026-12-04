@@ -156,6 +156,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
 @media (prefers-reduced-motion:no-preference){.row > summary{transition:background .12s}}
 .shoulders{margin:6px 0 0;font-size:.85rem;color:var(--muted)}
 .shoulders a{color:var(--ink)}
+.fps small{font-size:.7em;color:var(--muted);margin-left:2px}
 </style>
 </head>
 <body>
@@ -220,6 +221,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
   function evalDetail(ev){
     var m=ev.metrics||{},facts=['<span class="src">'+esc(SRC[ev.source]||ev.source)+'</span>','<span>as of '+when(ev.asOf)+'</span>'];
     if(m.reportsRtOn!=null)facts.push('<span>'+m.reportsRtOn+' RT-on reports of '+m.reportsTotal+'</span>');
+    if(m.medianFps!=null)facts.push('<span>'+m.medianFps+' fps '+(m.fpsRt==='on'?'with RT on':m.fpsRt==='off'?'with RT off (does not count)':'(RT state not stated, does not count)')+'</span>');
     if(m.fpsRtOff!=null)facts.push('<span>'+m.fpsRtOff+' fps with RT off</span>');
     if(m.minutesTested!=null)facts.push('<span>'+m.minutesTested+' min longest run</span>');
     if(ev.stage)facts.push('<span>Stage: '+esc(ev.stage)+'</span>');
@@ -234,10 +236,10 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
   }
 
   function rowHtml(p,i){
-    var ev=p.evaluations[0],fps=ev.metrics&&ev.metrics.medianFps;
+    var ev=p.evaluations[0],fps=p.fpsRtOn;
     var older=p.evaluations.slice(1);
     return '<details class="row"><summary><span class="rank">'+(i+1)+'</span><span class="who"><b>'+esc(p.name)+'</b><span class="plat">'+plat(p)+'</span></span>'+
-      cellsHtml(ev)+'<span class="score">'+p.passed+'/6</span><span class="fps">'+(fps!=null?fps+' fps':'—')+'</span></summary>'+
+      cellsHtml(ev)+'<span class="score">'+p.passed+'/6</span><span class="fps" title="Median frame rate with ray tracing on">'+(fps!=null?fps+' fps<small> RT on</small>':'—')+'</span></summary>'+
       '<div class="detail"><div class="facts"><span>'+repo(p.repo)+'</span>'+(p.takenDown?'<span>Repo taken down after a DMCA notice, kept here for now</span>':'')+(p.pushedAt?'<span>Repo updated '+ago(p.pushedAt)+'</span>':(p.repo?'':'<span>On PortWatch, no repo to check</span>'))+'</div>'+evalDetail(ev)+
       (older.length?'<div class="older"><span class="label">Older evaluations</span>'+older.map(evalDetail).join('')+'</div>':'')+'</div></details>';
   }
@@ -250,7 +252,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     return '<section><div class="head"><h2>Standings</h2><div class="toolbar">'+
       '<input id="q" type="search" placeholder="Build, repo or platform" aria-label="Search builds" value="'+esc(q)+'">'+
       '<label for="zero"><input id="zero" type="checkbox"'+(showZero?' checked':'')+'> Show '+zero+' builds at 0 of 6</label></div></div>'+
-      '<div class="table"><div class="cols"><span>#</span><span>Build</span>'+GROUPS.map(function(g){return '<span>'+g.name+'</span>';}).join('')+'<span>Score</span><span style="text-align:right" title="Median fps with ray tracing on">Fps</span></div>'+
+      '<div class="table"><div class="cols"><span>#</span><span>Build</span>'+GROUPS.map(function(g){return '<span>'+g.name+'</span>';}).join('')+'<span>Score</span><span style="text-align:right" title="Median frame rate with ray tracing on">Fps, RT on</span></div>'+
       (list.length?list.map(rowHtml).join(''):'<div class="empty">'+(s?'No build matches that search.':'No build passes any rule yet.')+'</div>')+'</div>'+
       '<div class="legend" style="margin-top:10px"><span>'+sq('pass')+' Pass</span><span>'+sq('fail')+' Fail</span><span>'+sq('unknown')+' No proof yet</span><span>Select a row for the reasons.</span></div></section>';
   }
@@ -259,7 +261,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     var w=d.toWatch||[],few=d.tooFew||[],lo=thr.watchMinReports||15,hi=thr.minReports;
     return '<section><div class="head"><h2>To watch</h2><span class="label">'+lo+' to '+(hi-1)+' RT-on reports · provisional</span></div>'+
       '<p class="lede muted">These builds have some community testing, but fewer than '+hi+' reports with ray tracing on. That is too few to rely on, so they are kept out of the standings, the verdict, the timeline and the hardware estimates. A build moves to the Tracker tab once it reaches '+hi+' reports.</p>'+
-      '<div class="table"><div class="cols"><span>#</span><span>Build</span>'+GROUPS.map(function(g){return '<span>'+g.name+'</span>';}).join('')+'<span>Score</span><span style="text-align:right" title="Median fps with ray tracing on">Fps</span></div>'+
+      '<div class="table"><div class="cols"><span>#</span><span>Build</span>'+GROUPS.map(function(g){return '<span>'+g.name+'</span>';}).join('')+'<span>Score</span><span style="text-align:right" title="Median frame rate with ray tracing on">Fps, RT on</span></div>'+
       (w.length?w.map(rowHtml).join(''):'<div class="empty">No build is in the '+lo+' to '+(hi-1)+' report range right now.</div>')+'</div>'+
       '<div class="legend" style="margin-top:10px"><span>'+sq('pass')+' Pass</span><span>'+sq('fail')+' Fail</span><span>'+sq('unknown')+' No proof yet</span><span>Scores here are provisional.</span></div></section>'+
       (few.length?'<section><details class="fold"><summary>'+few.length+' builds with fewer than '+lo+' RT-on reports, not graded</summary><table class="wtable"><tbody>'+
@@ -407,8 +409,10 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
       takedownHtml()+groupsHtml(d)+standingsHtml(d)+timelineHtml(d)+chartHtml(H,thr)+
       ((d.notes&&d.notes.length)?'<section><div class="head"><h2>Check notes</h2></div><ul class="lede">'+d.notes.map(function(n){return '<li><span class="mono">'+esc(when(n.t))+'</span> '+esc(n.text||n)+'</li>';}).join('')+'</ul></section>':'')+
       dailyHtml()+changelogHtml()+
+      ((d.rtOffOnly&&d.rtOffOnly.length)?'<section><details class="fold"><summary>'+d.rtOffOnly.length+' projects excluded: no frame rate measured with RT on</summary><p class="muted">The frame rate that counts is with ray tracing on. These projects only report frame rates with RT off, or do not say, so they are left out until an RT-on figure appears.</p><table class="wtable"><tbody>'+
+        d.rtOffOnly.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+repo(x.repo)+'</td><td class="muted">'+esc(x.medianFps)+' fps '+(x.fpsRt==='off'?'with RT off':'with RT state not stated')+' ('+esc(SRC[x.source]||x.source)+')'+(x.takenDown?', repo taken down':'')+'</td></tr>';}).join('')+'</tbody></table></details></section>':'')+
       ((d.tooSlow&&d.tooSlow.length)?'<section><details class="fold"><summary>'+d.tooSlow.length+' projects under '+(thr.slowFps||10)+' fps, left out of the standings</summary><table class="wtable"><tbody>'+
-        d.tooSlow.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+repo(x.repo)+'</td><td class="muted">Median '+esc(x.medianFps)+' fps, '+esc(x.passed)+' of 6 rules'+(x.takenDown?', repo taken down':'')+'</td></tr>';}).join('')+'</tbody></table></details></section>':'')+
+        d.tooSlow.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+repo(x.repo)+'</td><td class="muted">Median '+esc(x.medianFps)+' fps with RT on, '+esc(x.passed)+' of 6 rules'+(x.takenDown?', repo taken down':'')+'</td></tr>';}).join('')+'</tbody></table></details></section>':'')+
       ((d.inactive&&d.inactive.length)?'<section><details class="fold"><summary>'+d.inactive.length+' projects excluded: no update in '+(thr.activeHours||48)+' hours, or taken down</summary><table class="wtable"><tbody>'+
         d.inactive.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+repo(x.repo)+'</td><td class="muted">'+esc(x.why)+(x.pushedAt?', last update '+esc(day(x.pushedAt)):'')+'</td></tr>';}).join('')+'</tbody></table></details></section>':'')+
       '<section><details class="fold"><summary>Watching '+d.watching.length+' more projects, not graded yet</summary><table class="wtable"><tbody>'+
@@ -422,6 +426,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
         '<li>The standings rely only on builds with at least '+thr.minReports+' RT-on reports. Builds with '+(thr.watchMinReports||15)+' to '+(thr.minReports-1)+' are on the To watch tab; fewer than that are listed there but not graded.</li>'+
         '<li>Builds with fewer than '+thr.minReports+' PortWatch reports are graded from BuildWatch\'s own test instead, cross-checked against PortWatch\'s few reports and the project\'s README, issues and pull requests. The worst figure wins, and an fps measured with RT off can fail the frame-rate rule but never pass it. One test is one tester, so it can never make a build playable on its own. BuildWatch\'s scores and labels are not used.</li>'+
         '<li>Announcements from modding servers, forwarded to a private Fluxer channel, are used only as leads for hand checks: never counted as testing, never quoted.</li>'+
+        '<li>Every frame rate on this site is with ray tracing on. A project whose only figures are with RT off, or that does not say, is excluded until an RT-on figure appears. vuyp\'s frozen figures never stated RT, so they do not count.</li>'+
         '<li>A project is excluded when its GitHub repo has had no update (push) in '+(thr.activeHours||48)+' hours, or the repo is gone. Builds on PortWatch with no public repo are kept.</li>'+
         '<li>Platforms list what a project or its testers report running it on, not what it supports.</li>'+
         '<li>A project\'s own README is used only when there is no community testing, and read with skepticism: the worst stated figure, blanks for anything not stated, and it can never make a build playable on its own.</li>'+

@@ -239,7 +239,7 @@ def grade_portwatch(b):
     g = on.get("gta") or {}
     med, vram, ram = num(on.get("fps")), num(g.get("vramGb")), num(g.get("ramGb"))
     cph, render = num(on.get("crashesPerHour")), num(on.get("render"))
-    m.update(medianFps=med, low1=None, fpsRange=on.get("fpsRange"), vram=vram, ram=ram,
+    m.update(medianFps=med, fpsRt="on" if med is not None else None, low1=None, fpsRange=on.get("fpsRange"), vram=vram, ram=ram,
              crashesPerHour=cph, render=render,
              rtRating=num(feats.get("raytracing")), lightingRating=num(feats.get("lighting")))
     # Below WATCH_MIN the evaluation is never shown as primary; To Watch (15-24) shows its real pass/fail.
@@ -301,7 +301,7 @@ def grade_vuyp(p):
     lanes = p.get("lanes") or {}
     sp, pic, st = lanes.get("speed") or {}, lanes.get("picture") or {}, lanes.get("stability") or {}
     hi = num(sp.get("high"))
-    m = {"route": "vuyp tracker (frozen 28 Nov)", "fpsRange": [num(sp.get("low")), hi] if hi is not None else None,
+    m = {"route": "vuyp tracker (frozen 28 Nov)", "fpsRt": None, "fpsRange": [num(sp.get("low")), hi] if hi is not None else None,
          "medianFps": hi, "picture": pic.get("text"), "speedNote": sp.get("text"), "stabilityNote": st.get("text"),
          "minutesTested": num(st.get("minutes")), "pictureStep": pic.get("step")}
     checks = {}
@@ -340,15 +340,16 @@ def grade_manual(e, bw=False):
     or (bw=True) from BuildWatch's test cross-checked with PortWatch and the repo."""
     med, low, vram, ram = (num(e.get(k)) for k in ("medianFps", "low1", "vram", "ram"))
     route = "BuildWatch test, cross-checked" if bw else (e.get("route") or "Project's own README (self-reported, unverified)")
-    m = {"route": route, "selfReported": not bw,
+    m = {"route": route, "selfReported": not bw, "fpsRt": e.get("fpsRt"),
          "skeptic": e.get("skeptic"), "medianFps": med, "low1": low, "vram": vram, "ram": ram,
          "note": e.get("note"), "crossCheck": e.get("crossCheck"),
          "sourceUrl": e.get("sourceUrl") or ("https://buildwatch.online/" if bw else None)}
     checks = {}
+    rt_tag = {"on": " with RT on", "off": " with RT off"}.get(e.get("fpsRt"), ", RT state not stated")
     if med is None:
         checks["fps"] = chk("unknown", "No frame rate reported")
     elif med < MEDIAN_MIN or (low is not None and low < LOW_MIN):
-        checks["fps"] = chk("fail", f"Median {med:g} fps" + (f", 1% lows {low:g}" if low is not None else "") + f"; needs {MEDIAN_MIN:g}/{LOW_MIN:g}")
+        checks["fps"] = chk("fail", f"Median {med:g} fps{rt_tag}" + (f", 1% lows {low:g}" if low is not None else "") + f"; needs {MEDIAN_MIN:g}/{LOW_MIN:g} with RT on")
     elif low is None:
         checks["fps"] = chk("unknown", f"Median {med:g} fps, 1% lows not reported")
     else:
@@ -509,7 +510,7 @@ def main():
                     best["checks"][k] = chk("fail", f"{label}: {c['why']}")
         best["passed"], best["failed"], best["status"] = summarise(best["checks"], "buildwatch")
 
-    out, to_watch, too_few, inactive, too_slow = [], [], [], [], []
+    out, to_watch, too_few, inactive, too_slow, rt_off_only = [], [], [], [], [], []
     # Site owner (4 Dec): read GitHub's DMCA archive for new Take-Two notices on every run.
     try:
         tracked_repos = {(p.get("repo") or "").lower(): p["name"] for p in projects.values() if p.get("repo")}
@@ -560,6 +561,19 @@ def main():
                             "reportsTotal": best["metrics"].get("reportsTotal")})
             continue
         tier = "watch" if best["source"] == "portwatch" and n_on(best) < MIN_REPORTS else "standings"
+        # Site owner (4 Dec): the frame rate that counts is with RT on. A project whose only frame rates are with RT off
+        # (or with the RT state not stated) is excluded. PortWatch counts only with 15+ RT-on reports.
+        rt_on = [ev for ev in p["evaluations"] if ev["metrics"].get("fpsRt") == "on" and ev["metrics"].get("medianFps") is not None
+                 and (ev["source"] != "portwatch" or n_on(ev) >= WATCH_MIN)]
+        any_fps = [ev for ev in p["evaluations"] if ev["metrics"].get("medianFps") is not None]
+        if any_fps and not rt_on:
+            ev0 = any_fps[0]
+            rt_off_only.append({"name": p["name"], "repo": p.get("repo"), "medianFps": ev0["metrics"]["medianFps"],
+                                "fpsRt": ev0["metrics"].get("fpsRt"), "source": ev0["source"],
+                                "takenDown": bool(p.get("takenDown"))})
+            continue
+        if rt_on:
+            p["fpsRtOn"], p["fpsRtOnSource"] = rt_on[0]["metrics"]["medianFps"], rt_on[0]["source"]
         p.update(passed=best["passed"], failed=best["failed"], status=best["status"], primary=best["source"])
         # A platform named in the project's own name or repo counts too (e.g. "VIctory-NVIDIA-HWRT").
         label = (p["name"] + " " + (p.get("repo") or "")).lower()
@@ -578,7 +592,7 @@ def main():
         order_os, order_gpu = ["Windows", "Linux", "macOS"], ["NVIDIA", "AMD", "Intel", "Apple"]
         p["platforms"]["os"].sort(key=lambda v: order_os.index(v) if v in order_os else 9)
         p["platforms"]["gpu"].sort(key=lambda v: order_gpu.index(v) if v in order_gpu else 9)
-        fps = best["metrics"].get("medianFps")
+        fps = p.get("fpsRtOn")
         if tier == "standings" and fps is not None and fps < SLOW_FPS:
             # Still listed, but in a fold of its own instead of the standings.
             too_slow.append({"name": p["name"], "repo": p.get("repo"), "medianFps": fps, "passed": p["passed"],
@@ -586,15 +600,16 @@ def main():
             continue
         (to_watch if tier == "watch" else out).append(p)
     standing = lambda p: (p["status"] != "playable", p["status"] == "no-data", -p["passed"], p["failed"],
-                          -(p["evaluations"][0]["metrics"].get("medianFps") or 0), p["name"].lower())
+                          -(p.get("fpsRtOn") or 0), p["name"].lower())
     out.sort(key=standing)
     to_watch.sort(key=standing)
     too_slow.sort(key=lambda x: (-x["medianFps"], x["name"].lower()))
+    rt_off_only.sort(key=lambda x: (-(x["medianFps"] or 0), x["name"].lower()))
     too_few.sort(key=lambda x: (-(x["reportsRtOn"] or 0), x["name"].lower()))
 
     playable = [p for p in out if p["status"] == "playable"]
     inactive.sort(key=lambda x: (x["pushedAt"] or "", x["name"].lower()), reverse=True)
-    tracked = {key_of(p["name"], p.get("repo")) for p in out + to_watch + too_few + inactive + too_slow}
+    tracked = {key_of(p["name"], p.get("repo")) for p in out + to_watch + too_few + inactive + too_slow + rt_off_only}
     watch = []
     for w in (manual.get("watchlist") or []) + (vuyp.get("watching") or []):
         k = key_of(w.get("name"), w.get("repo"))
@@ -628,11 +643,12 @@ def main():
         "tooFew": too_few,
         "inactive": inactive,
         "tooSlow": too_slow,
+        "rtOffOnly": rt_off_only,
         "watching": watch,
     }
     # Fluxer: posts forwarded into the site owner's server, kept in private/ (never committed). Leads only.
     try:
-        fx = fluxer.update([p.get("repo") for p in out + to_watch + too_few + inactive + too_slow])
+        fx = fluxer.update([p.get("repo") for p in out + to_watch + too_few + inactive + too_slow + rt_off_only])
     except Exception as e:
         fx = {"connected": True, "error": str(e)[:200]}
     tracker["sources"]["fluxer"] = {k: fx.get(k) for k in ("connected", "checked")}

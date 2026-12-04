@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T08:19:05Z",
+ "generated": "2026-12-04T08:27:19Z",
  "rules": {
   "fps": "Median of at least 35 fps, with 1% lows of at least 25 fps",
   "rt": "Ray-traced lighting on, at Xbox Series S quality or better",
@@ -25,7 +25,7 @@
  "verdict": {
   "playable": false,
   "playableCount": 0,
-  "leader": "Project Echidna",
+  "leader": "ReVIctory",
   "leaderPassed": 3
  },
  "sources": {
@@ -36,7 +36,7 @@
     "testers": 2528,
     "reports": 4445
    },
-   "via": "doh:104.21.5.209"
+   "via": "doh:172.67.133.216"
   },
   "vuyp": {
    "url": "https://github.com/vuyp/gta6-pc-race",
@@ -56,11 +56,15 @@
   },
   "fluxer": {
    "connected": true,
-   "checked": "2026-12-04T08:19:07Z"
+   "checked": "2026-12-04T08:27:22Z"
   }
  },
  "errors": [],
  "notes": [
+  {
+   "t": "2026-12-04T09:00:00Z",
+   "text": "Projects with no frame rate measured with ray tracing on are now excluded. ReVIctory leads at 3/6; Project Echidna, the previous leader, has only a BuildWatch figure with the RT state not stated."
+  },
   {
    "t": "2026-12-04T08:25:00Z",
    "text": "Take-Two filed ten more DMCA notices on 3 December. Taken down: mandy (Leonida Continued), XCL, Kelvaroq, TuxBox, Xbox2Windows, VIctory-RDNA, VIctory-macOS, OpenScarlett, ruff-lab and Flamingo, some with over a thousand forks."
@@ -84,207 +88,6 @@
  ],
  "projects": [
   {
-   "id": "fauxn9/project-echidna",
-   "name": "Project Echidna",
-   "repo": "fauxn9/project-echidna",
-   "evaluations": [
-    {
-     "source": "buildwatch",
-     "metrics": {
-      "route": "BuildWatch test, cross-checked",
-      "selfReported": false,
-      "skeptic": "Slowest BuildWatch scene (open world, 13.9 fps) used, not the author's calm-scene figure.",
-      "medianFps": 13.9,
-      "low1": null,
-      "vram": 6.8,
-      "ram": 22.6,
-      "note": null,
-      "crossCheck": "BuildWatch: 15 fps average, 15.7 prologue, 13.9 open world; VRAM peak 6.8 GB, RAM peak 22.6 GB. The author reports 24-26 fps in calm scenes and 14-19 in busy ones on an RTX 2060 6 GB, goal 30 fps not reached. Repo not read this run.",
-      "sourceUrl": "https://buildwatch.online/"
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Median 13.9 fps; needs 35/25"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "RT state not stated (720p Series S launcher, game's own upscaler)"
-      },
-      "image": {
-       "state": "pass",
-       "why": "Minor artefacts only"
-      },
-      "vram": {
-       "state": "pass",
-       "why": "6.8 GB VRAM"
-      },
-      "ram": {
-       "state": "pass",
-       "why": "22.6 GB RAM"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours"
-      }
-     },
-     "passed": 3,
-     "failed": 1,
-     "status": "not-playable",
-     "lanes": null,
-     "asOf": "2026-12-03T05:10:00Z",
-     "checkedAt": "2026-12-03T06:10:00Z"
-    }
-   ],
-   "platforms": {
-    "os": [
-     "Windows"
-    ],
-    "gpu": [
-     "NVIDIA"
-    ]
-   },
-   "pushedAt": "2026-12-02T14:29:38Z",
-   "passed": 3,
-   "failed": 1,
-   "status": "not-playable",
-   "primary": "buildwatch"
-  },
-  {
-   "id": "lmaoroflexe/victory-lowmem",
-   "name": "victory-lowmem",
-   "repo": "lmaoroflexe/victory-lowmem",
-   "evaluations": [
-    {
-     "source": "buildwatch",
-     "metrics": {
-      "route": "BuildWatch test, cross-checked",
-      "selfReported": false,
-      "skeptic": "Slowest BuildWatch scene (open world, 12.4 fps) used; the author's own 9 fps is on weaker hardware and not used.",
-      "medianFps": 12.4,
-      "low1": null,
-      "vram": 7.4,
-      "ram": 19.0,
-      "note": null,
-      "crossCheck": "BuildWatch: 16 fps average, 19.1 prologue, 12.4 open world, drops to about 5 fps; VRAM peak 7.4 GB, RAM peak about 19 GB (averaged 7-12 GB). The author reports about 9 fps on an RTX 3050 6 GB. Repo not read this run.",
-      "sourceUrl": "https://buildwatch.online/"
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Median 12.4 fps; needs 35/25"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "RT state not stated (DLSS Quality, no frame generation)"
-      },
-      "image": {
-       "state": "pass",
-       "why": "No artefacts reported"
-      },
-      "vram": {
-       "state": "pass",
-       "why": "7.4 GB VRAM"
-      },
-      "ram": {
-       "state": "pass",
-       "why": "19 GB RAM"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours"
-      }
-     },
-     "passed": 3,
-     "failed": 1,
-     "status": "not-playable",
-     "lanes": null,
-     "asOf": "2026-12-02T23:38:00Z",
-     "checkedAt": "2026-12-03T06:10:00Z"
-    }
-   ],
-   "platforms": {
-    "os": [
-     "Windows"
-    ],
-    "gpu": [
-     "NVIDIA"
-    ]
-   },
-   "pushedAt": "2026-12-02T19:25:24Z",
-   "passed": 3,
-   "failed": 1,
-   "status": "not-playable",
-   "primary": "buildwatch"
-  },
-  {
-   "id": "mahanytt/victory-ma",
-   "name": "VIctory-MA",
-   "repo": "mahanytt/victory-ma",
-   "evaluations": [
-    {
-     "source": "buildwatch",
-     "metrics": {
-      "route": "BuildWatch test, cross-checked",
-      "selfReported": false,
-      "skeptic": "Slowest scene (open world, 14.5 fps) used; RT off so it cannot pass. VRAM and RAM are BuildWatch's measured peaks.",
-      "medianFps": 14.5,
-      "low1": null,
-      "vram": 7.9,
-      "ram": 19.0,
-      "note": null,
-      "crossCheck": "BuildWatch (Series S, DLSS Quality, RT off): 17 fps average, 20.3 prologue, 14.5 open world; VRAM peak 7.9 GB, RAM peak 19 GB. Drops to 1-2 fps in busy prologue scenes. Repo not read this run.",
-      "sourceUrl": "https://buildwatch.online/"
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Median 14.5 fps; needs 35/25"
-      },
-      "rt": {
-       "state": "fail",
-       "why": "BuildWatch tested with RT off (default); the author says turning it on is slow and shows artefacts"
-      },
-      "image": {
-       "state": "pass",
-       "why": "Minor artefacts only"
-      },
-      "vram": {
-       "state": "pass",
-       "why": "7.9 GB VRAM"
-      },
-      "ram": {
-       "state": "pass",
-       "why": "19 GB RAM"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours"
-      }
-     },
-     "passed": 3,
-     "failed": 2,
-     "status": "not-playable",
-     "lanes": null,
-     "asOf": "2026-12-03T04:19:00Z",
-     "checkedAt": "2026-12-03T06:10:00Z"
-    }
-   ],
-   "platforms": {
-    "os": [
-     "Windows"
-    ],
-    "gpu": [
-     "NVIDIA"
-    ]
-   },
-   "pushedAt": "2026-12-02T22:51:52Z",
-   "passed": 3,
-   "failed": 2,
-   "status": "not-playable",
-   "primary": "buildwatch"
-  },
-  {
    "id": "reterrydavis/revictory",
    "name": "ReVIctory",
    "repo": "ReTerryDavis/ReVIctory",
@@ -298,6 +101,7 @@
       "withEvidence": 52,
       "fpsRtOff": 16.6,
       "medianFps": 12.9,
+      "fpsRt": "on",
       "low1": null,
       "fpsRange": [
        11.5,
@@ -351,6 +155,7 @@
      "metrics": {
       "route": "BuildWatch test, cross-checked",
       "selfReported": false,
+      "fpsRt": "on",
       "skeptic": "BuildWatch's RT-off figure does not count; the README's RT-on figure (about 15 fps) is used.",
       "medianFps": 15.0,
       "low1": null,
@@ -363,7 +168,7 @@
      "checks": {
       "fps": {
        "state": "fail",
-       "why": "Median 15 fps; needs 35/25"
+       "why": "Median 15 fps with RT on; needs 35/25 with RT on"
       },
       "rt": {
        "state": "fail",
@@ -404,6 +209,8 @@
     ]
    },
    "pushedAt": "2026-12-03T07:38:50Z",
+   "fpsRtOn": 12.9,
+   "fpsRtOnSource": "portwatch",
    "passed": 3,
    "failed": 2,
    "status": "not-playable",
@@ -423,6 +230,7 @@
       "withEvidence": 14,
       "fpsRtOff": 12.1,
       "medianFps": 11.5,
+      "fpsRt": "on",
       "low1": null,
       "fpsRange": [
        9.6,
@@ -476,6 +284,7 @@
      "metrics": {
       "route": "BuildWatch test, cross-checked",
       "selfReported": false,
+      "fpsRt": "on",
       "skeptic": "The slowest README scene with RT on is used, not BuildWatch's average, because BuildWatch's figure does not say RT was on.",
       "medianFps": 9.63,
       "low1": 3.35,
@@ -488,7 +297,7 @@
      "checks": {
       "fps": {
        "state": "fail",
-       "why": "Median 9.63 fps, 1% lows 3.35; needs 35/25"
+       "why": "Median 9.63 fps with RT on, 1% lows 3.35; needs 35/25 with RT on"
       },
       "rt": {
        "state": "fail",
@@ -529,6 +338,8 @@
     ]
    },
    "pushedAt": "2026-12-02T21:03:34Z",
+   "fpsRtOn": 11.5,
+   "fpsRtOnSource": "portwatch",
    "passed": 3,
    "failed": 2,
    "status": "not-playable",
@@ -548,6 +359,7 @@
       "withEvidence": 23,
       "fpsRtOff": 20.5,
       "medianFps": 18.4,
+      "fpsRt": "on",
       "low1": null,
       "fpsRange": [
        17,
@@ -604,6 +416,8 @@
     ]
    },
    "pushedAt": "2026-12-03T16:27:27Z",
+   "fpsRtOn": 18.4,
+   "fpsRtOnSource": "portwatch",
    "passed": 2,
    "failed": 3,
    "status": "not-playable",
@@ -623,6 +437,7 @@
       "withEvidence": 61,
       "fpsRtOff": 19.3,
       "medianFps": 15.3,
+      "fpsRt": "on",
       "low1": null,
       "fpsRange": [
        14.2,
@@ -680,6 +495,8 @@
     ]
    },
    "pushedAt": null,
+   "fpsRtOn": 15.3,
+   "fpsRtOnSource": "portwatch",
    "passed": 2,
    "failed": 3,
    "status": "not-playable",
@@ -699,6 +516,7 @@
       "withEvidence": 51,
       "fpsRtOff": 16.4,
       "medianFps": 10.3,
+      "fpsRt": "on",
       "low1": null,
       "fpsRange": [
        9.2,
@@ -752,6 +570,7 @@
      "metrics": {
       "route": "BuildWatch test, cross-checked",
       "selfReported": false,
+      "fpsRt": "off",
       "skeptic": "Slowest stated figure (about 13 fps driving on an RX 6800, RT off) is used; RT on can only be slower.",
       "medianFps": 13.0,
       "low1": null,
@@ -764,7 +583,7 @@
      "checks": {
       "fps": {
        "state": "fail",
-       "why": "Median 13 fps; needs 35/25"
+       "why": "Median 13 fps with RT off; needs 35/25 with RT on"
       },
       "rt": {
        "state": "fail",
@@ -799,6 +618,7 @@
      "metrics": {
       "route": "Project's own README (self-reported, unverified)",
       "selfReported": true,
+      "fpsRt": "off",
       "skeptic": "The lowest stated rendered rate is used: 14 fps walking downtown on an RX 6800, not 16 to 18 fps standing still on an RTX 4060 Ti. Frame-generated frames are not counted. RT is off by default; an optional real RT mode exists but no frame rate is given for it. The 32 GB in the test PCs is installed RAM, not usage, so RAM stays blank.",
       "medianFps": 14.0,
       "low1": null,
@@ -811,7 +631,7 @@
      "checks": {
       "fps": {
        "state": "fail",
-       "why": "Median 14 fps; needs 35/25"
+       "why": "Median 14 fps with RT off; needs 35/25 with RT on"
       },
       "rt": {
        "state": "fail",
@@ -845,6 +665,7 @@
      "source": "vuyp",
      "metrics": {
       "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRt": null,
       "fpsRange": null,
       "medianFps": null,
       "picture": null,
@@ -899,6 +720,8 @@
    },
    "pushedAt": "2026-12-03T15:13:19Z",
    "takenDown": true,
+   "fpsRtOn": 10.3,
+   "fpsRtOnSource": "portwatch",
    "passed": 2,
    "failed": 3,
    "status": "not-playable",
@@ -918,6 +741,7 @@
       "withEvidence": 23,
       "fpsRtOff": 12.6,
       "medianFps": 12.9,
+      "fpsRt": "on",
       "low1": null,
       "fpsRange": [
        11.9,
@@ -974,699 +798,12 @@
     ]
    },
    "pushedAt": null,
+   "fpsRtOn": 12.9,
+   "fpsRtOnSource": "portwatch",
    "passed": 2,
    "failed": 4,
    "status": "not-playable",
    "primary": "portwatch"
-  },
-  {
-   "id": "tyr0nsur/darner",
-   "name": "Darner",
-   "repo": "tyr0nsur/darner",
-   "evaluations": [
-    {
-     "source": "buildwatch",
-     "metrics": {
-      "route": "BuildWatch test, cross-checked",
-      "selfReported": false,
-      "skeptic": "BuildWatch's average (26) is the only figure; no slowest-scene figure was given, so it is unverified and likely generous.",
-      "medianFps": 26.0,
-      "low1": null,
-      "vram": null,
-      "ram": null,
-      "note": null,
-      "crossCheck": "BuildWatch: 26 fps on the Series X profile, drops to 4-5 fps while shooting and significantly in dense driving; no crashes and fewer frame drops in its session. The README states no RT-on fps figures (it only mentions about 14 fps on the first start while shaders build). Issues and PRs not readable this run.",
-      "sourceUrl": "https://buildwatch.online/"
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Median 26 fps; needs 35/25"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "RT state not stated (Series X profile)"
-      },
-      "image": {
-       "state": "pass",
-       "why": "Minor artefacts only"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours"
-      }
-     },
-     "passed": 1,
-     "failed": 1,
-     "status": "not-playable",
-     "lanes": null,
-     "asOf": "2026-12-03T13:16:00Z",
-     "checkedAt": "2026-12-03T18:15:00Z"
-    }
-   ],
-   "platforms": {
-    "os": [
-     "Windows"
-    ],
-    "gpu": [
-     "NVIDIA"
-    ]
-   },
-   "pushedAt": "2026-12-03T07:40:05Z",
-   "passed": 1,
-   "failed": 1,
-   "status": "not-playable",
-   "primary": "buildwatch"
-  },
-  {
-   "id": "eikkapine/jaxe",
-   "name": "JAXE",
-   "repo": "eikkapine/jaxe",
-   "evaluations": [
-    {
-     "source": "buildwatch",
-     "metrics": {
-      "route": "BuildWatch test, cross-checked",
-      "selfReported": false,
-      "skeptic": "Took BuildWatch's overall 20 fps and the 1.7 fps open-world 1% low (worst figures) rather than the 27-30 fps prologue range.",
-      "medianFps": 20.0,
-      "low1": 1.7,
-      "vram": null,
-      "ram": null,
-      "note": null,
-      "crossCheck": "BuildWatch: 20 fps overall, a 1.7 fps 1% low in the open world, about 27-30 fps in the prologue, and high VRAM and RAM use (no figures). The README gives no measurements. Issues and PRs not readable this run.",
-      "sourceUrl": "https://buildwatch.online/"
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Median 20 fps, 1% lows 1.7; needs 35/25"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "RT state not stated by BuildWatch; the README says nothing about it"
-      },
-      "image": {
-       "state": "unknown",
-       "why": "Picture not described"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "No crashes or freezes in BuildWatch's two benchmarks; short sessions cannot show at most one crash per 5 hours"
-      }
-     },
-     "passed": 0,
-     "failed": 1,
-     "status": "not-playable",
-     "lanes": null,
-     "asOf": "2026-12-03T13:25:00Z",
-     "checkedAt": "2026-12-03T18:15:00Z"
-    }
-   ],
-   "platforms": {
-    "os": [
-     "Windows"
-    ],
-    "gpu": [
-     "NVIDIA",
-     "AMD"
-    ]
-   },
-   "pushedAt": "2026-12-03T03:09:22Z",
-   "passed": 0,
-   "failed": 1,
-   "status": "not-playable",
-   "primary": "buildwatch"
-  },
-  {
-   "id": "edsuuu/vi-br-port",
-   "name": "VI-BR-PORT",
-   "repo": "edsuuu/VI-BR-PORT",
-   "evaluations": [
-    {
-     "source": "vuyp",
-     "metrics": {
-      "route": "vuyp tracker (frozen 28 Nov)",
-      "fpsRange": [
-       26.6,
-       29.1
-      ],
-      "medianFps": 29.1,
-      "picture": "faces, glass right; squares on clothes sometimes, nights flat",
-      "speedNote": "26.6 to 29.1 fps, scripted prison walk and boat, smaller profile, 1080p",
-      "stabilityNote": "12 minutes; one crash 4 minutes in; an hour on earlier base",
-      "minutesTested": 12.0,
-      "pictureStep": 3
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Best reported 29.1 fps, needs a 35 fps median"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "Ray-tracing state not measured"
-      },
-      "image": {
-       "state": "fail",
-       "why": "Picture 3 of 5 by vuyp: faces, glass right; squares on clothes sometimes, nights flat"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "Only 12 minutes tested; 5 hours needed to show crashes are rare"
-      }
-     },
-     "passed": 0,
-     "failed": 2,
-     "status": "not-playable",
-     "lanes": null,
-     "asOf": "2026-11-27T14:30:00Z",
-     "stage": "In-game"
-    }
-   ],
-   "platforms": {
-    "os": [
-     "Windows"
-    ],
-    "gpu": [
-     "NVIDIA"
-    ]
-   },
-   "pushedAt": null,
-   "takenDown": true,
-   "passed": 0,
-   "failed": 2,
-   "status": "not-playable",
-   "primary": "vuyp"
-  },
-  {
-   "id": "voidopcode/vilocity",
-   "name": "vilocity",
-   "repo": "voidopcode/vilocity",
-   "evaluations": [
-    {
-     "source": "vuyp",
-     "metrics": {
-      "route": "vuyp tracker (frozen 28 Nov)",
-      "fpsRange": [
-       25.0,
-       29.0
-      ],
-      "medianFps": 29.0,
-      "picture": "shade, faces, water, sky right; draws dropped, late textures",
-      "speedNote": "25 fps at 9,000 draws, 28 to 29 at 5,000, open world, unattended",
-      "stabilityNote": "12 min unattended, no loss; cold start checked, no crash",
-      "minutesTested": 12.0,
-      "pictureStep": 3
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Best reported 29 fps, needs a 35 fps median"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "Ray-tracing state not measured"
-      },
-      "image": {
-       "state": "fail",
-       "why": "Picture 3 of 5 by vuyp: shade, faces, water, sky right; draws dropped, late textures"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "Only 12 minutes tested; 5 hours needed to show crashes are rare"
-      }
-     },
-     "passed": 0,
-     "failed": 2,
-     "status": "not-playable",
-     "lanes": null,
-     "asOf": "2026-11-27T17:39:00Z",
-     "stage": "In-game"
-    }
-   ],
-   "platforms": {
-    "os": [
-     "Windows"
-    ],
-    "gpu": [
-     "NVIDIA"
-    ]
-   },
-   "pushedAt": null,
-   "takenDown": true,
-   "passed": 0,
-   "failed": 2,
-   "status": "not-playable",
-   "primary": "vuyp"
-  },
-  {
-   "id": "randomguy12000/victorious",
-   "name": "VIctorious",
-   "repo": "randomguy12000/VIctorious",
-   "evaluations": [
-    {
-     "source": "vuyp",
-     "metrics": {
-      "route": "vuyp tracker (frozen 28 Nov)",
-      "fpsRange": [
-       23.0,
-       26.0
-      ],
-      "medianFps": 26.0,
-      "picture": "lit; lamps flicker, trees pop, road textures late or black",
-      "speedNote": "about 23 to 26 fps driving, smaller console's profile",
-      "stabilityNote": "43, 14 and 11 min sessions reported, no crash statement",
-      "minutesTested": null,
-      "pictureStep": 3
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Best reported 26 fps, needs a 35 fps median"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "Ray-tracing state not measured"
-      },
-      "image": {
-       "state": "fail",
-       "why": "Picture 3 of 5 by vuyp: lit; lamps flicker, trees pop, road textures late or black"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "No stability run reported"
-      }
-     },
-     "passed": 0,
-     "failed": 2,
-     "status": "not-playable",
-     "lanes": null,
-     "asOf": "2026-11-28T00:17:00Z",
-     "stage": "In-game"
-    }
-   ],
-   "platforms": {
-    "os": [
-     "Windows"
-    ],
-    "gpu": [
-     "AMD"
-    ]
-   },
-   "pushedAt": null,
-   "takenDown": true,
-   "passed": 0,
-   "failed": 2,
-   "status": "not-playable",
-   "primary": "vuyp"
-  },
-  {
-   "id": "loopersalty/anyxboxx",
-   "name": "AnyXboxX",
-   "repo": "LooperSalty/AnyXboxX",
-   "evaluations": [
-    {
-     "source": "vuyp",
-     "metrics": {
-      "route": "vuyp tracker (frozen 28 Nov)",
-      "fpsRange": [
-       24.0,
-       24.0
-      ],
-      "medianFps": 24.0,
-      "picture": "indoor and shadowed areas dark, some graphics missing",
-      "speedNote": "median about 24 fps over 14 minutes at Full HD output",
-      "stabilityNote": "14 minutes on the new base; 45 relayed on its earlier base",
-      "minutesTested": 14.0,
-      "pictureStep": 2
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Best reported 24 fps, needs a 35 fps median"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "Ray-tracing state not measured"
-      },
-      "image": {
-       "state": "fail",
-       "why": "Picture 2 of 5 by vuyp: indoor and shadowed areas dark, some graphics missing"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "Only 14 minutes tested; 5 hours needed to show crashes are rare"
-      }
-     },
-     "passed": 0,
-     "failed": 2,
-     "status": "not-playable",
-     "lanes": null,
-     "asOf": "2026-11-27T00:50:00Z",
-     "stage": "In-game"
-    }
-   ],
-   "platforms": {
-    "os": [
-     "Windows",
-     "Linux"
-    ],
-    "gpu": [
-     "NVIDIA",
-     "AMD"
-    ]
-   },
-   "pushedAt": null,
-   "takenDown": true,
-   "passed": 0,
-   "failed": 2,
-   "status": "not-playable",
-   "primary": "vuyp"
-  },
-  {
-   "id": "xavifortes/victory-rdna",
-   "name": "VIctory-RDNA",
-   "repo": "XaviFortes/VIctory-RDNA",
-   "evaluations": [
-    {
-     "source": "vuyp",
-     "metrics": {
-      "route": "vuyp tracker (frozen 28 Nov)",
-      "fpsRange": [
-       19.1,
-       23.1
-      ],
-      "medianFps": 23.1,
-      "picture": "not scored by its README; missing pipelines can drop draws",
-      "speedNote": "19.1 to 23.1 fps medians in captures of 9 min 38 s and 23 min 50 s, 4K",
-      "stabilityNote": "about 40 minutes by hand on earlier builds, by its estimate",
-      "minutesTested": 40.0,
-      "pictureStep": 2
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Best reported 23.1 fps, needs a 35 fps median"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "Ray-tracing state not measured"
-      },
-      "image": {
-       "state": "fail",
-       "why": "Picture 2 of 5 by vuyp: not scored by its README; missing pipelines can drop draws"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "Only 40 minutes tested; 5 hours needed to show crashes are rare"
-      }
-     },
-     "passed": 0,
-     "failed": 2,
-     "status": "not-playable",
-     "lanes": null,
-     "asOf": "2026-11-27T09:17:00Z",
-     "stage": "In-game"
-    }
-   ],
-   "platforms": {
-    "os": [
-     "Windows"
-    ],
-    "gpu": [
-     "NVIDIA",
-     "AMD"
-    ]
-   },
-   "pushedAt": null,
-   "takenDown": true,
-   "passed": 0,
-   "failed": 2,
-   "status": "not-playable",
-   "primary": "vuyp"
-  },
-  {
-   "id": "taynangt/vice-tay",
-   "name": "Vice-Tay",
-   "repo": "TaynanGT/Vice-Tay",
-   "evaluations": [
-    {
-     "source": "vuyp",
-     "metrics": {
-      "route": "vuyp tracker (frozen 28 Nov)",
-      "fpsRange": [
-       21.1,
-       21.1
-      ],
-      "medianFps": 21.1,
-      "picture": "colour banding, flat surfaces, blocky clouds and reflections",
-      "speedNote": "21.1 fps median over 30 minutes played by hand, smaller profile",
-      "stabilityNote": "70 minutes on an earlier build; 30 on the current one",
-      "minutesTested": 70.0,
-      "pictureStep": 3
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Best reported 21.1 fps, needs a 35 fps median"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "Ray-tracing state not measured"
-      },
-      "image": {
-       "state": "fail",
-       "why": "Picture 3 of 5 by vuyp: colour banding, flat surfaces, blocky clouds and reflections"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "Only 70 minutes tested; 5 hours needed to show crashes are rare"
-      }
-     },
-     "passed": 0,
-     "failed": 2,
-     "status": "not-playable",
-     "lanes": null,
-     "asOf": "2026-11-27T23:19:00Z",
-     "stage": "Playable"
-    }
-   ],
-   "platforms": {
-    "os": [
-     "Windows",
-     "Linux"
-    ],
-    "gpu": [
-     "NVIDIA"
-    ]
-   },
-   "pushedAt": null,
-   "takenDown": true,
-   "passed": 0,
-   "failed": 2,
-   "status": "not-playable",
-   "primary": "vuyp"
-  },
-  {
-   "id": "redlightdown/vividia",
-   "name": "VIvidia",
-   "repo": "RedLightDOWN/VIvidia",
-   "evaluations": [
-    {
-     "source": "manual",
-     "metrics": {
-      "route": "Project's own README (self-reported, unverified)",
-      "selfReported": true,
-      "skeptic": "Slowest stated figure (14 fps in heavy scenes, RTX 4090, native 720p, RT off) is used; RT is optional and slower. BuildWatch lists it but has not tested it, and its 12 fps figure is an estimate, so it is not used.",
-      "medianFps": 14.0,
-      "low1": null,
-      "vram": null,
-      "ram": null,
-      "note": "Self-reported on one RTX 4090 with an i9-13900K, RT off. No community testing.",
-      "crossCheck": null,
-      "sourceUrl": "https://github.com/RedLightDOWN/VIvidia#readme"
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Median 14 fps; needs 35/25"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "RT state not reported"
-      },
-      "image": {
-       "state": "fail",
-       "why": "README (via BuildWatch's summary of the developer's report): black pixel clusters near fog, gray mosaic on water, rainbow skin on some NPCs"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "Not reported"
-      }
-     },
-     "passed": 0,
-     "failed": 2,
-     "status": "not-playable",
-     "lanes": null,
-     "asOf": "2026-12-01T13:10:00Z",
-     "stage": "In-game"
-    }
-   ],
-   "platforms": {
-    "os": [
-     "Windows"
-    ],
-    "gpu": [
-     "NVIDIA"
-    ]
-   },
-   "pushedAt": "2026-12-02T16:57:48Z",
-   "passed": 0,
-   "failed": 2,
-   "status": "not-playable",
-   "primary": "manual"
-  },
-  {
-   "id": "trustno1-coder/victory-nvidia",
-   "name": "VIctory-NVIDIA",
-   "repo": "trustno1-coder/VIctory-NVIDIA",
-   "evaluations": [
-    {
-     "source": "vuyp",
-     "metrics": {
-      "route": "vuyp tracker (frozen 28 Nov)",
-      "fpsRange": [
-       26.0,
-       30.0
-      ],
-      "medianFps": 30.0,
-      "picture": "estimated light and reflections, ray tracing off, no heat haze",
-      "speedNote": "26 to 30 fps in the opening rooms and on the first boat ride",
-      "stabilityNote": "no run length reported",
-      "minutesTested": null,
-      "pictureStep": 3
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Best reported 30 fps, needs a 35 fps median"
-      },
-      "rt": {
-       "state": "fail",
-       "why": "Reported with ray tracing off"
-      },
-      "image": {
-       "state": "fail",
-       "why": "Picture 3 of 5 by vuyp: estimated light and reflections, ray tracing off, no heat haze"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "No stability run reported"
-      }
-     },
-     "passed": 0,
-     "failed": 3,
-     "status": "not-playable",
-     "lanes": null,
-     "asOf": "2026-11-27T05:25:00Z",
-     "stage": "In-game"
-    }
-   ],
-   "platforms": {
-    "os": [
-     "Windows"
-    ],
-    "gpu": [
-     "NVIDIA"
-    ]
-   },
-   "pushedAt": null,
-   "takenDown": true,
-   "passed": 0,
-   "failed": 3,
-   "status": "not-playable",
-   "primary": "vuyp"
   },
   {
    "id": "bybogdy/victory-bogdy",
@@ -1678,6 +815,7 @@
      "metrics": {
       "route": "BuildWatch test, cross-checked",
       "selfReported": false,
+      "fpsRt": "on",
       "skeptic": "Worst figure used: RT LITE 19.2 real fps, not the RT-off 22.8; frame-generated output excluded.",
       "medianFps": 19.2,
       "low1": null,
@@ -1690,7 +828,7 @@
      "checks": {
       "fps": {
        "state": "fail",
-       "why": "Median 19.2 fps; needs 35/25"
+       "why": "Median 19.2 fps with RT on; needs 35/25 with RT on"
       },
       "rt": {
        "state": "fail",
@@ -1729,6 +867,7 @@
       "withEvidence": 5,
       "fpsRtOff": null,
       "medianFps": null,
+      "fpsRt": null,
       "low1": null,
       "fpsRange": null,
       "vram": null,
@@ -1784,6 +923,8 @@
     ]
    },
    "pushedAt": "2026-12-03T16:04:51Z",
+   "fpsRtOn": 19.2,
+   "fpsRtOnSource": "buildwatch",
    "passed": 0,
    "failed": 3,
    "status": "not-playable",
@@ -1803,6 +944,7 @@
       "withEvidence": 104,
       "fpsRtOff": 15.6,
       "medianFps": 14.2,
+      "fpsRt": "on",
       "low1": null,
       "fpsRange": [
        13.2,
@@ -1856,6 +998,7 @@
      "metrics": {
       "route": "BuildWatch test, cross-checked",
       "selfReported": false,
+      "fpsRt": "off",
       "skeptic": "BuildWatch's average is the only figure given.",
       "medianFps": 16.0,
       "low1": null,
@@ -1868,7 +1011,7 @@
      "checks": {
       "fps": {
        "state": "fail",
-       "why": "Median 16 fps; needs 35/25"
+       "why": "Median 16 fps with RT off; needs 35/25 with RT on"
       },
       "rt": {
        "state": "unknown",
@@ -1903,6 +1046,7 @@
      "metrics": {
       "route": "Project's own report",
       "selfReported": true,
+      "fpsRt": "off",
       "skeptic": "Worst stated figure used: 16 fps, the low end of the 16 to 21 fps heavy scene the README describes (four minutes, measured before the latest release), not the 33.3 ms (30 fps) median of the 20-minute driving run, which sits at the title's own 30 fps cap. The README itself says it is not a stable 30 fps. RAM is the 27 GB committed, not the 14 to 21 GB in use. VRAM 11.7 GB is on a 12 GB card, so it may be capped by the card. Frame Generation was off in these runs. One PC only.",
       "medianFps": 16.0,
       "low1": null,
@@ -1915,7 +1059,7 @@
      "checks": {
       "fps": {
        "state": "fail",
-       "why": "Median 16 fps; needs 35/25"
+       "why": "Median 16 fps with RT off; needs 35/25 with RT on"
       },
       "rt": {
        "state": "fail",
@@ -1957,6 +1101,8 @@
     ]
    },
    "pushedAt": "2026-12-03T14:22:47Z",
+   "fpsRtOn": 14.2,
+   "fpsRtOnSource": "portwatch",
    "passed": 0,
    "failed": 5,
    "status": "not-playable",
@@ -1971,6 +1117,7 @@
      "source": "vuyp",
      "metrics": {
       "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRt": null,
       "fpsRange": null,
       "medianFps": null,
       "picture": null,
@@ -2039,6 +1186,7 @@
      "source": "vuyp",
      "metrics": {
       "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRt": null,
       "fpsRange": null,
       "medianFps": null,
       "picture": null,
@@ -2104,6 +1252,7 @@
      "source": "vuyp",
      "metrics": {
       "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRt": null,
       "fpsRange": null,
       "medianFps": null,
       "picture": null,
@@ -2168,6 +1317,7 @@
      "source": "vuyp",
      "metrics": {
       "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRt": null,
       "fpsRange": null,
       "medianFps": null,
       "picture": null,
@@ -2234,6 +1384,7 @@
      "source": "vuyp",
      "metrics": {
       "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRt": null,
       "fpsRange": null,
       "medianFps": null,
       "picture": null,
@@ -2302,6 +1453,7 @@
      "source": "vuyp",
      "metrics": {
       "route": "vuyp tracker (frozen 28 Nov)",
+      "fpsRt": null,
       "fpsRange": null,
       "medianFps": null,
       "picture": null,
@@ -2375,6 +1527,7 @@
       "withEvidence": 14,
       "fpsRtOff": 12.9,
       "medianFps": 9.2,
+      "fpsRt": "on",
       "low1": null,
       "fpsRange": [
        7.6,
@@ -2431,6 +1584,8 @@
     ]
    },
    "pushedAt": "2026-12-03T03:45:46Z",
+   "fpsRtOn": 9.2,
+   "fpsRtOnSource": "portwatch",
    "passed": 3,
    "failed": 2,
    "status": "not-playable",
@@ -2450,6 +1605,7 @@
       "withEvidence": 34,
       "fpsRtOff": 12.5,
       "medianFps": 3.7,
+      "fpsRt": "on",
       "low1": null,
       "fpsRange": [
        3.1,
@@ -2507,6 +1663,8 @@
     ]
    },
    "pushedAt": "2026-12-03T15:15:34Z",
+   "fpsRtOn": 3.7,
+   "fpsRtOnSource": "portwatch",
    "passed": 3,
    "failed": 2,
    "status": "not-playable",
@@ -2526,6 +1684,7 @@
       "withEvidence": 18,
       "fpsRtOff": 16.5,
       "medianFps": 13.1,
+      "fpsRt": "on",
       "low1": null,
       "fpsRange": [
        10.9,
@@ -2583,6 +1742,8 @@
     ]
    },
    "pushedAt": "2026-12-03T10:25:17Z",
+   "fpsRtOn": 13.1,
+   "fpsRtOnSource": "portwatch",
    "passed": 1,
    "failed": 2,
    "status": "not-playable",
@@ -2602,6 +1763,7 @@
       "withEvidence": 23,
       "fpsRtOff": 14.3,
       "medianFps": null,
+      "fpsRt": null,
       "low1": null,
       "fpsRange": null,
       "vram": null,
@@ -3046,22 +2208,6 @@
    "pushedAt": "2026-12-02T16:22:45Z"
   },
   {
-   "name": "Flamingo",
-   "repo": "realblastex/flamingo",
-   "medianFps": 8.6,
-   "passed": 0,
-   "takenDown": true,
-   "pushedAt": null
-  },
-  {
-   "name": "ScarlettPort",
-   "repo": "ZigZagBoi1/ScarlettPort",
-   "medianFps": 8.0,
-   "passed": 0,
-   "takenDown": true,
-   "pushedAt": null
-  },
-  {
    "name": "Eikkapine's AMD Victory Build",
    "repo": "eikkapine/victory-amd",
    "medianFps": 7.8,
@@ -3070,51 +2216,11 @@
    "pushedAt": "2026-12-03T03:09:22Z"
   },
   {
-   "name": "klbf-lab",
-   "repo": "PastiiJay/klbf-lab",
-   "medianFps": 7.0,
-   "passed": 1,
-   "takenDown": true,
-   "pushedAt": null
-  },
-  {
-   "name": "ruff-lab",
-   "repo": "LoverCatys/ruff-lab",
-   "medianFps": 7.0,
-   "passed": 0,
-   "takenDown": true,
-   "pushedAt": null
-  },
-  {
    "name": "Whiplash-AMD",
    "repo": null,
    "medianFps": 6.5,
    "passed": 2,
    "takenDown": false,
-   "pushedAt": null
-  },
-  {
-   "name": "VIctory-RTX3050-4gb",
-   "repo": "ImTaneax/VIctory-RTX3050-4gb",
-   "medianFps": 4.3,
-   "passed": 1,
-   "takenDown": false,
-   "pushedAt": "2026-12-03T16:48:42Z"
-  },
-  {
-   "name": "Kelvaroq",
-   "repo": "stellarr-studio/kelvaroq",
-   "medianFps": 4.0,
-   "passed": 0,
-   "takenDown": true,
-   "pushedAt": null
-  },
-  {
-   "name": "VIctory-macOS-halfwave50",
-   "repo": "halfwave50/VIctory-macOS-halfwave50",
-   "medianFps": 3.4,
-   "passed": 0,
-   "takenDown": true,
    "pushedAt": null
   },
   {
@@ -3132,14 +2238,176 @@
    "passed": 2,
    "takenDown": false,
    "pushedAt": "2026-12-02T23:23:50Z"
+  }
+ ],
+ "rtOffOnly": [
+  {
+   "name": "VIctory-NVIDIA",
+   "repo": "trustno1-coder/VIctory-NVIDIA",
+   "medianFps": 30.0,
+   "fpsRt": null,
+   "source": "vuyp",
+   "takenDown": true
+  },
+  {
+   "name": "VI-BR-PORT",
+   "repo": "edsuuu/VI-BR-PORT",
+   "medianFps": 29.1,
+   "fpsRt": null,
+   "source": "vuyp",
+   "takenDown": true
+  },
+  {
+   "name": "vilocity",
+   "repo": "voidopcode/vilocity",
+   "medianFps": 29.0,
+   "fpsRt": null,
+   "source": "vuyp",
+   "takenDown": true
+  },
+  {
+   "name": "Darner",
+   "repo": "tyr0nsur/darner",
+   "medianFps": 26.0,
+   "fpsRt": null,
+   "source": "buildwatch",
+   "takenDown": false
+  },
+  {
+   "name": "VIctorious",
+   "repo": "randomguy12000/VIctorious",
+   "medianFps": 26.0,
+   "fpsRt": null,
+   "source": "vuyp",
+   "takenDown": true
+  },
+  {
+   "name": "AnyXboxX",
+   "repo": "LooperSalty/AnyXboxX",
+   "medianFps": 24.0,
+   "fpsRt": null,
+   "source": "vuyp",
+   "takenDown": true
+  },
+  {
+   "name": "VIctory-RDNA",
+   "repo": "XaviFortes/VIctory-RDNA",
+   "medianFps": 23.1,
+   "fpsRt": null,
+   "source": "vuyp",
+   "takenDown": true
+  },
+  {
+   "name": "Vice-Tay",
+   "repo": "TaynanGT/Vice-Tay",
+   "medianFps": 21.1,
+   "fpsRt": null,
+   "source": "vuyp",
+   "takenDown": true
+  },
+  {
+   "name": "JAXE",
+   "repo": "eikkapine/jaxe",
+   "medianFps": 20.0,
+   "fpsRt": null,
+   "source": "buildwatch",
+   "takenDown": false
+  },
+  {
+   "name": "VIctory-MA",
+   "repo": "mahanytt/victory-ma",
+   "medianFps": 14.5,
+   "fpsRt": "off",
+   "source": "buildwatch",
+   "takenDown": false
+  },
+  {
+   "name": "VIvidia",
+   "repo": "RedLightDOWN/VIvidia",
+   "medianFps": 14.0,
+   "fpsRt": "off",
+   "source": "manual",
+   "takenDown": false
+  },
+  {
+   "name": "Project Echidna",
+   "repo": "fauxn9/project-echidna",
+   "medianFps": 13.9,
+   "fpsRt": null,
+   "source": "buildwatch",
+   "takenDown": false
+  },
+  {
+   "name": "victory-lowmem",
+   "repo": "lmaoroflexe/victory-lowmem",
+   "medianFps": 12.4,
+   "fpsRt": null,
+   "source": "buildwatch",
+   "takenDown": false
+  },
+  {
+   "name": "Flamingo",
+   "repo": "realblastex/flamingo",
+   "medianFps": 8.6,
+   "fpsRt": null,
+   "source": "vuyp",
+   "takenDown": true
+  },
+  {
+   "name": "ScarlettPort",
+   "repo": "ZigZagBoi1/ScarlettPort",
+   "medianFps": 8.0,
+   "fpsRt": null,
+   "source": "vuyp",
+   "takenDown": true
+  },
+  {
+   "name": "klbf-lab",
+   "repo": "PastiiJay/klbf-lab",
+   "medianFps": 7.0,
+   "fpsRt": "off",
+   "source": "buildwatch",
+   "takenDown": true
+  },
+  {
+   "name": "ruff-lab",
+   "repo": "LoverCatys/ruff-lab",
+   "medianFps": 7.0,
+   "fpsRt": null,
+   "source": "vuyp",
+   "takenDown": true
+  },
+  {
+   "name": "VIctory-RTX3050-4gb",
+   "repo": "ImTaneax/VIctory-RTX3050-4gb",
+   "medianFps": 4.3,
+   "fpsRt": "off",
+   "source": "buildwatch",
+   "takenDown": false
+  },
+  {
+   "name": "Kelvaroq",
+   "repo": "stellarr-studio/kelvaroq",
+   "medianFps": 4.0,
+   "fpsRt": null,
+   "source": "buildwatch",
+   "takenDown": true
+  },
+  {
+   "name": "VIctory-macOS-halfwave50",
+   "repo": "halfwave50/VIctory-macOS-halfwave50",
+   "medianFps": 3.4,
+   "fpsRt": null,
+   "source": "vuyp",
+   "takenDown": true
   },
   {
    "name": "VIctory",
    "repo": "marvisak/VIctory",
    "medianFps": 1.0,
-   "passed": 0,
-   "takenDown": true,
-   "pushedAt": null
+   "fpsRt": null,
+   "source": "vuyp",
+   "takenDown": true
   }
  ],
  "watching": [
@@ -3771,7 +3039,7 @@
   },
   "rates": {
    "fps": {
-    "value": 0.057602266020800735,
+    "value": 0.05750628588293227,
     "basis": "trend"
    },
    "render": {
@@ -3810,7 +3078,7 @@
    "margin": 1.5,
    "ceilingRefFps": 133.3,
    "bestRefFps": 18.4,
-   "rate": 0.057602266020800735,
+   "rate": 0.05750628588293227,
    "reference": "RTX 4070 / Ryzen 7 7700X class (PortWatch's reference PC)"
   },
   "officialLaunch": {
