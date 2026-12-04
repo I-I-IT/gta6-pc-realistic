@@ -1,6 +1,41 @@
 {
  "days": [
   {
+   "date": "2026-12-04",
+   "coveredUntil": "2026-12-04T08:14:29Z",
+   "intro": "Two projects merged real work since yesterday: ReVIctory and VIctory-xmem. The other six at the top (Project Echidna, victory-lowmem, VIctory-MA, vesper, Darner, JAXE) merged nothing. Take-Two's ten new DMCA notices of 3 December took down mandy, XCL, Kelvaroq, TuxBox and several smaller ports.",
+   "projects": [
+    {
+     "name": "ReVIctory",
+     "repo": "ReTerryDavis/ReVIctory",
+     "improved": [
+      "Runs on Windows 10 now (#8, #38). Until now the build needed Windows 11's newer graphics runtime and simply failed to start on Windows 10; it now ships that runtime itself.",
+      "Upscaling and frame generation in the lighter Series S mode (#35). It looks smoother on weaker cards, but generated frames are not counted here: the rendered frame rate is what our 35 fps rule measures.",
+      "Fewer stutters from sound (#37). Voice decoding and reverb move off the game's own threads, as the console does on dedicated audio hardware, so busy audio scenes should no longer hold up frames.",
+      "Memory no longer grows the longer you play (#26). Unused graphics views are now released, which matters for long sessions on 8-12 GB cards.",
+      "First launch no longer fails when the shader cache folder is missing (#39), and texture uploads are guarded against a cause of hitches and crashes (#15).",
+      "Some effects now render as on the console (#31): the console's per-pixel coverage masks are respected, which fixes edges of things like foliage and fences that were drawn wrongly."
+     ]
+    },
+    {
+     "name": "VIctory-xmem",
+     "repo": "lobomfz/VIctory-xmem",
+     "improved": [
+      "Rendering fix for some graphics cards (#344). Shaders written for the console's 32-wide execution now keep the right lane layout on cards that run 64-wide, a general fix for a class of broken or flickering pixels (issue #189).",
+      "HDR brightness is consistent (#427): the game and the display output now agree on the screen's peak brightness, so HDR highlights should no longer look washed out or clipped.",
+      "Clearer Linux memory advice (#416): the launcher now suggests the larger GPU memory window the README recommends for AMD cards, which avoids out-of-memory stalls.",
+      "About 15 other merges are housekeeping (tests, tools, config files, documentation) with no effect on play."
+     ]
+    }
+   ],
+   "todo": [
+    "VIctory-xmem: a crash in the intro cutscene on an RX 7900 XTX (#444), an allocator freeze (#436), two shader pipelines failing so the game never reaches play (#446), and mouse sensitivity not always applied (#447).",
+    "JAXE: random crashes and 'GPU removed' errors (#194, #195), a crash at 1440p in Series S mode (#191), shadow artefacts and skipped draws on an RX 6700 XT (#192), and trees popping in at short range (#193).",
+    "vesper: a run of failed installs and failed launches reported through its launcher (#51-#56), plus open tasks for RDNA 2 performance and a frame generation error (#49, #50).",
+    "victory-lowmem: a crash on the loading screen and shaders not preloading (#1, #2)."
+   ]
+  },
+  {
    "date": "2026-12-03",
    "intro": "First summary. Most projects showed no merged PRs or issues in the last three days. Open pull requests are proposals and are not counted as improvements.",
    "projects": [
@@ -25,7 +60,8 @@
     "VIctory-xmem: frame rate falls from about 15 to 1-2 fps in one scene (#359), and long frames while driving fast on an RX 7900 XTX (#365).",
     "VIctory-xmem: interior lighting changes with camera framing and a recent merge may have broken lighting (#353, #350).",
     "vesper: several install and fix-and-verify failure reports (#51, #52, #54, #55), plus claimed tasks for RDNA 2 indirect clamps, an FSR 3.1.6 frame generation error and keeping peak memory under 20 GB for 16 GB RAM machines (#47, #49, #50)."
-   ]
+   ],
+   "coveredUntil": "2026-12-03T20:57:00Z"
   }
  ]
 }

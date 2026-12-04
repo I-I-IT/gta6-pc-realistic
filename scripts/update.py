@@ -21,6 +21,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import timeline
 import hardware
 import fluxer
+import gitsrc
+import dmca
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -137,20 +139,13 @@ def repo_activity(repos, errors):
                 return r, json.loads(body).get("pushed_at")
         except Exception:
             pass
+        # Plain git: GitHub first, then the GTA HUB mirror if GitHub cannot be reached (not if the repo is gone).
         try:
-            with tempfile.TemporaryDirectory() as d:
-                env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
-                subprocess.run(["git", "init", "-q", "--bare", d], check=True, capture_output=True, timeout=30)
-                f = subprocess.run(["git", "-C", d, "fetch", "-q", "--depth=1", "--filter=blob:none",
-                                    f"https://github.com/{r}", "HEAD"], capture_output=True, timeout=90, env=env)
-                if f.returncode == 0:
-                    iso = subprocess.run(["git", "-C", d, "log", "-1", "--format=%cI", "FETCH_HEAD"],
-                                         capture_output=True, timeout=30, check=True).stdout.decode().strip()
-                    return r, parse_t(iso).astimezone(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
-                err = f.stderr.decode(errors="replace")
-                # GitHub answers a missing or private repo with a password prompt, which is disabled here.
-                if "could not read Username" in err or "not found" in err.lower():
-                    return r, "missing"
+            iso, via = gitsrc.head_date(r)
+            if via == "missing":
+                return r, "missing"
+            if iso:
+                return r, iso
         except Exception:
             pass
         return r, "error"
@@ -515,6 +510,14 @@ def main():
         best["passed"], best["failed"], best["status"] = summarise(best["checks"], "buildwatch")
 
     out, to_watch, too_few, inactive, too_slow = [], [], [], [], []
+    # Site owner (4 Dec): read GitHub's DMCA archive for new Take-Two notices on every run.
+    try:
+        tracked_repos = {(p.get("repo") or "").lower(): p["name"] for p in projects.values() if p.get("repo")}
+        td, td_new = dmca.update(os.path.join(DATA, "takedowns.json"), tracked_repos)
+        if td_new > 0:
+            print(f"DMCA: {td_new} new Take-Two notice(s), latest {td['latest']}; named: {', '.join(td['namedProjects'])}")
+    except Exception as e:
+        errors.append(f"DMCA archive: {str(e)[:200]}")
     takedown_repos = {r.lower() for r in (load(os.path.join(DATA, "takedowns.json"), {}).get("repos") or [])}
     act = repo_activity([p["repo"] for p in projects.values() if p.get("repo") and "/" in p["repo"]], errors)
     cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=ACTIVE_HOURS)

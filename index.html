@@ -395,7 +395,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
   function takedownHtml(){
     if(!TD||!TD.text)return '';
     return '<section><div class="notice" role="status"><strong>Repositories are being taken down.</strong> '+esc(TD.text)+
-      ' <span class="muted">Named: '+TD.namedProjects.map(esc).join(', ')+'. Taken down on the strength of these notices; checked by the site owner. Source: <a href="'+esc(TD.source.url)+'" target="_blank" rel="noopener">'+esc(TD.source.name)+'</a>, checked '+esc(when(TD.updated))+'.</span></div></section>';
+      ' <span class="muted">Named: '+TD.namedProjects.map(esc).join(', ')+'. Read automatically from the archive on every check. Source: <a href="'+esc(TD.source.url)+'" target="_blank" rel="noopener">'+esc(TD.source.name)+'</a>, checked '+esc(when(TD.updated))+'.</span></div></section>';
   }
   function changelogHtml(){
     if(!CL.length)return '';
