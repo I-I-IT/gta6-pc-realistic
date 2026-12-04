@@ -132,11 +132,14 @@ def open_issues(repo, n=20):
         out = subprocess.run(["curl", "-sS", "-f", "-L", "-m", "30", "-H", "Accept: application/json", url],
                              capture_output=True, timeout=45)
         return json.loads(out.stdout) if out.returncode == 0 else None
-    if repo.startswith(MIRROR + "/"):
-        # A project hosted on GTA HUB itself: its Forgejo API has the issues and PRs.
-        path = repo[len(MIRROR) + 1:].strip("/")
+    if repo.startswith("https://"):
+        # A project hosted on a Forgejo/Gitea server (GTA HUB, git.leonida.now, ...): its API has the issues and PRs.
+        m = re.match(r"(https://[^/]+)/([^/]+/[^/]+?)/?$", repo)
+        if not m:
+            return [], "none"
+        host, path = m.groups()
         try:
-            data = curl(f"{MIRROR}/api/v1/repos/{path}/issues?state=open&limit={n}")
+            data = curl(f"{host}/api/v1/repos/{path}/issues?state=open&limit={n}")
             if isinstance(data, list):
                 return [{"n": i["number"], "title": i["title"][:200], "pr": bool(i.get("pull_request")),
                          "created": i.get("created_at"), "comments": i.get("comments")} for i in data], "mirror"

@@ -585,7 +585,10 @@ def main():
         if down:
             p["takenDown"] = True
             p["takenDownOn"] = takedown_on.get((p.get("repo") or "").lower())
-            p["pushedAt"] = None        # the last date before the takedown is not "updated"
+            if p.get("gitUrls") and (a or {}).get("via") in (p.get("gitUrls") or []):
+                p["movedTo"] = a["via"]  # taken down on GitHub, alive at its new home: keep that home's date
+            else:
+                p["pushedAt"] = None    # the last date before the takedown is not "updated"
         if best["source"] == "buildwatch":
             cross_check(p, best)
         if best["source"] == "portwatch" and n_on(best) < WATCH_MIN:

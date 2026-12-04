@@ -184,7 +184,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
   function when(iso){if(!iso)return '—';var d=new Date(iso);if(isNaN(d))return esc(iso);return d.toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'UTC'})+' UTC';}
   function day(iso){if(!iso)return '—';var d=new Date(iso);return d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});}
   function ago(iso){var d=new Date(iso);if(isNaN(d))return '';var h=(Date.now()-d)/36e5;return h<1?Math.max(1,Math.round(h*60))+' min ago':h<48?Math.round(h)+' h ago':Math.round(h/24)+' days ago';}
-  function links(p){return (p.links||[]).filter(function(l){return /^https:\/\/(github\.com|git\.gtahub\.st)\/[\w.-]+\/[\w.-]+\/?$/.test(l.url);}).map(function(l){return '<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>';}).join(' · ');}
+  function links(p){return (p.links||[]).filter(function(l){return /^https:\/\/[\w.-]+\.[a-z]{2,}\/[\w.-]+\/[\w.-]+\/?$/.test(l.url);}).map(function(l){return '<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>';}).join(' · ');}
   function repo(r){return r&&/^[\w.-]+\/[\w.-]+$/.test(r)?'<a href="https://github.com/'+esc(r)+'" target="_blank" rel="noopener">'+esc(r)+'</a>':'no public repo';}
   function sq(state,title){return '<span class="sq '+state+'" title="'+esc(title||'')+'"></span>';}
   function plat(p){var o=(p.platforms||{}).os||[],g=(p.platforms||{}).gpu||[];
@@ -251,7 +251,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     var older=p.evaluations.slice(1);
     return '<details class="row"><summary><span class="rank">'+(i+1)+'</span><span class="who"><b>'+esc(p.name)+'</b>'+badges(p)+'<span class="plat">'+plat(p)+'</span></span>'+
       cellsHtml(ev)+'<span class="score">'+p.passed+'/6</span><span class="fps" title="Median frame rate with ray tracing on">'+(fps!=null?fps+' fps<small> RT on</small>':'—')+'</span></summary>'+
-      '<div class="detail"><div class="facts"><span>'+((p.links&&p.links.length)?links(p):repo(p.repo))+'</span>'+(p.takenDown?'<span>Repo taken down after a DMCA notice'+(p.takenDownOn?' on '+day(p.takenDownOn):'')+', kept here for now</span>':'')+(p.pushedAt?'<span title="'+esc(when(p.pushedAt))+'">Repo updated '+ago(p.pushedAt)+'</span>':(p.repo||p.takenDown?'':'<span>On PortWatch, no repo to check</span>'))+'</div>'+evalDetail(ev)+
+      '<div class="detail"><div class="facts"><span>'+((p.links&&p.links.length)?links(p):repo(p.repo))+'</span>'+(p.takenDown?'<span>GitHub repo taken down after a DMCA notice'+(p.takenDownOn?' on '+day(p.takenDownOn):'')+(p.movedTo?'; development continues at its new home':', kept here for now')+'</span>':'')+(p.pushedAt?'<span title="'+esc(when(p.pushedAt))+'">Repo updated '+ago(p.pushedAt)+'</span>':(p.repo||p.takenDown?'':'<span>On PortWatch, no repo to check</span>'))+'</div>'+evalDetail(ev)+
       (older.length?'<div class="older"><span class="label">Older evaluations</span>'+older.map(evalDetail).join('')+'</div>':'')+'</div></details>';
   }
 

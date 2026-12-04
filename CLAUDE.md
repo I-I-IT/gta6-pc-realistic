@@ -93,9 +93,10 @@ Grading lives in `scripts/update.py`. Do not edit thresholds or grading logic un
      means the mirror has no such repo. A repo GitHub reports as missing or "unavailable due to DMCA takedown" is gone:
      do not treat the mirror's copy as the project being active.
      A project hosted outside GitHub keeps its links in its entry: `"links": [{"label", "url"}]` (repo pages on
-     github.com or git.gtahub.st only) and `"gitUrls": ["https://git.gtahub.st/<owner>/<repo>"]` for its official git
-     home (e.g. Darner: official `TrustNo1/Darner` on GTA HUB; `tyr0nsur/Darner` is a mirror). Activity, merged PRs and
-     issues are then read from that home.
+     github.com or git.gtahub.st only) and `"gitUrls": ["https://<forgejo host>/<owner>/<repo>"]` for its official git
+     home (e.g. Darner: official `TrustNo1/Darner` on GTA HUB, `tyr0nsur/Darner` is a mirror; mandy: moved to
+     `https://git.leonida.now/leonida/mandy` after its GitHub repo was taken down). Activity, merged PRs and issues are
+     then read from that home. When a taken-down project reappears at a new home, add it the same way.
      Site owner's per-project facts live in `manual.json` → `projectInfo` (keyed by repo, lowercase): `badges` shown next
      to the name (e.g. VIctory-xmem: "Linux first") and extra tested-on `os`. Only the site owner adds badges.
    - **DMCA notices (site owner, 4 Dec 2026):** `update.py` reads GitHub's public DMCA archive (github.com/github/dmca,
