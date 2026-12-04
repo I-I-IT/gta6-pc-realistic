@@ -85,6 +85,10 @@ Grading lives in `scripts/update.py`. Do not edit thresholds or grading logic un
      To read a README: `git clone --depth=1 --filter=blob:none <url>` into a temp dir. A username prompt from GTA HUB
      means the mirror has no such repo. A repo GitHub reports as missing or "unavailable due to DMCA takedown" is gone:
      do not treat the mirror's copy as the project being active.
+     A project hosted outside GitHub keeps its links in its entry: `"links": [{"label", "url"}]` (repo pages on
+     github.com or git.gtahub.st only) and `"gitUrls": ["https://git.gtahub.st/<owner>/<repo>"]` for its official git
+     home (e.g. Darner: official `TrustNo1/Darner` on GTA HUB; `tyr0nsur/Darner` is a mirror). Activity, merged PRs and
+     issues are then read from that home.
    - **DMCA notices (site owner, 4 Dec 2026):** `update.py` reads GitHub's public DMCA archive (github.com/github/dmca,
      over git) on every run and rewrites `data/takedowns.json` (Take-Two notices naming Grand Theft Auto VI; GTA V
      notices are left out). When it prints new notices, add a note to `manual.json` → `notes` naming the tracked

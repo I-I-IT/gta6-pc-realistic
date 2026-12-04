@@ -35,7 +35,16 @@ def _missing(err):
 
 def fetch_repo(d, repo, args):
     """Fetch HEAD of repo into bare repo d. Returns 'github', 'mirror', 'missing', 'empty' or 'error'.
-    'empty': a --shallow-since fetch found no commits since that date (git reports that as an error)."""
+    'empty': a --shallow-since fetch found no commits since that date (git reports that as an error).
+    repo may also be a full https git URL (e.g. a project hosted on GTA HUB): then only that URL is read."""
+    if repo.startswith("https://"):
+        f = _fetch(d, repo, args)
+        if f.returncode == 0:
+            return "mirror"
+        since = any(a.startswith("--shallow-since") for a in args)
+        if since and _fetch(d, repo, ["--depth=1"]).returncode == 0:
+            return "empty"
+        return "missing" if _missing(f.stderr.decode(errors="replace")) else "error"
     f = _fetch(d, f"https://github.com/{repo}", args)
     if f.returncode == 0:
         return "github"
@@ -74,7 +83,8 @@ def head_date(repo):
         subprocess.run(["rm", "-rf", d])
 
 
-PR_RE = re.compile(r"(?:Merge pull request #(\d+)|\(#(\d+)\)\s*$)")
+PR_RE = re.compile(r"(?:Merge pull request #(\d+)|\(#(\d+)\)\s*$|Merge PR #(\d+))")
+FORGEJO_MERGE = re.compile(r"^Merge PR #\d+ from [^:]+:\s*")   # GTA HUB / Forgejo wording; the author is dropped
 
 
 def merged_since(repo, since_iso, limit=60):
@@ -99,7 +109,8 @@ def merged_since(repo, since_iso, limit=60):
                 continue
             sha, when, subj, body = (rec.split(sep) + ["", "", "", ""])[:4]
             m = PR_RE.search(subj)
-            pr = int(m.group(1) or m.group(2)) if m else None
+            pr = int(m.group(1) or m.group(2) or m.group(3)) if m else None
+            subj = FORGEJO_MERGE.sub("", subj)
             if subj.startswith("Merge pull request") and body.strip():
                 subj = body.strip().splitlines()[0]          # the PR title sits in the merge body
             # Files touched (needs only trees, which the blobless fetch has).
@@ -121,6 +132,17 @@ def open_issues(repo, n=20):
         out = subprocess.run(["curl", "-sS", "-f", "-L", "-m", "30", "-H", "Accept: application/json", url],
                              capture_output=True, timeout=45)
         return json.loads(out.stdout) if out.returncode == 0 else None
+    if repo.startswith(MIRROR + "/"):
+        # A project hosted on GTA HUB itself: its Forgejo API has the issues and PRs.
+        path = repo[len(MIRROR) + 1:].strip("/")
+        try:
+            data = curl(f"{MIRROR}/api/v1/repos/{path}/issues?state=open&limit={n}")
+            if isinstance(data, list):
+                return [{"n": i["number"], "title": i["title"][:200], "pr": bool(i.get("pull_request")),
+                         "created": i.get("created_at"), "comments": i.get("comments")} for i in data], "mirror"
+        except Exception:
+            pass
+        return [], "none"
     try:
         data = curl(f"https://api.github.com/repos/{repo}/issues?state=open&per_page={n}&sort=created")
         if isinstance(data, list):

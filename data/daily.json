@@ -3,7 +3,7 @@
   {
    "date": "2026-12-04",
    "coveredUntil": "2026-12-04T08:14:29Z",
-   "intro": "Two projects merged real work since yesterday: ReVIctory and VIctory-xmem. The other six at the top (Project Echidna, victory-lowmem, VIctory-MA, vesper, Darner, JAXE) merged nothing. Take-Two's ten new DMCA notices of 3 December took down mandy, XCL, Kelvaroq, TuxBox and several smaller ports.",
+   "intro": "Three projects merged real work since yesterday: ReVIctory, VIctory-xmem and Darner (read from its official repo on GTA HUB). The others at the top merged nothing. Take-Two's ten new DMCA notices of 3 December took down mandy, XCL, Kelvaroq, TuxBox and several smaller ports.",
    "projects": [
     {
      "name": "ReVIctory",
@@ -26,11 +26,21 @@
       "Clearer Linux memory advice (#416): the launcher now suggests the larger GPU memory window the README recommends for AMD cards, which avoids out-of-memory stalls.",
       "About 15 other merges are housekeeping (tests, tools, config files, documentation) with no effect on play."
      ]
+    },
+    {
+     "name": "Darner",
+     "repo": "tyr0nsur/Darner",
+     "improved": [
+      "Indoor haze looks right (#94): dust and particles indoors no longer add too much light, which made rooms look foggy and over-bright. On by default.",
+      "Fewer wrong or stale textures and effects (#163): some graphics data the game updates was missed when it crossed a memory-page boundary; the author reports both cases he tested are now caught on an RTX 4070 Ti SUPER.",
+      "Safer after updating (#192): shader caches left behind by a different build are no longer loaded, a cause of glitches or crashes right after switching versions."
+     ]
     }
    ],
    "todo": [
     "VIctory-xmem: a crash in the intro cutscene on an RX 7900 XTX (#444), an allocator freeze (#436), two shader pipelines failing so the game never reaches play (#446), and mouse sensitivity not always applied (#447).",
     "JAXE: random crashes and 'GPU removed' errors (#194, #195), a crash at 1440p in Series S mode (#191), shadow artefacts and skipped draws on an RX 6700 XT (#192), and trees popping in at short range (#193).",
+    "Darner: a crash with ray tracing on (#246), metal shading and reflections broken again in the newest build (#252), and phone screens showing dark indoors (#254).",
     "vesper: a run of failed installs and failed launches reported through its launcher (#51-#56), plus open tasks for RDNA 2 performance and a frame generation error (#49, #50).",
     "victory-lowmem: a crash on the loading screen and shaders not preloading (#1, #2)."
    ]

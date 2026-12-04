@@ -520,7 +520,26 @@ def main():
     except Exception as e:
         errors.append(f"DMCA archive: {str(e)[:200]}")
     takedown_repos = {r.lower() for r in (load(os.path.join(DATA, "takedowns.json"), {}).get("repos") or [])}
+    # Extra links and non-GitHub git homes from hand-checked entries (site owner, 4 Dec: e.g. Darner on GTA HUB).
+    for e in manual.get("entries", []) + bwg.get("entries", []):
+        p = projects.get(key_of(e["name"], e.get("repo")))
+        if p is not None:
+            for k in ("links", "gitUrls"):
+                for v in e.get(k) or []:
+                    p.setdefault(k, [])
+                    if v not in p[k]:
+                        p[k].append(v)
     act = repo_activity([p["repo"] for p in projects.values() if p.get("repo") and "/" in p["repo"]], errors)
+    for p in projects.values():
+        for u in p.get("gitUrls") or []:
+            try:
+                iso, via = gitsrc.head_date(u)
+            except Exception:
+                iso = None
+            k = (p.get("repo") or u).lower()
+            cur = act.get(k) or {}
+            if iso and (not cur.get("found") or not cur.get("pushedAt") or iso > cur["pushedAt"] or cur.get("unverified")):
+                act[k] = {"pushedAt": iso, "found": True, "via": u}
     cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=ACTIVE_HOURS)
     for p in projects.values():
         # Primary evaluation: community testing first; a project's README only when there is none; vuyp last.

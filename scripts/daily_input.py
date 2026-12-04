@@ -27,8 +27,9 @@ def main(max_repos=8):
     pick = [p for p in t["projects"] + t.get("toWatch", []) if p.get("repo") and not p.get("takenDown")][:max_repos]
 
     def one(p):
-        commits, via = gitsrc.merged_since(p["repo"], since)
-        issues, ivia = gitsrc.open_issues(p["repo"], 15)
+        home = (p.get("gitUrls") or [p["repo"]])[0]
+        commits, via = gitsrc.merged_since(home, since)
+        issues, ivia = gitsrc.open_issues(home, 15)
         return {"name": p["name"], "repo": p["repo"], "via": via, "issuesVia": ivia,
                 "merged": [c for c in commits if c["pr"]], "otherCommits": len([c for c in commits if not c["pr"]]),
                 "openIssues": [i for i in issues if not i["pr"]], "openPRs": [i for i in issues if i["pr"]]}
