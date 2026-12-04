@@ -99,13 +99,12 @@ def parse_t(iso):
 
 def repo_activity(repos, errors):
     """Last push time per repo ('owner/name' -> ISO or None if not found), cached in data/sources/repo-activity.json.
-    Tries gh's GraphQL (one call per 50 repos), then the REST API (GITHUB_TOKEN if set). A repo already known to
-    have pushed within ACTIVE_HOURS is not asked again until that push ages past the limit."""
+    Tries gh's GraphQL (one call per 50 repos), then the REST API (GITHUB_TOKEN if set), then plain git (GitHub, then
+    the GTA HUB mirror). Every repo is asked on every run: the site shows these dates, so they must not go stale."""
     path = os.path.join(DATA, "sources", "repo-activity.json")
     cache = load(path, {"repos": {}})
     now = datetime.datetime.now(datetime.timezone.utc)
-    fresh = lambda c: c and c.get("pushedAt") and (now - parse_t(c["pushedAt"])).total_seconds() < ACTIVE_HOURS * 3600
-    need = [r for r in sorted(set(repos)) if not fresh(cache["repos"].get(r.lower()))]
+    need = sorted(set(repos))
     got, failed = {}, []
     for i in range(0, len(need), 50):
         chunk = need[i:i + 50]
@@ -519,7 +518,12 @@ def main():
             print(f"DMCA: {td_new} new Take-Two notice(s), latest {td['latest']}; named: {', '.join(td['namedProjects'])}")
     except Exception as e:
         errors.append(f"DMCA archive: {str(e)[:200]}")
-    takedown_repos = {r.lower() for r in (load(os.path.join(DATA, "takedowns.json"), {}).get("repos") or [])}
+    td_data = load(os.path.join(DATA, "takedowns.json"), {})
+    takedown_repos = {r.lower() for r in (td_data.get("repos") or [])}
+    takedown_on = {}
+    for f in td_data.get("files") or []:
+        for r in f.get("repos") or []:
+            takedown_on.setdefault(r.lower(), f.get("date"))
     # Extra links and non-GitHub git homes from hand-checked entries (site owner, 4 Dec: e.g. Darner on GTA HUB).
     for e in manual.get("entries", []) + bwg.get("entries", []):
         p = projects.get(key_of(e["name"], e.get("repo")))
@@ -580,6 +584,8 @@ def main():
         p["pushedAt"] = (a or {}).get("pushedAt")
         if down:
             p["takenDown"] = True
+            p["takenDownOn"] = takedown_on.get((p.get("repo") or "").lower())
+            p["pushedAt"] = None        # the last date before the takedown is not "updated"
         if best["source"] == "buildwatch":
             cross_check(p, best)
         if best["source"] == "portwatch" and n_on(best) < WATCH_MIN:
