@@ -157,6 +157,11 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
 .shoulders{margin:6px 0 0;font-size:.85rem;color:var(--muted)}
 .shoulders a{color:var(--ink)}
 .fps small{font-size:.7em;color:var(--muted);margin-left:2px}
+.badge{display:inline-block;margin-left:8px;padding:1px 6px;font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--teal);color:var(--teal);vertical-align:middle;font-weight:500}
+.seg{display:inline-flex;border:1px solid var(--line)}
+.seg button{font:inherit;font-size:.8rem;padding:5px 10px;background:var(--surface);color:var(--muted);border:0;border-right:1px solid var(--line);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
 </style>
 </head>
 <body>
@@ -185,8 +190,13 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
   function plat(p){var o=(p.platforms||{}).os||[],g=(p.platforms||{}).gpu||[];
     if(!o.length&&!g.length)return 'Platforms not reported';
     return 'Tested on '+[o.join(' · '),g.join(' · ')].filter(Boolean).map(esc).join(' | ');}
+  function badges(p){return (p.badges||[]).map(function(b){return '<span class="badge">'+esc(b)+'</span>';}).join('');}
+  function gpuOk(p){return gpuF==='all'||((p.platforms||{}).gpu||[]).indexOf(gpuF)>=0;}
+  function gpuToggle(){return '<span class="seg" role="group" aria-label="Show builds for">'+[['all','All'],['AMD','AMD'],['NVIDIA','NVIDIA']].map(function(o){
+    return '<button type="button" data-gpu="'+o[0]+'" aria-pressed="'+(gpuF===o[0])+'">'+o[1]+'</button>';}).join('')+'</span>';}
 
-  var D=null,H=null,q='',showZero=false,tab=tabOf(location.hash);
+  var D=null,H=null,q='',showZero=false,tab=tabOf(location.hash),gpuF='all';
+  try{gpuF=localStorage.getItem('gpuF')||'all';}catch(e){}
   function tabOf(h){return h==='#hardware'?'hardware':h==='#watch'?'watch':'tracker';}
   var pcGpu='RTX 4070',pcCpu='ref',pcRam=32;
   try{var saved=JSON.parse(localStorage.getItem('pc')||'null');if(saved){pcGpu=saved.g||pcGpu;pcCpu=saved.c||pcCpu;pcRam=saved.r||pcRam;}}catch(e){}
@@ -239,7 +249,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
   function rowHtml(p,i){
     var ev=p.evaluations[0],fps=p.fpsRtOn;
     var older=p.evaluations.slice(1);
-    return '<details class="row"><summary><span class="rank">'+(i+1)+'</span><span class="who"><b>'+esc(p.name)+'</b><span class="plat">'+plat(p)+'</span></span>'+
+    return '<details class="row"><summary><span class="rank">'+(i+1)+'</span><span class="who"><b>'+esc(p.name)+'</b>'+badges(p)+'<span class="plat">'+plat(p)+'</span></span>'+
       cellsHtml(ev)+'<span class="score">'+p.passed+'/6</span><span class="fps" title="Median frame rate with ray tracing on">'+(fps!=null?fps+' fps<small> RT on</small>':'—')+'</span></summary>'+
       '<div class="detail"><div class="facts"><span>'+((p.links&&p.links.length)?links(p):repo(p.repo))+'</span>'+(p.takenDown?'<span>Repo taken down after a DMCA notice, kept here for now</span>':'')+(p.pushedAt?'<span>Repo updated '+ago(p.pushedAt)+'</span>':(p.repo?'':'<span>On PortWatch, no repo to check</span>'))+'</div>'+evalDetail(ev)+
       (older.length?'<div class="older"><span class="label">Older evaluations</span>'+older.map(evalDetail).join('')+'</div>':'')+'</div></details>';
@@ -249,21 +259,21 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     var s=q.trim().toLowerCase();
     var match=function(p){return !s||(p.name+' '+(p.repo||'')+' '+plat(p)).toLowerCase().indexOf(s)>=0;};
     var zero=d.projects.filter(function(p){return p.passed===0;}).length;
-    var list=d.projects.filter(function(p){return (showZero||p.passed>0)&&match(p);});
+    var list=d.projects.filter(function(p){return (showZero||p.passed>0)&&match(p)&&gpuOk(p);});
     return '<section><div class="head"><h2>Standings</h2><div class="toolbar">'+
-      '<input id="q" type="search" placeholder="Build, repo or platform" aria-label="Search builds" value="'+esc(q)+'">'+
+      gpuToggle()+'<input id="q" type="search" placeholder="Build, repo or platform" aria-label="Search builds" value="'+esc(q)+'">'+
       '<label for="zero"><input id="zero" type="checkbox"'+(showZero?' checked':'')+'> Show '+zero+' builds at 0 of 6</label></div></div>'+
       '<div class="table"><div class="cols"><span>#</span><span>Build</span>'+GROUPS.map(function(g){return '<span>'+g.name+'</span>';}).join('')+'<span>Score</span><span style="text-align:right" title="Median frame rate with ray tracing on">Fps, RT on</span></div>'+
-      (list.length?list.map(rowHtml).join(''):'<div class="empty">'+(s?'No build matches that search.':'No build passes any rule yet.')+'</div>')+'</div>'+
+      (list.length?list.map(rowHtml).join(''):'<div class="empty">'+(s?'No build matches that search.':gpuF!=='all'?'No '+gpuF+' build passes any rule yet.':'No build passes any rule yet.')+'</div>')+'</div>'+
       '<div class="legend" style="margin-top:10px"><span>'+sq('pass')+' Pass</span><span>'+sq('fail')+' Fail</span><span>'+sq('unknown')+' No proof yet</span><span>Select a row for the reasons.</span></div></section>';
   }
 
   function watchHtml(d,thr){
-    var w=d.toWatch||[],few=d.tooFew||[],lo=thr.watchMinReports||15,hi=thr.minReports;
+    var w=(d.toWatch||[]).filter(gpuOk),few=d.tooFew||[],lo=thr.watchMinReports||15,hi=thr.minReports;
     return '<section><div class="head"><h2>To watch</h2><span class="label">'+lo+' to '+(hi-1)+' RT-on reports · provisional</span></div>'+
       '<p class="lede muted">These builds have some community testing, but fewer than '+hi+' reports with ray tracing on. That is too few to rely on, so they are kept out of the standings, the verdict, the timeline and the hardware estimates. A build moves to the Tracker tab once it reaches '+hi+' reports.</p>'+
       '<div class="table"><div class="cols"><span>#</span><span>Build</span>'+GROUPS.map(function(g){return '<span>'+g.name+'</span>';}).join('')+'<span>Score</span><span style="text-align:right" title="Median frame rate with ray tracing on">Fps, RT on</span></div>'+
-      (w.length?w.map(rowHtml).join(''):'<div class="empty">No build is in the '+lo+' to '+(hi-1)+' report range right now.</div>')+'</div>'+
+      '<div style="margin:0 0 8px">'+gpuToggle()+'</div>'+(w.length?w.map(rowHtml).join(''):'<div class="empty">No '+(gpuF!=='all'?gpuF+' ':'')+'build is in the '+lo+' to '+(hi-1)+' report range right now.</div>')+'</div>'+
       '<div class="legend" style="margin-top:10px"><span>'+sq('pass')+' Pass</span><span>'+sq('fail')+' Fail</span><span>'+sq('unknown')+' No proof yet</span><span>Scores here are provisional.</span></div></section>'+
       (few.length?'<section><details class="fold"><summary>'+few.length+' builds with fewer than '+lo+' RT-on reports, not graded</summary><table class="wtable"><tbody>'+
         few.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+repo(x.repo)+'</td><td class="muted mono">'+(x.reportsRtOn||0)+' RT-on of '+(x.reportsTotal||0)+' reports</td></tr>';}).join('')+'</tbody></table></details></section>':'');
@@ -443,6 +453,8 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     if(f){var el=document.getElementById('q');el.focus();try{el.setSelectionRange(pos,pos);}catch(e){}}
   }
 
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-gpu]');if(!b)return;
+    gpuF=b.getAttribute('data-gpu');try{localStorage.setItem('gpuF',gpuF);}catch(x){}render();});
   document.addEventListener('input',function(e){if(e.target.id==='q'){q=e.target.value;render();}});
   document.addEventListener('change',function(e){
     if(e.target.id==='zero'){showZero=e.target.checked;render();return;}

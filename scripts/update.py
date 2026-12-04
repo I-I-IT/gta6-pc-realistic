@@ -529,6 +529,14 @@ def main():
                     p.setdefault(k, [])
                     if v not in p[k]:
                         p[k].append(v)
+    # Site owner's per-project facts (e.g. "Linux first"): badges shown next to the name, extra tested-on systems.
+    for k, info in (manual.get("projectInfo") or {}).items():
+        p = projects.get(ALIASES.get(k.lower(), k.lower()))
+        if p is not None:
+            p["badges"] = info.get("badges") or []
+            for v in info.get("os") or []:
+                if v not in p["platforms"]["os"]:
+                    p["platforms"]["os"].append(v)
     act = repo_activity([p["repo"] for p in projects.values() if p.get("repo") and "/" in p["repo"]], errors)
     for p in projects.values():
         for u in p.get("gitUrls") or []:
