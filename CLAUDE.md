@@ -32,6 +32,13 @@ frame rates are with RT off, or with the RT state not stated, is excluded (liste
 are RT-on (from RT-on reports; they count from 15 reports). In `data/buildwatch.json` and `data/manual.json` entries set
 `"fpsRt": "on"` only when the source says the figure was measured with ray tracing on (RT LITE counts as on),
 `"off"` when it says RT was off, `null` when it does not say. vuyp's frozen figures never count.
+**Watch the excluded ones (site owner, 4 Dec 2026):** once per UTC day, with the daily summary, run
+`python3 scripts/rt_watch.py`. It scans every project in `rtOffOnly` that still has a live repo (README, newest issue
+and PR titles, BuildWatch text) for frame rates stated with ray tracing on, and writes leads to `private/rt-leads.json`.
+A lead is not a measurement: read the source, and only when it clearly states a rendered fps with RT on, add or update
+the project's entry with that figure (the worst one stated) and `"fpsRt": "on"`, so the project returns to the
+standings. Also watch BuildWatch re-tests and Fluxer posts of these projects for an RT-on figure. Note a return in
+`notes`.
 
 **Activity (site owner, 1 Dec 2026):** a project is excluded from everything when its GitHub repo has had no push in
 48 hours, or the repo is gone (taken down, renamed away or private). `update.py` checks this itself (gh GraphQL, else
