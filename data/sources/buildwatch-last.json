@@ -60,18 +60,24 @@
    "details": "Tested on the Xbox Series X profile. Visual parity is very good. Frame drops are now much less frequent and there are no crashes. The new settings UI opens with F1, and keyboard and mouse are supported with their icons.",
    "metrics": {
     "story": "N/A",
-    "stability": "75%",
-    "graphics": "75%",
+    "stability": "80%",
+    "graphics": "85%",
     "fps": "26"
    },
    "pros": [
-    "Very good visual parity; tested on Series X.",
-    "Far fewer frame drops and no crashes.",
-    "New settings UI (F1), with keyboard and mouse support and icons."
+    "Successfully executes active gameplay (~7 min stable run).",
+    "Peak performance reaches 26.2 FPS (close to 30 FPS target).",
+    "DLSS Quality upscaling operational at 2560 × 1440.",
+    "No crashes recorded across 7,164 frames.",
+    "Almost half of all frames (46.5%) stay under 50 ms.",
+    "Full GPU and memory telemetry available.",
+    "Very good visual parity on Xbox Series X profile."
    ],
    "cons": [
-    "FPS drops to 4-5 while shooting.",
-    "FPS drops significantly while driving in dense areas."
+    "Average FPS sits below 30 FPS (17.1 avg / 18.1 median).",
+    "Occasional frame-time spikes during heavy scenes.",
+    "High VRAM and system RAM usage (778 MB min free RAM).",
+    "Minor shader compilation and Streamline integration issues."
    ]
   },
   {
@@ -125,30 +131,6 @@
     "Severe frame-time consistency issues, including a 1.7 FPS open-world 1% low.",
     "High VRAM and RAM requirements.",
     "Not consistently playable; further hardware and longer-session testing is needed."
-   ]
-  },
-  {
-   "name": "asda-nvidia",
-   "url": "https://anonymous.4open.science/r/asda-7E23",
-   "updated": "2026-12-03T00:12:00Z",
-   "verified": true,
-   "vendor": "nvidia",
-   "desc": "foxhound-based NVIDIA build with DLSS and a shader preload. The fastest NVIDIA build tested so far, with a clean picture.",
-   "details": "Tested at tag launcher-v1.3.0, built from source, through its own play-foxhound.ps1 with the Series S profile, DLSS Quality, no frame generation and its preload. 21.1 fps in the prologue and 15.5 in the open world (highest 29 and 27).",
-   "metrics": {
-    "story": "20%",
-    "stability": "80%",
-    "graphics": "85%",
-    "fps": "18"
-   },
-   "pros": [
-    "Fastest NVIDIA build tested: 21.1 fps in the prologue, 15.5 in the open world, few drops.",
-    "Clean picture in both saves: faces, clothing and the open world drawn correctly.",
-    "No crashes or freezes in testing."
-   ],
-   "cons": [
-    "Video memory nearly full on 8 GB cards.",
-    "The shader preload takes about 13 minutes before each start."
    ]
   },
   {
@@ -219,37 +201,19 @@
     "fps": "16"
    },
    "pros": [
-    "No crashes or freezes in testing; the prologue plays on into the prison corridors.",
-    "Well-lit open world and prison interiors with DLSS."
+    "Full ten-minute capture completed.",
+    "Over 9,000 frames recorded (9,353 total frames).",
+    "Detailed PresentMon telemetry.",
+    "RAM and GPU memory monitoring available.",
+    "FPS summary independently verified."
    ],
    "cons": [
-    "Faces and heads are not drawn: only eyes, teeth and hair show in cutscenes, and the player has no head in the open world. (ON SOME MID END PCS)",
-    "The first starts stay on a blank loading screen for many minutes while pipelines are built.",
-    "Video memory nearly full on 8 GB cards."
-   ]
-  },
-  {
-   "name": "VIctory-NVIDIA",
-   "url": "https://anonymous.4open.science/r/nvidia-DC11/",
-   "updated": "2026-12-01T21:02:00Z",
-   "verified": true,
-   "vendor": "nvidia",
-   "desc": "NVIDIA fork of VIctory with DLSS and frame generation. Clean open world; prologue rendering broken in the latest build.",
-   "details": "VICTORY-NVIDIA is probably going to be the first fully playable build, it runs 20-28 fps in Jasons neighborhood.  The story/cut scenes aren't the best though.",
-   "metrics": {
-    "story": "20%",
-    "stability": "64%",
-    "graphics": "80%",
-    "fps": "21"
-   },
-   "pros": [
-    "Open world renders cleanly with DLSS; no crashes in testing with high FPS",
-    "Built-in shader preload and F1/F3 menus.+ KBM support with KBM icons"
-   ],
-   "cons": [
-    "FPS isnt stable and drops constantly",
-    "Freezes of 5 s or more under load.",
-    "Video memory nearly full on 8 GB cards; some textures don't fit."
+    "Very low average FPS (15.6 FPS).",
+    "Extremely poor 1% lows (4.7 FPS).",
+    "Significant frame-time instability.",
+    "High reported RAM consumption.",
+    "Substantial GPU memory growth.",
+    "No separate prologue/open-world breakdown."
    ]
   },
   {
