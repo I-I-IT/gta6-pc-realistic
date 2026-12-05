@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T18:48:55Z",
+ "generated": "2026-12-05T19:03:44Z",
  "rules": {
   "fps": "Median of at least 35 fps, with 1% lows of at least 25 fps",
   "rt": "Ray-traced lighting on, at Xbox Series S quality or better",
@@ -132,7 +132,7 @@
   },
   "fluxer": {
    "connected": true,
-   "checked": "2026-12-05T18:48:57Z"
+   "checked": "2026-12-05T19:03:45Z"
   }
  },
  "errors": [
@@ -991,6 +991,54 @@
       "stability": 1
      },
      "asOf": "2026-12-05T18:21:19.304Z"
+    },
+    {
+     "source": "buildwatch",
+     "metrics": {
+      "route": "BuildWatch test, cross-checked",
+      "selfReported": false,
+      "fpsRt": null,
+      "skeptic": "Median 16.1 and the 9.1 fps worst sample taken as stated, not the 34.6 fps peak; 1% lows not given.",
+      "medianFps": 16.1,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "note": null,
+      "crossCheck": "BuildWatch only: 16.1 median over about 9 minutes with frame generation off, 9.1 fps worst sample, on an RTX 5060 Ti 16 GB with 32 GB RAM. Repo: PortWatch lists this CNF as gamingwithhomie/larp (a community fork of CNF's source), with a public copy on GTA HUB (recklessfish/CNF-Larp, README has driver-profile setup steps and no fps figures). The BuildWatch fps is its own 9-minute session on one PC; PortWatch's crowd figures are a separate, larger evaluation. Download is via a Fluxer invite and is not linked.",
+      "sourceUrl": "https://buildwatch.online/"
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Median 16.1 fps, RT state not stated; needs 35/25 with RT on"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "BuildWatch's text praises the ray tracing but does not state RT was on for the fps measurement"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not described"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Not stated; BuildWatch's own test ran about 9 minutes"
+      }
+     },
+     "passed": 0,
+     "failed": 1,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-12-05T09:50:48Z",
+     "checkedAt": "2026-12-05T16:32:03Z"
     }
    ],
    "platforms": {
@@ -1000,7 +1048,16 @@
      "AMD"
     ]
    },
-   "pushedAt": "2026-12-05T18:42:06Z",
+   "links": [
+    {
+     "label": "Public copy (GTA HUB)",
+     "url": "https://git.gtahub.st/recklessfish/CNF-Larp"
+    }
+   ],
+   "gitUrls": [
+    "https://git.gtahub.st/recklessfish/CNF-Larp"
+   ],
+   "pushedAt": "2026-12-05T18:57:41Z",
    "fpsRtOn": 22.4,
    "fpsRtOnSource": "portwatch",
    "passed": 2,
@@ -2185,13 +2242,6 @@
    "passed": 0
   },
   {
-   "name": "CNF",
-   "repo": null,
-   "pushedAt": null,
-   "why": "No public repo and not on PortWatch, so no update can be seen",
-   "passed": 0
-  },
-  {
    "name": "CGBJ",
    "repo": "codec-d/cool_fox",
    "pushedAt": null,
@@ -3037,7 +3087,7 @@
   },
   "rates": {
    "fps": {
-    "value": 0.028902188918938507,
+    "value": 0.028825739021741518,
     "basis": "trend"
    },
    "render": {
@@ -3053,7 +3103,7 @@
     "basis": "trend"
    },
    "crash": {
-    "value": 0.06583413219737053,
+    "value": 0.06565999270043976,
     "basis": "trend"
    }
   },
@@ -3076,7 +3126,7 @@
    "margin": 1.5,
    "ceilingRefFps": 133.3,
    "bestRefFps": 22.4,
-   "rate": 0.028902188918938507,
+   "rate": 0.028825739021741518,
    "reference": "RTX 4070 / Ryzen 7 7700X class (PortWatch's reference PC)"
   },
   "officialLaunch": {
