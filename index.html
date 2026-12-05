@@ -246,17 +246,19 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
       (m.skeptic?'<p class="muted"><b>Read with skepticism:</b> '+esc(m.skeptic)+'</p>':'');
   }
 
-  function ownerTestsHtml(p){
-    var t=p.ownerTests||[];
+  function ownerTestsHtml(d){
+    var t=[];
+    d.projects.concat(d.toWatch||[]).forEach(function(p){(p.ownerTests||[]).forEach(function(x){t.push({p:p,x:x});});});
     if(!t.length)return '';
-    return '<div class="older"><span class="label">Site owner\'s play test · one tester, not graded</span>'+t.map(function(x){
-      var facts=['<span class="src">'+esc(x.tester||'Site owner')+'</span>'];
+    t.sort(function(a,b){return (b.x.date||'').localeCompare(a.x.date||'');});
+    return '<section><div class="head"><h2>Site owner\'s play test</h2><span class="label">One tester · not graded</span></div>'+t.map(function(o){
+      var x=o.x,facts=['<span class="src">'+esc(o.p.name)+'</span>'];
       if(x.date)facts.push('<span>'+esc(day(x.date+'T00:00:00Z'))+'</span>');
-      if(x.fps)facts.push('<span>'+esc(x.fps)+' (RT state not stated)</span>');
+      if(x.fps)facts.push('<span>'+esc(x.fps)+(x.rt?', RT '+esc(x.rt):' (RT state not stated)')+'</span>');
       if(x.resolution)facts.push('<span>'+esc(x.resolution)+'</span>');
       if(x.hardware)facts.push('<span>'+esc(x.hardware)+'</span>');
-      return '<div class="facts">'+facts.join('')+'</div><p class="muted">'+esc(x.text)+'</p>'+(x.tip?'<p class="muted"><b>Tip:</b> '+esc(x.tip)+'</p>':'');
-    }).join('')+'</div>';
+      return '<div class="facts">'+facts.join('')+'</div><p class="lede">'+esc(x.text)+'</p>'+(x.tip?'<p class="muted"><b>Tip:</b> '+esc(x.tip)+'</p>':'');
+    }).join('')+'</section>';
   }
 
   function rowHtml(p,i){
@@ -264,7 +266,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     var older=p.evaluations.slice(1);
     return '<details class="row"><summary><span class="rank">'+(i+1)+'</span><span class="who"><b>'+esc(p.name)+'</b>'+badges(p)+'<span class="plat">'+plat(p)+'</span></span>'+
       cellsHtml(ev)+'<span class="score">'+p.passed+'/6</span><span class="fps" title="Median frame rate with ray tracing on">'+(fps!=null?fps+' fps<small> RT on</small>':'—')+'</span></summary>'+
-      '<div class="detail"><div class="facts"><span>'+((p.links&&p.links.length)?links(p):repo(p.repo))+'</span>'+(p.takenDown?'<span>GitHub repo taken down after a DMCA notice'+(p.takenDownOn?' on '+day(p.takenDownOn):'')+(p.movedTo?'; development continues at its new home':', kept here for now')+'</span>':'')+(p.pushedAt?'<span title="'+esc(when(p.pushedAt))+'">Repo updated '+ago(p.pushedAt)+'</span>':(p.repo||p.takenDown?'':'<span>On PortWatch, no repo to check</span>'))+'</div>'+evalDetail(ev)+ownerTestsHtml(p)+
+      '<div class="detail"><div class="facts"><span>'+((p.links&&p.links.length)?links(p):repo(p.repo))+'</span>'+(p.takenDown?'<span>GitHub repo taken down after a DMCA notice'+(p.takenDownOn?' on '+day(p.takenDownOn):'')+(p.movedTo?'; development continues at its new home':', kept here for now')+'</span>':'')+(p.pushedAt?'<span title="'+esc(when(p.pushedAt))+'">Repo updated '+ago(p.pushedAt)+'</span>':(p.repo||p.takenDown?'':'<span>On PortWatch, no repo to check</span>'))+'</div>'+evalDetail(ev)+
       (older.length?'<div class="older"><span class="label">Older evaluations</span>'+older.map(evalDetail).join('')+'</div>':'')+'</div></details>';
   }
 
@@ -428,7 +430,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     return '<section><details class="fold"><summary>Changelog</summary><ul class="lede">'+CL.map(function(n){return '<li><span class="mono">'+esc(when(n.t))+'</span> '+(n.kind==='site'?'<span class="muted">Site</span> ':'<span class="muted">Data</span> ')+esc(n.text)+'</li>';}).join('')+'</ul></details></section>';
   }
   function trackerBody(d,thr){
-    return statsHtml(d)+
+    return ownerTestsHtml(d)+statsHtml(d)+
       ((d.errors&&d.errors.length)?'<div class="notice" role="status">The last check could not reach every source: '+esc(d.errors.join('; '))+'. Figures from that source come from its last good copy.</div>':'')+
       takedownHtml()+groupsHtml(d)+standingsHtml(d)+timelineHtml(d)+chartHtml(H,thr)+
       ((d.notes&&d.notes.length)?'<section><div class="head"><h2>Check notes</h2></div><ul class="lede">'+d.notes.map(function(n){return '<li><span class="mono">'+esc(when(n.t))+'</span> '+esc(n.text||n)+'</li>';}).join('')+'</ul></section>':'')+

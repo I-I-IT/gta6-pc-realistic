@@ -99,8 +99,8 @@ Grading lives in `scripts/update.py`. Do not edit thresholds or grading logic un
      then read from that home. When a taken-down project reappears at a new home, add it the same way.
      Site owner's per-project facts live in `manual.json` → `projectInfo` (keyed by repo, lowercase): `badges` shown next
      to the name (e.g. VIctory-xmem: "Linux first") and extra tested-on `os`. Only the site owner adds badges.
-     `ownerTests` holds the site owner's own play tests (date, hardware, resolution, fps, text, tip), shown on the
-     project's row as one tester's report. They are never graded and never count as a measurement or toward the 25
+     `ownerTests` holds the site owner's own play tests (date, hardware, resolution, fps, rt, text, tip), shown in
+     their own section at the top of the Tracker tab as one tester's report. They are never graded and never count as a measurement or toward the 25
      testers. Only the site owner adds or edits them; keep them as written.
    - **DMCA notices (site owner, 4 Dec 2026):** `update.py` reads GitHub's public DMCA archive (github.com/github/dmca,
      over git) on every run and rewrites `data/takedowns.json` (Take-Two notices naming Grand Theft Auto VI; GTA V
