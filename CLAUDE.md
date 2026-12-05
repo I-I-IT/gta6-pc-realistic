@@ -103,6 +103,8 @@ Grading lives in `scripts/update.py`. Do not edit thresholds or grading logic un
      `ownerTests` holds the site owner's own play tests (date, hardware, resolution, fps, rt, text, tip), shown in
      their own section at the top of the Tracker tab as one tester's report. They are never graded and never count as a measurement or toward the 25
      testers. Only the site owner adds or edits them; keep them as written.
+     A play test of a project the tracker does not list (e.g. Larp) goes in `projectInfo` with a `name`; it is shown in
+     the same section via `tracker.json` → `ownerTestsOther`.
    - **DMCA notices (site owner, 4 Dec 2026):** `update.py` reads GitHub's public DMCA archive (github.com/github/dmca,
      over git) on every run and rewrites `data/takedowns.json` (Take-Two notices naming Grand Theft Auto VI; GTA V
      notices are left out). When it prints new notices, add a note to `manual.json` → `notes` naming the tracked

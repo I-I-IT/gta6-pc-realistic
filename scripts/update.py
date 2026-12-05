@@ -534,8 +534,12 @@ def main():
                     if v not in p[k]:
                         p[k].append(v)
     # Site owner's per-project facts (e.g. "Linux first"): badges shown next to the name, extra tested-on systems.
+    owner_tests_other = []
     for k, info in (manual.get("projectInfo") or {}).items():
         p = projects.get(ALIASES.get(k.lower(), k.lower()))
+        if p is None and info.get("ownerTests"):
+            # Play tests of projects the tracker does not list: still shown in the play test section.
+            owner_tests_other.append({"name": info.get("name") or k, "repo": k, "ownerTests": info["ownerTests"]})
         if p is not None:
             p["badges"] = info.get("badges") or []
             # Site owner's own play tests: shown on the row, never graded (one tester).
@@ -684,6 +688,7 @@ def main():
         "tooSlow": too_slow,
         "rtOffOnly": rt_off_only,
         "watching": watch,
+        "ownerTestsOther": owner_tests_other,
     }
     # Fluxer: posts forwarded into the site owner's server, kept in private/ (never committed). Leads only.
     try:

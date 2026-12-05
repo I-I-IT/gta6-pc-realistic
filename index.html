@@ -248,7 +248,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
 
   function ownerTestsHtml(d){
     var t=[];
-    d.projects.concat(d.toWatch||[]).forEach(function(p){(p.ownerTests||[]).forEach(function(x){t.push({p:p,x:x});});});
+    d.projects.concat(d.toWatch||[],d.ownerTestsOther||[]).forEach(function(p){(p.ownerTests||[]).forEach(function(x){t.push({p:p,x:x});});});
     if(!t.length)return '';
     t.sort(function(a,b){return (b.x.date||'').localeCompare(a.x.date||'');});
     return '<section><div class="head"><h2>Site owner\'s play test</h2><span class="label">One tester · not graded</span></div>'+t.map(function(o){
@@ -257,7 +257,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
       if(x.fps)facts.push('<span>'+esc(x.fps)+(x.rt?', RT '+esc(x.rt):' (RT state not stated)')+'</span>');
       if(x.resolution)facts.push('<span>'+esc(x.resolution)+'</span>');
       if(x.hardware)facts.push('<span>'+esc(x.hardware)+'</span>');
-      return '<div class="facts">'+facts.join('')+'</div><p class="lede">'+esc(x.text)+'</p>'+(x.tip?'<p class="muted"><b>Tip:</b> '+esc(x.tip)+'</p>':'');
+      return '<div class="facts">'+facts.join('')+'</div><p class="lede">'+esc(x.text).split(/\n\s*\n/).join('</p><p class="lede">')+'</p>'+(x.tip?'<p class="muted"><b>Tip:</b> '+esc(x.tip)+'</p>':'');
     }).join('')+'</section>';
   }
 
