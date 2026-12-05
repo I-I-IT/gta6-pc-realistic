@@ -1,182 +1,182 @@
 {
-  "lastCheck": "2026-12-04T18:09:34Z",
-  "notes": [
-    {
-      "t": "2026-12-04T09:00:00Z",
-      "text": "Projects with no frame rate measured with ray tracing on are now excluded. ReVIctory leads at 3/6; Project Echidna, the previous leader, has only a BuildWatch figure with the RT state not stated."
-    },
-    {
-      "t": "2026-12-04T08:25:00Z",
-      "text": "Take-Two filed ten more DMCA notices on 3 December. Taken down: mandy (Leonida Continued), XCL, Kelvaroq, TuxBox, Xbox2Windows, VIctory-RDNA, VIctory-macOS, OpenScarlett, ruff-lab and Flamingo, some with over a thousand forks."
-    },
-    {
-      "t": "2026-12-01T13:10:00Z",
-      "text": "Added BuildWatch as a source for builds with fewer than 25 PortWatch RT-on reports, cross-checked with PortWatch's few reports and each repo's README, issues and PRs. Hyphenn matched to fxceless/victory-fork, which BuildWatch lists as \"hyphen\"."
-    },
-    {
-      "t": "2026-11-30T23:30:00Z",
-      "text": "Added klbf-lab and mandy from their own READMEs. Leonida Continued (ubiquitarianism/leonida) now redirects to ProjectLeonida/mandy, so they are one project. No repo named xlbf-lab exists; klbf-lab is the match."
-    },
-    {
-      "t": "2026-12-01T06:12:00Z",
-      "text": "New leader foxhound (2/6) after Eikkapine's AMD Victory Build dropped from 3/6 to 2/6 on fresh PortWatch reports. Still no playable project. Hyphenn not found on GitHub search."
-    },
-    {
-      "t": "2026-12-01T08:30:00Z",
-      "text": "Read foxhound's own README: ray tracing is off (lighting is an estimate), frame rate not stable at 30 fps and 16 to 21 fps in heavy scenes. Its repo is readmet3xt-lab/foxhound. VIctory-xmem now leads at 3/6."
-    }
-  ],
-  "entries": [
-    {
-      "name": "klbf-lab",
-      "repo": "PastiiJay/klbf-lab",
-      "aliases": [
-        "xlbf-lab"
-      ],
-      "checkedAt": "2026-11-30T23:30:00Z",
-      "sourceUrl": "https://github.com/PastiiJay/klbf-lab#readme",
-      "stage": "Open world reached",
-      "medianFps": 14.5,
-      "low1": 0.4,
-      "vram": null,
-      "ram": 20,
-      "rt": "off",
-      "artefacts": "breaking",
-      "artefactNote": "README: rooms too dark and mirrors black without ray tracing",
-      "stability": null,
-      "stabilityNote": "Longest stated session 77 min without a crash on one PC, but the README also lists crashes at launch and in the first minutes on some PCs",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "AMD",
-          "NVIDIA"
-        ]
-      },
-      "skeptic": "One machine (RX 9070 XT), the maintainer's own figures. The worse of two stated runs is used: a 37-minute play session (median 14.5 fps, 1% low 0.4) rather than the newer hands-off bench on the beta-amd branch (16.4 fps, 1% low 8.7). RAM is the ~20 GB a run commits per the README. Linux is listed as in progress, so not counted.",
-      "note": "Self-reported on one RX 9070 XT with RT off, Series S profile and FSR upscaling. Unverified by community testers.",
-      "fpsRt": "off"
-    },
-    {
-      "name": "mandy (Leonida Continued)",
-      "repo": "ProjectLeonida/mandy",
-      "aliases": [
-        "ubiquitarianism/leonida",
-        "Leonida Continued",
-        "mandy"
-      ],
-      "checkedAt": "2026-11-30T23:30:00Z",
-      "sourceUrl": "https://github.com/ProjectLeonida/mandy#readme",
-      "stage": "Open world, playable by its own description",
-      "medianFps": 14,
-      "low1": null,
-      "vram": null,
-      "ram": null,
-      "rt": "off",
-      "artefacts": "breaking",
-      "artefactNote": "README: one-frame flashes, plants flickering in and out, darker water, ray-traced light replaced by an estimate",
-      "stability": null,
-      "stabilityNote": "No session length or crash rate stated",
-      "platforms": {
-        "os": [
-          "Windows",
-          "Linux"
-        ],
-        "gpu": [
-          "NVIDIA",
-          "AMD"
-        ]
-      },
-      "skeptic": "The lowest stated rendered rate is used: 14 fps walking downtown on an RX 6800, not 16 to 18 fps standing still on an RTX 4060 Ti. Frame-generated frames are not counted. RT is off by default; an optional real RT mode exists but no frame rate is given for it. The 32 GB in the test PCs is installed RAM, not usage, so RAM stays blank.",
-      "note": "Self-reported by the maintainer with RT off at Series X settings. Unverified by community testers. Linux runs through Wine/Proton per its README.",
-      "fpsRt": "off",
-      "links": [
-        {
-          "label": "Official repo (git.leonida.now)",
-          "url": "https://git.leonida.now/leonida/mandy"
-        }
-      ],
-      "gitUrls": [
-        "https://git.leonida.now/leonida/mandy"
-      ]
-    },
-    {
-      "name": "foxhound",
-      "repo": "readmet3xt-lab/foxhound",
-      "aliases": [
-        "t3xt-lab/foxhound"
-      ],
-      "checkedAt": "2026-12-01T08:30:00Z",
-      "sourceUrl": "https://github.com/readmet3xt-lab/foxhound#where-it-stands",
-      "route": "Project's own report",
-      "stage": "In-game",
-      "medianFps": 16,
-      "low1": null,
-      "vram": 11.7,
-      "ram": 27,
-      "rt": "off",
-      "artefacts": "breaking",
-      "artefactNote": "README: no ray tracing (indirect light and reflections are estimates, rooms can be too dark, water reflects only the sky), small in-world screens black, objects and faces missing for about a minute in each new scene on first run",
-      "stability": null,
-      "stabilityNote": "README lists fixed crashes and out-of-memory hangs but gives no crash rate",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "NVIDIA"
-        ]
-      },
-      "skeptic": "Worst stated figure used: 16 fps, the low end of the 16 to 21 fps heavy scene the README describes (four minutes, measured before the latest release), not the 33.3 ms (30 fps) median of the 20-minute driving run, which sits at the title's own 30 fps cap. The README itself says it is not a stable 30 fps. RAM is the 27 GB committed, not the 14 to 21 GB in use. VRAM 11.7 GB is on a 12 GB card, so it may be capped by the card. Frame Generation was off in these runs. One PC only.",
-      "note": "Self-reported by the maintainer on one RTX 4070 SUPER 12 GB with RT off (README: ray tracing off, estimated lighting), DLSS Quality. Unverified by community testers.",
-      "fpsRt": "off"
-    },
-    {
-      "name": "VIvidia",
-      "repo": "RedLightDOWN/VIvidia",
-      "checkedAt": "2026-12-01T13:10:00Z",
-      "sourceUrl": "https://github.com/RedLightDOWN/VIvidia#readme",
-      "route": "Project's own README (self-reported, unverified)",
-      "stage": "In-game",
-      "medianFps": 14,
-      "low1": null,
-      "vram": null,
-      "ram": null,
-      "rt": null,
-      "artefacts": "breaking",
-      "artefactNote": "README (via BuildWatch's summary of the developer's report): black pixel clusters near fog, gray mosaic on water, rainbow skin on some NPCs",
-      "stability": null,
-      "stabilityNote": "Not reported",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "NVIDIA"
-        ]
-      },
-      "skeptic": "Slowest stated figure (14 fps in heavy scenes, RTX 4090, native 720p, RT off) is used; RT is optional and slower. BuildWatch lists it but has not tested it, and its 12 fps figure is an estimate, so it is not used.",
-      "note": "Self-reported on one RTX 4090 with an i9-13900K, RT off. No community testing.",
-      "fpsRt": "off"
-    }
-  ],
-  "watchlist": [
-    {
-      "name": "Hyphenn",
-      "repo": null,
-      "note": "Named by the site owner. Not yet found in PortWatch, vuyp or GitHub search; the scheduled check should keep looking."
-    }
-  ],
-  "projectInfo": {
-    "lobomfz/victory-xmem": {
-      "badges": [
-        "Linux first"
-      ],
-      "os": [
-        "Linux"
-      ],
-      "note": "Built for Linux first (Wine, vkd3d-proton and a patched Mesa driver); site owner, 4 Dec 2026."
-    }
+ "lastCheck": "2026-12-05T00:15:00Z",
+ "notes": [
+  {
+   "t": "2026-12-04T09:00:00Z",
+   "text": "Projects with no frame rate measured with ray tracing on are now excluded. ReVIctory leads at 3/6; Project Echidna, the previous leader, has only a BuildWatch figure with the RT state not stated."
+  },
+  {
+   "t": "2026-12-04T08:25:00Z",
+   "text": "Take-Two filed ten more DMCA notices on 3 December. Taken down: mandy (Leonida Continued), XCL, Kelvaroq, TuxBox, Xbox2Windows, VIctory-RDNA, VIctory-macOS, OpenScarlett, ruff-lab and Flamingo, some with over a thousand forks."
+  },
+  {
+   "t": "2026-12-01T13:10:00Z",
+   "text": "Added BuildWatch as a source for builds with fewer than 25 PortWatch RT-on reports, cross-checked with PortWatch's few reports and each repo's README, issues and PRs. Hyphenn matched to fxceless/victory-fork, which BuildWatch lists as \"hyphen\"."
+  },
+  {
+   "t": "2026-11-30T23:30:00Z",
+   "text": "Added klbf-lab and mandy from their own READMEs. Leonida Continued (ubiquitarianism/leonida) now redirects to ProjectLeonida/mandy, so they are one project. No repo named xlbf-lab exists; klbf-lab is the match."
+  },
+  {
+   "t": "2026-12-01T06:12:00Z",
+   "text": "New leader foxhound (2/6) after Eikkapine's AMD Victory Build dropped from 3/6 to 2/6 on fresh PortWatch reports. Still no playable project. Hyphenn not found on GitHub search."
+  },
+  {
+   "t": "2026-12-01T08:30:00Z",
+   "text": "Read foxhound's own README: ray tracing is off (lighting is an estimate), frame rate not stable at 30 fps and 16 to 21 fps in heavy scenes. Its repo is readmet3xt-lab/foxhound. VIctory-xmem now leads at 3/6."
   }
+ ],
+ "entries": [
+  {
+   "name": "klbf-lab",
+   "repo": "PastiiJay/klbf-lab",
+   "aliases": [
+    "xlbf-lab"
+   ],
+   "checkedAt": "2026-11-30T23:30:00Z",
+   "sourceUrl": "https://github.com/PastiiJay/klbf-lab#readme",
+   "stage": "Open world reached",
+   "medianFps": 14.5,
+   "low1": 0.4,
+   "vram": null,
+   "ram": 20,
+   "rt": "off",
+   "artefacts": "breaking",
+   "artefactNote": "README: rooms too dark and mirrors black without ray tracing",
+   "stability": null,
+   "stabilityNote": "Longest stated session 77 min without a crash on one PC, but the README also lists crashes at launch and in the first minutes on some PCs",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "AMD",
+     "NVIDIA"
+    ]
+   },
+   "skeptic": "One machine (RX 9070 XT), the maintainer's own figures. The worse of two stated runs is used: a 37-minute play session (median 14.5 fps, 1% low 0.4) rather than the newer hands-off bench on the beta-amd branch (16.4 fps, 1% low 8.7). RAM is the ~20 GB a run commits per the README. Linux is listed as in progress, so not counted.",
+   "note": "Self-reported on one RX 9070 XT with RT off, Series S profile and FSR upscaling. Unverified by community testers.",
+   "fpsRt": "off"
+  },
+  {
+   "name": "mandy (Leonida Continued)",
+   "repo": "ProjectLeonida/mandy",
+   "aliases": [
+    "ubiquitarianism/leonida",
+    "Leonida Continued",
+    "mandy"
+   ],
+   "checkedAt": "2026-11-30T23:30:00Z",
+   "sourceUrl": "https://github.com/ProjectLeonida/mandy#readme",
+   "stage": "Open world, playable by its own description",
+   "medianFps": 14,
+   "low1": null,
+   "vram": null,
+   "ram": null,
+   "rt": "off",
+   "artefacts": "breaking",
+   "artefactNote": "README: one-frame flashes, plants flickering in and out, darker water, ray-traced light replaced by an estimate",
+   "stability": null,
+   "stabilityNote": "No session length or crash rate stated",
+   "platforms": {
+    "os": [
+     "Windows",
+     "Linux"
+    ],
+    "gpu": [
+     "NVIDIA",
+     "AMD"
+    ]
+   },
+   "skeptic": "The lowest stated rendered rate is used: 14 fps walking downtown on an RX 6800, not 16 to 18 fps standing still on an RTX 4060 Ti. Frame-generated frames are not counted. RT is off by default; an optional real RT mode exists but no frame rate is given for it. The 32 GB in the test PCs is installed RAM, not usage, so RAM stays blank.",
+   "note": "Self-reported by the maintainer with RT off at Series X settings. Unverified by community testers. Linux runs through Wine/Proton per its README.",
+   "fpsRt": "off",
+   "links": [
+    {
+     "label": "Official repo (git.leonida.now)",
+     "url": "https://git.leonida.now/leonida/mandy"
+    }
+   ],
+   "gitUrls": [
+    "https://git.leonida.now/leonida/mandy"
+   ]
+  },
+  {
+   "name": "foxhound",
+   "repo": "readmet3xt-lab/foxhound",
+   "aliases": [
+    "t3xt-lab/foxhound"
+   ],
+   "checkedAt": "2026-12-01T08:30:00Z",
+   "sourceUrl": "https://github.com/readmet3xt-lab/foxhound#where-it-stands",
+   "route": "Project's own report",
+   "stage": "In-game",
+   "medianFps": 16,
+   "low1": null,
+   "vram": 11.7,
+   "ram": 27,
+   "rt": "off",
+   "artefacts": "breaking",
+   "artefactNote": "README: no ray tracing (indirect light and reflections are estimates, rooms can be too dark, water reflects only the sky), small in-world screens black, objects and faces missing for about a minute in each new scene on first run",
+   "stability": null,
+   "stabilityNote": "README lists fixed crashes and out-of-memory hangs but gives no crash rate",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "skeptic": "Worst stated figure used: 16 fps, the low end of the 16 to 21 fps heavy scene the README describes (four minutes, measured before the latest release), not the 33.3 ms (30 fps) median of the 20-minute driving run, which sits at the title's own 30 fps cap. The README itself says it is not a stable 30 fps. RAM is the 27 GB committed, not the 14 to 21 GB in use. VRAM 11.7 GB is on a 12 GB card, so it may be capped by the card. Frame Generation was off in these runs. One PC only.",
+   "note": "Self-reported by the maintainer on one RTX 4070 SUPER 12 GB with RT off (README: ray tracing off, estimated lighting), DLSS Quality. Unverified by community testers.",
+   "fpsRt": "off"
+  },
+  {
+   "name": "VIvidia",
+   "repo": "RedLightDOWN/VIvidia",
+   "checkedAt": "2026-12-01T13:10:00Z",
+   "sourceUrl": "https://github.com/RedLightDOWN/VIvidia#readme",
+   "route": "Project's own README (self-reported, unverified)",
+   "stage": "In-game",
+   "medianFps": 14,
+   "low1": null,
+   "vram": null,
+   "ram": null,
+   "rt": null,
+   "artefacts": "breaking",
+   "artefactNote": "README (via BuildWatch's summary of the developer's report): black pixel clusters near fog, gray mosaic on water, rainbow skin on some NPCs",
+   "stability": null,
+   "stabilityNote": "Not reported",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "skeptic": "Slowest stated figure (14 fps in heavy scenes, RTX 4090, native 720p, RT off) is used; RT is optional and slower. BuildWatch lists it but has not tested it, and its 12 fps figure is an estimate, so it is not used.",
+   "note": "Self-reported on one RTX 4090 with an i9-13900K, RT off. No community testing.",
+   "fpsRt": "off"
+  }
+ ],
+ "watchlist": [
+  {
+   "name": "Hyphenn",
+   "repo": null,
+   "note": "Named by the site owner. Not yet found in PortWatch, vuyp or GitHub search; the scheduled check should keep looking."
+  }
+ ],
+ "projectInfo": {
+  "lobomfz/victory-xmem": {
+   "badges": [
+    "Linux first"
+   ],
+   "os": [
+    "Linux"
+   ],
+   "note": "Built for Linux first (Wine, vkd3d-proton and a patched Mesa driver); site owner, 4 Dec 2026."
+  }
+ }
 }
