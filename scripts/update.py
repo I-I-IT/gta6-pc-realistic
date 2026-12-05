@@ -538,6 +538,9 @@ def main():
         p = projects.get(ALIASES.get(k.lower(), k.lower()))
         if p is not None:
             p["badges"] = info.get("badges") or []
+            # Site owner's own play tests: shown on the row, never graded (one tester).
+            if info.get("ownerTests"):
+                p["ownerTests"] = info["ownerTests"]
             for v in info.get("os") or []:
                 if v not in p["platforms"]["os"]:
                     p["platforms"]["os"].append(v)
