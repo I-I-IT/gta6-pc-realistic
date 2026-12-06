@@ -178,6 +178,15 @@ def repo_activity(repos, errors):
 BUILDWATCH_URL = "https://buildwatch.online/builds.js"
 
 
+def bw_frametime(p):
+    """BuildWatch's own measured frame-time percentiles (benchmark.frameTime), kept as data."""
+    b = p.get("benchmark") or {}
+    ft = b.get("frameTime") or {}
+    out = {k: ft.get(k) for k in ("totalFrames", "medianMs", "p95Ms", "p99Ms") if ft.get(k) is not None}
+    rt = (b.get("specs") or {}).get("rayTracing")
+    return {"frameTime": out, "specRayTracing": rt} if out else {}
+
+
 def fetch_buildwatch():
     """builds.js is a JS file holding one object literal. It is parsed as JSON, never run."""
     text = curl(BUILDWATCH_URL, ["-A", "Mozilla/5.0 (compatible; gta6-pc-realistic tracker)"]).decode("utf-8")
@@ -185,7 +194,7 @@ def fetch_buildwatch():
     data, _ = json.JSONDecoder().raw_decode(text[start:])
     keep = ("name", "url", "updated", "verified", "vendor", "desc", "details", "metrics", "pros", "cons")
     return {"updated": data.get("updated"),
-            "projects": [{k: p.get(k) for k in keep} for p in data.get("projects") or []]}
+            "projects": [dict({k: p.get(k) for k in keep}, **bw_frametime(p)) for p in data.get("projects") or []]}
 
 
 def fetch_portwatch_site():
@@ -346,8 +355,9 @@ def grade_manual(e, bw=False):
     or (bw=True) from BuildWatch's test cross-checked with PortWatch and the repo."""
     med, low, vram, ram = (num(e.get(k)) for k in ("medianFps", "low1", "vram", "ram"))
     p99 = num(e.get("p99Ms"))   # BuildWatch's 99th-percentile frame time in ms: 1% lows = 1000 / p99
-    if low is None and p99:
-        low = round(1000.0 / p99, 1)
+    if p99:
+        derived = round(1000.0 / p99, 1)
+        low = derived if low is None else min(low, derived)   # worst figure wins
     route = "BuildWatch test, cross-checked" if bw else (e.get("route") or "Project's own README (self-reported, unverified)")
     m = {"route": route, "selfReported": not bw, "fpsRt": e.get("fpsRt"),
          "skeptic": e.get("skeptic"), "medianFps": med, "low1": low, "vram": vram, "ram": ram,
@@ -438,6 +448,11 @@ def main():
     for e in manual.get("entries", []) + bwg.get("entries", []):
         for a in e.get("aliases") or []:
             ALIASES[a.strip().lower()] = key_of(e["name"], e.get("repo"))
+
+    bw_p99 = {(bp.get("name") or "").lower(): num((bp.get("frameTime") or {}).get("p99Ms")) for bp in (bw_raw or {}).get("projects", [])}
+    for e in bwg.get("entries", []):
+        if num(e.get("p99Ms")) is None:
+            e["p99Ms"] = bw_p99.get((e.get("bwName") or e.get("name") or "").lower())
 
     projects = {}
 
