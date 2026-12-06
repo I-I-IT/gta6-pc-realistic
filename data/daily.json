@@ -1,6 +1,56 @@
 {
  "days": [
   {
+   "date": "2026-12-06",
+   "coveredUntil": "2026-12-06T00:09:04Z",
+   "intro": "A busy day for the two ReVictory forks, mostly launcher polish and lighting/texture fixes; nothing else on the list merged anything player-facing.",
+   "projects": [
+    {
+     "name": "ReVictory-RDNA3",
+     "repo": "VGLALALA/ReVictory-RDNA3",
+     "improved": [
+      "The launcher no longer opens twice: starting it a second time brings the first window to the front.",
+      "The launcher can now read the Windows page-file setting even when it is stored in a less common registry format, and it can clear caches from the Game & Cache tab.",
+      "Adds a fix for a hazy look on windows, switched off by default; also hides the mouse cursor over the game window.",
+      "Adds PlayStation and keyboard button prompts and DualSense/DualShock 4 controller support (reports of adaptive triggers, light bar and haptics).",
+      "Texture and shader fixes that change how some console textures are addressed and how some 16-bit shader reads are handled; may reduce wrong or broken surfaces.",
+      "Adds a menu option to quit or restart the game from the F1 drawer, and splits big translation jobs across threads (may reduce stutter).",
+      "The rest is housekeeping (docs, notices, review automation) and does not affect play."
+     ]
+    },
+    {
+     "name": "ReVIctory",
+     "repo": "ReTerryDavis/ReVictory",
+     "improved": [
+      "Reports a roughly 10 fps gain with ray tracing in dense areas from a fix to how uploads are scanned (author's own figure, unverified).",
+      "Fixes the sky going black for single frames with one of the in-place copy modes.",
+      "Fixes the interface scaling below 4K (phone screen, nearby missions and map icons), and a crash path on RDNA 2 cards where the device was being removed.",
+      "Adds shader fixes for some float and 16-bit operations, an option to limit indoor air and glass lighting haze over windows, and Discord Rich Presence.",
+      "The launcher copes better with PowerShell setup problems and with several override settings typed on one line; a missing shader file is now reported instead of exiting silently.",
+      "CI repairs and counters are housekeeping and do not affect play."
+     ]
+    },
+    {
+     "name": "VIctory-xmem",
+     "repo": "lobomfz/VIctory-xmem",
+     "improved": [
+      "Fixes a memory-room check at 720p (Series S quality), and a change to how speaker filters are passed in audio; effect on play is unclear."
+     ]
+    },
+    {
+     "name": "victory-bogdy",
+     "repo": "ByBogdy/victory-bogdy",
+     "improved": [
+      "Docs and website only: the launcher 0.3.0 guides now recommend a newer beta; does not affect play."
+     ]
+    }
+   ],
+   "todo": [
+    "Issue lists could not be read this run; no new open problems recorded.",
+    "Darner, longroad and MiniVI merged nothing user-visible today."
+   ]
+  },
+  {
    "date": "2026-12-05",
    "coveredUntil": "2026-12-05T00:08:48Z",
    "intro": "A busy evening for ReVIctory and MiniVI; most merged changes are about texture memory and shader safety. No frame-rate figures from the projects were verified by us.",
