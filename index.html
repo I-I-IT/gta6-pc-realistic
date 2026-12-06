@@ -447,6 +447,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
       '<h2>Method</h2><ul>'+
         '<li>Only runs with ray tracing on are graded: turning RT off breaks the game\'s lighting. PortWatch\'s own scores are not used.</li>'+
         '<li>PortWatch does not publish 1% lows. A build with a median of 35 fps or more passes the frame rate rule only once BuildWatch&#39;s 99th-percentile frame time (in ms) confirms 1% lows of at least 25 fps (1000 divided by that time). Until then the page says the data is waiting for BuildWatch.</li>'+
+        '<li>Why 25 fps for the 1% lows: in <a href="https://youtu.be/qsBU0bcpONA?t=2920" target="_blank" rel="noopener">this video (48:40)</a> the PS5 Pro drops to 24 fps while vehicles explode, the lowest edge case on console. 24 fps is the minimum playable, so 25 fps is the bar for the 1% lows.</li>'+
         '<li>Picture: RT and lighting rated at least '+thr.rtRating+' of 1; clean image needs a picture rating of '+thr.renderRating+' and no feature below '+thr.featureFloor+'.</li>'+
         '<li>Stability: at most '+thr.crashesPerHour+' crashes per hour. </li>'+
         '<li>The standings rely only on builds with at least '+thr.minReports+' RT-on reports. Builds with '+(thr.watchMinReports||15)+' to '+(thr.minReports-1)+' are on the To watch tab; fewer than that are listed there but not graded.</li>'+
