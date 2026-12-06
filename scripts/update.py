@@ -219,7 +219,7 @@ def chk(state, why):
 
 
 # ---- Graders: each returns {metrics, checks{key:{state,why}}} -------------
-def grade_portwatch(b):
+def grade_portwatch(b, p99_ms=None):
     on = (b.get("modes") or {}).get("on")
     feats = b.get("features") or {}
     m = {"route": "Community reports (PortWatch Lab)"}
@@ -255,8 +255,15 @@ def grade_portwatch(b):
         checks["fps"] = chk("unknown", "No frame rate reported with RT on")
     elif med < MEDIAN_MIN:
         checks["fps"] = chk("fail", f"Median {med:g} fps with RT on, needs {MEDIAN_MIN:g}")
+    elif p99_ms is None:
+        checks["fps"] = chk("unknown", f"Median {med:g} fps passes; 1% lows are waiting for BuildWatch's 99th-percentile frame time")
     else:
-        checks["fps"] = chk("unknown", f"Median {med:g} fps passes, but 1% lows are not reported")
+        low = 1000.0 / p99_ms
+        m["low1"], m["low1Source"] = round(low, 1), f"BuildWatch 99th percentile: {p99_ms:g} ms per frame"
+        if low < LOW_MIN:
+            checks["fps"] = chk("fail", f"Median {med:g} fps, but 1% lows {low:.1f} fps (BuildWatch 99th percentile {p99_ms:g} ms); needs {LOW_MIN:g}")
+        else:
+            checks["fps"] = gate("pass", f"Median {med:g} fps, 1% lows {low:.1f} fps (BuildWatch 99th percentile {p99_ms:g} ms)")
 
     rt, li = m["rtRating"], m["lightingRating"]
     mixed = b.get("rt") != "on"   # build defaults to RT off: its picture ratings mostly come from RT-off runs
@@ -338,6 +345,9 @@ def grade_manual(e, bw=False):
     """Hand-checked entry written by the scheduled Claude check from a project's own README or a report,
     or (bw=True) from BuildWatch's test cross-checked with PortWatch and the repo."""
     med, low, vram, ram = (num(e.get(k)) for k in ("medianFps", "low1", "vram", "ram"))
+    p99 = num(e.get("p99Ms"))   # BuildWatch's 99th-percentile frame time in ms: 1% lows = 1000 / p99
+    if low is None and p99:
+        low = round(1000.0 / p99, 1)
     route = "BuildWatch test, cross-checked" if bw else (e.get("route") or "Project's own README (self-reported, unverified)")
     m = {"route": route, "selfReported": not bw, "fpsRt": e.get("fpsRt"),
          "skeptic": e.get("skeptic"), "medianFps": med, "low1": low, "vram": vram, "ram": ram,
@@ -350,7 +360,7 @@ def grade_manual(e, bw=False):
     elif med < MEDIAN_MIN or (low is not None and low < LOW_MIN):
         checks["fps"] = chk("fail", f"Median {med:g} fps{rt_tag}" + (f", 1% lows {low:g}" if low is not None else "") + f"; needs {MEDIAN_MIN:g}/{LOW_MIN:g} with RT on")
     elif low is None:
-        checks["fps"] = chk("unknown", f"Median {med:g} fps, 1% lows not reported")
+        checks["fps"] = chk("unknown", f"Median {med:g} fps passes; 1% lows are waiting for BuildWatch's 99th-percentile frame time")
     else:
         checks["fps"] = chk("pass", f"Median {med:g} fps, 1% lows {low:g}")
     rt = e.get("rt")
@@ -451,7 +461,8 @@ def main():
 
     if pw:
         for bid, b in (pw.get("builds") or {}).items():
-            m, c = grade_portwatch(b)
+            _bw = next((x for x in bwg.get("entries", []) if (x.get("repo") or "").lower() == (b.get("repo") or "").lower() and b.get("repo")), None)
+            m, c = grade_portwatch(b, num((_bw or {}).get("p99Ms")))
             vend = [v for v, x in (b.get("byVendor") or {}).items() if (x or {}).get("reports", 0) >= 1]
             add(b.get("name") or bid, b.get("repo"), "portwatch", m, c, {"asOf": pw.get("updated")},
                 {"gpu": vend})

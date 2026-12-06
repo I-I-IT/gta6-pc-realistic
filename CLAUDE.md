@@ -47,6 +47,10 @@ spend hand checks on excluded projects; if a taken-down project reappears under 
 
 Grading lives in `scripts/update.py`. Do not edit thresholds or grading logic unless the site owner asks.
 
+**1% lows (site owner, 6 Dec 2026):** 1% lows come from BuildWatch's "99th percentile" frame time in ms (1% low fps = 1000 / ms).
+When a BuildWatch test states it, put it in that entry's `p99Ms` in `data/buildwatch.json` (never estimate; skip if not stated).
+`update.py` uses it for PortWatch-graded builds and BuildWatch entries; without it the page says 1% lows are waiting for BuildWatch.
+
 ## Each run
 1. `python3 scripts/update.py`. It fetches PortWatch Lab (the site, which may return 403 from cloud machines, and the copy PortWatch commits to
    github.com/4lwayz/portwatch-vi; the newest wins), grades it, and writes the data files.
