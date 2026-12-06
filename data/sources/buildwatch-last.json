@@ -1,45 +1,45 @@
 {
- "updated": "2026-12-04T17:14:28Z",
+ "updated": "2026-12-06T16:11:00Z",
  "projects": [
   {
    "name": "GIMZZY",
    "url": "https://discord.gg/CCP2ej65yg",
-   "updated": "2026-12-05T19:02:07Z",
+   "updated": "2026-12-06T16:11:00Z",
    "verified": true,
    "vendor": "nvidia",
-   "desc": "ITS ALMOST HERE — Fork of CNF hitting 26 Avg FPS with RT ON, 95% stability, and 90% graphics.",
-   "details": "ITS ALMOST HERE. GIMZZY is a fork of CNF tested with RT ON on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB DDR5 (Xbox Series X profile, 2560 × 1440 output via NVIDIA DLSS, Preset M, HDR, 60 FPS cap). Across 52 periodic FPS readings over 4 minutes 20 seconds (play(1).log), it averaged 26 FPS (27.2 Median, 44.8 Max, 22.7 10th percentile, 36.1 90th percentile) with a 34.06 ms average per-window median frame time and zero frames dropped without a host pipeline. Shaders often flicker.",
+   "desc": "ITS ALMOST HERE — #1 build at 93% overall, fork of CNF hitting 25 Avg FPS (35 peak) with RT ON, 95% stability, and 90% graphics.",
+   "details": "ITS ALMOST HERE. GIMZZY (v2.0.0) is a fork of CNF benchmarked via 8 timestamped gameplay captures with RT ON and Frame Generation Off (No FG) on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440. Across the 8 captures (02:21:16–02:26:04 & 19:18:31–19:20:16), it averaged 25.0 FPS (24.0 Median, 35 FPS peak, 22 FPS low; 1% lows 7–16 FPS, 0.1% lows 5–14 FPS) with 40.9 ms avg frame time (41.6 ms median), 91–100% GPU usage, 8.3–9.7 GB RAM, and VRAM climbing from 7.7 GB to 12.0 GB (streamed textures 1.8 → 5.4 GB, RT 353 → 531 MB). Shaders often flicker.",
    "metrics": {
     "story": "N/A",
     "stability": "95%",
     "graphics": "90%",
-    "fps": "26"
+    "fps": "25"
    },
    "pros": [
-    "ITS ALMOST HERE — #1 build at 94% overall with 95% stability and 26 Avg FPS (44.8 Max FPS) with RT ON.",
-    "Fork of CNF running Direct3D 12 with host ray-tracing tier 1.2, mesh shaders, and 85 shader replacements.",
-    "Smooth 34.06 ms average per-window median frame time and zero frames dropped without a host pipeline.",
-    "90% Graphics score at 2560 × 1440 output with NVIDIA DLSS (Preset M, HDR)."
+    "ITS ALMOST HERE — #1 build at 93% overall with 95% stability and 25.0 Avg FPS (35 FPS peak) with RT ON and No FG.",
+    "GIMZZY v2.0.0 holds 22–26 FPS (1% lows improving to 16 FPS / 63.5 ms) at 93–100% GPU utilization.",
+    "Clean VRAM scaling across gameplay: 7.7 GB → 11.8 GB (02:21–02:26) and 10.0 GB → 12.0 GB (19:18:31–19:20:16) within 16 GB budget.",
+    "90% Graphics score at 2560 × 1440 output with RT ON (353–531 MB RT allocation)."
    ],
    "cons": [
     "Shaders often flicker.",
     "Occasional presentation spike (up to 3,141.2 ms) during heavy transitions."
    ],
    "frameTime": {
-    "totalFrames": 6500,
-    "medianMs": 34.06,
-    "p95Ms": 44.72,
-    "p99Ms": 60.74
+    "totalFrames": 8,
+    "medianMs": 41.6,
+    "p95Ms": 78.0,
+    "p99Ms": 101.0
    },
-   "specRayTracing": "On (Tier 1.2)"
+   "specRayTracing": "On (RT ON · 353–531 MB)"
   },
   {
    "name": "CNF",
    "url": "https://fluxer.gg/4DO7J7CJ",
-   "updated": "2026-12-05T09:50:48Z",
+   "updated": "2026-12-06T16:11:00Z",
    "verified": true,
    "vendor": "nvidia",
-   "desc": "#1 Visual Parity build: very, very, very stable at 16 FPS with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing.",
+   "desc": "#2 Visual Parity build: very, very, very stable at 16 FPS with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing.",
    "details": "Top-ranked #1 Visual Parity build, combining 16 GB of dedicated VRAM headroom with crisp 4K NVIDIA DLSS Quality output (2560 x 1440 max render resolution), best-in-class anti-aliasing, and ray tracing, tested with DLSS Frame Generation turned off. Tested on an NVIDIA RTX 5060 Ti 16 GB, AMD Ryzen 5 7600X, and 32 GB of RAM with a 60 FPS cap. Across 75 logged gameplay samples (6,340 frames over roughly 9 minutes), it held a very steady 16.3 Avg FPS (16.1 Median FPS, 63.8 ms average frame time, 34.6 FPS peak, 9.1 FPS low) with barely a single dropped frame. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
    "metrics": {
     "story": "N/A",
@@ -65,9 +65,41 @@
    "specRayTracing": "On (Incredible)"
   },
   {
+   "name": "gamingwithhomie",
+   "url": "https://github.com/gamingwithhomie/larp",
+   "updated": "2026-12-06T16:11:00Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "#3 overall at 90%: incredible visuals and graphics on par with CNF (fixes CNF's black shader issues), though frequent stutters and slightly low FPS remain.",
+   "details": "gamingwithhomie is a verified #3 NVIDIA/Windows build (90% overall, 85% stability, 90% graphics) tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at native 2560 × 1440 (NO DLSS, RT ON with Ultra BVH & Tier 1.2 ray tracing, 60 FPS cap). It delivers incredible visuals and graphics on par with CNF and fixes the black shader issues seen on CNF. Excluding 60 FPS menu/map screens, 81 active gameplay readings averaged 24.62 FPS (24.6 Median, 37.2 Max, 2.0 Min, 51.03 ms avg frame time; 68/81 readings >=20 FPS, 38/81 >=25 FPS, 14/81 >=30 FPS, 2/81 >=35 FPS) across 10,664 active frames (~7m 17s in play.log), with frequent stutters (longest spike 4,110.1 ms) and slightly low FPS.",
+   "metrics": {
+    "story": "N/A",
+    "stability": "85%",
+    "graphics": "90%",
+    "fps": "25"
+   },
+   "pros": [
+    "Incredible visuals and graphics on par with CNF (90% Graphics score) at native 2560 × 1440 with NO DLSS and RT ON (Ultra BVH, Tier 1.2).",
+    "Fixes the black shader issues present on CNF (86 usable shader replacements, 0 refused, 0 frames dropped without a host pipeline).",
+    "Hits 24.62 Avg FPS (24.6 Median, 37.2 Max FPS) on RTX 5060 Ti 16GB + Ryzen 5 7600X with 68/81 active readings >=20 FPS.",
+    "85% stability score — #3 overall build at 90%."
+   ],
+   "cons": [
+    "Frequent stutters found during active gameplay (longest presentation spike 4,110.1 ms; other spikes of 3,018.2 ms and 2,856.0 ms).",
+    "Average FPS is a tiny bit low at 24.62 FPS (38/81 readings >=25 FPS, 14/81 >=30 FPS) with RT ON and NO DLSS."
+   ],
+   "frameTime": {
+    "totalFrames": 10664,
+    "medianMs": 38.3,
+    "p95Ms": 48.5,
+    "p99Ms": 63.0
+   },
+   "specRayTracing": "On (Ultra BVH · Tier 1.2)"
+  },
+  {
    "name": "VIctory-xmem",
    "url": "https://github.com/lobomfz/VIctory-xmem",
-   "updated": "2026-12-04T17:14:28Z",
+   "updated": "2026-12-06T16:11:00Z",
    "verified": true,
    "vendor": "amd",
    "desc": "VIctory for Linux on AMD cards, with a patched RADV driver that maps game memory straight to the GPU like the console does. Not tested by us yet.",
@@ -99,7 +131,7 @@
   {
    "name": "Darner",
    "url": "https://git.gtahub.st/TrustNo1/Darner",
-   "updated": "2026-12-04T17:14:28Z",
+   "updated": "2026-12-06T16:11:00Z",
    "verified": true,
    "vendor": "nvidia",
    "desc": "NVIDIA build with very good visual parity, fewer frame drops, no crashes, and keyboard and mouse support.",
@@ -134,7 +166,7 @@
   {
    "name": "ReVIctory",
    "url": "https://github.com/ReTerryDavis/ReVIctory",
-   "updated": "2026-12-04T17:14:28Z",
+   "updated": "2026-12-06T16:11:00Z",
    "verified": true,
    "vendor": "amd",
    "desc": "VIctory fork that runs fast with a clean picture on AMD cards. No crashes in testing.",
@@ -165,7 +197,7 @@
   {
    "name": "mandy",
    "url": "https://git.leonida.now/leonida/mandy/releases",
-   "updated": "2026-12-04T17:14:28Z",
+   "updated": "2026-12-06T16:11:00Z",
    "verified": true,
    "vendor": "nvidia",
    "desc": "Leonida Continued: its own Direct3D 12 runtime grown from VIctory, with DLSS and frame generation. The fastest NVIDIA build tested, with a clean picture and no crashes.",
@@ -198,7 +230,7 @@
   {
    "name": "foxhound",
    "url": "https://github.com/readmet3xt-lab/foxhound",
-   "updated": "2026-12-04T17:14:28Z",
+   "updated": "2026-12-06T16:11:00Z",
    "verified": true,
    "vendor": "nvidia",
    "desc": "NVIDIA-tuned VIctory fork with DLSS and frame generation. Faces and heads are not drawn.",
@@ -235,7 +267,7 @@
   {
    "name": "VIctory-MA",
    "url": "https://github.com/MahanYTT/VIctory-MA",
-   "updated": "2026-12-04T17:14:28Z",
+   "updated": "2026-12-06T16:11:00Z",
    "verified": true,
    "vendor": "nvidia",
    "desc": "VIctory-NVIDIA fork that brings in Darner's stability, speed and memory updates, with DLSS, frame generation and an in-game settings menu. No crashes in testing and a clean picture, a little slower than Darner.",
@@ -269,7 +301,7 @@
   {
    "name": "Leila",
    "url": "https://github.com/tshadofr/Leila",
-   "updated": "2026-12-04T17:14:28Z",
+   "updated": "2026-12-06T16:11:00Z",
    "verified": true,
    "vendor": "nvidia",
    "desc": "One-click launcher on VIctory-NVIDIA with its own engine patches, DLSS and a mod menu. Clean picture, no crashes in testing.",
@@ -300,7 +332,7 @@
   {
    "name": "JAXE",
    "url": "https://git.gtahub.st/MrEikka/jaxe",
-   "updated": "2026-12-04T17:14:28Z",
+   "updated": "2026-12-06T16:11:00Z",
    "verified": true,
    "vendor": [
     "nvidia",
@@ -336,7 +368,7 @@
   {
    "name": "Vesper",
    "url": "https://github.com/monte-alt/vesper",
-   "updated": "2026-12-04T17:14:28Z",
+   "updated": "2026-12-06T16:11:00Z",
    "verified": true,
    "vendor": "amd",
    "desc": "AMD-focused VIctory fork for RDNA 4. Fast with a clean, well-lit picture on AMD cards; very slow on NVIDIA.",
@@ -367,7 +399,7 @@
   {
    "name": "VIvidia",
    "url": "https://github.com/RedLightDOWN/VIvidia",
-   "updated": "2026-12-04T17:14:28Z",
+   "updated": "2026-12-06T16:11:00Z",
    "verified": true,
    "vendor": "nvidia",
    "desc": "NVIDIA-focused VIctory runtime with its own Wave32 shader translation, on the foxhound launcher with DLSS. Clean picture, no crashes in testing.",
@@ -391,7 +423,7 @@
   {
    "name": "victory-lowmem",
    "url": "https://github.com/lmaoroflexe/victory-lowmem",
-   "updated": "2026-12-04T17:14:28Z",
+   "updated": "2026-12-06T16:11:00Z",
    "verified": true,
    "vendor": "nvidia",
    "desc": "Made for low-end PCs: a VIctory fork built and tested by its author on a 6 GB card with 16 GB of RAM. The steadiest low-end build so far: no crashes, few drops and a clean picture, with faces drawn.",
@@ -418,7 +450,7 @@
   {
    "name": "Miranda",
    "url": "https://github.com/OBERON-gg/miranda",
-   "updated": "2026-12-04T17:14:28Z",
+   "updated": "2026-12-06T16:11:00Z",
    "verified": true,
    "vendor": "nvidia",
    "desc": "Fork of VIctory-NVIDIA with crash fixes and offline shader checks. Fast, with a clean picture.",
@@ -441,7 +473,7 @@
   {
    "name": "Project Echidna",
    "url": "https://github.com/fauxn9/Project-Echidna",
-   "updated": "2026-12-04T17:14:28Z",
+   "updated": "2026-12-06T16:11:00Z",
    "verified": true,
    "vendor": "nvidia",
    "desc": "Made for low-end PCs: a Leonida fork tuned for a 6 GB RTX 2060 with 16 GB of RAM, aiming at a steady 30 fps on the Series S profile. The lightest on video memory of the low-end builds tested, no crashes, but shaders compiling during play cause white frames and stalls.",
@@ -469,7 +501,7 @@
   {
    "name": "VIctory Bogdy",
    "url": "https://github.com/ByBogdy/victory-bogdy",
-   "updated": "2026-12-04T17:14:28Z",
+   "updated": "2026-12-06T16:11:00Z",
    "verified": false,
    "vendor": "amd",
    "desc": "AMD-focused VIctory fork. The current average FPS is unavailable; historical Beta.15 results are retained in the benchmark details.",
@@ -495,7 +527,7 @@
   {
    "name": "hyphen",
    "url": "https://github.com/fxceless/victory-fork",
-   "updated": "2026-12-04T17:14:28Z",
+   "updated": "2026-12-06T16:11:00Z",
    "verified": true,
    "vendor": "nvidia",
    "desc": "VIctory fork rebased on VIctory-NVIDIA with water fixes. Fastest NVIDIA build tested and no crashes, but the prologue has visible rendering faults.",
@@ -521,7 +553,7 @@
   {
    "name": "Whiplash",
    "url": "#",
-   "updated": "2026-12-04T17:14:28Z",
+   "updated": "2026-12-06T16:11:00Z",
    "verified": true,
    "vendor": "nvidia",
    "desc": "High-end private build targeting 1:1 console parity.",
@@ -545,7 +577,7 @@
   {
    "name": "VIctory-RTX3050-4gb",
    "url": "https://github.com/ImTaneax/VIctory-RTX3050-4gb",
-   "updated": "2026-12-04T17:14:28Z",
+   "updated": "2026-12-06T16:11:00Z",
    "verified": true,
    "vendor": "nvidia",
    "desc": "Made for low-end PCs: a VIctory fork tuned for 4 GB NVIDIA laptops with 16 GB of RAM. Runs without crashing, but slowly, and people are missing their faces: only their hair is drawn, and the player has no head.",

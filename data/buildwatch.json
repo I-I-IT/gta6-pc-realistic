@@ -1,628 +1,628 @@
 {
-  "about": "Hand-graded from BuildWatch's own tests (buildwatch.online, builds.js), cross-checked with PortWatch's few RT-on reports and the repo's README, issues and pull requests. Worst figure wins. BuildWatch's scores and 'Playable' labels are never used. See CLAUDE.md.",
-  "checkedAt": "2026-12-05T20:51:54Z",
-  "entries": [
+ "about": "Hand-graded from BuildWatch's own tests (buildwatch.online, builds.js), cross-checked with PortWatch's few RT-on reports and the repo's README, issues and pull requests. Worst figure wins. BuildWatch's scores and 'Playable' labels are never used. See CLAUDE.md.",
+ "checkedAt": "2026-12-06T18:09:11Z",
+ "entries": [
+  {
+   "name": "Vesper",
+   "repo": "monte-alt/vesper",
+   "bwName": "Vesper",
+   "bwUpdated": "2026-11-29T18:58:00Z",
+   "checkedAt": "2026-12-01T13:10:00Z",
+   "medianFps": 9.63,
+   "low1": 3.35,
+   "vram": null,
+   "ram": null,
+   "rt": "partial",
+   "rtNote": "Hardware RT works, but PortWatch's 16 RT-on reports rate RT 0.67 (needs 0.8) and issue #7 reports ghosting trails on HW RT shadows",
+   "artefacts": "breaking",
+   "artefactNote": "BuildWatch: about 11% of draws skipped and grass renders purple in one open-world area",
+   "stability": "frequent",
+   "stabilityNote": "PortWatch's 16 RT-on reports average 1.85 crashes an hour; issue #30 reports a crash after setup. BuildWatch saw none in one session",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "AMD",
+     "NVIDIA"
+    ]
+   },
+   "crossCheck": "BuildWatch measured about 38 fps on an RX 9070 XT (RT state not stated). The README's own HW RT benchmark is far lower: 9.63 fps in dense downtown and 1% lows of 3.35 in the Series S profile; community telemetry issues (#27-#29) report 14-23 fps with RT on.",
+   "skeptic": "The slowest README scene with RT on is used, not BuildWatch's average, because BuildWatch's figure does not say RT was on.",
+   "fpsRt": "on"
+  },
+  {
+   "name": "ReVIctory",
+   "repo": "ReTerryDavis/ReVIctory",
+   "bwName": "ReVIctory",
+   "bwUpdated": "2026-12-01T18:11:00Z",
+   "checkedAt": "2026-12-02T00:09:42Z",
+   "medianFps": 15,
+   "low1": null,
+   "vram": null,
+   "ram": null,
+   "rt": "partial",
+   "rtNote": "README: ray tracing works at about 15 fps; PortWatch's 13 RT-on reports rate RT 0.75 (needs 0.8)",
+   "artefacts": "minor",
+   "artefactNote": "README: trees and props vanish for single frames in some sessions; BuildWatch saw a clean picture",
+   "stability": "frequent",
+   "stabilityNote": "PortWatch's 13 RT-on reports average 2.58 crashes an hour; BuildWatch saw none in one session",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "AMD"
+    ]
+   },
+   "crossCheck": "BuildWatch measured about 37 fps on an RX 9070 XT with RT off (40 prologue, 35.5 open world). The README says turning ray tracing on halves that, to about 15 fps. BuildWatch re-listed this entry; figures unchanged. Repo not re-read this run.",
+   "skeptic": "BuildWatch's RT-off figure does not count; the README's RT-on figure (about 15 fps) is used.",
+   "fpsRt": "on"
+  },
+  {
+   "name": "mandy",
+   "repo": "ProjectLeonida/mandy",
+   "bwName": "mandy",
+   "bwUpdated": "2026-12-03T00:55:00Z",
+   "checkedAt": "2026-12-03T06:10:00Z",
+   "medianFps": 13,
+   "low1": null,
+   "vram": null,
+   "ram": null,
+   "rt": "off",
+   "rtNote": "BuildWatch tested with no ray tracing, the build's default; the README says RT light is stood in for. Its -RayTracing switch is slower, and PortWatch's 3 RT-on reports rate RT 0.04",
+   "artefacts": "minor",
+   "artefactNote": "README: one-frame flashes and flickering plants; issue #2859 underwater washout. BuildWatch saw a clean picture",
+   "stability": null,
+   "stabilityNote": "No crashes in BuildWatch's session, one freeze of 5 s or more; one session cannot show at most one crash per 5 hours",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA",
+     "AMD"
+    ]
+   },
+   "crossCheck": "BuildWatch: 18 fps average, 16 in the open world, RT off, DLSS Quality. README: 16-18 fps on an RTX 4060 Ti, 14-16 walking and about 13 driving on an RX 6800, RT off. BuildWatch re-listed this entry (Series S, DLSS Quality, no RT; open world 16, prologue 20); figures unchanged. BuildWatch re-listed this entry 3 Dec; figures unchanged. Repo not re-read this run.",
+   "skeptic": "Slowest stated figure (about 13 fps driving on an RX 6800, RT off) is used; RT on can only be slower.",
+   "fpsRt": "off"
+  },
+  {
+   "name": "Miranda",
+   "repo": "OBERON-gg/miranda",
+   "bwName": "Miranda",
+   "bwUpdated": "2026-12-03T00:12:00Z",
+   "checkedAt": "2026-12-03T06:10:00Z",
+   "medianFps": 11,
+   "low1": null,
+   "vram": null,
+   "ram": null,
+   "rt": null,
+   "rtNote": "RT state of the test not stated",
+   "artefacts": "minor",
+   "artefactNote": "BuildWatch saw no broken textures; the README tracks a green-walls fault and near-black wall points",
+   "stability": "occasional",
+   "stabilityNote": "Ran out of memory and crashed once in BuildWatch's single session",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "crossCheck": "BuildWatch: about 15 fps in the prologue and 11 in the open world under load. The README claims 25-27 fps in play without frame generation on its own PC; issue #5 reports a failed run. BuildWatch re-listed this entry 3 Dec; figures unchanged. Repo not re-read this run.",
+   "skeptic": "BuildWatch's open-world figure (11 fps) is used over the README's best case.",
+   "fpsRt": null
+  },
+  {
+   "name": "klbf-lab",
+   "repo": "PastiiJay/klbf-lab",
+   "bwName": "KLBF Lab",
+   "bwUpdated": "2026-11-30T11:55:00Z",
+   "checkedAt": "2026-12-01T13:10:00Z",
+   "medianFps": 7,
+   "low1": 0.4,
+   "vram": null,
+   "ram": 20,
+   "rt": "off",
+   "rtNote": "Tested on Profile S without ray tracing; the README says rooms are too dark with no indirect light without RT",
+   "artefacts": "minor",
+   "artefactNote": "BuildWatch: very clean picture. Issues: glass glows blue on RDNA2 (#414), low-poly models in some cutscenes (#420)",
+   "stability": "occasional",
+   "stabilityNote": "Several crash reports in issues (#405 Arc A750, #408, #410 after about 7 min on an RX 9060 XT). BuildWatch saw none in one session",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "AMD",
+     "NVIDIA",
+     "Intel"
+    ]
+   },
+   "crossCheck": "BuildWatch: about 7-8 fps on average (up to 20 in the open world) on an 8 GB NVIDIA card, fits in 8 GB of video memory. Community bench issues on RX 6000 cards report 13.7-17.8 fps with 1% lows of 3.3-7.4. README: about 20 GB of RAM committed.",
+   "skeptic": "BuildWatch's 7 fps and the README's worst 1% low (0.4 in a 37-minute session) are used.",
+   "fpsRt": "off"
+  },
+  {
+   "name": "victory-fork (hyphen)",
+   "repo": "fxceless/victory-fork",
+   "aliases": [
+    "Hyphenn",
+    "hyphen"
+   ],
+   "bwName": "hyphen",
+   "bwUpdated": "2026-11-29T18:54:00Z",
+   "checkedAt": "2026-12-01T13:10:00Z",
+   "medianFps": 3,
+   "low1": null,
+   "vram": 14.7,
+   "ram": null,
+   "rt": null,
+   "rtNote": "RT on by default on the PC's RT hardware; the project does not say it matches the console",
+   "artefacts": "breaking",
+   "artefactNote": "BuildWatch: glowing white-purple eyes in cutscenes, near-black face and hoodie, white speckle noise; about 13% of draws skipped",
+   "stability": null,
+   "stabilityNote": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "crossCheck": "BuildWatch: about 16 fps (12 in the open world) with RT off. README: 3-6 fps in the open world with its default RT on, 9-11 at night, about 15 at a pier; 11.5-14.7 GB of video memory counted on a 12 GB card. Open PR #1546 claims +33% fps, not merged.",
+   "skeptic": "README's slowest RT-on figure (3 fps) and highest stated VRAM use (14.7 GB) are used.",
+   "fpsRt": "on"
+  },
+  {
+   "name": "VIctory-RTX3050-4gb",
+   "repo": "ImTaneax/VIctory-RTX3050-4gb",
+   "bwName": "VIctory-RTX3050-4gb",
+   "bwUpdated": "2026-11-30T17:33:00Z",
+   "checkedAt": "2026-12-01T13:10:00Z",
+   "medianFps": 4.3,
+   "low1": null,
+   "vram": null,
+   "ram": 17,
+   "rt": "off",
+   "rtNote": "README: ray-tracing passes are disabled by default",
+   "artefacts": "breaking",
+   "artefactNote": "BuildWatch: heads and faces not drawn, black picture for the first 90 s, see-through people, solid black branches",
+   "stability": null,
+   "stabilityNote": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "crossCheck": "BuildWatch: about 5 fps average, 4.3 in the open world on an 8 GB card. README: 14-17 GB of RAM held on a 16 GB laptop, 30 fps not reached.",
+   "skeptic": "Open-world figure (4.3 fps) and the top of the README's RAM range (17 GB) are used.",
+   "fpsRt": "off"
+  },
+  {
+   "name": "Kelvaroq",
+   "repo": "stellarr-studio/kelvaroq",
+   "bwName": "Kelvaroq",
+   "bwUpdated": "2026-11-29T18:38:00Z",
+   "checkedAt": "2026-12-01T13:10:00Z",
+   "medianFps": 4,
+   "low1": null,
+   "vram": null,
+   "ram": null,
+   "rt": null,
+   "rtNote": "README: DXR ray tracing implemented; quality against the console not stated",
+   "artefacts": "breaking",
+   "artefactNote": "BuildWatch: black screen in gameplay in all three runs; README: about 7% of draws dropped",
+   "stability": null,
+   "stabilityNote": "No crashes in BuildWatch's runs; issues report start-up crashes on several PCs (#12, #20, #21, #25)",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "crossCheck": "BuildWatch: about 4 fps in the prologue and open world on an 8 GB card. README: about 10 fps typical, 7-8 in heavy prologue scenes on an RTX 5080 at 4K; the faster memory layer is not public.",
+   "skeptic": "BuildWatch's public-build figure (4 fps) is used; the README's private memory layer does not count.",
+   "fpsRt": null
+  },
+  {
+   "name": "VIctory-AMD (Eikkapine)",
+   "repo": "eikkapine/victory-amd",
+   "bwName": "VIctory-AMD",
+   "bwUpdated": "2026-12-01T16:58:00Z",
+   "checkedAt": "2026-12-01T17:05:00Z",
+   "medianFps": 11,
+   "low1": null,
+   "vram": null,
+   "ram": null,
+   "rt": null,
+   "rtNote": "RT state of the test not stated (FSR 4, no frame generation)",
+   "artefacts": "minor",
+   "artefactNote": "BuildWatch: stretched panels on damaged cars in the Series X profile",
+   "stability": null,
+   "stabilityNote": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "AMD"
+    ]
+   },
+   "crossCheck": "BuildWatch: 27 fps average on an RX 9070 XT, 37 in the prologue and 20 in the open world, with long open-world stretches at 11-14 fps; fits in 16 GB of video memory.",
+   "skeptic": "The low end of BuildWatch's long open-world stretches (11 fps) is used.",
+   "fpsRt": null
+  },
+  {
+   "name": "VIctory-NVIDIA",
+   "repo": "https://anonymous.4open.science/r/nvidia-dc11",
+   "bwName": "VIctory-NVIDIA",
+   "bwUpdated": "2026-12-01T21:02:00Z",
+   "checkedAt": "2026-12-02T00:09:42Z",
+   "medianFps": 20,
+   "low1": null,
+   "vram": null,
+   "ram": null,
+   "rt": null,
+   "rtNote": "RT state of the test not stated",
+   "artefacts": "minor",
+   "artefactNote": "BuildWatch: some textures don't fit on 8 GB cards; cutscenes weaker",
+   "stability": null,
+   "stabilityNote": "No crashes in BuildWatch's session, but freezes of 5 s or more under load",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "crossCheck": "BuildWatch: 20-28 fps in Jason's neighbourhood, unstable with constant drops. BuildWatch's page text calls the build probably the first fully playable; that label is not used. Repo not re-read this run.",
+   "skeptic": "The low end (20 fps) is used.",
+   "fpsRt": null
+  },
+  {
+   "name": "foxhound",
+   "repo": "readmet3xt-lab/foxhound",
+   "bwName": "foxhound",
+   "bwUpdated": "2026-12-01T21:02:00Z",
+   "checkedAt": "2026-12-02T00:09:42Z",
+   "medianFps": 16,
+   "low1": null,
+   "vram": null,
+   "ram": null,
+   "rt": null,
+   "rtNote": "RT state of the test not stated; its README says RT is off",
+   "artefacts": "breaking",
+   "artefactNote": "BuildWatch: faces and heads not drawn on some mid-range PCs; the player has no head in the open world",
+   "stability": null,
+   "stabilityNote": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "crossCheck": "BuildWatch: about 16 fps, Series X profile, DLSS Quality, no frame generation. BuildWatch re-listed this entry (v0.8.2); figures unchanged.",
+   "skeptic": "BuildWatch's average is the only figure given.",
+   "fpsRt": "off"
+  },
+  {
+   "name": "VIctory Bogdy",
+   "repo": "ByBogdy/victory-bogdy",
+   "bwName": "VIctory Bogdy",
+   "bwUpdated": "2026-12-01T20:29:00Z",
+   "checkedAt": "2026-12-02T00:09:42Z",
+   "medianFps": 19.2,
+   "low1": null,
+   "vram": null,
+   "ram": null,
+   "rt": "partial",
+   "rtNote": "BuildWatch's 22.8 real fps is without ray tracing; the optional RT LITE mode gave 19.2 real fps. Not stated to match the console RT lighting",
+   "artefacts": null,
+   "artefactNote": "Not reported by BuildWatch's entry",
+   "stability": null,
+   "stabilityNote": "No crashes reported in the developer's supplied runs (short sessions, one PC); 66 frames over 100 ms in the RT LITE session",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "AMD"
+    ]
+   },
+   "crossCheck": "BuildWatch (developer-reported, unverified): beta.15 22.8 real fps without RT on a Ryzen 5 3600X and RX 9060 XT 16 GB, 70.7 ms p95; RT LITE 19.2 real fps. Repo README, issues and PRs not read this run (repo outside the session's GitHub access). BuildWatch re-listed this entry; its current average fps is N/A, the same historical figures apply.",
+   "skeptic": "Worst figure used: RT LITE 19.2 real fps, not the RT-off 22.8; frame-generated output excluded.",
+   "fpsRt": "on"
+  },
+  {
+   "name": "asda-nvidia",
+   "repo": "https://anonymous.4open.science/r/asda-7e23",
+   "bwName": "asda-nvidia",
+   "bwUpdated": "2026-12-03T00:12:00Z",
+   "checkedAt": "2026-12-04T08:25:00Z",
+   "medianFps": 15.5,
+   "low1": null,
+   "vram": null,
+   "ram": null,
+   "rt": "off",
+   "rtNote": "Tested on the Series S profile with DLSS Quality, no frame generation; ray tracing not stated as on",
+   "artefacts": "none",
+   "artefactNote": "BuildWatch: clean picture in both saves",
+   "stability": null,
+   "stabilityNote": "No crashes or freezes in BuildWatch's session; one session cannot show at most one crash per 5 hours",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "crossCheck": "BuildWatch: 21.1 fps in the prologue, 15.5 in the open world (tag launcher-v1.3.0, foxhound-based, anonymous mirror, no GitHub repo to read). Not on PortWatch.",
+   "skeptic": "Slowest scene (open world, 15.5 fps) used; RT state not stated, so no RT pass is possible.",
+   "fpsRt": "off"
+  },
+  {
+   "name": "Leila",
+   "repo": "tshadofr/Leila",
+   "bwName": "Leila",
+   "bwUpdated": "2026-12-03T00:55:00Z",
+   "checkedAt": "2026-12-03T06:10:00Z",
+   "medianFps": 12.7,
+   "low1": null,
+   "vram": null,
+   "ram": null,
+   "rt": null,
+   "rtNote": "Launcher defaults (Series S, DLSS Quality, no frame generation); RT state not stated",
+   "artefacts": "none",
+   "artefactNote": "BuildWatch: clean picture in both saves",
+   "stability": null,
+   "stabilityNote": "No crashes or freezes in BuildWatch's session; one session cannot show at most one crash per 5 hours",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "crossCheck": "BuildWatch v1.0.0 built from source: 16.8 fps in the prologue, 12.7 in the open world. Repo README, issues and PRs not read this run. BuildWatch re-listed this entry 3 Dec; figures unchanged. Repo not re-read this run.",
+   "skeptic": "Slowest scene (open world, 12.7 fps) used.",
+   "fpsRt": null
+  },
+  {
+   "name": "Darner",
+   "repo": "tyr0nsur/Darner",
+   "bwName": "Darner",
+   "bwUpdated": "2026-12-03T13:16:00Z",
+   "checkedAt": "2026-12-03T18:15:00Z",
+   "medianFps": 26,
+   "low1": null,
+   "vram": null,
+   "ram": null,
+   "rt": null,
+   "rtNote": "RT state not stated (Series X profile)",
+   "artefacts": "minor",
+   "artefactNote": "BuildWatch: very good visual parity; no artefact list given",
+   "stability": null,
+   "stabilityNote": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "crossCheck": "BuildWatch: 26 fps on the Series X profile, drops to 4-5 fps while shooting and significantly in dense driving; no crashes and fewer frame drops in its session. The README states no RT-on fps figures (it only mentions about 14 fps on the first start while shaders build). Issues and PRs not readable this run. PortWatch's \"Darner\" is this project: PortWatch calls tyr0nsur/Darner an unofficial mirror of Darner, and BuildWatch lists Darner by tyr0nsur.",
+   "skeptic": "BuildWatch's average (26) is the only figure; no slowest-scene figure was given, so it is unverified and likely generous.",
+   "fpsRt": null,
+   "aliases": [
+    "Darner"
+   ],
+   "links": [
     {
-      "name": "Vesper",
-      "repo": "monte-alt/vesper",
-      "bwName": "Vesper",
-      "bwUpdated": "2026-11-29T18:58:00Z",
-      "checkedAt": "2026-12-01T13:10:00Z",
-      "medianFps": 9.63,
-      "low1": 3.35,
-      "vram": null,
-      "ram": null,
-      "rt": "partial",
-      "rtNote": "Hardware RT works, but PortWatch's 16 RT-on reports rate RT 0.67 (needs 0.8) and issue #7 reports ghosting trails on HW RT shadows",
-      "artefacts": "breaking",
-      "artefactNote": "BuildWatch: about 11% of draws skipped and grass renders purple in one open-world area",
-      "stability": "frequent",
-      "stabilityNote": "PortWatch's 16 RT-on reports average 1.85 crashes an hour; issue #30 reports a crash after setup. BuildWatch saw none in one session",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "AMD",
-          "NVIDIA"
-        ]
-      },
-      "crossCheck": "BuildWatch measured about 38 fps on an RX 9070 XT (RT state not stated). The README's own HW RT benchmark is far lower: 9.63 fps in dense downtown and 1% lows of 3.35 in the Series S profile; community telemetry issues (#27-#29) report 14-23 fps with RT on.",
-      "skeptic": "The slowest README scene with RT on is used, not BuildWatch's average, because BuildWatch's figure does not say RT was on.",
-      "fpsRt": "on"
+     "label": "GitHub mirror",
+     "url": "https://github.com/tyr0nsur/Darner"
     },
     {
-      "name": "ReVIctory",
-      "repo": "ReTerryDavis/ReVIctory",
-      "bwName": "ReVIctory",
-      "bwUpdated": "2026-12-01T18:11:00Z",
-      "checkedAt": "2026-12-02T00:09:42Z",
-      "medianFps": 15,
-      "low1": null,
-      "vram": null,
-      "ram": null,
-      "rt": "partial",
-      "rtNote": "README: ray tracing works at about 15 fps; PortWatch's 13 RT-on reports rate RT 0.75 (needs 0.8)",
-      "artefacts": "minor",
-      "artefactNote": "README: trees and props vanish for single frames in some sessions; BuildWatch saw a clean picture",
-      "stability": "frequent",
-      "stabilityNote": "PortWatch's 13 RT-on reports average 2.58 crashes an hour; BuildWatch saw none in one session",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "AMD"
-        ]
-      },
-      "crossCheck": "BuildWatch measured about 37 fps on an RX 9070 XT with RT off (40 prologue, 35.5 open world). The README says turning ray tracing on halves that, to about 15 fps. BuildWatch re-listed this entry; figures unchanged. Repo not re-read this run.",
-      "skeptic": "BuildWatch's RT-off figure does not count; the README's RT-on figure (about 15 fps) is used.",
-      "fpsRt": "on"
+     "label": "GTA HUB",
+     "url": "https://git.gtahub.st/tyr0nsur/Darner"
     },
     {
-      "name": "mandy",
-      "repo": "ProjectLeonida/mandy",
-      "bwName": "mandy",
-      "bwUpdated": "2026-12-03T00:55:00Z",
-      "checkedAt": "2026-12-03T06:10:00Z",
-      "medianFps": 13,
-      "low1": null,
-      "vram": null,
-      "ram": null,
-      "rt": "off",
-      "rtNote": "BuildWatch tested with no ray tracing, the build's default; the README says RT light is stood in for. Its -RayTracing switch is slower, and PortWatch's 3 RT-on reports rate RT 0.04",
-      "artefacts": "minor",
-      "artefactNote": "README: one-frame flashes and flickering plants; issue #2859 underwater washout. BuildWatch saw a clean picture",
-      "stability": null,
-      "stabilityNote": "No crashes in BuildWatch's session, one freeze of 5 s or more; one session cannot show at most one crash per 5 hours",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "NVIDIA",
-          "AMD"
-        ]
-      },
-      "crossCheck": "BuildWatch: 18 fps average, 16 in the open world, RT off, DLSS Quality. README: 16-18 fps on an RTX 4060 Ti, 14-16 walking and about 13 driving on an RX 6800, RT off. BuildWatch re-listed this entry (Series S, DLSS Quality, no RT; open world 16, prologue 20); figures unchanged. BuildWatch re-listed this entry 3 Dec; figures unchanged. Repo not re-read this run.",
-      "skeptic": "Slowest stated figure (about 13 fps driving on an RX 6800, RT off) is used; RT on can only be slower.",
-      "fpsRt": "off"
-    },
-    {
-      "name": "Miranda",
-      "repo": "OBERON-gg/miranda",
-      "bwName": "Miranda",
-      "bwUpdated": "2026-12-03T00:12:00Z",
-      "checkedAt": "2026-12-03T06:10:00Z",
-      "medianFps": 11,
-      "low1": null,
-      "vram": null,
-      "ram": null,
-      "rt": null,
-      "rtNote": "RT state of the test not stated",
-      "artefacts": "minor",
-      "artefactNote": "BuildWatch saw no broken textures; the README tracks a green-walls fault and near-black wall points",
-      "stability": "occasional",
-      "stabilityNote": "Ran out of memory and crashed once in BuildWatch's single session",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "NVIDIA"
-        ]
-      },
-      "crossCheck": "BuildWatch: about 15 fps in the prologue and 11 in the open world under load. The README claims 25-27 fps in play without frame generation on its own PC; issue #5 reports a failed run. BuildWatch re-listed this entry 3 Dec; figures unchanged. Repo not re-read this run.",
-      "skeptic": "BuildWatch's open-world figure (11 fps) is used over the README's best case.",
-      "fpsRt": null
-    },
-    {
-      "name": "klbf-lab",
-      "repo": "PastiiJay/klbf-lab",
-      "bwName": "KLBF Lab",
-      "bwUpdated": "2026-11-30T11:55:00Z",
-      "checkedAt": "2026-12-01T13:10:00Z",
-      "medianFps": 7,
-      "low1": 0.4,
-      "vram": null,
-      "ram": 20,
-      "rt": "off",
-      "rtNote": "Tested on Profile S without ray tracing; the README says rooms are too dark with no indirect light without RT",
-      "artefacts": "minor",
-      "artefactNote": "BuildWatch: very clean picture. Issues: glass glows blue on RDNA2 (#414), low-poly models in some cutscenes (#420)",
-      "stability": "occasional",
-      "stabilityNote": "Several crash reports in issues (#405 Arc A750, #408, #410 after about 7 min on an RX 9060 XT). BuildWatch saw none in one session",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "AMD",
-          "NVIDIA",
-          "Intel"
-        ]
-      },
-      "crossCheck": "BuildWatch: about 7-8 fps on average (up to 20 in the open world) on an 8 GB NVIDIA card, fits in 8 GB of video memory. Community bench issues on RX 6000 cards report 13.7-17.8 fps with 1% lows of 3.3-7.4. README: about 20 GB of RAM committed.",
-      "skeptic": "BuildWatch's 7 fps and the README's worst 1% low (0.4 in a 37-minute session) are used.",
-      "fpsRt": "off"
-    },
-    {
-      "name": "victory-fork (hyphen)",
-      "repo": "fxceless/victory-fork",
-      "aliases": [
-        "Hyphenn",
-        "hyphen"
-      ],
-      "bwName": "hyphen",
-      "bwUpdated": "2026-11-29T18:54:00Z",
-      "checkedAt": "2026-12-01T13:10:00Z",
-      "medianFps": 3,
-      "low1": null,
-      "vram": 14.7,
-      "ram": null,
-      "rt": null,
-      "rtNote": "RT on by default on the PC's RT hardware; the project does not say it matches the console",
-      "artefacts": "breaking",
-      "artefactNote": "BuildWatch: glowing white-purple eyes in cutscenes, near-black face and hoodie, white speckle noise; about 13% of draws skipped",
-      "stability": null,
-      "stabilityNote": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "NVIDIA"
-        ]
-      },
-      "crossCheck": "BuildWatch: about 16 fps (12 in the open world) with RT off. README: 3-6 fps in the open world with its default RT on, 9-11 at night, about 15 at a pier; 11.5-14.7 GB of video memory counted on a 12 GB card. Open PR #1546 claims +33% fps, not merged.",
-      "skeptic": "README's slowest RT-on figure (3 fps) and highest stated VRAM use (14.7 GB) are used.",
-      "fpsRt": "on"
-    },
-    {
-      "name": "VIctory-RTX3050-4gb",
-      "repo": "ImTaneax/VIctory-RTX3050-4gb",
-      "bwName": "VIctory-RTX3050-4gb",
-      "bwUpdated": "2026-11-30T17:33:00Z",
-      "checkedAt": "2026-12-01T13:10:00Z",
-      "medianFps": 4.3,
-      "low1": null,
-      "vram": null,
-      "ram": 17,
-      "rt": "off",
-      "rtNote": "README: ray-tracing passes are disabled by default",
-      "artefacts": "breaking",
-      "artefactNote": "BuildWatch: heads and faces not drawn, black picture for the first 90 s, see-through people, solid black branches",
-      "stability": null,
-      "stabilityNote": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "NVIDIA"
-        ]
-      },
-      "crossCheck": "BuildWatch: about 5 fps average, 4.3 in the open world on an 8 GB card. README: 14-17 GB of RAM held on a 16 GB laptop, 30 fps not reached.",
-      "skeptic": "Open-world figure (4.3 fps) and the top of the README's RAM range (17 GB) are used.",
-      "fpsRt": "off"
-    },
-    {
-      "name": "Kelvaroq",
-      "repo": "stellarr-studio/kelvaroq",
-      "bwName": "Kelvaroq",
-      "bwUpdated": "2026-11-29T18:38:00Z",
-      "checkedAt": "2026-12-01T13:10:00Z",
-      "medianFps": 4,
-      "low1": null,
-      "vram": null,
-      "ram": null,
-      "rt": null,
-      "rtNote": "README: DXR ray tracing implemented; quality against the console not stated",
-      "artefacts": "breaking",
-      "artefactNote": "BuildWatch: black screen in gameplay in all three runs; README: about 7% of draws dropped",
-      "stability": null,
-      "stabilityNote": "No crashes in BuildWatch's runs; issues report start-up crashes on several PCs (#12, #20, #21, #25)",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "NVIDIA"
-        ]
-      },
-      "crossCheck": "BuildWatch: about 4 fps in the prologue and open world on an 8 GB card. README: about 10 fps typical, 7-8 in heavy prologue scenes on an RTX 5080 at 4K; the faster memory layer is not public.",
-      "skeptic": "BuildWatch's public-build figure (4 fps) is used; the README's private memory layer does not count.",
-      "fpsRt": null
-    },
-    {
-      "name": "VIctory-AMD (Eikkapine)",
-      "repo": "eikkapine/victory-amd",
-      "bwName": "VIctory-AMD",
-      "bwUpdated": "2026-12-01T16:58:00Z",
-      "checkedAt": "2026-12-01T17:05:00Z",
-      "medianFps": 11,
-      "low1": null,
-      "vram": null,
-      "ram": null,
-      "rt": null,
-      "rtNote": "RT state of the test not stated (FSR 4, no frame generation)",
-      "artefacts": "minor",
-      "artefactNote": "BuildWatch: stretched panels on damaged cars in the Series X profile",
-      "stability": null,
-      "stabilityNote": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "AMD"
-        ]
-      },
-      "crossCheck": "BuildWatch: 27 fps average on an RX 9070 XT, 37 in the prologue and 20 in the open world, with long open-world stretches at 11-14 fps; fits in 16 GB of video memory.",
-      "skeptic": "The low end of BuildWatch's long open-world stretches (11 fps) is used.",
-      "fpsRt": null
-    },
-    {
-      "name": "VIctory-NVIDIA",
-      "repo": "https://anonymous.4open.science/r/nvidia-dc11",
-      "bwName": "VIctory-NVIDIA",
-      "bwUpdated": "2026-12-01T21:02:00Z",
-      "checkedAt": "2026-12-02T00:09:42Z",
-      "medianFps": 20,
-      "low1": null,
-      "vram": null,
-      "ram": null,
-      "rt": null,
-      "rtNote": "RT state of the test not stated",
-      "artefacts": "minor",
-      "artefactNote": "BuildWatch: some textures don't fit on 8 GB cards; cutscenes weaker",
-      "stability": null,
-      "stabilityNote": "No crashes in BuildWatch's session, but freezes of 5 s or more under load",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "NVIDIA"
-        ]
-      },
-      "crossCheck": "BuildWatch: 20-28 fps in Jason's neighbourhood, unstable with constant drops. BuildWatch's page text calls the build probably the first fully playable; that label is not used. Repo not re-read this run.",
-      "skeptic": "The low end (20 fps) is used.",
-      "fpsRt": null
-    },
-    {
-      "name": "foxhound",
-      "repo": "readmet3xt-lab/foxhound",
-      "bwName": "foxhound",
-      "bwUpdated": "2026-12-01T21:02:00Z",
-      "checkedAt": "2026-12-02T00:09:42Z",
-      "medianFps": 16,
-      "low1": null,
-      "vram": null,
-      "ram": null,
-      "rt": null,
-      "rtNote": "RT state of the test not stated; its README says RT is off",
-      "artefacts": "breaking",
-      "artefactNote": "BuildWatch: faces and heads not drawn on some mid-range PCs; the player has no head in the open world",
-      "stability": null,
-      "stabilityNote": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "NVIDIA"
-        ]
-      },
-      "crossCheck": "BuildWatch: about 16 fps, Series X profile, DLSS Quality, no frame generation. BuildWatch re-listed this entry (v0.8.2); figures unchanged.",
-      "skeptic": "BuildWatch's average is the only figure given.",
-      "fpsRt": "off"
-    },
-    {
-      "name": "VIctory Bogdy",
-      "repo": "ByBogdy/victory-bogdy",
-      "bwName": "VIctory Bogdy",
-      "bwUpdated": "2026-12-01T20:29:00Z",
-      "checkedAt": "2026-12-02T00:09:42Z",
-      "medianFps": 19.2,
-      "low1": null,
-      "vram": null,
-      "ram": null,
-      "rt": "partial",
-      "rtNote": "BuildWatch's 22.8 real fps is without ray tracing; the optional RT LITE mode gave 19.2 real fps. Not stated to match the console RT lighting",
-      "artefacts": null,
-      "artefactNote": "Not reported by BuildWatch's entry",
-      "stability": null,
-      "stabilityNote": "No crashes reported in the developer's supplied runs (short sessions, one PC); 66 frames over 100 ms in the RT LITE session",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "AMD"
-        ]
-      },
-      "crossCheck": "BuildWatch (developer-reported, unverified): beta.15 22.8 real fps without RT on a Ryzen 5 3600X and RX 9060 XT 16 GB, 70.7 ms p95; RT LITE 19.2 real fps. Repo README, issues and PRs not read this run (repo outside the session's GitHub access). BuildWatch re-listed this entry; its current average fps is N/A, the same historical figures apply.",
-      "skeptic": "Worst figure used: RT LITE 19.2 real fps, not the RT-off 22.8; frame-generated output excluded.",
-      "fpsRt": "on"
-    },
-    {
-      "name": "asda-nvidia",
-      "repo": "https://anonymous.4open.science/r/asda-7e23",
-      "bwName": "asda-nvidia",
-      "bwUpdated": "2026-12-03T00:12:00Z",
-      "checkedAt": "2026-12-04T08:25:00Z",
-      "medianFps": 15.5,
-      "low1": null,
-      "vram": null,
-      "ram": null,
-      "rt": "off",
-      "rtNote": "Tested on the Series S profile with DLSS Quality, no frame generation; ray tracing not stated as on",
-      "artefacts": "none",
-      "artefactNote": "BuildWatch: clean picture in both saves",
-      "stability": null,
-      "stabilityNote": "No crashes or freezes in BuildWatch's session; one session cannot show at most one crash per 5 hours",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "NVIDIA"
-        ]
-      },
-      "crossCheck": "BuildWatch: 21.1 fps in the prologue, 15.5 in the open world (tag launcher-v1.3.0, foxhound-based, anonymous mirror, no GitHub repo to read). Not on PortWatch.",
-      "skeptic": "Slowest scene (open world, 15.5 fps) used; RT state not stated, so no RT pass is possible.",
-      "fpsRt": "off"
-    },
-    {
-      "name": "Leila",
-      "repo": "tshadofr/Leila",
-      "bwName": "Leila",
-      "bwUpdated": "2026-12-03T00:55:00Z",
-      "checkedAt": "2026-12-03T06:10:00Z",
-      "medianFps": 12.7,
-      "low1": null,
-      "vram": null,
-      "ram": null,
-      "rt": null,
-      "rtNote": "Launcher defaults (Series S, DLSS Quality, no frame generation); RT state not stated",
-      "artefacts": "none",
-      "artefactNote": "BuildWatch: clean picture in both saves",
-      "stability": null,
-      "stabilityNote": "No crashes or freezes in BuildWatch's session; one session cannot show at most one crash per 5 hours",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "NVIDIA"
-        ]
-      },
-      "crossCheck": "BuildWatch v1.0.0 built from source: 16.8 fps in the prologue, 12.7 in the open world. Repo README, issues and PRs not read this run. BuildWatch re-listed this entry 3 Dec; figures unchanged. Repo not re-read this run.",
-      "skeptic": "Slowest scene (open world, 12.7 fps) used.",
-      "fpsRt": null
-    },
-    {
-      "name": "Darner",
-      "repo": "tyr0nsur/Darner",
-      "bwName": "Darner",
-      "bwUpdated": "2026-12-03T13:16:00Z",
-      "checkedAt": "2026-12-03T18:15:00Z",
-      "medianFps": 26,
-      "low1": null,
-      "vram": null,
-      "ram": null,
-      "rt": null,
-      "rtNote": "RT state not stated (Series X profile)",
-      "artefacts": "minor",
-      "artefactNote": "BuildWatch: very good visual parity; no artefact list given",
-      "stability": null,
-      "stabilityNote": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "NVIDIA"
-        ]
-      },
-      "crossCheck": "BuildWatch: 26 fps on the Series X profile, drops to 4-5 fps while shooting and significantly in dense driving; no crashes and fewer frame drops in its session. The README states no RT-on fps figures (it only mentions about 14 fps on the first start while shaders build). Issues and PRs not readable this run. PortWatch's \"Darner\" is this project: PortWatch calls tyr0nsur/Darner an unofficial mirror of Darner, and BuildWatch lists Darner by tyr0nsur.",
-      "skeptic": "BuildWatch's average (26) is the only figure; no slowest-scene figure was given, so it is unverified and likely generous.",
-      "fpsRt": null,
-      "aliases": [
-        "Darner"
-      ],
-      "links": [
-        {
-          "label": "GitHub mirror",
-          "url": "https://github.com/tyr0nsur/Darner"
-        },
-        {
-          "label": "GTA HUB",
-          "url": "https://git.gtahub.st/tyr0nsur/Darner"
-        },
-        {
-          "label": "Official repo (GTA HUB)",
-          "url": "https://git.gtahub.st/TrustNo1/Darner"
-        }
-      ],
-      "gitUrls": [
-        "https://git.gtahub.st/TrustNo1/Darner"
-      ]
-    },
-    {
-      "name": "VIctory-MA",
-      "repo": "mahanytt/victory-ma",
-      "bwName": "VIctory-MA",
-      "bwUpdated": "2026-12-03T04:19:00Z",
-      "checkedAt": "2026-12-03T06:10:00Z",
-      "medianFps": 14.5,
-      "low1": null,
-      "vram": 7.9,
-      "ram": 19,
-      "rt": "off",
-      "rtNote": "BuildWatch tested with RT off (default); the author says turning it on is slow and shows artefacts",
-      "artefacts": "minor",
-      "artefactNote": "BuildWatch: clean picture; a white frame at prologue start and very dark scenes in the canteen and cell block",
-      "stability": null,
-      "stabilityNote": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "NVIDIA"
-        ]
-      },
-      "crossCheck": "BuildWatch (Series S, DLSS Quality, RT off): 17 fps average, 20.3 prologue, 14.5 open world; VRAM peak 7.9 GB, RAM peak 19 GB. Drops to 1-2 fps in busy prologue scenes. Repo not read this run.",
-      "skeptic": "Slowest scene (open world, 14.5 fps) used; RT off so it cannot pass. VRAM and RAM are BuildWatch's measured peaks.",
-      "fpsRt": "off"
-    },
-    {
-      "name": "victory-lowmem",
-      "repo": "lmaoroflexe/victory-lowmem",
-      "bwName": "victory-lowmem",
-      "bwUpdated": "2026-12-02T23:38:00Z",
-      "checkedAt": "2026-12-03T06:10:00Z",
-      "medianFps": 12.4,
-      "low1": null,
-      "vram": 7.4,
-      "ram": 19,
-      "rt": null,
-      "rtNote": "RT state not stated (DLSS Quality, no frame generation)",
-      "artefacts": "none",
-      "artefactNote": "BuildWatch: clean picture, faces and foliage drawn",
-      "stability": null,
-      "stabilityNote": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "NVIDIA"
-        ]
-      },
-      "crossCheck": "BuildWatch: 16 fps average, 19.1 prologue, 12.4 open world, drops to about 5 fps; VRAM peak 7.4 GB, RAM peak about 19 GB (averaged 7-12 GB). The author reports about 9 fps on an RTX 3050 6 GB. Repo not read this run.",
-      "skeptic": "Slowest BuildWatch scene (open world, 12.4 fps) used; the author's own 9 fps is on weaker hardware and not used.",
-      "fpsRt": null
-    },
-    {
-      "name": "Project Echidna",
-      "repo": "fauxn9/project-echidna",
-      "bwName": "Project Echidna",
-      "bwUpdated": "2026-12-03T05:10:00Z",
-      "checkedAt": "2026-12-03T06:10:00Z",
-      "medianFps": 13.9,
-      "low1": null,
-      "vram": 6.8,
-      "ram": 22.6,
-      "rt": null,
-      "rtNote": "RT state not stated (720p Series S launcher, game's own upscaler)",
-      "artefacts": "minor",
-      "artefactNote": "BuildWatch: shaders compiling during play cause white frames and stalls to 0 fps in the prologue",
-      "stability": null,
-      "stabilityNote": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "NVIDIA"
-        ]
-      },
-      "crossCheck": "BuildWatch: 15 fps average, 15.7 prologue, 13.9 open world; VRAM peak 6.8 GB, RAM peak 22.6 GB. The author reports 24-26 fps in calm scenes and 14-19 in busy ones on an RTX 2060 6 GB, goal 30 fps not reached. Repo not read this run.",
-      "skeptic": "Slowest BuildWatch scene (open world, 13.9 fps) used, not the author's calm-scene figure.",
-      "fpsRt": null
-    },
-    {
-      "name": "JAXE",
-      "repo": "eikkapine/jaxe",
-      "bwName": "JAXE",
-      "bwUpdated": "2026-12-03T13:25:00Z",
-      "checkedAt": "2026-12-03T18:15:00Z",
-      "medianFps": 20,
-      "low1": 1.7,
-      "vram": null,
-      "ram": null,
-      "rt": null,
-      "rtNote": "RT state not stated by BuildWatch; the README says nothing about it",
-      "artefacts": null,
-      "artefactNote": "No artefact list given",
-      "stability": null,
-      "stabilityNote": "No crashes or freezes in BuildWatch's two benchmarks; short sessions cannot show at most one crash per 5 hours",
-      "platforms": {
-        "os": [
-          "Windows"
-        ],
-        "gpu": [
-          "NVIDIA",
-          "AMD"
-        ]
-      },
-      "crossCheck": "BuildWatch: 20 fps overall, a 1.7 fps 1% low in the open world, about 27-30 fps in the prologue, and high VRAM and RAM use (no figures). The README gives no measurements. Issues and PRs not readable this run.",
-      "skeptic": "Took BuildWatch's overall 20 fps and the 1.7 fps open-world 1% low (worst figures) rather than the 27-30 fps prologue range.",
-      "fpsRt": null
-    },
-    {
-      "name": "CNF",
-      "repo": "gamingwithhomie/larp",
-      "bwName": "CNF",
-      "bwUpdated": "2026-12-05T09:50:48Z",
-      "checkedAt": "2026-12-05T16:32:03Z",
-      "medianFps": 16.1,
-      "low1": null,
-      "vram": null,
-      "ram": null,
-      "rt": null,
-      "rtNote": "BuildWatch's text praises the ray tracing but does not state RT was on for the fps measurement",
-      "artefacts": null,
-      "artefactNote": "Not stated",
-      "stability": null,
-      "stabilityNote": "Not stated; BuildWatch's own test ran about 9 minutes",
-      "platforms": {
-        "os": null,
-        "gpu": [
-          "NVIDIA"
-        ]
-      },
-      "crossCheck": "BuildWatch only: 16.1 median over about 9 minutes with frame generation off, 9.1 fps worst sample, on an RTX 5060 Ti 16 GB with 32 GB RAM. Repo: PortWatch lists this CNF as gamingwithhomie/larp (a community fork of CNF's source), with a public copy on GTA HUB (recklessfish/CNF-Larp, README has driver-profile setup steps and no fps figures). The BuildWatch fps is its own 9-minute session on one PC; PortWatch's crowd figures are a separate, larger evaluation. Download is via a Fluxer invite and is not linked.",
-      "skeptic": "Median 16.1 and the 9.1 fps worst sample taken as stated, not the 34.6 fps peak; 1% lows not given.",
-      "fpsRt": null,
-      "links": [
-        {
-          "label": "GitHub repo (larp, based on CNF)",
-          "url": "https://github.com/gamingwithhomie/larp"
-        },
-        {
-          "label": "Public copy (GTA HUB)",
-          "url": "https://git.gtahub.st/recklessfish/CNF-Larp"
-        }
-      ],
-      "gitUrls": [
-        "https://git.gtahub.st/recklessfish/CNF-Larp"
-      ]
+     "label": "Official repo (GTA HUB)",
+     "url": "https://git.gtahub.st/TrustNo1/Darner"
     }
-  ],
-  "skipped": [
+   ],
+   "gitUrls": [
+    "https://git.gtahub.st/TrustNo1/Darner"
+   ]
+  },
+  {
+   "name": "VIctory-MA",
+   "repo": "mahanytt/victory-ma",
+   "bwName": "VIctory-MA",
+   "bwUpdated": "2026-12-03T04:19:00Z",
+   "checkedAt": "2026-12-03T06:10:00Z",
+   "medianFps": 14.5,
+   "low1": null,
+   "vram": 7.9,
+   "ram": 19,
+   "rt": "off",
+   "rtNote": "BuildWatch tested with RT off (default); the author says turning it on is slow and shows artefacts",
+   "artefacts": "minor",
+   "artefactNote": "BuildWatch: clean picture; a white frame at prologue start and very dark scenes in the canteen and cell block",
+   "stability": null,
+   "stabilityNote": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "crossCheck": "BuildWatch (Series S, DLSS Quality, RT off): 17 fps average, 20.3 prologue, 14.5 open world; VRAM peak 7.9 GB, RAM peak 19 GB. Drops to 1-2 fps in busy prologue scenes. Repo not read this run.",
+   "skeptic": "Slowest scene (open world, 14.5 fps) used; RT off so it cannot pass. VRAM and RAM are BuildWatch's measured peaks.",
+   "fpsRt": "off"
+  },
+  {
+   "name": "victory-lowmem",
+   "repo": "lmaoroflexe/victory-lowmem",
+   "bwName": "victory-lowmem",
+   "bwUpdated": "2026-12-02T23:38:00Z",
+   "checkedAt": "2026-12-03T06:10:00Z",
+   "medianFps": 12.4,
+   "low1": null,
+   "vram": 7.4,
+   "ram": 19,
+   "rt": null,
+   "rtNote": "RT state not stated (DLSS Quality, no frame generation)",
+   "artefacts": "none",
+   "artefactNote": "BuildWatch: clean picture, faces and foliage drawn",
+   "stability": null,
+   "stabilityNote": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "crossCheck": "BuildWatch: 16 fps average, 19.1 prologue, 12.4 open world, drops to about 5 fps; VRAM peak 7.4 GB, RAM peak about 19 GB (averaged 7-12 GB). The author reports about 9 fps on an RTX 3050 6 GB. Repo not read this run.",
+   "skeptic": "Slowest BuildWatch scene (open world, 12.4 fps) used; the author's own 9 fps is on weaker hardware and not used.",
+   "fpsRt": null
+  },
+  {
+   "name": "Project Echidna",
+   "repo": "fauxn9/project-echidna",
+   "bwName": "Project Echidna",
+   "bwUpdated": "2026-12-03T05:10:00Z",
+   "checkedAt": "2026-12-03T06:10:00Z",
+   "medianFps": 13.9,
+   "low1": null,
+   "vram": 6.8,
+   "ram": 22.6,
+   "rt": null,
+   "rtNote": "RT state not stated (720p Series S launcher, game's own upscaler)",
+   "artefacts": "minor",
+   "artefactNote": "BuildWatch: shaders compiling during play cause white frames and stalls to 0 fps in the prologue",
+   "stability": null,
+   "stabilityNote": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "crossCheck": "BuildWatch: 15 fps average, 15.7 prologue, 13.9 open world; VRAM peak 6.8 GB, RAM peak 22.6 GB. The author reports 24-26 fps in calm scenes and 14-19 in busy ones on an RTX 2060 6 GB, goal 30 fps not reached. Repo not read this run.",
+   "skeptic": "Slowest BuildWatch scene (open world, 13.9 fps) used, not the author's calm-scene figure.",
+   "fpsRt": null
+  },
+  {
+   "name": "JAXE",
+   "repo": "eikkapine/jaxe",
+   "bwName": "JAXE",
+   "bwUpdated": "2026-12-03T13:25:00Z",
+   "checkedAt": "2026-12-03T18:15:00Z",
+   "medianFps": 20,
+   "low1": 1.7,
+   "vram": null,
+   "ram": null,
+   "rt": null,
+   "rtNote": "RT state not stated by BuildWatch; the README says nothing about it",
+   "artefacts": null,
+   "artefactNote": "No artefact list given",
+   "stability": null,
+   "stabilityNote": "No crashes or freezes in BuildWatch's two benchmarks; short sessions cannot show at most one crash per 5 hours",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA",
+     "AMD"
+    ]
+   },
+   "crossCheck": "BuildWatch: 20 fps overall, a 1.7 fps 1% low in the open world, about 27-30 fps in the prologue, and high VRAM and RAM use (no figures). The README gives no measurements. Issues and PRs not readable this run.",
+   "skeptic": "Took BuildWatch's overall 20 fps and the 1.7 fps open-world 1% low (worst figures) rather than the 27-30 fps prologue range.",
+   "fpsRt": null
+  },
+  {
+   "name": "CNF",
+   "repo": "gamingwithhomie/larp",
+   "bwName": "CNF",
+   "bwUpdated": "2026-12-05T09:50:48Z",
+   "checkedAt": "2026-12-05T16:32:03Z",
+   "medianFps": 16.1,
+   "low1": null,
+   "vram": null,
+   "ram": null,
+   "rt": null,
+   "rtNote": "BuildWatch's text praises the ray tracing but does not state RT was on for the fps measurement",
+   "artefacts": null,
+   "artefactNote": "Not stated",
+   "stability": null,
+   "stabilityNote": "Not stated; BuildWatch's own test ran about 9 minutes",
+   "platforms": {
+    "os": null,
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "crossCheck": "BuildWatch only: 16.1 median over about 9 minutes with frame generation off, 9.1 fps worst sample, on an RTX 5060 Ti 16 GB with 32 GB RAM. Repo: PortWatch lists this CNF as gamingwithhomie/larp (a community fork of CNF's source), with a public copy on GTA HUB (recklessfish/CNF-Larp, README has driver-profile setup steps and no fps figures). The BuildWatch fps is its own 9-minute session on one PC; PortWatch's crowd figures are a separate, larger evaluation. Download is via a Fluxer invite and is not linked.",
+   "skeptic": "Median 16.1 and the 9.1 fps worst sample taken as stated, not the 34.6 fps peak; 1% lows not given.",
+   "fpsRt": null,
+   "links": [
     {
-      "bwName": "Whiplash",
-      "why": "No public repo (restricted access); cannot be matched to Whiplash-NVIDIA or Whiplash-AMD."
+     "label": "GitHub repo (larp, based on CNF)",
+     "url": "https://github.com/gamingwithhomie/larp"
     },
     {
-      "bwName": "DexNom",
-      "why": "Not tested by BuildWatch (unverified); its description does not match the repo."
-    },
-    {
-      "bwName": "VIvidia",
-      "why": "Not tested by BuildWatch (its figure is an estimate from the developer's numbers). Graded from its README in manual.json instead."
-    },
-    {
-      "bwName": "VIctory-xmem",
-      "why": "Not tested by BuildWatch (its 23 fps is an estimate from the developer's own RT-off figure). PortWatch's 15 RT-on reports keep it on To watch."
-    },
-    {
-      "bwName": "GIMZZY",
-      "why": "No public repo (Discord invite only). Its 27.2 median is measured with DLSS Frame Generation on, so it is not rendered fps and cannot be used."
+     "label": "Public copy (GTA HUB)",
+     "url": "https://git.gtahub.st/recklessfish/CNF-Larp"
     }
-  ]
+   ],
+   "gitUrls": [
+    "https://git.gtahub.st/recklessfish/CNF-Larp"
+   ]
+  }
+ ],
+ "skipped": [
+  {
+   "bwName": "Whiplash",
+   "why": "No public repo (restricted access); cannot be matched to Whiplash-NVIDIA or Whiplash-AMD."
+  },
+  {
+   "bwName": "DexNom",
+   "why": "Not tested by BuildWatch (unverified); its description does not match the repo."
+  },
+  {
+   "bwName": "VIvidia",
+   "why": "Not tested by BuildWatch (its figure is an estimate from the developer's numbers). Graded from its README in manual.json instead."
+  },
+  {
+   "bwName": "VIctory-xmem",
+   "why": "Not tested by BuildWatch (its 23 fps is an estimate from the developer's own RT-off figure). PortWatch's 15 RT-on reports keep it on To watch."
+  },
+  {
+   "bwName": "GIMZZY",
+   "why": "No public repo (Discord invite only). BuildWatch's 6 Dec re-test says RT on, frame generation off, 24.0 median and 1% lows 7-16 fps, which fails the fps rule, but with no repo it cannot be matched to a project, so it stays unlisted."
+  }
+ ]
 }
