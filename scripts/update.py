@@ -635,6 +635,10 @@ def main():
         order_os, order_gpu = ["Windows", "Linux", "macOS"], ["NVIDIA", "AMD", "Intel", "Apple"]
         p["platforms"]["os"].sort(key=lambda v: order_os.index(v) if v in order_os else 9)
         p["platforms"]["gpu"].sort(key=lambda v: order_gpu.index(v) if v in order_gpu else 9)
+        # Site owner's override: GPU makers shown only as listed until other makers are confirmed to work.
+        _info = (manual.get("projectInfo") or {}).get((p.get("repo") or "").lower()) or {}
+        if _info.get("gpuOnly"):
+            p["platforms"]["gpu"] = list(_info["gpuOnly"])
         fps = p.get("fpsRtOn")
         if tier == "standings" and fps is not None and fps < SLOW_FPS:
             # Still listed, but in a fold of its own instead of the standings.
