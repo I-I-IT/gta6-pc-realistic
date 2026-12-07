@@ -8,7 +8,7 @@ Is GTA VI playable on PC yet? This site grades every known community port agains
 | Ray-traced lighting | RT on, Xbox Series S quality or better |
 | Clean image | No immersion-breaking artefacts |
 | VRAM | ≤ 16 GB |
-| RAM | ≤ 40 GB |
+| RAM | ≤ 32 GB |
 | Stability | No crashes, or ≤ 1 per 5 hours |
 
 This site stands on the shoulders of [BuildWatch](https://buildwatch.online/) and [PortWatch](https://portwatch-vi.xyz/lab/).

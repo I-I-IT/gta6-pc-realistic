@@ -35,10 +35,10 @@ RULES = {
     "rt":        "Ray-traced lighting on, at Xbox Series S quality or better",
     "image":     "No immersion-breaking artefacts",
     "vram":      "16 GB of VRAM or less",
-    "ram":       "40 GB of system RAM or less",
+    "ram":       "32 GB of system RAM or less",
     "stability": "No crashes, or very rare ones (at most 1 per 5 hours)",
 }
-MEDIAN_MIN, LOW_MIN, VRAM_MAX, RAM_MAX = 35.0, 25.0, 16.0, 40.0
+MEDIAN_MIN, LOW_MIN, VRAM_MAX, RAM_MAX = 35.0, 25.0, 16.0, 32.0   # RAM: site owner lowered 40 -> 32 GB on 7 Dec 2026
 CRASH_MAX_PER_HOUR = 0.2          # "very rare" = at most one crash per 5 hours
 MIN_REPORTS = 25                  # site owner (1 Dec): standings rely only on builds with 25+ RT-on reports
 WATCH_MIN = 15                    # 15-24 RT-on reports: shown on the To Watch tab, never in the standings

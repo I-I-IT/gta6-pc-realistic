@@ -75,7 +75,7 @@ MILESTONES = [
      "cond": [("fps", ">=", 30), ("crash", "<=", 1), ("lighting", ">=", 0.8), ("render", ">=", 0.75)], "credit": 24},
     {"id": "playable", "lane": "Bar", "name": "Playable by this site's rules", "rule": "One build passes all six rules",
      "cond": [("fps", ">=", 35), ("rt", ">=", 0.8), ("lighting", ">=", 0.8), ("render", ">=", 0.9), ("crash", "<=", 0.2)],
-     "extra": "Also needs 1% lows of 25 fps, 16 GB VRAM and 40 GB RAM in the same build.", "credit": None},
+     "extra": "Also needs 1% lows of 25 fps, 16 GB VRAM and 32 GB RAM in the same build.", "credit": None},
     {"id": "stage-9", "lane": "Stage", "name": "Stage 9: Perfect experience", "rule": "One build: 40+ fps, no crashes, console-like picture with RT",
      "cond": [("fps", ">=", 40), ("crash", "<=", 0.1), ("rt", ">=", 0.8), ("lighting", ">=", 0.8), ("render", ">=", 0.9)], "credit": 24},
     {"id": "speed-6", "lane": "Speed", "name": "Speed 6: Ultra-fast", "rule": "60 fps or more with RT on",

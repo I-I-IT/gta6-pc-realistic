@@ -1,18 +1,18 @@
 {
- "generated": "2026-12-07T17:38:48Z",
+ "generated": "2026-12-07T17:44:11Z",
  "rules": {
   "fps": "Median of at least 35 fps, with 1% lows of at least 25 fps",
   "rt": "Ray-traced lighting on, at Xbox Series S quality or better",
   "image": "No immersion-breaking artefacts",
   "vram": "16 GB of VRAM or less",
-  "ram": "40 GB of system RAM or less",
+  "ram": "32 GB of system RAM or less",
   "stability": "No crashes, or very rare ones (at most 1 per 5 hours)"
  },
  "thresholds": {
   "medianFps": 35.0,
   "low1Fps": 25.0,
   "vramGb": 16.0,
-  "ramGb": 40.0,
+  "ramGb": 32.0,
   "crashesPerHour": 0.2,
   "minReports": 25,
   "slowFps": 15,
@@ -45,7 +45,7 @@
   "buildwatch": {
    "url": "https://buildwatch.online/",
    "updated": "2026-12-06T16:11:00Z",
-   "via": "direct",
+   "via": "cached copy",
    "graded": 20,
    "gradedAt": "2026-12-07T03:09:05Z",
    "pending": [
@@ -82,13 +82,18 @@
   },
   "fluxer": {
    "connected": true,
-   "checked": "2026-12-07T17:38:50Z"
+   "checked": "2026-12-07T17:44:12Z"
   }
  },
  "errors": [
+  "BuildWatch: curl: (35) Recv failure: Connection reset by peer",
   "GitHub: could not check activity for 2 repos, so they are kept in"
  ],
  "notes": [
+  {
+   "t": "2026-12-07T18:05:00Z",
+   "text": "Site owner: the RAM rule is now 32 GB of system RAM or less (was 40 GB). No grade changed: the highest RAM use among graded builds is 27 GB."
+  },
   {
    "t": "2026-12-07T17:45:00Z",
    "text": "Site owner: the RT and picture rules now use RT-on feature ratings from PortWatch's per-mode stats, instead of the published ratings, which come from RT-off runs for most builds. larp-amd and CNF pass the RT rule (3/6); ReVictory-RDNA3, VIctory-xmem and Darner fail it. New leader: larp-amd (3/6)."
@@ -1976,7 +1981,7 @@
    "name": "mandy (Leonida Continued)",
    "repo": "ProjectLeonida/mandy",
    "medianFps": 14.0,
-   "passed": 1,
+   "passed": 0,
    "takenDown": true,
    "pushedAt": "2026-12-05T20:39:37Z"
   },
@@ -2541,7 +2546,7 @@
     "lane": "Bar",
     "name": "Playable by this site's rules",
     "rule": "One build passes all six rules",
-    "extra": "Also needs 1% lows of 25 fps, 16 GB VRAM and 40 GB RAM in the same build.",
+    "extra": "Also needs 1% lows of 25 fps, 16 GB VRAM and 32 GB RAM in the same build.",
     "credit": null,
     "progress": [
      {
@@ -2753,11 +2758,11 @@
   },
   "rates": {
    "fps": {
-    "value": 0.03682666660154104,
+    "value": 0.036792099730740796,
     "basis": "trend"
    },
    "render": {
-    "value": 0.006282850436163627,
+    "value": 0.006276953120459386,
     "basis": "trend"
    },
    "lighting": {
@@ -2792,7 +2797,7 @@
    "margin": 1.5,
    "ceilingRefFps": 133.3,
    "bestRefFps": 24.8,
-   "rate": 0.03682666660154104,
+   "rate": 0.036792099730740796,
    "reference": "RTX 4070 / Ryzen 7 7700X class (PortWatch's reference PC)"
   },
   "officialLaunch": {

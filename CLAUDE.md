@@ -9,7 +9,7 @@ A project is playable only when ONE evaluation passes all six:
 2. Ray-traced lighting on, at Xbox Series S quality or better (RT off = fail: it breaks the lighting)
 3. No immersion-breaking artefacts
 4. ≤ 16 GB VRAM
-5. ≤ 40 GB system RAM
+5. ≤ 32 GB system RAM (site owner lowered it from 40 GB on 7 Dec 2026)
 6. No crashes, or very rare ones (≤ 1 per 5 hours)
 
 **Minimum testing (site owner, 1 Dec 2026):** the standings, verdict, leader, timeline and hardware estimates rely only
