@@ -1,181 +1,243 @@
 {
- "days": [
-  {
-   "date": "2026-12-06",
-   "coveredUntil": "2026-12-06T00:09:04Z",
-   "intro": "A busy day for the two ReVictory forks, mostly launcher polish and lighting/texture fixes; nothing else on the list merged anything player-facing.",
-   "projects": [
+  "days": [
     {
-     "name": "ReVictory-RDNA3",
-     "repo": "VGLALALA/ReVictory-RDNA3",
-     "improved": [
-      "The launcher no longer opens twice: starting it a second time brings the first window to the front.",
-      "The launcher can now read the Windows page-file setting even when it is stored in a less common registry format, and it can clear caches from the Game & Cache tab.",
-      "Adds a fix for a hazy look on windows, switched off by default; also hides the mouse cursor over the game window.",
-      "Adds PlayStation and keyboard button prompts and DualSense/DualShock 4 controller support (reports of adaptive triggers, light bar and haptics).",
-      "Texture and shader fixes that change how some console textures are addressed and how some 16-bit shader reads are handled; may reduce wrong or broken surfaces.",
-      "Adds a menu option to quit or restart the game from the F1 drawer, and splits big translation jobs across threads (may reduce stutter).",
-      "The rest is housekeeping (docs, notices, review automation) and does not affect play."
-     ]
+      "date": "2026-12-07",
+      "coveredUntil": "2026-12-07T00:09:11Z",
+      "intro": "A quiet day for measured results: most merged work was bug fixes in launchers, input and crash handling, plus compatibility and memory fixes. No project published new RT-on frame rates that change the standings.",
+      "projects": [
+        {
+          "name": "ReVictory-RDNA3",
+          "repo": "VGLALALA/ReVictory-RDNA3",
+          "improved": [
+            "Launcher fixes: the frame-cap setting no longer misreads the old 'Uncapped' value as 240 fps (which could judder with frame generation), the language button works, and settings are no longer wiped by the defaults button.",
+            "The F10 settings key no longer also toggles fly mode, so opening the menu does not move the player.",
+            "Memory pressure while shaders compile is handled better: the game now holds back queued shader work when the PC is close to running out of commit memory, aimed at the out-of-memory crashes some users reported. Unproven until testers confirm.",
+            "The saved list of shader pipelines now prunes ones not used for ten runs instead of growing forever, which should cut start-up work.",
+            "If the game asks to restart three times in a row, the launcher stops and says so instead of looping.",
+            "Download and admin-script handling was tightened (the graphics runtime files are verified, the page-file helper no longer uses a temp file). Security hardening, no gameplay change.",
+            "Reports a roughly 6.5% average fps gain from skipping empty host lists (the author's own figure)."
+          ]
+        },
+        {
+          "name": "ReVIctory",
+          "repo": "ReTerryDavis/ReVIctory",
+          "improved": [
+            "Keyboard and mouse bindings can now be changed and have their own F1 page.",
+            "Fewer crashes on exit with DLSS, and the log file is capped at 32 MiB so it cannot fill the disk.",
+            "NVIDIA hair strands are skipped by default, which should avoid a known rendering problem; a runtime borderless-window toggle (F12) and a read-only game-file check were added.",
+            "Shader pipeline caches are now kept per graphics card and driver, so a driver update no longer reuses stale ones."
+          ]
+        },
+        {
+          "name": "Darner",
+          "repo": "tyr0nsur/Darner",
+          "improved": [
+            "Optional keyboard driving controls and a text-cut-off fix in the F1 menu.",
+            "Wrong-looking textures with medium texture quality is under investigation (an opt-out setting exists); an optional shader replacement folder was added for testers.",
+            "A two-hour soak benchmark mode was added to measure memory growth, and benchmark scripts now work on PCs that use a decimal comma.",
+            "Several documents comparing Darner with larp's audio, input, frame generation and translator changes were added; these are notes and do not affect play."
+          ]
+        },
+        {
+          "name": "MiniVI",
+          "repo": "Androtim/MiniVI",
+          "improved": [
+            "A 'MiniXS v2.0.0' launch was merged to main, with README and community-link updates; the merged changes are mostly documentation, so no measurable play change is claimed."
+          ]
+        },
+        {
+          "name": "larp",
+          "repo": "gamingwithhomie/larp",
+          "improved": [
+            "Version 1.2.0 was announced for Windows NVIDIA, Windows AMD and Linux/Steam Deck. The announcement says the first launch recompiles the shader cache once, which takes several minutes. No new figures were taken from it."
+          ]
+        }
+      ],
+      "todo": [
+        "ReVictory-RDNA3: new reports of the pause menu not opening and freezing the character, menus and maps not loading, and freezes after cached pipelines load on launcher 3.2.",
+        "ReVictory-RDNA3: memory keeps growing while shaders compile on an RTX 5080, ending in an out-of-memory crash.",
+        "larp-amd: several fresh crash and black-screen reports on RX 9060 XT and RX 9070 XT, plus missing objects, broken cutscenes and a stutter every few seconds.",
+        "VIctory-xmem: a cross-hatch pattern over foliage on an RX 9060 XT, milky car windows on an RX 9070 XT, and frame drops in cinematic streaming on an RX 7700 XT.",
+        "Darner: wrong textures at medium texture quality, and fps variation of about 8-13% between runs on an RTX 5070 Ti.",
+        "MiniVI: 6 GB cards stuck at about 7-9 fps in a street scene because of per-frame copy cost."
+      ]
     },
     {
-     "name": "ReVIctory",
-     "repo": "ReTerryDavis/ReVictory",
-     "improved": [
-      "Reports a roughly 10 fps gain with ray tracing in dense areas from a fix to how uploads are scanned (author's own figure, unverified).",
-      "Fixes the sky going black for single frames with one of the in-place copy modes.",
-      "Fixes the interface scaling below 4K (phone screen, nearby missions and map icons), and a crash path on RDNA 2 cards where the device was being removed.",
-      "Adds shader fixes for some float and 16-bit operations, an option to limit indoor air and glass lighting haze over windows, and Discord Rich Presence.",
-      "The launcher copes better with PowerShell setup problems and with several override settings typed on one line; a missing shader file is now reported instead of exiting silently.",
-      "CI repairs and counters are housekeeping and do not affect play."
-     ]
+      "date": "2026-12-06",
+      "coveredUntil": "2026-12-06T00:09:04Z",
+      "intro": "A busy day for the two ReVictory forks, mostly launcher polish and lighting/texture fixes; nothing else on the list merged anything player-facing.",
+      "projects": [
+        {
+          "name": "ReVictory-RDNA3",
+          "repo": "VGLALALA/ReVictory-RDNA3",
+          "improved": [
+            "The launcher no longer opens twice: starting it a second time brings the first window to the front.",
+            "The launcher can now read the Windows page-file setting even when it is stored in a less common registry format, and it can clear caches from the Game & Cache tab.",
+            "Adds a fix for a hazy look on windows, switched off by default; also hides the mouse cursor over the game window.",
+            "Adds PlayStation and keyboard button prompts and DualSense/DualShock 4 controller support (reports of adaptive triggers, light bar and haptics).",
+            "Texture and shader fixes that change how some console textures are addressed and how some 16-bit shader reads are handled; may reduce wrong or broken surfaces.",
+            "Adds a menu option to quit or restart the game from the F1 drawer, and splits big translation jobs across threads (may reduce stutter).",
+            "The rest is housekeeping (docs, notices, review automation) and does not affect play."
+          ]
+        },
+        {
+          "name": "ReVIctory",
+          "repo": "ReTerryDavis/ReVictory",
+          "improved": [
+            "Reports a roughly 10 fps gain with ray tracing in dense areas from a fix to how uploads are scanned (author's own figure, unverified).",
+            "Fixes the sky going black for single frames with one of the in-place copy modes.",
+            "Fixes the interface scaling below 4K (phone screen, nearby missions and map icons), and a crash path on RDNA 2 cards where the device was being removed.",
+            "Adds shader fixes for some float and 16-bit operations, an option to limit indoor air and glass lighting haze over windows, and Discord Rich Presence.",
+            "The launcher copes better with PowerShell setup problems and with several override settings typed on one line; a missing shader file is now reported instead of exiting silently.",
+            "CI repairs and counters are housekeeping and do not affect play."
+          ]
+        },
+        {
+          "name": "VIctory-xmem",
+          "repo": "lobomfz/VIctory-xmem",
+          "improved": [
+            "Fixes a memory-room check at 720p (Series S quality), and a change to how speaker filters are passed in audio; effect on play is unclear."
+          ]
+        },
+        {
+          "name": "victory-bogdy",
+          "repo": "ByBogdy/victory-bogdy",
+          "improved": [
+            "Docs and website only: the launcher 0.3.0 guides now recommend a newer beta; does not affect play."
+          ]
+        }
+      ],
+      "todo": [
+        "Issue lists could not be read this run; no new open problems recorded.",
+        "Darner, longroad and MiniVI merged nothing user-visible today."
+      ]
     },
     {
-     "name": "VIctory-xmem",
-     "repo": "lobomfz/VIctory-xmem",
-     "improved": [
-      "Fixes a memory-room check at 720p (Series S quality), and a change to how speaker filters are passed in audio; effect on play is unclear."
-     ]
+      "date": "2026-12-05",
+      "coveredUntil": "2026-12-05T00:08:48Z",
+      "intro": "A busy evening for ReVIctory and MiniVI; most merged changes are about texture memory and shader safety. No frame-rate figures from the projects were verified by us.",
+      "projects": [
+        {
+          "name": "ReVIctory",
+          "repo": "reterrydavis/revictory",
+          "improved": [
+            "Several new opt-in switches guard against bad pixels: one removes invalid (NaN) values that can show up as black or flickering spots, one limits colours to the console's HDR range.",
+            "Texture memory work: an option drops the top detail levels of textures, a small-card floor keeps low-VRAM cards from loading overly tiny levels, and partly loaded textures now show their first complete level instead of garbage. Should help memory use and pop-in; effect unmeasured.",
+            "Shader accesses to shared memory are now bounds-checked, which targets crashes and corrupted output.",
+            "On-screen button prompts can now show PlayStation symbols, and the F3 overlay names memory trouble more clearly."
+          ]
+        },
+        {
+          "name": "VIctory-xmem",
+          "repo": "lobomfz/VIctory-xmem",
+          "improved": [
+            "A texture slot that is still loading now keeps the texture it was showing, which should cut texture swapping and flashing.",
+            "Adds an opt-in driver-based frame generation mode (frame-generated output does not count as fps) and extra upscaler exposure switches that may help brightness handling."
+          ]
+        },
+        {
+          "name": "MiniVI",
+          "repo": "MiniVI",
+          "improved": [
+            "High-VRAM ray-tracing cards are no longer capped at 512 MiB of card buffers, which may lift a memory bottleneck on those GPUs.",
+            "Ray-tracing shader translation and acceleration-structure handling got a batch of fixes and speed-ups, plus anti-flicker and texture-upload fixes ported from ReVIctory; effect on fps is unmeasured."
+          ]
+        },
+        {
+          "name": "Darner",
+          "repo": "TrustNo1/Darner",
+          "improved": [
+            "A new off-by-default option keeps indoor air lighting consistent with what is seen at the surface, aimed at indoor lighting looks."
+          ]
+        },
+        {
+          "name": "VIctory Bogdy",
+          "repo": "bybogdy/victory-bogdy",
+          "improved": [
+            "Beta 21 is now the recommended build; the project reports new FPS figures on its own chart (author's own, unverified)."
+          ]
+        }
+      ],
+      "todo": [
+        "VIctory-xmem: enabling HDR breaks frame generation; the Legion Go benchmark runs but gameplay never loads; water physics misbehave after early chapters.",
+        "Darner: a new crash report (error 0x887A0006) and a rendering oddity are open.",
+        "Vesper: automatic fix-and-verify runs keep failing.",
+        "longroad: a hard system freeze after about 16 minutes idle, and latency that rises as the cache grows.",
+        "MiniVI: new RTX 5060 and RTX 3070 (8 GB) tester reports are waiting to be read."
+      ]
     },
     {
-     "name": "victory-bogdy",
-     "repo": "ByBogdy/victory-bogdy",
-     "improved": [
-      "Docs and website only: the launcher 0.3.0 guides now recommend a newer beta; does not affect play."
-     ]
+      "date": "2026-12-04",
+      "coveredUntil": "2026-12-04T08:14:29Z",
+      "intro": "Three projects merged real work since yesterday: ReVIctory, VIctory-xmem and Darner (read from its official repo on GTA HUB). The others at the top merged nothing. Take-Two's ten new DMCA notices of 3 December took down mandy, XCL, Kelvaroq, TuxBox and several smaller ports.",
+      "projects": [
+        {
+          "name": "ReVIctory",
+          "repo": "ReTerryDavis/ReVIctory",
+          "improved": [
+            "Runs on Windows 10 now (#8, #38). Until now the build needed Windows 11's newer graphics runtime and simply failed to start on Windows 10; it now ships that runtime itself.",
+            "Upscaling and frame generation in the lighter Series S mode (#35). It looks smoother on weaker cards, but generated frames are not counted here: the rendered frame rate is what our 35 fps rule measures.",
+            "Fewer stutters from sound (#37). Voice decoding and reverb move off the game's own threads, as the console does on dedicated audio hardware, so busy audio scenes should no longer hold up frames.",
+            "Memory no longer grows the longer you play (#26). Unused graphics views are now released, which matters for long sessions on 8-12 GB cards.",
+            "First launch no longer fails when the shader cache folder is missing (#39), and texture uploads are guarded against a cause of hitches and crashes (#15).",
+            "Some effects now render as on the console (#31): the console's per-pixel coverage masks are respected, which fixes edges of things like foliage and fences that were drawn wrongly."
+          ]
+        },
+        {
+          "name": "VIctory-xmem",
+          "repo": "lobomfz/VIctory-xmem",
+          "improved": [
+            "Rendering fix for some graphics cards (#344). Shaders written for the console's 32-wide execution now keep the right lane layout on cards that run 64-wide, a general fix for a class of broken or flickering pixels (issue #189).",
+            "HDR brightness is consistent (#427): the game and the display output now agree on the screen's peak brightness, so HDR highlights should no longer look washed out or clipped.",
+            "Clearer Linux memory advice (#416): the launcher now suggests the larger GPU memory window the README recommends for AMD cards, which avoids out-of-memory stalls.",
+            "About 15 other merges are housekeeping (tests, tools, config files, documentation) with no effect on play."
+          ]
+        },
+        {
+          "name": "Darner",
+          "repo": "tyr0nsur/Darner",
+          "improved": [
+            "Indoor haze looks right (#94): dust and particles indoors no longer add too much light, which made rooms look foggy and over-bright. On by default.",
+            "Fewer wrong or stale textures and effects (#163): some graphics data the game updates was missed when it crossed a memory-page boundary; the author reports both cases he tested are now caught on an RTX 4070 Ti SUPER.",
+            "Safer after updating (#192): shader caches left behind by a different build are no longer loaded, a cause of glitches or crashes right after switching versions."
+          ]
+        }
+      ],
+      "todo": [
+        "VIctory-xmem: a crash in the intro cutscene on an RX 7900 XTX (#444), an allocator freeze (#436), two shader pipelines failing so the game never reaches play (#446), and mouse sensitivity not always applied (#447).",
+        "JAXE: random crashes and 'GPU removed' errors (#194, #195), a crash at 1440p in Series S mode (#191), shadow artefacts and skipped draws on an RX 6700 XT (#192), and trees popping in at short range (#193).",
+        "Darner: a crash with ray tracing on (#246), metal shading and reflections broken again in the newest build (#252), and phone screens showing dark indoors (#254).",
+        "vesper: a run of failed installs and failed launches reported through its launcher (#51-#56), plus open tasks for RDNA 2 performance and a frame generation error (#49, #50).",
+        "victory-lowmem: a crash on the loading screen and shaders not preloading (#1, #2)."
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "intro": "First summary. Most projects showed no merged PRs or issues in the last three days. Open pull requests are proposals and are not counted as improvements.",
+      "projects": [
+        {
+          "name": "VIctory-xmem",
+          "repo": "lobomfz/VIctory-xmem",
+          "improved": [
+            "Merged: the DualSense controller's trigger notch, rumble split and per-zone vibration for the PS5 build (#367).",
+            "Not yet merged: about ten open performance PRs (texture memory reuse, shadow-view caching, SIMD texture packing); #369 reports +19% average fps and 1% lows on an RX 6800 XT, the author's own figure."
+          ]
+        },
+        {
+          "name": "vesper",
+          "repo": "monte-alt/vesper",
+          "improved": [
+            "Merged: splitting large lazily loaded title-memory sections (#17), read from the title only."
+          ]
+        }
+      ],
+      "todo": [
+        "VIctory-xmem: a crash at the opening cutscene on an RX 9070 XT (#366) and another in a scene at a character's house (#358).",
+        "VIctory-xmem: frame rate falls from about 15 to 1-2 fps in one scene (#359), and long frames while driving fast on an RX 7900 XTX (#365).",
+        "VIctory-xmem: interior lighting changes with camera framing and a recent merge may have broken lighting (#353, #350).",
+        "vesper: several install and fix-and-verify failure reports (#51, #52, #54, #55), plus claimed tasks for RDNA 2 indirect clamps, an FSR 3.1.6 frame generation error and keeping peak memory under 20 GB for 16 GB RAM machines (#47, #49, #50)."
+      ],
+      "coveredUntil": "2026-12-03T20:57:00Z"
     }
-   ],
-   "todo": [
-    "Issue lists could not be read this run; no new open problems recorded.",
-    "Darner, longroad and MiniVI merged nothing user-visible today."
-   ]
-  },
-  {
-   "date": "2026-12-05",
-   "coveredUntil": "2026-12-05T00:08:48Z",
-   "intro": "A busy evening for ReVIctory and MiniVI; most merged changes are about texture memory and shader safety. No frame-rate figures from the projects were verified by us.",
-   "projects": [
-    {
-     "name": "ReVIctory",
-     "repo": "reterrydavis/revictory",
-     "improved": [
-      "Several new opt-in switches guard against bad pixels: one removes invalid (NaN) values that can show up as black or flickering spots, one limits colours to the console's HDR range.",
-      "Texture memory work: an option drops the top detail levels of textures, a small-card floor keeps low-VRAM cards from loading overly tiny levels, and partly loaded textures now show their first complete level instead of garbage. Should help memory use and pop-in; effect unmeasured.",
-      "Shader accesses to shared memory are now bounds-checked, which targets crashes and corrupted output.",
-      "On-screen button prompts can now show PlayStation symbols, and the F3 overlay names memory trouble more clearly."
-     ]
-    },
-    {
-     "name": "VIctory-xmem",
-     "repo": "lobomfz/VIctory-xmem",
-     "improved": [
-      "A texture slot that is still loading now keeps the texture it was showing, which should cut texture swapping and flashing.",
-      "Adds an opt-in driver-based frame generation mode (frame-generated output does not count as fps) and extra upscaler exposure switches that may help brightness handling."
-     ]
-    },
-    {
-     "name": "MiniVI",
-     "repo": "MiniVI",
-     "improved": [
-      "High-VRAM ray-tracing cards are no longer capped at 512 MiB of card buffers, which may lift a memory bottleneck on those GPUs.",
-      "Ray-tracing shader translation and acceleration-structure handling got a batch of fixes and speed-ups, plus anti-flicker and texture-upload fixes ported from ReVIctory; effect on fps is unmeasured."
-     ]
-    },
-    {
-     "name": "Darner",
-     "repo": "TrustNo1/Darner",
-     "improved": [
-      "A new off-by-default option keeps indoor air lighting consistent with what is seen at the surface, aimed at indoor lighting looks."
-     ]
-    },
-    {
-     "name": "VIctory Bogdy",
-     "repo": "bybogdy/victory-bogdy",
-     "improved": [
-      "Beta 21 is now the recommended build; the project reports new FPS figures on its own chart (author's own, unverified)."
-     ]
-    }
-   ],
-   "todo": [
-    "VIctory-xmem: enabling HDR breaks frame generation; the Legion Go benchmark runs but gameplay never loads; water physics misbehave after early chapters.",
-    "Darner: a new crash report (error 0x887A0006) and a rendering oddity are open.",
-    "Vesper: automatic fix-and-verify runs keep failing.",
-    "longroad: a hard system freeze after about 16 minutes idle, and latency that rises as the cache grows.",
-    "MiniVI: new RTX 5060 and RTX 3070 (8 GB) tester reports are waiting to be read."
-   ]
-  },
-  {
-   "date": "2026-12-04",
-   "coveredUntil": "2026-12-04T08:14:29Z",
-   "intro": "Three projects merged real work since yesterday: ReVIctory, VIctory-xmem and Darner (read from its official repo on GTA HUB). The others at the top merged nothing. Take-Two's ten new DMCA notices of 3 December took down mandy, XCL, Kelvaroq, TuxBox and several smaller ports.",
-   "projects": [
-    {
-     "name": "ReVIctory",
-     "repo": "ReTerryDavis/ReVIctory",
-     "improved": [
-      "Runs on Windows 10 now (#8, #38). Until now the build needed Windows 11's newer graphics runtime and simply failed to start on Windows 10; it now ships that runtime itself.",
-      "Upscaling and frame generation in the lighter Series S mode (#35). It looks smoother on weaker cards, but generated frames are not counted here: the rendered frame rate is what our 35 fps rule measures.",
-      "Fewer stutters from sound (#37). Voice decoding and reverb move off the game's own threads, as the console does on dedicated audio hardware, so busy audio scenes should no longer hold up frames.",
-      "Memory no longer grows the longer you play (#26). Unused graphics views are now released, which matters for long sessions on 8-12 GB cards.",
-      "First launch no longer fails when the shader cache folder is missing (#39), and texture uploads are guarded against a cause of hitches and crashes (#15).",
-      "Some effects now render as on the console (#31): the console's per-pixel coverage masks are respected, which fixes edges of things like foliage and fences that were drawn wrongly."
-     ]
-    },
-    {
-     "name": "VIctory-xmem",
-     "repo": "lobomfz/VIctory-xmem",
-     "improved": [
-      "Rendering fix for some graphics cards (#344). Shaders written for the console's 32-wide execution now keep the right lane layout on cards that run 64-wide, a general fix for a class of broken or flickering pixels (issue #189).",
-      "HDR brightness is consistent (#427): the game and the display output now agree on the screen's peak brightness, so HDR highlights should no longer look washed out or clipped.",
-      "Clearer Linux memory advice (#416): the launcher now suggests the larger GPU memory window the README recommends for AMD cards, which avoids out-of-memory stalls.",
-      "About 15 other merges are housekeeping (tests, tools, config files, documentation) with no effect on play."
-     ]
-    },
-    {
-     "name": "Darner",
-     "repo": "tyr0nsur/Darner",
-     "improved": [
-      "Indoor haze looks right (#94): dust and particles indoors no longer add too much light, which made rooms look foggy and over-bright. On by default.",
-      "Fewer wrong or stale textures and effects (#163): some graphics data the game updates was missed when it crossed a memory-page boundary; the author reports both cases he tested are now caught on an RTX 4070 Ti SUPER.",
-      "Safer after updating (#192): shader caches left behind by a different build are no longer loaded, a cause of glitches or crashes right after switching versions."
-     ]
-    }
-   ],
-   "todo": [
-    "VIctory-xmem: a crash in the intro cutscene on an RX 7900 XTX (#444), an allocator freeze (#436), two shader pipelines failing so the game never reaches play (#446), and mouse sensitivity not always applied (#447).",
-    "JAXE: random crashes and 'GPU removed' errors (#194, #195), a crash at 1440p in Series S mode (#191), shadow artefacts and skipped draws on an RX 6700 XT (#192), and trees popping in at short range (#193).",
-    "Darner: a crash with ray tracing on (#246), metal shading and reflections broken again in the newest build (#252), and phone screens showing dark indoors (#254).",
-    "vesper: a run of failed installs and failed launches reported through its launcher (#51-#56), plus open tasks for RDNA 2 performance and a frame generation error (#49, #50).",
-    "victory-lowmem: a crash on the loading screen and shaders not preloading (#1, #2)."
-   ]
-  },
-  {
-   "date": "2026-12-03",
-   "intro": "First summary. Most projects showed no merged PRs or issues in the last three days. Open pull requests are proposals and are not counted as improvements.",
-   "projects": [
-    {
-     "name": "VIctory-xmem",
-     "repo": "lobomfz/VIctory-xmem",
-     "improved": [
-      "Merged: the DualSense controller's trigger notch, rumble split and per-zone vibration for the PS5 build (#367).",
-      "Not yet merged: about ten open performance PRs (texture memory reuse, shadow-view caching, SIMD texture packing); #369 reports +19% average fps and 1% lows on an RX 6800 XT, the author's own figure."
-     ]
-    },
-    {
-     "name": "vesper",
-     "repo": "monte-alt/vesper",
-     "improved": [
-      "Merged: splitting large lazily loaded title-memory sections (#17), read from the title only."
-     ]
-    }
-   ],
-   "todo": [
-    "VIctory-xmem: a crash at the opening cutscene on an RX 9070 XT (#366) and another in a scene at a character's house (#358).",
-    "VIctory-xmem: frame rate falls from about 15 to 1-2 fps in one scene (#359), and long frames while driving fast on an RX 7900 XTX (#365).",
-    "VIctory-xmem: interior lighting changes with camera framing and a recent merge may have broken lighting (#353, #350).",
-    "vesper: several install and fix-and-verify failure reports (#51, #52, #54, #55), plus claimed tasks for RDNA 2 indirect clamps, an FSR 3.1.6 frame generation error and keeping peak memory under 20 GB for 16 GB RAM machines (#47, #49, #50)."
-   ],
-   "coveredUntil": "2026-12-03T20:57:00Z"
-  }
- ]
+  ]
 }
