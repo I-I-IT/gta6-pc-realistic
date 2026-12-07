@@ -42,7 +42,7 @@ MEDIAN_MIN, LOW_MIN, VRAM_MAX, RAM_MAX = 35.0, 25.0, 16.0, 40.0
 CRASH_MAX_PER_HOUR = 0.2          # "very rare" = at most one crash per 5 hours
 MIN_REPORTS = 25                  # site owner (1 Dec): standings rely only on builds with 25+ RT-on reports
 WATCH_MIN = 15                    # 15-24 RT-on reports: shown on the To Watch tab, never in the standings
-SLOW_FPS = 10                     # site owner (3 Dec): builds under 10 fps median leave the main list
+SLOW_FPS = 15                     # site owner (3 Dec, raised from 10 on 7 Dec): builds under 15 fps median leave the main list
 ACTIVE_HOURS = 48                 # site owner (1 Dec): a project whose repo had no push in 48 h is excluded
 RT_FEATURE_MIN = 0.8              # crowd rating of RT + lighting needed to call it console-quality
 RENDER_MIN = 0.9                  # crowd render rating needed for "no immersion-breaking artefacts"

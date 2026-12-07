@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T12:25:02Z",
+ "generated": "2026-12-07T12:28:26Z",
  "rules": {
   "fps": "Median of at least 35 fps, with 1% lows of at least 25 fps",
   "rt": "Ray-traced lighting on, at Xbox Series S quality or better",
@@ -15,7 +15,7 @@
   "ramGb": 40.0,
   "crashesPerHour": 0.2,
   "minReports": 25,
-  "slowFps": 10,
+  "slowFps": 15,
   "watchMinReports": 15,
   "activeHours": 48,
   "rtRating": 0.8,
@@ -78,17 +78,21 @@
   },
   "manual": {
    "entries": 4,
-   "lastCheck": "2026-12-07T12:30:00Z"
+   "lastCheck": "2026-12-07T12:40:00Z"
   },
   "fluxer": {
    "connected": true,
-   "checked": "2026-12-07T12:25:04Z"
+   "checked": "2026-12-07T12:28:27Z"
   }
  },
  "errors": [
   "GitHub: could not check activity for 2 repos, so they are kept in"
  ],
  "notes": [
+  {
+   "t": "2026-12-07T12:40:00Z",
+   "text": "Site owner raised the inclusion threshold from 10 to 15 fps (RT-on median): ReVIctory, Whiplash-NVIDIA, mandy and MiniVI move from the standings to the under-15-fps list. Leader unchanged."
+  },
   {
    "t": "2026-12-06T15:09:00Z",
    "text": "larp: v1.1.9 (NVIDIA + Linux/Proton) and v1.1.8-AMD released; no new measurements, standings unchanged."
@@ -200,135 +204,6 @@
    },
    "pushedAt": "2026-12-07T09:51:07Z",
    "fpsRtOn": 18.6,
-   "fpsRtOnSource": "portwatch",
-   "passed": 3,
-   "failed": 2,
-   "status": "not-playable",
-   "primary": "portwatch"
-  },
-  {
-   "id": "reterrydavis/revictory",
-   "name": "ReVIctory",
-   "repo": "ReTerryDavis/ReVIctory",
-   "evaluations": [
-    {
-     "source": "portwatch",
-     "metrics": {
-      "route": "Community reports (PortWatch Lab)",
-      "reportsTotal": 214,
-      "reportsRtOn": 78,
-      "withEvidence": 57,
-      "fpsRtOff": 18.4,
-      "medianFps": 13.8,
-      "fpsRt": "on",
-      "low1": null,
-      "fpsRange": [
-       12.8,
-       15
-      ],
-      "vram": 12.0,
-      "ram": 24.0,
-      "crashesPerHour": 0.1,
-      "render": 0.74,
-      "rtRating": 0.19,
-      "lightingRating": 0.62
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Median 13.8 fps with RT on, needs 35"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "78 runs with RT on, but picture ratings mix them with RT-off runs"
-      },
-      "image": {
-       "state": "fail",
-       "why": "Picture rated 0.74; weak: lighting 0.62, shadows 0.67"
-      },
-      "vram": {
-       "state": "pass",
-       "why": "12 GB VRAM"
-      },
-      "ram": {
-       "state": "pass",
-       "why": "24 GB RAM"
-      },
-      "stability": {
-       "state": "pass",
-       "why": "0.1 crashes per hour"
-      }
-     },
-     "passed": 3,
-     "failed": 2,
-     "status": "not-playable",
-     "lanes": {
-      "speed": 2,
-      "picture": 3,
-      "stability": 3
-     },
-     "asOf": "2026-12-07T09:35:44.783Z"
-    },
-    {
-     "source": "buildwatch",
-     "metrics": {
-      "route": "BuildWatch test, cross-checked",
-      "selfReported": false,
-      "fpsRt": "on",
-      "skeptic": "BuildWatch's RT-off figure does not count; the README's RT-on figure (about 15 fps) is used.",
-      "medianFps": 15.0,
-      "low1": 6.1,
-      "vram": null,
-      "ram": null,
-      "note": null,
-      "crossCheck": "BuildWatch measured about 37 fps on an RX 9070 XT with RT off (40 prologue, 35.5 open world). The README says turning ray tracing on halves that, to about 15 fps. BuildWatch re-listed this entry; figures unchanged. Repo not re-read this run.",
-      "sourceUrl": "https://buildwatch.online/"
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Median 15 fps with RT on, 1% lows 6.1; needs 35/25 with RT on"
-      },
-      "rt": {
-       "state": "fail",
-       "why": "README: ray tracing works at about 15 fps; PortWatch's 13 RT-on reports rate RT 0.75 (needs 0.8)"
-      },
-      "image": {
-       "state": "pass",
-       "why": "Minor artefacts only"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "fail",
-       "why": "Crashes more than once an hour: PortWatch's 13 RT-on reports average 2.58 crashes an hour; BuildWatch saw none in one session"
-      }
-     },
-     "passed": 1,
-     "failed": 3,
-     "status": "not-playable",
-     "lanes": null,
-     "asOf": "2026-12-06T16:11:00Z",
-     "checkedAt": "2026-12-02T00:09:42Z"
-    }
-   ],
-   "platforms": {
-    "os": [
-     "Windows"
-    ],
-    "gpu": [
-     "NVIDIA",
-     "AMD"
-    ]
-   },
-   "pushedAt": "2026-12-07T04:29:58Z",
-   "fpsRtOn": 13.8,
    "fpsRtOnSource": "portwatch",
    "passed": 3,
    "failed": 2,
@@ -805,320 +680,6 @@
    "primary": "portwatch"
   },
   {
-   "id": "whiplash-nvidia",
-   "name": "Whiplash-NVIDIA",
-   "repo": null,
-   "evaluations": [
-    {
-     "source": "portwatch",
-     "metrics": {
-      "route": "Community reports (PortWatch Lab)",
-      "reportsTotal": 66,
-      "reportsRtOn": 87,
-      "withEvidence": 17,
-      "fpsRtOff": 12.7,
-      "medianFps": 13.0,
-      "fpsRt": "on",
-      "low1": null,
-      "fpsRange": [
-       12.1,
-       13.9
-      ],
-      "vram": 14.0,
-      "ram": 29.0,
-      "crashesPerHour": 0.99,
-      "render": 0.64,
-      "rtRating": 0.06,
-      "lightingRating": 0.79
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Median 13 fps with RT on, needs 35"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "87 runs with RT on, but picture ratings mix them with RT-off runs"
-      },
-      "image": {
-       "state": "fail",
-       "why": "Picture rated 0.64; weak: textures 0.51, water 0.55"
-      },
-      "vram": {
-       "state": "pass",
-       "why": "14 GB VRAM"
-      },
-      "ram": {
-       "state": "pass",
-       "why": "29 GB RAM"
-      },
-      "stability": {
-       "state": "fail",
-       "why": "0.99 crashes per hour, limit 0.2"
-      }
-     },
-     "passed": 2,
-     "failed": 3,
-     "status": "not-playable",
-     "lanes": {
-      "speed": 2,
-      "picture": 3,
-      "stability": 1
-     },
-     "asOf": "2026-12-07T09:35:44.783Z"
-    }
-   ],
-   "platforms": {
-    "os": [],
-    "gpu": [
-     "NVIDIA"
-    ]
-   },
-   "pushedAt": null,
-   "fpsRtOn": 13.0,
-   "fpsRtOnSource": "portwatch",
-   "passed": 2,
-   "failed": 3,
-   "status": "not-playable",
-   "primary": "portwatch"
-  },
-  {
-   "id": "projectleonida/mandy",
-   "name": "mandy (Leonida Continued)",
-   "repo": "ProjectLeonida/mandy",
-   "evaluations": [
-    {
-     "source": "portwatch",
-     "metrics": {
-      "route": "Community reports (PortWatch Lab)",
-      "reportsTotal": 254,
-      "reportsRtOn": 59,
-      "withEvidence": 54,
-      "fpsRtOff": 15.7,
-      "medianFps": 14.0,
-      "fpsRt": "on",
-      "low1": null,
-      "fpsRange": [
-       12.2,
-       16
-      ],
-      "vram": 17.6,
-      "ram": 35.0,
-      "crashesPerHour": 0.69,
-      "render": 0.88,
-      "rtRating": 0.14,
-      "lightingRating": 0.66
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Median 14 fps with RT on, needs 35"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "59 runs with RT on, but picture ratings mix them with RT-off runs"
-      },
-      "image": {
-       "state": "fail",
-       "why": "Picture rated 0.88; weak: lighting 0.66, shadows 0.67, textures 0.60"
-      },
-      "vram": {
-       "state": "fail",
-       "why": "17.6 GB VRAM, limit 16"
-      },
-      "ram": {
-       "state": "pass",
-       "why": "35 GB RAM"
-      },
-      "stability": {
-       "state": "fail",
-       "why": "0.69 crashes per hour, limit 0.2"
-      }
-     },
-     "passed": 1,
-     "failed": 4,
-     "status": "not-playable",
-     "lanes": {
-      "speed": 2,
-      "picture": 3,
-      "stability": 1
-     },
-     "asOf": "2026-12-07T09:35:44.783Z"
-    },
-    {
-     "source": "buildwatch",
-     "metrics": {
-      "route": "BuildWatch test, cross-checked",
-      "selfReported": false,
-      "fpsRt": "off",
-      "skeptic": "Slowest stated figure (about 13 fps driving on an RX 6800, RT off) is used; RT on can only be slower.",
-      "medianFps": 13.0,
-      "low1": 5.7,
-      "vram": null,
-      "ram": null,
-      "note": null,
-      "crossCheck": "BuildWatch: 18 fps average, 16 in the open world, RT off, DLSS Quality. README: 16-18 fps on an RTX 4060 Ti, 14-16 walking and about 13 driving on an RX 6800, RT off. BuildWatch re-listed this entry (Series S, DLSS Quality, no RT; open world 16, prologue 20); figures unchanged. BuildWatch re-listed this entry 3 Dec; figures unchanged. Repo not re-read this run.",
-      "sourceUrl": "https://buildwatch.online/"
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Median 13 fps with RT off, 1% lows 5.7; needs 35/25 with RT on"
-      },
-      "rt": {
-       "state": "fail",
-       "why": "BuildWatch tested with no ray tracing, the build's default; the README says RT light is stood in for. Its -RayTracing switch is slower, and PortWatch's 3 RT-on reports rate RT 0.04"
-      },
-      "image": {
-       "state": "pass",
-       "why": "Minor artefacts only"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "No crashes in BuildWatch's session, one freeze of 5 s or more; one session cannot show at most one crash per 5 hours"
-      }
-     },
-     "passed": 1,
-     "failed": 2,
-     "status": "not-playable",
-     "lanes": null,
-     "asOf": "2026-12-06T16:11:00Z",
-     "checkedAt": "2026-12-03T06:10:00Z"
-    },
-    {
-     "source": "manual",
-     "metrics": {
-      "route": "Project's own README (self-reported, unverified)",
-      "selfReported": true,
-      "fpsRt": "off",
-      "skeptic": "The lowest stated rendered rate is used: 14 fps walking downtown on an RX 6800, not 16 to 18 fps standing still on an RTX 4060 Ti. Frame-generated frames are not counted. RT is off by default; an optional real RT mode exists but no frame rate is given for it. The 32 GB in the test PCs is installed RAM, not usage, so RAM stays blank.",
-      "medianFps": 14.0,
-      "low1": null,
-      "vram": null,
-      "ram": null,
-      "note": "Self-reported by the maintainer with RT off at Series X settings. Unverified by community testers. Linux runs through Wine/Proton per its README.",
-      "crossCheck": null,
-      "sourceUrl": "https://github.com/ProjectLeonida/mandy#readme"
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Median 14 fps with RT off; needs 35/25 with RT on"
-      },
-      "rt": {
-       "state": "fail",
-       "why": "RT off"
-      },
-      "image": {
-       "state": "fail",
-       "why": "README: one-frame flashes, plants flickering in and out, darker water, ray-traced light replaced by an estimate"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "No session length or crash rate stated"
-      }
-     },
-     "passed": 0,
-     "failed": 3,
-     "status": "not-playable",
-     "lanes": null,
-     "asOf": "2026-11-30T23:30:00Z",
-     "stage": "Open world, playable by its own description"
-    },
-    {
-     "source": "vuyp",
-     "metrics": {
-      "route": "vuyp tracker (frozen 28 Nov)",
-      "fpsRt": null,
-      "fpsRange": null,
-      "medianFps": null,
-      "picture": null,
-      "speedNote": null,
-      "stabilityNote": null,
-      "minutesTested": null,
-      "pictureStep": null
-     },
-     "checks": {
-      "fps": {
-       "state": "unknown",
-       "why": "No frame rate reported"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "Ray-tracing state not measured"
-      },
-      "image": {
-       "state": "unknown",
-       "why": "Picture not rated"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "No stability run reported"
-      }
-     },
-     "passed": 0,
-     "failed": 0,
-     "status": "no-data",
-     "lanes": null,
-     "asOf": "2026-11-27T23:19:00Z",
-     "stage": "Recognisable picture"
-    }
-   ],
-   "platforms": {
-    "os": [
-     "Windows",
-     "Linux"
-    ],
-    "gpu": [
-     "NVIDIA",
-     "AMD"
-    ]
-   },
-   "links": [
-    {
-     "label": "Official repo (clearfieldswimming.com)",
-     "url": "https://clearfieldswimming.com/leonida/mandy"
-    }
-   ],
-   "gitUrls": [
-    "https://clearfieldswimming.com/leonida/mandy"
-   ],
-   "pushedAt": "2026-12-05T20:39:37Z",
-   "takenDown": true,
-   "takenDownOn": "2026-12-03",
-   "movedTo": "https://clearfieldswimming.com/leonida/mandy",
-   "fpsRtOn": 14.0,
-   "fpsRtOnSource": "portwatch",
-   "passed": 1,
-   "failed": 4,
-   "status": "not-playable",
-   "primary": "portwatch"
-  },
-  {
    "id": "slaktarn700/slaktarnvi",
    "name": "SlaktarnVI",
    "repo": "Slaktarn700/SlaktarnVI",
@@ -1265,85 +826,6 @@
    "pushedAt": null,
    "passed": 0,
    "failed": 2,
-   "status": "not-playable",
-   "primary": "portwatch"
-  },
-  {
-   "id": "androtim/minivi",
-   "name": "MiniVI",
-   "repo": "Androtim/MiniVI",
-   "evaluations": [
-    {
-     "source": "portwatch",
-     "metrics": {
-      "route": "Community reports (PortWatch Lab)",
-      "reportsTotal": 90,
-      "reportsRtOn": 30,
-      "withEvidence": 43,
-      "fpsRtOff": 16.2,
-      "medianFps": 12.0,
-      "fpsRt": "on",
-      "low1": null,
-      "fpsRange": [
-       10.5,
-       13.6
-      ],
-      "vram": null,
-      "ram": null,
-      "crashesPerHour": 1.43,
-      "render": 0.81,
-      "rtRating": 0.13,
-      "lightingRating": 0.65
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Median 12 fps with RT on, needs 35"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "30 runs with RT on, but picture ratings mix them with RT-off runs"
-      },
-      "image": {
-       "state": "fail",
-       "why": "Picture rated 0.81; weak: lighting 0.65, shadows 0.62, textures 0.67"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "fail",
-       "why": "1.43 crashes per hour, limit 0.2"
-      }
-     },
-     "passed": 0,
-     "failed": 3,
-     "status": "not-playable",
-     "lanes": {
-      "speed": 2,
-      "picture": 3,
-      "stability": 1
-     },
-     "asOf": "2026-12-07T09:35:44.783Z"
-    }
-   ],
-   "platforms": {
-    "os": [],
-    "gpu": [
-     "NVIDIA",
-     "AMD"
-    ]
-   },
-   "pushedAt": "2026-12-07T02:45:01Z",
-   "fpsRtOn": 12.0,
-   "fpsRtOnSource": "portwatch",
-   "passed": 0,
-   "failed": 3,
    "status": "not-playable",
    "primary": "portwatch"
   },
@@ -2477,6 +1959,38 @@
  ],
  "tooSlow": [
   {
+   "name": "mandy (Leonida Continued)",
+   "repo": "ProjectLeonida/mandy",
+   "medianFps": 14.0,
+   "passed": 1,
+   "takenDown": true,
+   "pushedAt": "2026-12-05T20:39:37Z"
+  },
+  {
+   "name": "ReVIctory",
+   "repo": "ReTerryDavis/ReVIctory",
+   "medianFps": 13.8,
+   "passed": 3,
+   "takenDown": false,
+   "pushedAt": "2026-12-07T04:29:58Z"
+  },
+  {
+   "name": "Whiplash-NVIDIA",
+   "repo": null,
+   "medianFps": 13.0,
+   "passed": 2,
+   "takenDown": false,
+   "pushedAt": null
+  },
+  {
+   "name": "MiniVI",
+   "repo": "Androtim/MiniVI",
+   "medianFps": 12.0,
+   "passed": 0,
+   "takenDown": false,
+   "pushedAt": "2026-12-07T02:45:01Z"
+  },
+  {
    "name": "victory-fork",
    "repo": "fxceless/victory-fork",
    "medianFps": 3.0,
@@ -3278,9 +2792,9 @@
   },
   "gate": null,
   "memory": {
-   "vramNow": 12.0,
+   "vramNow": 12.2,
    "ramNow": 10.0,
-   "cardVramNow": 12,
+   "cardVramNow": 16,
    "vramOptimised": 8,
    "ramOptimised": 16
   },
@@ -3294,14 +2808,14 @@
    },
    "launch": {
     "NVIDIA": {
-     "name": "RTX 3060 12 GB",
-     "vram": 12,
-     "date": "2027-01-16T00:00:00Z"
+     "name": "RTX 4060 Ti 16 GB",
+     "vram": 16,
+     "date": "2026-12-26T00:00:00Z"
     },
     "AMD": {
-     "name": "RX 6700 XT",
-     "vram": 12,
-     "date": "2027-01-27T00:00:00Z"
+     "name": "RX 7600 XT",
+     "vram": 16,
+     "date": "2027-01-20T00:00:00Z"
     },
     "Intel": {
      "name": "Arc A770",

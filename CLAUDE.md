@@ -45,6 +45,9 @@ standings. Also watch BuildWatch re-tests and Fluxer posts of these projects for
 the REST API; cache in `data/sources/repo-activity.json`). Builds on PortWatch with no public repo are kept. Do not
 spend hand checks on excluded projects; if a taken-down project reappears under a new repo, add an alias.
 
+**Inclusion threshold (site owner, raised to 15 fps on 7 Dec 2026):** a standings build whose RT-on median is under 15 fps
+(`SLOW_FPS` in `update.py`) leaves the standings and is listed in the "under 15 fps" fold instead. Do not change it on your own.
+
 Grading lives in `scripts/update.py`. Do not edit thresholds or grading logic unless the site owner asks.
 
 **1% lows (site owner, 6 Dec 2026):** 1% lows come from BuildWatch's "99th percentile" frame time in ms (1% low fps = 1000 / ms).
