@@ -16,7 +16,7 @@ BuildWatch's scores and status labels are never used either.
 Standard library only. Run from the repo root:  python3 scripts/update.py
 """
 import tempfile
-import json, os, re, subprocess, sys, datetime
+import json, os, re, subprocess, sys, datetime, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import timeline
 import hardware
@@ -216,6 +216,64 @@ def fetch_portwatch_site():
         raise RuntimeError(f"PortWatch unreachable on {ips}")
 
 
+PORTWATCH_STATS_URL = "https://portwatch-vi.xyz/api/lab/stats/"
+STATS_MIN_RATINGS = 5             # an RT-on feature share from the stats endpoint needs at least this many ratings
+
+
+def fetch_portwatch_rt_stats(pw, errors):
+    """RT-on feature ratings for builds whose published PortWatch result is their RT-off mode.
+
+    community.json carries feature ratings (lighting, ray tracing, textures...) only for the mode PortWatch publishes
+    for a build, which is RT off for most of them; its per-mode summaries drop them. PortWatch's public stats endpoint
+    (/api/lab/stats/<build>, what its RT on/off toggle reads) gives each mode's ratings as counts of Yes / Partly / No
+    over the last 30 days. Cached in data/sources/portwatch-rt-stats.json; a build that cannot be fetched keeps its
+    last good copy."""
+    path = os.path.join(DATA, "sources", "portwatch-rt-stats.json")
+    cache = load(path, {"builds": {}})
+    want = [bid for bid, b in ((pw or {}).get("builds") or {}).items()
+            if b.get("rt") != "on" and (((b.get("modes") or {}).get("on") or {}).get("reports") or 0) >= WATCH_MIN]
+    if not want:
+        return cache["builds"]
+    pin, failed = [], []
+    for bid in want:
+        url = PORTWATCH_STATS_URL + urllib.parse.quote(bid, safe="")
+        try:
+            d = json.loads(curl(url, pin))
+        except Exception:
+            d = None
+        if d is None and not pin:
+            try:   # same DNS-over-HTTPS fallback as community.json
+                ans = json.loads(curl(f"https://cloudflare-dns.com/dns-query?name={PORTWATCH_HOST}&type=A",
+                                      ["-H", "accept: application/dns-json"]))
+                ip = next(a["data"] for a in ans.get("Answer", []) if a.get("type") == 1)
+                pin = ["--resolve", f"{PORTWATCH_HOST}:443:{ip}"]
+                d = json.loads(curl(url, pin))
+            except Exception:
+                d = None
+        on = ((d or {}).get("modes") or {}).get("on")
+        if not on or not isinstance(on.get("features"), dict):
+            failed.append(bid)
+            continue
+        cache["builds"][bid] = {"fetched": now_iso(), "at": d.get("at"), "reports": on.get("reports"),
+                                "features": on["features"], "picture": on.get("picture")}
+    if failed:
+        errors.append(f"PortWatch stats: RT-on ratings not fetched for {len(failed)} builds "
+                      f"({', '.join(failed[:5])}); their last good copy is used")
+    save(path, cache)
+    return cache["builds"]
+
+
+def stats_feature_shares(st):
+    """Yes / Partly / No counts -> share on PortWatch's 0-1 scale (Yes 1, Partly 0.5, No 0), unweighted."""
+    out = {}
+    for k, c in ((st or {}).get("features") or {}).items():
+        if isinstance(c, list) and len(c) == 3 and all(isinstance(x, (int, float)) for x in c):
+            n = sum(c)
+            if n >= STATS_MIN_RATINGS:
+                out[k] = round((c[0] + 0.5 * c[1]) / n, 2)
+    return out
+
+
 def num(x):
     try:
         return None if x is None else float(x)
@@ -228,9 +286,20 @@ def chk(state, why):
 
 
 # ---- Graders: each returns {metrics, checks{key:{state,why}}} -------------
-def grade_portwatch(b, p99_ms=None):
+def grade_portwatch(b, p99_ms=None, rt_stats=None):
     on = (b.get("modes") or {}).get("on")
-    feats = b.get("features") or {}
+    # Feature ratings must come from RT-on runs. community.json has them only for the build's published mode:
+    # when that is RT on, use them (PortWatch's weighted figures); when it is RT off, use the RT-on counts from
+    # PortWatch's stats endpoint (unweighted); with neither, there are no RT-on feature ratings.
+    if b.get("rt") == "on":
+        feats, feat_src = b.get("features") or {}, "published"
+    elif rt_stats:
+        feats, feat_src = stats_feature_shares(rt_stats), "stats"
+    else:
+        feats, feat_src = {}, None
+    feats = {k: v for k, v in feats.items() if isinstance(v, (int, float))}
+    if not feats:
+        feat_src = None
     m = {"route": "Community reports (PortWatch Lab)"}
     checks = {}
     n_on = (on or {}).get("reports") or 0
@@ -275,25 +344,30 @@ def grade_portwatch(b, p99_ms=None):
             checks["fps"] = gate("pass", f"Median {med:g} fps, 1% lows {low:.1f} fps (BuildWatch 99th percentile {p99_ms:g} ms)")
 
     rt, li = m["rtRating"], m["lightingRating"]
-    mixed = b.get("rt") != "on"   # build defaults to RT off: its picture ratings mostly come from RT-off runs
-    if mixed:
-        checks["rt"] = chk("unknown", f"{n_on} runs with RT on, but picture ratings mix them with RT-off runs")
+    m["featureSource"] = feat_src
+    src_note = " (from RT-on reports on PortWatch's stats, unweighted)" if feat_src == "stats" else ""
+    if feat_src is None:
+        checks["rt"] = chk("unknown", f"{n_on} runs with RT on, but PortWatch's feature ratings for them could not be read"
+                           if b.get("rt") != "on" else "Runs with RT on exist, but RT quality is not rated")
     elif rt is None or li is None:
-        checks["rt"] = chk("unknown", "Runs with RT on exist, but RT quality is not rated")
+        checks["rt"] = chk("unknown", "Runs with RT on exist, but RT quality is not rated" + src_note)
     elif rt >= RT_FEATURE_MIN and li >= RT_FEATURE_MIN:
-        checks["rt"] = gate("pass", f"RT rated {rt:.2f}, lighting {li:.2f}")
+        checks["rt"] = gate("pass", f"RT rated {rt:.2f}, lighting {li:.2f}" + src_note)
     else:
-        checks["rt"] = chk("fail", f"RT on but rated {rt:.2f} (lighting {li:.2f}); needs {RT_FEATURE_MIN} for console quality")
+        checks["rt"] = chk("fail", f"RT on but rated {rt:.2f} (lighting {li:.2f}); needs {RT_FEATURE_MIN} for console quality" + src_note)
 
-    low_feats = sorted((k, v) for k, v in feats.items() if isinstance(v, (int, float)) and v < FEATURE_FLOOR
-                       and not (mixed and k in ("raytracing", "reflections")))
+    low_feats = sorted((k, v) for k, v in feats.items() if v < FEATURE_FLOOR)
     if render is None:
         checks["image"] = chk("unknown", "Picture quality not rated")
     elif render >= RENDER_MIN and not low_feats:
-        checks["image"] = gate("pass", f"Picture rated {render:.2f}")
+        if feat_src is None:
+            checks["image"] = chk("unknown", f"Picture rated {render:.2f}, but no RT-on feature ratings to check for weak spots")
+        else:
+            checks["image"] = gate("pass", f"Picture rated {render:.2f}" + src_note)
     else:
         bad = ", ".join(f"{k} {v:.2f}" for k, v in low_feats[:4])
-        checks["image"] = chk("fail", f"Picture rated {render:.2f}" + (f"; weak: {bad}" if bad else ""))
+        checks["image"] = chk("fail", f"Picture rated {render:.2f}" + (f"; weak: {bad}" if bad else "")
+                              + (src_note if bad else ""))
 
     for key, val, lim, label in (("vram", vram, VRAM_MAX, "VRAM"), ("ram", ram, RAM_MAX, "RAM")):
         if val is None:
@@ -474,10 +548,11 @@ def main():
             p["repo"] = repo
         p["evaluations"].append(ev)
 
+    rt_stats = fetch_portwatch_rt_stats(pw, errors) if pw else {}
     if pw:
         for bid, b in (pw.get("builds") or {}).items():
             _bw = next((x for x in bwg.get("entries", []) if (x.get("repo") or "").lower() == (b.get("repo") or "").lower() and b.get("repo")), None)
-            m, c = grade_portwatch(b, num((_bw or {}).get("p99Ms")))
+            m, c = grade_portwatch(b, num((_bw or {}).get("p99Ms")), rt_stats.get(bid))
             vend = [v for v, x in (b.get("byVendor") or {}).items() if (x or {}).get("reports", 0) >= 1]
             add(b.get("name") or bid, b.get("repo"), "portwatch", m, c, {"asOf": pw.get("updated")},
                 {"gpu": vend})

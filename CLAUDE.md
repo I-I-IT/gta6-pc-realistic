@@ -45,6 +45,12 @@ standings. Also watch BuildWatch re-tests and Fluxer posts of these projects for
 the REST API; cache in `data/sources/repo-activity.json`). Builds on PortWatch with no public repo are kept. Do not
 spend hand checks on excluded projects; if a taken-down project reappears under a new repo, add an alias.
 
+**RT-on picture ratings (site owner, 7 Dec 2026):** the RT and picture rules use feature ratings (lighting, ray
+tracing, textures...) from RT-on runs only. PortWatch's `community.json` publishes them only for the build's published
+mode (usually RT off), so for those builds `update.py` reads the RT-on counts from PortWatch's public stats endpoint
+(`/api/lab/stats/<build>`, what its RT toggle shows; cache in `data/sources/portwatch-rt-stats.json`), Yes 1 /
+Partly 0.5 / No 0, unweighted, a feature counted from 5 ratings. Never fall back to RT-off ratings.
+
 **Inclusion threshold (site owner, raised to 15 fps on 7 Dec 2026):** a standings build whose RT-on median is under 15 fps
 (`SLOW_FPS` in `update.py`) leaves the standings and is listed in the "under 15 fps" fold instead. Do not change it on your own.
 
