@@ -4,32 +4,31 @@
   {
    "name": "larpcity",
    "url": "https://github.com/gamingwithhomie/larp",
-   "updated": "2026-12-07T17:39:00Z",
+   "updated": "2026-12-07T18:53:00Z",
    "verified": true,
    "vendor": "nvidia",
-   "desc": "#1 overall at 93% (CNF fork): the 1.2.3 update fixed a lot of graphical issues and improved performance a lot, though after 15–30 min of playing a lot of black shaders appear.",
-   "details": "larpcity (v1.2.3) is a CNF fork and the #1 verified NVIDIA/Windows build at 93% overall (85% stability, 90% graphics). The 1.2.3 update fixed a lot of graphical issues and improved performance a lot compared to earlier releases, delivering visuals on par with CNF. However, a huge con is that after 15–30 minutes of playing, a lot of black shaders appear. Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at native 2560 × 1440 (NO DLSS, RT On, 60 FPS cap).",
+   "desc": "#1 overall at 93% (CNF fork): v1.2.4 fixed a lot of shader issues and bugs, and improved performance, though there is some stuttering.",
+   "details": "larpcity (v1.2.4 by gamingwithhomie) is a CNF fork and the #1 verified NVIDIA/Windows build at 93% overall (85% stability, 90% graphics). The 1.2.4 update fixed a lot of shader issues and bugs and noticeably improved KB+M support (1:1 Raw Input mouse camera, keyboard vehicle driving, and map mouse controls). Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440 output (1280 × 720 render via NVIDIA DLSS Preset M, Frame Gen Off, RT On). Excluding 60 FPS menu/map screens, 94 active gameplay windows (13,499 frames over ~8m 06s in play.log) averaged 28.0 FPS (26.9 Median, 53.6 Max, 11.9 Min) with a 34.8 ms median frame time (43.6 ms p95, 62.9 ms p99) and VRAM climbing cleanly from 7.37 GB to 9.43 GB.",
    "metrics": {
     "story": "N/A",
     "stability": "85%",
     "graphics": "90%",
-    "fps": "25"
+    "fps": "28"
    },
    "pros": [
-    "CNF fork — the 1.2.3 update fixed a lot of graphical issues and improved performance a lot (#1 overall build at 93%).",
-    "Incredible visuals and graphics on par with CNF (90% Graphics score) at native 2560 × 1440 with NO DLSS and RT On.",
-    "86 usable shader replacements (0 refused, 0 frames dropped without a host pipeline) with strong early-session rendering.",
-    "85% stability score on RTX 5060 Ti 16GB + Ryzen 5 7600X."
+    "v1.2.4 fixed a lot of shader issues and bugs (86 usable shader replacements, 0 refused, 0 frames dropped without a host pipeline).",
+    "KB+M support is now better (direct 1:1 mouse camera, Raw Input, keyboard driving, and full map mouse navigation).",
+    "Hits 28.0 Avg FPS (26.9 Median, 53.6 Max) with 34.8 ms median frame time across 13,499 gameplay frames.",
+    "Low VRAM footprint (7.37 → 9.43 GB of 14.9 GB budget) at 2560 × 1440 DLSS with RT On."
    ],
    "cons": [
-    "Huge con: after 15–30 minutes of playing, a lot of black shaders appear.",
-    "Frequent stutters in earlier telemetry (longest presentation spike 4,110.1 ms) and slightly low FPS (24.62 Avg FPS in pre-1.2.3 play.log)."
+    "Occasional presentation spikes (longest 2,425.2 ms) during heavy pipeline compilation."
    ],
    "frameTime": {
-    "totalFrames": 10664,
-    "medianMs": 38.3,
-    "p95Ms": 48.5,
-    "p99Ms": 63.0
+    "totalFrames": 13499,
+    "medianMs": 34.8,
+    "p95Ms": 43.6,
+    "p99Ms": 62.9
    },
    "specRayTracing": "On"
   },

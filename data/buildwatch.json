@@ -1,6 +1,6 @@
 {
  "about": "Hand-graded from BuildWatch's own tests (buildwatch.online, builds.js), cross-checked with PortWatch's few RT-on reports and the repo's README, issues and pull requests. Worst figure wins. BuildWatch's scores and 'Playable' labels are never used. See CLAUDE.md.",
- "checkedAt": "2026-12-07T18:25:00Z",
+ "checkedAt": "2026-12-07T21:20:00Z",
  "entries": [
   {
    "name": "Vesper",
@@ -567,18 +567,18 @@
    "name": "CNF",
    "repo": "gamingwithhomie/larp",
    "bwName": "larpcity",
-   "bwUpdated": "2026-12-07T17:39:00Z",
-   "checkedAt": "2026-12-07T18:25:00Z",
-   "medianFps": 25,
+   "bwUpdated": "2026-12-07T18:53:00Z",
+   "checkedAt": "2026-12-07T21:20:00Z",
+   "medianFps": 26.9,
    "low1": null,
-   "vram": null,
+   "vram": 9.43,
    "ram": null,
    "rt": "partial",
-   "rtNote": "BuildWatch tested v1.2.3 with RT on (native 2560x1440, no DLSS, frame generation off, 60 fps cap); the README says hardware RT is on by default. Nothing says the RT lighting matches the console, so partial",
-   "artefacts": "breaking",
-   "artefactNote": "BuildWatch: after 15-30 minutes of play a lot of black shaders appear",
+   "rtNote": "BuildWatch tested v1.2.4 with RT on (2560x1440 output, 1280x720 render via DLSS upscaling, frame generation off); the README says hardware RT is on by default. Nothing says the RT lighting matches the console, so partial",
+   "artefacts": "minor",
+   "artefactNote": "BuildWatch says v1.2.4 fixed a lot of shader issues and no longer lists the black shaders it saw on v1.2.3 after 15-30 minutes; its logged gameplay (about 8 minutes) is shorter than that onset, so the fix is not proven",
    "stability": null,
-   "stabilityNote": "No crash stated in BuildWatch's session; it reports frequent stutters (longest spike about 4.1 s) in earlier telemetry. One session cannot show at most one crash per 5 hours",
+   "stabilityNote": "No crash stated in BuildWatch's v1.2.4 session; occasional presentation spikes up to about 2.4 s during pipeline compilation. One session cannot show at most one crash per 5 hours",
    "platforms": {
     "os": [
      "Windows"
@@ -587,8 +587,8 @@
      "NVIDIA"
     ]
    },
-   "crossCheck": "BuildWatch now tests this repo itself as \"larpcity\" (v1.2.3) on an RTX 5060 Ti 16 GB, Ryzen 5 7600X, 32 GB RAM: 25 fps stated, 38.3 ms median frame time (26.1 fps), 63.0 ms 99th percentile (15.9 fps 1% low), RT on; 24.6 fps average in an older pre-1.2.3 log. BuildWatch's separate \"CNF\" test (the Fluxer build this repo forks) runs at 4K output with DLSS Quality and RT on: 16.1 median, 108 ms 99th percentile; it is a different build and output, kept in skipped. README: a maintainer A/B on an RTX 3070 Ti reports 20.9 to 23.4 median fps and a 52.7 ms 99th percentile, RT on by default (author's figure, not used). PortWatch's 495 RT-on reports grade this build as the main evaluation. Issues and PRs not read this run.",
-   "skeptic": "Took BuildWatch's stated 25 fps for v1.2.3 (lower than the 26.1 fps its median frame time gives) and the 63.0 ms 99th percentile as stated; the black-shader build-up after 15-30 minutes counts as an immersion-breaking artefact.",
+   "crossCheck": "BuildWatch re-tested this repo as \"larpcity\" v1.2.4 on an RTX 5060 Ti 16 GB, Ryzen 5 7600X, 32 GB RAM, RT on, frame generation off, 720p render upscaled to 1440p: 28.0 fps average, 26.9 median, 34.8 ms median frame time, 62.9 ms 99th percentile (15.9 fps 1% low), VRAM 7.37 to 9.43 GB, over about 8 minutes of gameplay. Its v1.2.3 test (native 1440p, RT on) stated 25 fps with a 63.0 ms 99th percentile and black shaders after 15-30 minutes. BuildWatch's separate \"CNF\" test (the Fluxer build this repo forks) is a different build, kept in skipped. README (re-read 7 Dec): no new figures; a maintainer A/B on an RTX 3070 Ti reports 20.9 to 23.4 median fps, RT on by default (author's figure, not used); no mention of black shaders. PortWatch's RT-on reports grade this build as the main evaluation. Issues and PRs not read this run.",
+   "skeptic": "Took the 26.9 fps median rather than the 28.0 average or 53.6 peak, and the 62.9 ms 99th percentile as stated; rendered fps at a 720p internal resolution (DLSS upscaling, no frame generation). VRAM is the peak observed use (9.43 GB). Artefacts lowered to minor only because BuildWatch no longer reports the black shaders on v1.2.4; still fails fps either way.",
    "fpsRt": "on",
    "links": [
     {
@@ -603,7 +603,7 @@
    "gitUrls": [
     "https://git.gtahub.st/recklessfish/CNF-Larp"
    ],
-   "p99Ms": 63.0
+   "p99Ms": 62.9
   }
  ],
  "skipped": [
