@@ -175,6 +175,13 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
 .work .st.merged{border-color:var(--pass);color:var(--pass)}
 .work .when{font-family:var(--f-data);font-size:.72rem;color:var(--muted);margin-right:6px}
 .hof .tile p{font-size:.95rem}
+.explain{grid-template-columns:repeat(2,1fr)}
+@media (max-width:760px){.explain{grid-template-columns:1fr}}
+.plain{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.86rem}
+.plain b{font-weight:600}
+.explain .sum{font-size:.86rem;font-weight:600;border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+.track .take{font-size:.84rem;color:var(--muted)}
+.track .take .label{margin-right:4px;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -387,17 +394,38 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     if(t.bestFpsRtOn)facts.push('Best on an 8 GB card with RT on: <b>'+esc(t.bestFpsRtOn.median)+' fps</b>, '+esc(t.bestFpsRtOn.project)+' on '+esc(t.bestFpsRtOn.card)+' <span class="muted">(median of '+t.bestFpsRtOn.n+' PortWatch reports)</span>');
     if(t.fewestOut)facts.push('Fewest out-of-VRAM runs with RT on: <b>'+esc(t.fewestOut.project)+'</b>, '+Math.round(100*t.fewestOut.out/t.fewestOut.reports)+'% of '+t.fewestOut.reports+' reports'+(t.fewestOut.median!=null?', '+esc(t.fewestOut.median)+' GB used (median)':''));
     var items=t.items||[], first=items.slice(0,4), rest=items.slice(4);
-    return '<div class="tile track"><h3>'+esc(t.name)+'</h3><span class="muted">'+esc(t.goal)+'</span>'+ladder+
+    return '<div class="tile track"><h3>'+esc(t.name)+'</h3><span class="muted">'+esc(t.goal)+'</span>'+
+      (t.takes?'<p class="take"><span class="label">What it takes</span> '+esc(t.takes)+'</p>':'')+ladder+
       facts.map(function(x){return '<p class="fact">'+x+'</p>';}).join('')+
       (items.length?'<ul class="work">'+first.map(itemHtml).join('')+'</ul>'+(rest.length?'<details class="fold"><summary>'+rest.length+' more</summary><ul class="work">'+rest.map(itemHtml).join('')+'</ul></details>':''):'<p class="muted">No work found in the tracked projects yet.</p>')+
       '</div>';
+  }
+  var HARD=[
+    ['The console is the floor','The game was built for the Xbox Series S and X: eight processor cores, a graphics chip with ray-tracing hardware and a fast SSD. A port also has to translate the console\'s graphics work for the PC as it runs, so matching a Series S takes more than a Series S, not less.'],
+    ['Memory is split on a PC','On the console the processor and the graphics chip share one pool, about 8 GB for the game on a Series S. On a PC the same data has to sit in video memory for the card and in RAM for the processor, and the ports keep extra copies while they translate. A card that runs short swaps data over the PCIe bus, and the frame rate collapses while it does.'],
+    ['Features the game relies on','The game draws most of its world with mesh shaders and lights it with ray tracing. GTX 10 and RX 5000 cards have no mesh shaders, and GTX 10, GTX 16 and RX 5000 cards have no ray-tracing hardware. That work has to be redone in slower general-purpose shaders, or the world goes missing or dark.'],
+    ['The processor','Translating the game\'s draw calls is processor work on top of the game\'s own, which was spread over eight cores. Four-core and older processors run out first, worst when driving through the city.'],
+    ['Storage and the first start','The game streams the city from a fast SSD as you move: a hard drive or a slow processor means late textures and hitches. Every port also builds tens of thousands of graphics pipelines on the first start, which takes far longer on a weak processor.']];
+  var GIVE=[
+    ['Resolution','Render at 720p or below and upscale (DLSS, FSR, XeSS): a softer picture with more shimmer.'],
+    ['Ray tracing','Turned down, or off with hand-made stand-ins. Off breaks the lighting the game was made with (dark rooms, reflections showing only the sky), which is why our bar requires it.'],
+    ['Textures and streaming','Smaller memory budgets: blurrier textures, faces and objects that load late, pop-in and less detail in the distance. Driving fast is the worst case.'],
+    ['Skipped work','Some builds skip what they cannot afford or translate yet: hair, particles, some shadows and effects.'],
+    ['Frame rate','A 20 to 30 fps target, like the console\'s 30. Frame generation smooths what you see but adds delay and artefacts, and never counts here.'],
+    ['Memory headroom','A large page file stands in for missing RAM, with stutter whenever Windows pages to disk.'],
+    ['Patience','Long first starts while pipelines build, and hitches on streets seen for the first time.']];
+  function hardHtml(){
+    function li(x){return '<li><b>'+esc(x[0])+'.</b> '+esc(x[1])+'</li>';}
+    return '<div class="tiles explain"><div class="tile"><span class="label">Why weak and older hardware struggles</span><ul class="plain">'+HARD.map(li).join('')+'</ul></div>'+
+      '<div class="tile"><span class="label">What has to give, beyond optimisation</span><ul class="plain">'+GIVE.map(li).join('')+'</ul>'+
+      '<p class="sum">Optimisation can cut the cost of translation and of copying memory around. It cannot add mesh shaders to a GTX 1060, video memory to a 4 GB card or cores to a Steam Deck. Past that point the only lever left is to draw less.</p></div></div>';
   }
   function tracksHtml(d){
     var ht=d.hardwareTracks;if(!ht||!ht.tracks)return '';
     var rd=ht.reddit||{};
     return '<section><div class="head"><h2>Beyond the bar</h2><span class="label">Steam Deck, small and older cards · tracked, never graded</span></div>'+
-      '<p class="lede" style="margin-bottom:12px">Work to run the ports on hardware the bar leaves out. Read from PortWatch\'s reports by card and by VRAM size, and from the tracked projects\' issues and pull requests. Frame rates are the testers\' or the projects\' own, with their ray-tracing state. Nothing here counts toward the standings.</p>'+
-      '<div class="tiles tracks">'+ht.tracks.map(trackHtml).join('')+'</div>'+
+      '<p class="lede" style="margin-bottom:12px">Work to run the ports on hardware the bar leaves out. Read from PortWatch\'s reports by card and by VRAM size, and from the tracked projects\' issues and pull requests. Frame rates are the testers\' or the projects\' own, with their ray-tracing state. Nothing here counts toward the standings.</p>'+hardHtml()+
+      '<div class="tiles tracks" style="border-top:0">'+ht.tracks.map(trackHtml).join('')+'</div>'+
       '<p class="muted" style="margin-top:8px">'+(rd.note?esc(rd.note):'Reddit is not read yet.')+(ht.checkedAt?' Work list checked '+esc(when(ht.checkedAt))+'.':'')+'</p></section>';
   }
   function honoursHtml(d,thr){

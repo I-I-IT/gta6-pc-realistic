@@ -17,13 +17,34 @@ STATS_URL = "https://portwatch-vi.xyz/api/lab/stats/"
 
 TRACKS = [
     {"id": "steamdeck", "name": "Steam Deck",
-     "goal": "Runs on Valve's handheld: SteamOS, a 4-core APU, 16 GB of memory shared by the CPU and the GPU."},
+     "goal": "Runs on Valve's handheld: SteamOS, a 4-core APU, 16 GB of memory shared by the CPU and the GPU.",
+     "takes": "The Deck has about 40% of the Series S's graphics power (8 RDNA 2 compute units against 20), half its "
+              "processor cores at lower clocks, and 16 GB of slower memory (88-102 GB/s against 224) shared by the game, "
+              "its graphics and SteamOS, with the graphics driver allowed 8 GB of it by default. The game also goes "
+              "through two translation layers there: the port, then Proton to Vulkan. Getting it to run means rendering "
+              "well below the console's resolution, ray tracing at its lowest or off, a lower frame-rate target than the "
+              "console's 30, and careful memory limits so the whole system does not freeze."},
     {"id": "vram8", "name": "8 GB cards",
-     "goal": "Runs on 8 GB cards without running out of video memory: RTX 4060, 3060 Ti, 3070, RX 6600, 7600 and the like."},
+     "goal": "Runs on 8 GB cards without running out of video memory: RTX 4060, 3060 Ti, 3070, RX 6600, 7600 and the like.",
+     "takes": "The Series S gives the game about 8 GB in all, for its processor and graphics work together. An 8 GB card "
+              "has to hold the graphics share plus what the port adds (translated copies, ray-tracing structures, "
+              "pipeline caches) and what Windows keeps for itself. It fits only with the Series S profile, smaller "
+              "streaming budgets and trimmed textures, and when it spills over, frame rates collapse until memory is freed."},
     {"id": "vramUnder8", "name": "Under 8 GB",
-     "goal": "Then 6 GB cards (RTX 2060, GTX 1660, 6 GB laptops), then 4 GB ones (GTX 1650, RTX 3050 laptops)."},
+     "goal": "Then 6 GB cards (RTX 2060, GTX 1660, 6 GB laptops), then 4 GB ones (GTX 1650, RTX 3050 laptops).",
+     "takes": "This is less than the console gives the game. Its texture streaming pool alone is about 4 GB in the "
+              "Series S profile, so ports have to patch the game's own budgets down, keep textures at reduced quality "
+              "and stream constantly over the PCIe bus. GTX 16 cards also have no ray-tracing hardware, so RT is "
+              "replaced by stand-ins. 4 GB is another step down: rendering at 720p or below, with blurry textures and "
+              "late-loading faces and objects."},
     {"id": "gtx10", "name": "GTX 10 series",
-     "goal": "Runs on Pascal cards (GTX 1060 to 1080 Ti). They lack mesh shaders, which the game draws most of its world with, and hardware RT."},
+     "goal": "Runs on Pascal cards (GTX 1060 to 1080 Ti). They lack mesh shaders, which the game draws most of its world with, and hardware RT.",
+     "takes": "Pascal has no mesh shaders, no ray-tracing hardware and none of the inline ray tracing the game uses, and "
+              "it lacks other features the translated shaders rely on. Each has to be redone with general-purpose "
+              "compute work, which costs far more than on cards built for it, or the world does not draw. These cards "
+              "are often paired with 4-core processors too. The realistic goal is \"it runs\": RT off with stand-in "
+              "lighting, low resolution and frame rates well under the console's. Our bar needs RT at Series S "
+              "quality, which these cards cannot reach in hardware."},
 ]
 
 # PortWatch's "how far it got", in order. Its own "playable" label is never used as ours: it counts as "in the world".
@@ -153,7 +174,7 @@ def build(cache, curated, names):
         if claimed and isinstance(claimed.get("stage"), int):
             claimed = dict(claimed, source="project")
         best = max([x for x in (auto, claimed) if x], key=lambda x: (x["stage"], x.get("fps") or 0), default=None)
-        row = {"id": tid, "name": t["name"], "goal": t["goal"], "stages": STAGES, "stage": best["stage"] if best else None,
+        row = {"id": tid, "name": t["name"], "goal": t["goal"], "takes": t["takes"], "stages": STAGES, "stage": best["stage"] if best else None,
                "furthest": auto, "claimed": claimed, "reports": len(reps),
                "items": sorted(h.get("items") or [], key=lambda x: x.get("date") or "", reverse=True)}
         if tid in ("vram8", "vramUnder8"):
