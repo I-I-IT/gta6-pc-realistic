@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-08T16:08:00Z",
+  "lastCheck": "2026-12-08T18:40:00Z",
   "notes": [
+    {
+      "t": "2026-12-08T18:40:00Z",
+      "text": "New leader: MiniXS (Androtim/MiniXS, 32 RT-on PortWatch reports) now passes 4 of 6 rules: its crash rate fell to 0.1 per hour, under the 1 per 5 hours limit. It still fails fps (22.9 fps median with RT on, needs 35) and picture. larp-amd and LarpCity stay at 3/6. JAXE, whose GitHub repo was gone, is followed again at its new home on GTA HUB (MrEikka/jaxe); BuildWatch tested it with RT off only, so it stays out of the standings."
+    },
     {
       "t": "2026-12-08T16:08:00Z",
       "text": "Two builds with too few PortWatch reports added from their own READMEs (unverified, RT on): VictoryX (VictoryX-dev/VictoryX) claims 35.6 fps in its slowest benchmark scene on an RX 9070 XT, the first stated RT-on median above 35, but its 1% lows drop to 15.8 while driving, so it fails fps (0/6); ReVictory-RT (Nesyth/ReVictory-RT) claims 16-30 rendered fps driving on an RX 7900 XTX (0/6). larp-amd stays the leader (3/6)."
@@ -319,6 +323,34 @@
       "skeptic": "Took the low end of the stated 16-30 rendered fps while driving through the city, the slowest scene and the only driving figure (measured with frame generation on; its generated frames are ignored). Standing (41) and flying (42-43) with frame generation off are higher and not used. The README says long sessions can need more than 32 GB of RAM but gives no figure, so RAM is left empty; 24 GB is the card's installed memory, not usage. RT counted as partial: the ray-traced lighting is always on in hardware, but the README does not say it matches the console.",
       "note": "Self-reported by the maintainer on one Radeon RX 7900 XTX with a Ryzen 7 7800X3D and 32 GB under Windows 11, FSR Quality to 4K output, hardware RT on, 6-7 Dec 2026. 1 PortWatch RT-on report, with no frame rate; unverified.",
       "fpsRt": "on"
+    },
+    {
+      "name": "VIctory-SandBar",
+      "repo": "SandBar-developer/VIctory-SandBar",
+      "checkedAt": "2026-12-08T18:40:00Z",
+      "sourceUrl": "https://github.com/SandBar-developer/VIctory-SandBar#results",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 21,
+      "low1": 12,
+      "vram": 7.1,
+      "ram": 18.5,
+      "rt": "off",
+      "artefacts": null,
+      "artefactNote": "Not rated; its known issues list faces that sometimes load gray (likely video memory on a 10 GB card), smeared reflections, and indoor reflections that briefly show only the sky",
+      "stability": null,
+      "stabilityNote": "No crash rate stated; Series X with DLSS could fail to start or freeze the PC, which it says is fixed in 0.3.1",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "NVIDIA"
+        ]
+      },
+      "skeptic": "Took the slowest stated figure (about 21 fps, Series X profile with DLSS Performance to 1440p) rather than the 28.9 fps standing still on the Series S profile or the 23-24 fps in the prison yard, and the only current 1% low stated (about 12, prison yard). VRAM and RAM are the usage it states for that scene (about 7.1 GB and 18.5 GB), not installed memory. Ray tracing is off by default and its Series S measurements say no ray tracing; the Series X rows do not state the RT state. No RT-on figure, so it is listed with the RT-off builds.",
+      "note": "Self-reported by the developer on one RTX 3080 10 GB with a Ryzen 9 7900X3D under Windows, ray tracing off by default. 0 RT-on PortWatch reports; unverified.",
+      "fpsRt": null
     }
   ],
   "watchlist": [
