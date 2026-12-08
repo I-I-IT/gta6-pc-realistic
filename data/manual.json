@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-08T15:15:00Z",
+  "lastCheck": "2026-12-08T16:08:00Z",
   "notes": [
+    {
+      "t": "2026-12-08T16:08:00Z",
+      "text": "Two builds with too few PortWatch reports added from their own READMEs (unverified, RT on): VictoryX (VictoryX-dev/VictoryX) claims 35.6 fps in its slowest benchmark scene on an RX 9070 XT, the first stated RT-on median above 35, but its 1% lows drop to 15.8 while driving, so it fails fps (0/6); ReVictory-RT (Nesyth/ReVictory-RT) claims 16-30 rendered fps driving on an RX 7900 XTX (0/6). larp-amd stays the leader (3/6)."
+    },
     {
       "t": "2026-12-08T15:15:00Z",
       "text": "MiniXS (Androtim/MiniXS, a CNF-based fork) reached 25 RT-on PortWatch reports and joins the standings: 3/6, 21.6 fps median with RT on; it fails fps, picture and crashes (0.22 per hour). larp-amd stays the leader (3/6, 24.9 fps)."
@@ -258,6 +262,62 @@
       },
       "skeptic": "Took the low end of the stated 26-27 rendered fps (RT on) and ignored the 52-54 fps shown with frame generation; 1% low as stated (about 20). RAM is the highest game-memory commit stated (18.2 GB after 2 hours), VRAM the highest video-memory figure stated (7.0 GB; another 1.0-1.2 GB spills into shared memory). RT counted as partial: it runs larp's ray tracing on the Series S profile but does not say the lighting matches the console.",
       "note": "Self-reported by the maintainer on one RTX 4060 Laptop (8 GB) with 16 GB RAM under Windows, larp v1.2.2 with its own settings, RT on, one 2-hour session. No PortWatch reports yet; unverified.",
+      "fpsRt": "on"
+    },
+    {
+      "name": "VictoryX",
+      "repo": "VictoryX-dev/VictoryX",
+      "checkedAt": "2026-12-08T16:08:00Z",
+      "sourceUrl": "https://github.com/VictoryX-dev/VictoryX#performance",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 35.6,
+      "low1": 15.8,
+      "vram": null,
+      "ram": null,
+      "rt": "partial",
+      "artefacts": null,
+      "artefactNote": "Not reported; its known-issues page lists short hitches when moving fast into areas not loaded yet",
+      "stability": null,
+      "stabilityNote": "Not stated",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "AMD"
+        ]
+      },
+      "skeptic": "Took the slowest scene of the current build's benchmark (driving, 35.6 fps average, 4K output with FSR 4 Quality, RT on, frame generation off) rather than the 38.4 mean of all seven scenes, and the worst 1% low stated (15.8, driving east). Only fixed-scene bench runs are given, no play session. 16 GB and 32 GB are the test PC's installed memory, not usage, so VRAM and RAM are left empty. RT counted as partial: ray tracing is on, but the README does not say the lighting matches the console.",
+      "note": "Self-reported by the developers' benchmark on one Radeon RX 9070 XT with a Ryzen 7 7800X3D and 32 GB under Windows 11, Series X profile, RT on, build 2026.12.08-r6 (mean of two runs). 3 PortWatch RT-on reports, none with a frame rate; unverified.",
+      "fpsRt": "on"
+    },
+    {
+      "name": "ReVictory-RT",
+      "repo": "Nesyth/ReVictory-RT",
+      "checkedAt": "2026-12-08T16:08:00Z",
+      "sourceUrl": "https://github.com/Nesyth/ReVictory-RT#frame-rate",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 16,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "rt": "partial",
+      "artefacts": null,
+      "artefactNote": "Not reported for the current build (the README lists picture faults it has fixed)",
+      "stability": null,
+      "stabilityNote": "Not stated; the README says long sessions can need more than 32 GB of RAM, after which Windows pages to disk",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "AMD"
+        ]
+      },
+      "skeptic": "Took the low end of the stated 16-30 rendered fps while driving through the city, the slowest scene and the only driving figure (measured with frame generation on; its generated frames are ignored). Standing (41) and flying (42-43) with frame generation off are higher and not used. The README says long sessions can need more than 32 GB of RAM but gives no figure, so RAM is left empty; 24 GB is the card's installed memory, not usage. RT counted as partial: the ray-traced lighting is always on in hardware, but the README does not say it matches the console.",
+      "note": "Self-reported by the maintainer on one Radeon RX 7900 XTX with a Ryzen 7 7800X3D and 32 GB under Windows 11, FSR Quality to 4K output, hardware RT on, 6-7 Dec 2026. 1 PortWatch RT-on report, with no frame rate; unverified.",
       "fpsRt": "on"
     }
   ],
