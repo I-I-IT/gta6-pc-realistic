@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-08T09:20:00Z",
+  "lastCheck": "2026-12-08T12:20:00Z",
   "notes": [
+    {
+      "t": "2026-12-08T12:20:00Z",
+      "text": "New larp fork K0rruptt (Korruptt-cd/K0rruptt, tuned for 16 GB RAM and 8 GB cards) added from its README: claimed 26 fps rendered with RT on and 1% lows about 20 on an RTX 4060 Laptop. Unverified, no PortWatch reports yet."
+    },
     {
       "t": "2026-12-08T00:45:00Z",
       "text": "BuildWatch tested a new CNF-based fork, larp-dilih (RicerBoy/DropItLikeItsHot), with RT on at 4K output: 19.7 fps median, 1% lows 16.2. It joins the standings at 1/6. BuildWatch's re-test of Darner was with RT off (18.1 fps median), so it gives no RT-on figure."
@@ -222,6 +226,34 @@
       },
       "skeptic": "Lowest end of the stated ~31-32 fps open-world range is used, from the maintainer's mode with Series X ray tracing on and frame generation off (rendered 1440p, FSR Quality, 4K output); the daily-play mode uses 2x frame generation and is ignored. RT is counted as partial because the README names the Series X RT preset but does not say the lighting matches the console. 32 GB is installed RAM, not usage, so RAM is left empty.",
       "note": "Self-reported by the maintainer on one RX 9070 XT with a Ryzen 7 5700X3D under CachyOS Linux and Proton, RT on. Only 1 PortWatch report, none with RT on; unverified.",
+      "fpsRt": "on"
+    },
+    {
+      "name": "K0rruptt",
+      "repo": "Korruptt-cd/K0rruptt",
+      "checkedAt": "2026-12-08T12:20:00Z",
+      "sourceUrl": "https://github.com/Korruptt-cd/K0rruptt#measured",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 26,
+      "low1": 20,
+      "vram": 7.0,
+      "ram": 18.2,
+      "rt": "partial",
+      "artefacts": null,
+      "artefactNote": "Not reported for its own settings (a lower texture budget it tried made textures flicker)",
+      "stability": null,
+      "stabilityNote": "Not stated for its 2-hour session; the README says 8 GB NVIDIA cards crash after 5-10 minutes unless a driver profile step is done first",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "NVIDIA"
+        ]
+      },
+      "skeptic": "Took the low end of the stated 26-27 rendered fps (RT on) and ignored the 52-54 fps shown with frame generation; 1% low as stated (about 20). RAM is the highest game-memory commit stated (18.2 GB after 2 hours), VRAM the highest video-memory figure stated (7.0 GB; another 1.0-1.2 GB spills into shared memory). RT counted as partial: it runs larp's ray tracing on the Series S profile but does not say the lighting matches the console.",
+      "note": "Self-reported by the maintainer on one RTX 4060 Laptop (8 GB) with 16 GB RAM under Windows, larp v1.2.2 with its own settings, RT on, one 2-hour session. No PortWatch reports yet; unverified.",
       "fpsRt": "on"
     }
   ],
