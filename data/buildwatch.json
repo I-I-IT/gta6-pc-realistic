@@ -1,6 +1,6 @@
 {
  "about": "Hand-graded from BuildWatch's own tests (buildwatch.online, builds.js), cross-checked with PortWatch's few RT-on reports and the repo's README, issues and pull requests. Worst figure wins. BuildWatch's scores and 'Playable' labels are never used. See CLAUDE.md.",
- "checkedAt": "2026-12-07T21:20:00Z",
+ "checkedAt": "2026-12-08T00:30:00Z",
  "entries": [
   {
    "name": "Vesper",
@@ -63,7 +63,7 @@
    "name": "mandy",
    "repo": "ProjectLeonida/mandy",
    "bwName": "mandy",
-   "bwUpdated": "2026-12-06T16:11:00Z",
+   "bwUpdated": "2026-12-07T17:39:00Z",
    "checkedAt": "2026-12-03T06:10:00Z",
    "medianFps": 13,
    "low1": null,
@@ -406,18 +406,18 @@
    "name": "Darner",
    "repo": "tyr0nsur/Darner",
    "bwName": "Darner",
-   "bwUpdated": "2026-12-06T16:11:00Z",
-   "checkedAt": "2026-12-03T18:15:00Z",
-   "medianFps": 26,
+   "bwUpdated": "2026-12-07T17:39:00Z",
+   "checkedAt": "2026-12-08T00:30:00Z",
+   "medianFps": 18.1,
    "low1": null,
    "vram": null,
    "ram": null,
    "rt": null,
-   "rtNote": "RT state not stated (Series X profile)",
+   "rtNote": "BuildWatch now states ray tracing was off for its Series X test; the README says ray tracing is off by default (the light estimate stands in for it)",
    "artefacts": "minor",
-   "artefactNote": "BuildWatch: very good visual parity; no artefact list given",
+   "artefactNote": "BuildWatch: very good visual parity; minor shader compilation and Streamline issues",
    "stability": null,
-   "stabilityNote": "No crashes in BuildWatch's session; one session cannot show at most one crash per 5 hours",
+   "stabilityNote": "No crashes in BuildWatch's 7,164-frame session; one session cannot show at most one crash per 5 hours",
    "platforms": {
     "os": [
      "Windows"
@@ -426,9 +426,9 @@
      "NVIDIA"
     ]
    },
-   "crossCheck": "BuildWatch: 26 fps on the Series X profile, drops to 4-5 fps while shooting and significantly in dense driving; no crashes and fewer frame drops in its session. The README states no RT-on fps figures (it only mentions about 14 fps on the first start while shaders build). Issues and PRs not readable this run. PortWatch's \"Darner\" is this project: PortWatch calls tyr0nsur/Darner an unofficial mirror of Darner, and BuildWatch lists Darner by tyr0nsur.",
-   "skeptic": "BuildWatch's average (26) is the only figure; no slowest-scene figure was given, so it is unverified and likely generous.",
-   "fpsRt": null,
+   "crossCheck": "BuildWatch (updated 7 Dec): Series X profile, DLSS Quality at 2560x1440, RT off, 17.1 fps average and 18.1 median (53.3 ms median frame time) over 7,164 frames in about 7 minutes, peak 26.2, no crashes, occasional frame-time spikes in heavy scenes, minor shader compilation issues; no 99th percentile stated. The README (official GTA HUB repo, re-read 8 Dec) states no RT-on fps figures; ray tracing is off by default and called a big GPU cost. Issues and PRs not read this run. PortWatch's RT-on reports grade this build as the main evaluation.",
+   "skeptic": "Took the 18.1 fps median (RT off) rather than the 26.2 peak; with RT off it cannot prove the fps rule, and RT on can only be slower.",
+   "fpsRt": "off",
    "aliases": [
     "Darner"
    ],
@@ -538,14 +538,14 @@
    "name": "JAXE",
    "repo": "eikkapine/jaxe",
    "bwName": "JAXE",
-   "bwUpdated": "2026-12-06T16:11:00Z",
+   "bwUpdated": "2026-12-07T17:39:00Z",
    "checkedAt": "2026-12-03T18:15:00Z",
    "medianFps": 20,
    "low1": 1.7,
    "vram": null,
    "ram": null,
    "rt": null,
-   "rtNote": "RT state not stated by BuildWatch; the README says nothing about it",
+   "rtNote": "BuildWatch now states ray tracing was off",
    "artefacts": null,
    "artefactNote": "No artefact list given",
    "stability": null,
@@ -561,7 +561,7 @@
    },
    "crossCheck": "BuildWatch: 20 fps overall, a 1.7 fps 1% low in the open world, about 27-30 fps in the prologue, and high VRAM and RAM use (no figures). The README gives no measurements. Issues and PRs not readable this run.",
    "skeptic": "Took BuildWatch's overall 20 fps and the 1.7 fps open-world 1% low (worst figures) rather than the 27-30 fps prologue range.",
-   "fpsRt": null
+   "fpsRt": "off"
   },
   {
    "name": "CNF",
@@ -604,6 +604,41 @@
     "https://git.gtahub.st/recklessfish/CNF-Larp"
    ],
    "p99Ms": 62.9
+  },
+  {
+   "name": "larp-dilih",
+   "repo": "RicerBoy/DropItLikeItsHot",
+   "bwName": "larp-dilih",
+   "bwUpdated": "2026-12-07T20:53:00Z",
+   "checkedAt": "2026-12-08T00:30:00Z",
+   "medianFps": 19.7,
+   "low1": null,
+   "vram": null,
+   "ram": null,
+   "rt": "partial",
+   "rtNote": "BuildWatch tested v1.2.3 with RT on at 3840x2160 output (1920x1088 DLSS render, frame generation off), but with lowered RT quality overrides (BVH quality low, RT directional shadows medium, soft shadows low). Nothing says the RT lighting matches the console, so partial",
+   "artefacts": "minor",
+   "artefactNote": "BuildWatch lists no visible artefacts but notes a skipped shadow shader, 27 frames dropped without a pipeline and 8,000+ skipped draws; the project's known-issues file lists blocky 16x16 shadow tiles (a base larp bug), worked around by low soft shadows, as used in the test",
+   "stability": null,
+   "stabilityNote": "No crash stated in BuildWatch's ~10-minute session (worst spike 654.8 ms); the known-issues file lists an open GPU device-removed crash on an RTX 3090 (v1.0). One session cannot show at most one crash per 5 hours",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "crossCheck": "BuildWatch: v1.2.3 on an RTX 5060 Ti 16 GB, Ryzen 5 7600X, 32 GB RAM, 4K output from a 1920x1088 DLSS render, RT on, frame generation off: 19.93 fps average, 19.7 median, 7.8 min, 51.0 ms median frame time, 61.9 ms 99th percentile (16.2 fps 1% low), over 8,402 frames (~10 minutes). README (read 8 Dec): setup steps only, no fps figures. CHANGELOG 1.2: the author reports RAM staying flat over a 45-minute session after a memory-leak fix (author's figure, not used). Not on PortWatch. Issues and PRs not read this run.",
+   "skeptic": "Took the 19.7 fps median rather than the 19.93 average or 25.8 peak, and the 61.9 ms 99th percentile as stated; rendered fps (no frame generation). RT quality was lowered, so RT is only partial. Fails fps either way.",
+   "fpsRt": "on",
+   "p99Ms": 61.9,
+   "links": [
+    {
+     "label": "GitHub repo",
+     "url": "https://github.com/RicerBoy/DropItLikeItsHot"
+    }
+   ]
   }
  ],
  "skipped": [
@@ -634,6 +669,10 @@
   {
    "bwName": "CNF",
    "why": "The CNF build itself is only on Fluxer (no public repo). The tracked repo gamingwithhomie/larp, a CNF fork, is graded from BuildWatch's own test of it (\"larpcity\")."
+  },
+  {
+   "bwName": "OceanDrive",
+   "why": "Hosted only on its own site (oceanport.site), which is not reachable from here and is not an official home named by the site owner; no repo on GitHub or GTA HUB, and not on PortWatch."
   }
  ]
 }

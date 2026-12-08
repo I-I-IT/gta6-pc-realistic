@@ -1,6 +1,51 @@
 {
   "days": [
     {
+      "date": "2026-12-08",
+      "coveredUntil": "2026-12-08T00:09:55Z",
+      "intro": "A quiet day: a few bug fixes and launcher improvements were merged, but no project published new RT-on frame rates that change the standings. BuildWatch tested a new CNF-based fork, larp-dilih, with RT on at 4K output.",
+      "projects": [
+        {
+          "name": "ReVictory-RDNA3",
+          "repo": "VGLALALA/ReVictory-RDNA3",
+          "improved": [
+            "Pause menu, map and the pipeline-loading screen show again: since v3.2 the picture could stop updating on screen while the game kept running underneath.",
+            "On NVIDIA cards the game no longer runs out of memory and crashes while preparing one shadow shader: the build now uses the game's own translated shadow pass there instead of a replacement whose compile kept growing memory.",
+            "First start opens a setup wizard (English and Chinese) that checks the card, driver age, memory and page file before installing; plus a docs update. Neither changes how the game runs."
+          ]
+        },
+        {
+          "name": "VIctory-xmem",
+          "repo": "lobomfz/VIctory-xmem",
+          "improved": [
+            "Its Linux launcher can now run the game inside gamescope, install the parts it needs from inside the app and build a diagnostic report for bug reports; it also touches how GPU descriptors and draws are handled, which may affect stability."
+          ]
+        },
+        {
+          "name": "SlaktarnVI",
+          "repo": "Slaktarn700/SlaktarnVI",
+          "improved": [
+            "The launcher now offers FSR 4 upscaling on every graphics card, not only the RX 9000 series."
+          ]
+        },
+        {
+          "name": "victory-bogdy",
+          "repo": "ByBogdy/victory-bogdy",
+          "improved": [
+            "Documentation only (release notes for V1.3 and launcher 1.0.0, and a troubleshooting entry for a start-up error caused by a missing game file); nothing that changes play."
+          ]
+        }
+      ],
+      "todo": [
+        "larp-amd: GPU hangs on world entry on RX 9070 XT and crashes during the prologue chase and mid-mission.",
+        "ReVictory-RDNA3: GPU hang at a police questioning scene on RX 7900 XTX, crashes a few minutes in on several AMD cards, and performance degrading after about 30 minutes.",
+        "VIctory-xmem: car windows turning into a milky haze after a while and a cross-hatch pattern on foliage on RDNA 4 cards.",
+        "SlaktarnVI: reports of everything 3D rendering black and shaders failing to prepare.",
+        "sixmoon: severe fps drops (down to 1-16 fps) with RAM and VRAM pressure on an RTX 3060, and shaders still compiling during play after the preload.",
+        "Darner: a proposed fix for black and flickering objects on NVIDIA is still open."
+      ]
+    },
+    {
       "date": "2026-12-07",
       "coveredUntil": "2026-12-07T00:09:11Z",
       "intro": "A quiet day for measured results: most merged work was bug fixes in launchers, input and crash handling, plus compatibility and memory fixes. No project published new RT-on frame rates that change the standings.",
