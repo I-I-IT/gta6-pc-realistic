@@ -1,0 +1,246 @@
+{
+  "about": "Hardware support tracks (site owner, 8 Dec 2026), kept by hand by the scheduled check from tracked projects' issues and pull requests (scripts/hw_watch.py finds leads). Plain-language summaries, repo links only, figures are the authors' or testers' own with their RT state. Never graded. See CLAUDE.md.",
+  "checkedAt": "2026-12-08T17:30:00Z",
+  "reddit": {
+    "reachable": false,
+    "note": "Reddit is not read yet: the cloud check cannot reach it."
+  },
+  "tracks": [
+    {
+      "id": "steamdeck",
+      "furthest": {
+        "stage": 3,
+        "project": "VIctory-xmem",
+        "repo": "lobomfz/VIctory-xmem",
+        "card": "Steam Deck (LCD)",
+        "fps": null,
+        "rt": null,
+        "note": "The maintainer reports it runs in-game from SteamOS game mode; no frame rate stated."
+      },
+      "items": [
+        {
+          "date": "2026-12-05",
+          "project": "VIctory-xmem",
+          "repo": "lobomfz/VIctory-xmem",
+          "kind": "pr",
+          "number": 561,
+          "state": "merged",
+          "text": "Explains how to start the game from SteamOS game mode, where it showed only a black window with sound. With the documented launch the maintainer reports it runs in-game."
+        },
+        {
+          "date": "2026-12-03",
+          "project": "VIctory-xmem",
+          "repo": "lobomfz/VIctory-xmem",
+          "kind": "pr",
+          "number": 277,
+          "state": "merged",
+          "text": "Stops a run before the Deck's shared memory runs out. Until now the whole SteamOS desktop could freeze when the game took all the memory the graphics driver may hold."
+        }
+      ]
+    },
+    {
+      "id": "vram8",
+      "furthest": {
+        "stage": 4,
+        "project": "K0rruptt",
+        "repo": "Korruptt-cd/K0rruptt",
+        "card": "RTX 4060 Laptop 8 GB",
+        "fps": 26,
+        "rt": "on",
+        "note": "Its README's own figure, unverified."
+      },
+      "items": [
+        {
+          "date": "2026-12-08",
+          "project": "VIctory-xmem",
+          "repo": "lobomfz/VIctory-xmem",
+          "kind": "pr",
+          "number": 835,
+          "state": "open",
+          "text": "Proposes giving 8 GB cards more room for the game's own memory, which today stays in system RAM so streaming stalls."
+        },
+        {
+          "date": "2026-12-08",
+          "project": "larp-amd",
+          "repo": "iceboerg00/larp-amd",
+          "kind": "pr",
+          "number": 716,
+          "state": "open",
+          "text": "Proposes bringing 26 pending larp fixes to the AMD build; the author reports about 2 fps more in the city on an RX 6650 XT."
+        },
+        {
+          "date": "2026-12-08",
+          "project": "LarpCity",
+          "repo": "larpcity/larp",
+          "kind": "pr",
+          "number": 3320,
+          "state": "open",
+          "text": "Proposes tuning for small PCs (6-core processors, 8 GB cards, 16 GB of RAM): where threads run, what stays in video memory, fewer lock waits."
+        },
+        {
+          "date": "2026-12-08",
+          "project": "LarpCity",
+          "repo": "larpcity/larp",
+          "kind": "issue",
+          "number": 3296,
+          "state": "open",
+          "text": "On an RX 6600 XT 8 GB, video memory goes over budget during play and is never given back; the reporter sees 26 fps fall to 17."
+        },
+        {
+          "date": "2026-12-08",
+          "project": "larp-amd",
+          "repo": "iceboerg00/larp-amd",
+          "kind": "issue",
+          "number": 819,
+          "state": "open",
+          "text": "An Arc A750 8 GB reaches the prison cell in the prologue after settings changes, but at 3-4 fps with blocky shadows and missing hair."
+        },
+        {
+          "date": "2026-12-07",
+          "project": "LarpCity",
+          "repo": "larpcity/larp",
+          "kind": "pr",
+          "number": 2073,
+          "state": "open",
+          "text": "Proposes splitting video memory into pools by size on 8 GB cards, to cut fragmentation and paging."
+        },
+        {
+          "date": "2026-12-03",
+          "project": "VIctory-Hydra",
+          "repo": "ToLIManl/VIctory-Hydra",
+          "kind": "pr",
+          "number": 41,
+          "state": "open",
+          "text": "Proposes a video-memory budget for 8 GB cards that moves textures out of VRAM when it is exceeded."
+        }
+      ]
+    },
+    {
+      "id": "vramUnder8",
+      "furthest": {
+        "stage": 3,
+        "project": "JustCity",
+        "repo": "JustNowaa/JustCity",
+        "card": "RTX 4050 Laptop 6 GB",
+        "fps": 18,
+        "rt": null,
+        "note": "Its README's own measurement in a busy part of the city, upscaled from 1280x720; unverified."
+      },
+      "items": [
+        {
+          "date": "2026-12-08",
+          "project": "ReVIctory",
+          "repo": "ReTerryDavis/ReVIctory",
+          "kind": "pr",
+          "number": 332,
+          "state": "open",
+          "text": "Proposes setting the texture streaming budget from the card's memory automatically, with a memory governor for 6-12 GB cards."
+        },
+        {
+          "date": "2026-12-07",
+          "project": "LarpCity",
+          "repo": "larpcity/larp",
+          "kind": "pr",
+          "number": 3082,
+          "state": "open",
+          "text": "Proposes running the game's ray-traced passes on GTX 16 cards (6 GB, no RT cores), with stand-ins for indirect light and reflections (with #3083 and #3084); tested on a GTX 1660 Super."
+        },
+        {
+          "date": "2026-12-06",
+          "project": "MiniXS",
+          "repo": "Androtim/MiniXS",
+          "kind": "pr",
+          "number": 445,
+          "state": "merged",
+          "text": "Stops system memory from growing during play and picks streaming settings by itself for 6 GB and 8 GB cards."
+        },
+        {
+          "date": "2026-12-06",
+          "project": "LarpCity",
+          "repo": "larpcity/larp",
+          "kind": "issue",
+          "number": 1649,
+          "state": "open",
+          "text": "Proposes a low-memory mode for 6 GB GTX 16 cards; the reporter measures 15 rendered fps with picture faults on a GTX 1660 Super."
+        },
+        {
+          "date": "2026-12-05",
+          "project": "MiniXS",
+          "repo": "Androtim/MiniXS",
+          "kind": "issue",
+          "number": 442,
+          "state": "open",
+          "text": "On a 6 GB card the street scene is stuck at 7-9.5 fps: memory copies take most of each frame, and the render size cannot go below 720p."
+        },
+        {
+          "date": "2026-12-04",
+          "project": "victory-rx580",
+          "repo": "bymsec/victory-rx580",
+          "kind": "issue",
+          "number": 42,
+          "state": "open",
+          "text": "A GTX 1650 4 GB laptop plays 28 minutes at 720p with a median of 8.8 fps; about 6 GB spills into shared memory."
+        },
+        {
+          "date": "2026-12-02",
+          "project": "VIctory-Hydra",
+          "repo": "ToLIManl/VIctory-Hydra",
+          "kind": "issue",
+          "number": 36,
+          "state": "open",
+          "text": "A GTX 1050 2 GB with 8 GB of RAM reaches the menus, then fails on memory within about 15 minutes; offered as a test machine for low-memory work."
+        }
+      ]
+    },
+    {
+      "id": "gtx10",
+      "furthest": {
+        "stage": 3,
+        "project": "victory-rx580",
+        "repo": "bymsec/victory-rx580",
+        "card": "GTX 1060 5 GB",
+        "fps": 2,
+        "rt": null,
+        "note": "A tester's report in its issues: it reaches the world with mesh shaders emulated, at 2-5 fps, with faces missing."
+      },
+      "items": [
+        {
+          "date": "2026-12-07",
+          "project": "larp-amd",
+          "repo": "iceboerg00/larp-amd",
+          "kind": "issue",
+          "number": 630,
+          "state": "open",
+          "text": "A GTX 1070 owner asks for an experimental mesh-shader fallback: after loading, the world stays black or turns to white noise."
+        },
+        {
+          "date": "2026-12-06",
+          "project": "larp-dilih",
+          "repo": "RicerBoy/DropItLikeItsHot",
+          "kind": "issue",
+          "number": 185,
+          "state": "open",
+          "text": "The maintainers list what GTX 10 cards lack (mesh shaders, inline ray tracing and more) and say a mesh-shader fallback is needed for the world to draw; an earlier attempt never ran in game."
+        },
+        {
+          "date": "2026-12-05",
+          "project": "victory-rx580",
+          "repo": "bymsec/victory-rx580",
+          "kind": "issue",
+          "number": 50,
+          "state": "open",
+          "text": "On a GTX 1060 5 GB it reaches the world with mesh shaders emulated, but at 2-5 fps with missing faces and blurry buildings."
+        },
+        {
+          "date": "2026-12-01",
+          "project": "victory-rx580",
+          "repo": "bymsec/victory-rx580",
+          "kind": "issue",
+          "number": 14,
+          "state": "open",
+          "text": "A GTX 1060 6 GB owner reports it runs, with rendering and lighting faults."
+        }
+      ]
+    }
+  ]
+}

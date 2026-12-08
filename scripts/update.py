@@ -23,6 +23,7 @@ import hardware
 import fluxer
 import gitsrc
 import dmca
+import hwtracks
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -42,7 +43,7 @@ MEDIAN_MIN, LOW_MIN, VRAM_MAX, RAM_MAX = 35.0, 25.0, 16.0, 32.0   # RAM: site ow
 CRASH_MAX_PER_HOUR = 0.2          # "very rare" = at most one crash per 5 hours
 MIN_REPORTS = 25                  # site owner (1 Dec): standings rely only on builds with 25+ RT-on reports
 WATCH_MIN = 15                    # 15-24 RT-on reports: shown on the To Watch tab, never in the standings
-SLOW_FPS = 15                     # site owner (3 Dec, raised from 10 on 7 Dec): builds under 15 fps median leave the main list
+SLOW_FPS = 20                     # site owner (3 Dec; raised from 10 on 7 Dec, to 20 on 8 Dec): builds under 20 fps median leave the main list
 ACTIVE_HOURS = 48                 # site owner (1 Dec): a project whose repo had no push in 48 h is excluded
 RT_FEATURE_MIN = 0.8              # crowd rating of RT + lighting needed to call it console-quality
 RENDER_MIN = 0.9                  # crowd render rating needed for "no immersion-breaking artefacts"
@@ -764,6 +765,22 @@ def main():
         if k not in tracked and k not in {key_of(x.get("name"), x.get("repo")) for x in watch}:
             watch.append({"name": w.get("name"), "repo": w.get("repo"), "note": w.get("note")})
 
+    # Site owner's hall of fame (8 Dec): projects honoured for what they did first, wherever they stand today.
+    where = {}
+    for lst, label in ((out, "standings"), (to_watch, "watch"), (too_slow, "slow"), (rt_off_only, "rtOff"),
+                       (too_few, "few"), (inactive, "inactive")):
+        for x in lst:
+            where.setdefault(key_of(x["name"], x.get("repo")), (label, x))
+    honours = []
+    for k, info in (manual.get("projectInfo") or {}).items():
+        h = info.get("honour")
+        if not h:
+            continue
+        label, x = where.get(ALIASES.get(k.lower(), k.lower()), (None, {}))
+        honours.append({"name": info.get("name") or x.get("name") or k, "repo": x.get("repo") or k, "since": h.get("since"),
+                        "text": h.get("text"), "where": label, "fpsRtOn": x.get("fpsRtOn", x.get("medianFps")),
+                        "badges": info.get("badges") or []})
+
     best_fps = max((p["evaluations"][0]["metrics"].get("medianFps") or 0 for p in out
                     if p["evaluations"][0]["source"] == "portwatch"), default=0)
     t = now_iso()
@@ -794,7 +811,15 @@ def main():
         "rtOffOnly": rt_off_only,
         "watching": watch,
         "ownerTestsOther": owner_tests_other,
+        "honours": honours,
     }
+    # Hardware support tracks (site owner, 8 Dec): Hardware tab only, never graded. PortWatch builds not excluded as inactive.
+    gone = {key_of(x["name"], x.get("repo")) for x in inactive}
+    active_ids = {bid for bid, b in ((pw or {}).get("builds") or {}).items() if key_of(b.get("name"), b.get("repo")) not in gone}
+    try:
+        hw_warn = hwtracks.update(tracker, pw, active_ids, curl, save, now_iso)
+    except Exception as e:
+        hw_warn = [f"Hardware tracks: {str(e)[:200]}"]
     # Fluxer: posts forwarded into the site owner's server, kept in private/ (never committed). Leads only.
     try:
         fx = fluxer.update([p.get("repo") for p in out + to_watch + too_few + inactive + too_slow + rt_off_only])
@@ -823,6 +848,8 @@ def main():
         print("BuildWatch tests to grade by hand:", ", ".join(f"{x['name']} ({x['repo']})" for x in bw_pending))
     for e in errors:
         print("WARNING:", e, file=sys.stderr)
+    for e in hw_warn:
+        print("WARNING (Hardware tab only):", e, file=sys.stderr)
     return 0
 
 

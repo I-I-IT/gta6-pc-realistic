@@ -162,6 +162,19 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
 .seg button{font:inherit;font-size:.8rem;padding:5px 10px;background:var(--surface);color:var(--muted);border:0;border-right:1px solid var(--line);cursor:pointer}
 .seg button:last-child{border-right:0}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+/* Hardware support tracks and hall of fame (site owner, 8 Dec) */
+.tracks{grid-template-columns:repeat(2,1fr)}
+@media (max-width:760px){.tracks{grid-template-columns:1fr}}
+.track h3{font-weight:700}
+.ladder{display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;margin:4px 0;padding:0;font-family:var(--f-data);font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ladder li{display:inline-flex;gap:5px;align-items:center}
+.ladder li.on{color:var(--ink)}
+.track .fact{font-size:.86rem}
+.work{list-style:none;margin:4px 0 0;padding:8px 0 0;border-top:1px dashed var(--line);display:grid;gap:6px;font-size:.84rem}
+.work .st{font-family:var(--f-data);font-size:.64rem;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);color:var(--muted);padding:0 5px;margin-right:6px;white-space:nowrap}
+.work .st.merged{border-color:var(--pass);color:var(--pass)}
+.work .when{font-family:var(--f-data);font-size:.72rem;color:var(--muted);margin-right:6px}
+.hof .tile p{font-size:.95rem}
 </style>
 </head>
 <body>
@@ -355,6 +368,46 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     var g=[D.hardware.gate,c.reaches35].filter(Boolean);g.push(dt);g.sort();return g[g.length-1];
   }
 
+  var RTL={on:'RT on',off:'RT off'};
+  function fpsTxt(f,rt){return f==null?'':esc(f)+' fps, '+(RTL[rt]||'RT not stated');}
+  var ITEM_ST={merged:['merged','Merged'],open:['','Open'],closed:['','Closed'],fixed:['merged','Fixed']};
+  function itemHtml(x){
+    var st=ITEM_ST[x.state]||['',x.state||''];
+    var link=(x.repo&&/^[\w.-]+\/[\w.-]+$/.test(x.repo)&&x.number)?' <a href="https://github.com/'+esc(x.repo)+'/'+(x.kind==='pr'?'pull':'issues')+'/'+esc(x.number)+'" target="_blank" rel="noopener">'+(x.kind==='pr'?'PR':'issue')+' #'+esc(x.number)+'</a>':'';
+    return '<li><span class="when">'+esc(x.date?day(x.date+'T12:00:00Z'):'')+'</span><span class="st '+st[0]+'">'+esc(st[1])+(x.kind==='pr'?' PR':x.kind==='issue'?' issue':'')+'</span><b>'+esc(x.project)+'</b>: '+esc(x.text)+link+'</li>';
+  }
+  var STAGE_TXT=['tried','starts','reaches the menu','in the world','in the world at 20 fps or more','meets our bar'];
+  function stageTxt(o){return STAGE_TXT[o.stage]+(o.fps!=null?' ('+fpsTxt(o.fps,o.rt)+')':'');}
+  function trackHtml(t){
+    var s=t.stage==null?-1:t.stage, f=t.furthest, c=t.claimed, facts=[];
+    var ladder='<ol class="ladder" aria-label="Progress">'+t.stages.map(function(n,i){return '<li class="'+(i<=s?'on':'')+'">'+sq(i<=s?'pass':'unknown')+esc(n)+'</li>';}).join('')+'</ol>';
+    if(f)facts.push('Furthest in PortWatch\'s reports: <b>'+esc(f.project)+'</b> on '+esc(f.card)+': '+stageTxt(f)+'. <span class="muted">'+(f.n>1?'Median of '+f.n+' reports':'One report')+(f.at?', '+day(new Date(f.at).toISOString()):'')+'.</span>');
+    if(c)facts.push('Furthest in the projects\' own pages: <b>'+esc(c.project)+'</b>'+(c.card?' on '+esc(c.card):'')+': '+stageTxt(c)+'.'+(c.note?' <span class="muted">'+esc(c.note)+'</span>':''));
+    if(!f&&!c)facts.push('<span class="muted">No report from this hardware yet.</span>');
+    if(t.bestFpsRtOn)facts.push('Best on an 8 GB card with RT on: <b>'+esc(t.bestFpsRtOn.median)+' fps</b>, '+esc(t.bestFpsRtOn.project)+' on '+esc(t.bestFpsRtOn.card)+' <span class="muted">(median of '+t.bestFpsRtOn.n+' PortWatch reports)</span>');
+    if(t.fewestOut)facts.push('Fewest out-of-VRAM runs with RT on: <b>'+esc(t.fewestOut.project)+'</b>, '+Math.round(100*t.fewestOut.out/t.fewestOut.reports)+'% of '+t.fewestOut.reports+' reports'+(t.fewestOut.median!=null?', '+esc(t.fewestOut.median)+' GB used (median)':''));
+    var items=t.items||[], first=items.slice(0,4), rest=items.slice(4);
+    return '<div class="tile track"><h3>'+esc(t.name)+'</h3><span class="muted">'+esc(t.goal)+'</span>'+ladder+
+      facts.map(function(x){return '<p class="fact">'+x+'</p>';}).join('')+
+      (items.length?'<ul class="work">'+first.map(itemHtml).join('')+'</ul>'+(rest.length?'<details class="fold"><summary>'+rest.length+' more</summary><ul class="work">'+rest.map(itemHtml).join('')+'</ul></details>':''):'<p class="muted">No work found in the tracked projects yet.</p>')+
+      '</div>';
+  }
+  function tracksHtml(d){
+    var ht=d.hardwareTracks;if(!ht||!ht.tracks)return '';
+    var rd=ht.reddit||{};
+    return '<section><div class="head"><h2>Beyond the bar</h2><span class="label">Steam Deck, small and older cards · tracked, never graded</span></div>'+
+      '<p class="lede" style="margin-bottom:12px">Work to run the ports on hardware the bar leaves out. Read from PortWatch\'s reports by card and by VRAM size, and from the tracked projects\' issues and pull requests. Frame rates are the testers\' or the projects\' own, with their ray-tracing state. Nothing here counts toward the standings.</p>'+
+      '<div class="tiles tracks">'+ht.tracks.map(trackHtml).join('')+'</div>'+
+      '<p class="muted" style="margin-top:8px">'+(rd.note?esc(rd.note):'Reddit is not read yet.')+(ht.checkedAt?' Work list checked '+esc(when(ht.checkedAt))+'.':'')+'</p></section>';
+  }
+  function honoursHtml(d,thr){
+    var h=d.honours||[];if(!h.length)return '';
+    var W={standings:'In the standings today',watch:'On the To watch tab today',slow:'Under '+(thr.slowFps||20)+' fps today, so out of the standings',rtOff:'No RT-on frame rate today',few:'Too few reports today',inactive:'No longer updated'};
+    return '<section><div class="head"><h2>Hall of fame</h2><span class="label">Honoured by the site owner</span></div><div class="tiles hof">'+h.map(function(x){
+      return '<div class="tile"><span class="label">Honoured'+(x.since?' '+esc(day(x.since+'T12:00:00Z')):'')+'</span><h3>'+esc(x.name)+(x.badges||[]).map(function(b){return '<span class="badge">'+esc(b)+'</span>';}).join('')+'</h3><p>'+esc(x.text)+'</p>'+
+        '<span class="muted">'+esc(W[x.where]||'Not tracked today')+(x.fpsRtOn!=null?' · '+esc(x.fpsRtOn)+' fps with RT on':'')+' · '+repo(x.repo)+'</span></div>';}).join('')+'</div></section>';
+  }
+
   function hardwareHtml(d){
     var hw=d.hardware;if(!hw)return '<p class="muted">The hardware estimate appears after the next check.</p>';
     var c=cardByName(pcGpu),cpu=cpuFactor(),a=hw.assumptions,mem=hw.memory;
@@ -385,7 +438,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
         lowestTile('Today','No build is playable yet',hw.lowest.today,mem.cardVramNow,Math.ceil((mem.ramNow||32)/8)*8)+
         lowestTile('By the official launch',day(launch)+', rumoured',hw.lowest.launch,mem.cardVramNow,Math.ceil((mem.ramNow||32)/8)*8)+
         lowestTile('Fully optimised','Around '+day(hw.optimised.date),hw.lowest.optimised,mem.vramOptimised,mem.ramOptimised)+
-      '</div></section>'+
+      '</div></section>'+tracksHtml(d)+
       '<section><div class="head"><h2>Every card</h2><span class="label">Estimated, RT on, '+esc(a.reference.split(' (')[0])+' = 100</span></div><div class="tablewrap"><table class="gtable"><thead><tr><th>Card</th><th>VRAM</th><th>RT index</th><th>Fps today</th><th>Fps optimised</th><th>Playable around</th></tr></thead><tbody>'+
         hw.gpus.slice().sort(function(x,y){return y.index-x.index;}).map(function(g){
           return '<tr'+(g.name===c.name?' class="me"':'')+'><td>'+esc(g.name)+'</td><td class="n">'+g.vram+' GB</td><td class="n">'+g.index+'</td><td class="n">'+g.fpsToday+'</td><td class="n">'+g.fpsOptimised+'</td><td class="n">'+(g.reaches35?day(g.reaches35):'Never')+'</td></tr>';}).join('')+
@@ -432,13 +485,13 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
   function trackerBody(d,thr){
     return ownerTestsHtml(d)+statsHtml(d)+
       ((d.errors&&d.errors.length)?'<div class="notice" role="status">The last check could not reach every source: '+esc(d.errors.join('; '))+'. Figures from that source come from its last good copy.</div>':'')+
-      takedownHtml()+groupsHtml(d)+standingsHtml(d)+timelineHtml(d)+chartHtml(H,thr)+
+      takedownHtml()+groupsHtml(d)+standingsHtml(d)+honoursHtml(d,thr)+timelineHtml(d)+chartHtml(H,thr)+
       ((d.notes&&d.notes.length)?'<section><div class="head"><h2>Check notes</h2></div><ul class="lede">'+d.notes.map(function(n){return '<li><span class="mono">'+esc(when(n.t))+'</span> '+esc(n.text||n)+'</li>';}).join('')+'</ul></section>':'')+
       dailyHtml()+changelogHtml()+
       ((d.rtOffOnly&&d.rtOffOnly.length)?'<section><details class="fold"><summary>'+d.rtOffOnly.length+' projects excluded: no frame rate measured with RT on</summary><p class="muted">The frame rate that counts is with ray tracing on. These projects only report frame rates with RT off, or do not say, so they are left out until an RT-on figure appears. They are checked daily for one.</p><table class="wtable"><tbody>'+
         d.rtOffOnly.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+repo(x.repo)+'</td><td class="muted">'+esc(x.medianFps)+' fps '+(x.fpsRt==='off'?'with RT off':'with RT state not stated')+' ('+esc(SRC[x.source]||x.source)+')'+(x.takenDown?', repo taken down':'')+'</td></tr>';}).join('')+'</tbody></table></details></section>':'')+
       ((d.tooSlow&&d.tooSlow.length)?'<section><details class="fold"><summary>'+d.tooSlow.length+' projects under '+(thr.slowFps||10)+' fps, left out of the standings</summary><table class="wtable"><tbody>'+
-        d.tooSlow.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+repo(x.repo)+'</td><td class="muted">Median '+esc(x.medianFps)+' fps with RT on, '+esc(x.passed)+' of 6 rules'+(x.takenDown?', repo taken down':'')+'</td></tr>';}).join('')+'</tbody></table></details></section>':'')+
+        d.tooSlow.map(function(x){var hf=(d.honours||[]).some(function(h){return (h.repo||'').toLowerCase()===(x.repo||'').toLowerCase();});return '<tr><td>'+esc(x.name)+(hf?'<span class="badge">Hall of fame</span>':'')+'</td><td>'+repo(x.repo)+'</td><td class="muted">Median '+esc(x.medianFps)+' fps with RT on, '+esc(x.passed)+' of 6 rules'+(x.takenDown?', repo taken down':'')+'</td></tr>';}).join('')+'</tbody></table></details></section>':'')+
       ((d.inactive&&d.inactive.length)?'<section><details class="fold"><summary>'+d.inactive.length+' projects excluded: no update in '+(thr.activeHours||48)+' hours, or taken down</summary><table class="wtable"><tbody>'+
         d.inactive.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+repo(x.repo)+'</td><td class="muted">'+esc(x.why)+(x.pushedAt?', last update '+esc(day(x.pushedAt)):'')+'</td></tr>';}).join('')+'</tbody></table></details></section>':'')+
       '<section><details class="fold"><summary>Watching '+d.watching.length+' more projects, not graded yet</summary><table class="wtable"><tbody>'+
