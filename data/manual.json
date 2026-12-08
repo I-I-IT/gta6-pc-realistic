@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-08T18:40:00Z",
+  "lastCheck": "2026-12-08T21:16:00Z",
   "notes": [
+    {
+      "t": "2026-12-08T21:16:00Z",
+      "text": "MiniXS (Androtim/MiniXS, 33 RT-on PortWatch reports) is the first build to pass 5 of the 6 rules: its picture rating with RT on rose to 0.93, enough to pass. Frame rate is the only rule left: 23.6 fps median with RT on, it needs 35 (with 1% lows of 25). victory-bogdy's BuildWatch entry no longer counts, because BuildWatch never tested it itself (the figures were the developer's own); PortWatch's 27 RT-on reports grade it (3/6, 25.5 fps). Flint-VI left the standings (no update in 48 hours)."
+    },
     {
       "t": "2026-12-08T18:40:00Z",
       "text": "New leader: MiniXS (Androtim/MiniXS, 32 RT-on PortWatch reports) now passes 4 of 6 rules: its crash rate fell to 0.1 per hour, under the 1 per 5 hours limit. It still fails fps (22.9 fps median with RT on, needs 35) and picture. larp-amd and LarpCity stay at 3/6. JAXE, whose GitHub repo was gone, is followed again at its new home on GTA HUB (MrEikka/jaxe); BuildWatch tested it with RT off only, so it stays out of the standings."
@@ -350,6 +354,34 @@
       },
       "skeptic": "Took the slowest stated figure (about 21 fps, Series X profile with DLSS Performance to 1440p) rather than the 28.9 fps standing still on the Series S profile or the 23-24 fps in the prison yard, and the only current 1% low stated (about 12, prison yard). VRAM and RAM are the usage it states for that scene (about 7.1 GB and 18.5 GB), not installed memory. Ray tracing is off by default and its Series S measurements say no ray tracing; the Series X rows do not state the RT state. No RT-on figure, so it is listed with the RT-off builds.",
       "note": "Self-reported by the developer on one RTX 3080 10 GB with a Ryzen 9 7900X3D under Windows, ray tracing off by default. 0 RT-on PortWatch reports; unverified.",
+      "fpsRt": null
+    },
+    {
+      "name": "JustCity",
+      "repo": "JustNowaa/JustCity",
+      "checkedAt": "2026-12-08T21:13:00Z",
+      "sourceUrl": "https://github.com/JustNowaa/JustCity#fps-estimates",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 18,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "rt": null,
+      "artefacts": null,
+      "artefactNote": "Not reported; the README mentions grey or low-quality textures that fill in after a while when the Windows page file is small",
+      "stability": null,
+      "stabilityNote": "Not stated",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "NVIDIA"
+        ]
+      },
+      "skeptic": "Only the RTX 4050 Laptop row of the README's table is a measurement (the other rows are the launcher's guesses, not used). Took the busy end of its open-world range (18 fps in the city with heavy traffic, 1280x720 scene upscaled with DLSS Quality, frame generation off) rather than the quiet-area 27 or the lower-resolution 20-35. The README does not say whether ray tracing was on, so the figure is RT state not stated and the project stays out of the standings. 6 GB and 32 GB are the test PC's installed memory, not usage.",
+      "note": "Self-reported by the developer on one RTX 4050 Laptop 6 GB with an i5-13500H and 32 GB under Windows, Series S profile, frame generation off, RT state not stated; a Darner-based build. 11 PortWatch RT-on reports, too few to grade; unverified.",
       "fpsRt": null
     }
   ],
