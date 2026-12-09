@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-09T10:36:00Z",
+  "lastCheck": "2026-12-09T12:11:00Z",
   "notes": [
+    {
+      "t": "2026-12-09T12:11:00Z",
+      "text": "kestrel-next (niansi12580/kestrel-next), a new AMD-first runtime for Windows, appeared on PortWatch with a single RT-on report that did not get past loading. Its README claims 29.6 fps median with RT on and 19.7 fps 1% lows on an RX 7900 XTX with a Ryzen 9 9900X (1440p upscaled to 4K, no frame generation), so it joins the standings as an unverified claim; it fails the fps rule either way. Its only figure on a weaker CPU is with RT off (18.3 fps median). MiniXS still leads at 5 of 6 rules (23.6 fps median with RT on at 47 reports)."
+    },
     {
       "t": "2026-12-09T10:36:00Z",
       "pinned": true,
@@ -424,6 +428,34 @@
       },
       "skeptic": "Took 28.8 fps, the heavy-scene (7.7k draws) low end of the stated 28.8-37.5 real rendered fps with RT on, and ignored the 58-75 fps shown with 2x frame generation. 1% low from the worst stated 99th-percentile frame time (44.2 ms, 22.6 fps). RAM and VRAM are the top of the stated ranges (7.0 GB process RAM, 10.0 GB VRAM). RT counted as partial: RT is on, but the README does not say the lighting matches the console.",
       "note": "Self-reported by the maintainer on one RX 9060 XT (16 GB) under Linux (Proton) at 3440x1440 ultrawide with FSR 4 Quality/Balanced, RT on, rendered frames before frame generation, against stock larp 1.2.3-linux. No PortWatch reports yet; unverified.",
+      "fpsRt": "on"
+    },
+    {
+      "name": "kestrel-next",
+      "repo": "niansi12580/kestrel-next",
+      "checkedAt": "2026-12-09T12:11:00Z",
+      "sourceUrl": "https://github.com/niansi12580/kestrel-next#readme",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 29.6,
+      "low1": 19.7,
+      "vram": 11.2,
+      "ram": 9.2,
+      "rt": "partial",
+      "artefacts": null,
+      "artefactNote": "Not described in the README; no issues filed yet",
+      "stability": null,
+      "stabilityNote": "The README states no crashes in its runs, the longest about 47 minutes with RT on; that cannot show at most one crash per 5 hours",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "AMD"
+        ]
+      },
+      "skeptic": "Took 29.6 fps, the only median stated with RT on (DXR 1.1, 2560x1440 rendered and upscaled to 4K with FSR Quality, no frame generation), rather than the 30.4-33.1 fps averages, the 41.5 peak or the 60-67 fps shown with 2x frame generation. 1% low is the worst stated with RT on (19.7 fps, from its 75-second benchmark; another run gives a 21.6 median 1% low). VRAM is the top of the stated 9.5-11.2 GB use at that resolution, which includes RT (RT off is said to save about 1.5 GB). RAM is the worst stated use, 9.2 GB on a 2014 workstation CPU with RT off (5.1-6.6 GB on the main machine). All RT-on figures come from one top-end machine (Ryzen 9 9900X, RX 7900 XTX); the only figure on a weaker CPU is with RT off (18.3 fps median, 10.9 fps 1% low), so it is not used, but RT on there could only be slower. The README also contradicts itself on the RT-off average for the same machine (34.9 in its table, 29.4 in its CPU comparison). RT counted as partial: the README does not say the lighting matches the console. PortWatch's only report (RT on) did not get past loading.",
+      "note": "Self-reported by the maintainer for v0.9.0 on one AMD Radeon RX 7900 XTX (24 GB) with a Ryzen 9 9900X and 16 GB of single-channel DDR5 under Windows, 1440p upscaled to 4K with FSR Quality, RT on, rendered frames before frame generation. One PortWatch report so far; unverified.",
       "fpsRt": "on"
     }
   ],
