@@ -110,6 +110,9 @@ When a BuildWatch test states it, put it in that entry's `p99Ms` in `data/buildw
      use rendered fps.
    - Add a short dated line to `notes` (`{"t": "<UTC ISO>", "text": "..."}`) only for real changes worth
      reading (a new leader, a rule passed for the first time, a project taken down). Keep the newest 30.
+     **Pinned notes (site owner, 9 Dec 2026):** a note with `"pinned": true` (and an optional `title`) is shown at the
+     top of the Tracker tab instead of in the notes list. Only the site owner pins or unpins a note; never drop a pinned
+     note when trimming to 30, and keep its text as written unless the site owner asks.
    - Set `lastCheck` to the current UTC time.
    - BuildWatch: `update.py` prints "BuildWatch tests to grade by hand" (also in `tracker.json` →
      `sources.buildwatch.pending`) for tests that are new or changed. For each one (counts toward the repo-read budget):
@@ -133,14 +136,15 @@ When a BuildWatch test states it, put it in that entry's `p99Ms` in `data/buildw
      Site owner's per-project facts live in `manual.json` → `projectInfo` (keyed by repo, lowercase): `badges` shown next
      to the name (e.g. VIctory-xmem: "Linux first") and extra tested-on `os`. Only the site owner adds badges.
      `ownerTests` holds the site owner's own play tests (date, hardware, resolution, fps, rt, text, tip), shown in
-     their own section at the top of the Tracker tab as one tester's report. They are never graded and never count as a measurement or toward the 25
+     their own section near the top of the Tracker tab, folded by default (site owner, 9 Dec 2026), as one tester's report. They are never graded and never count as a measurement or toward the 25
      testers. Only the site owner adds or edits them; keep them as written.
      A play test of a project the tracker does not list (e.g. Larp) goes in `projectInfo` with a `name`; it is shown in
      the same section via `tracker.json` → `ownerTestsOther`.
    - **DMCA notices (site owner, 4 Dec 2026):** `update.py` reads GitHub's public DMCA archive (github.com/github/dmca,
      over git) on every run and rewrites `data/takedowns.json` (Take-Two notices naming Grand Theft Auto VI; GTA V
      notices are left out). When it prints new notices, add a note to `manual.json` → `notes` naming the tracked
-     projects taken down, and mention it in the commit message.
+     projects taken down, and mention it in the commit message. The page no longer shows a takedown banner (site
+     owner, 9 Dec 2026); a taken-down repo is still marked in its project's row.
    - **Daily summary (site owner, 3 Dec 2026):** once per UTC day (on the first run after 00:00 UTC, i.e. when
      `data/daily.json` has no entry for today's date), run `python3 scripts/daily_input.py`: it collects, over git,
      the PRs merged since the last entry's `coveredUntil` (titles, descriptions, files touched) and the newest open

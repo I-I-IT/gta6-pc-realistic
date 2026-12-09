@@ -134,6 +134,8 @@ details.fold > summary{cursor:pointer;font-size:.9rem;color:var(--teal);margin-b
 .wtable{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--surface);border:1px solid var(--line)}
 .wtable td{padding:7px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .notice{border:1px solid var(--fail);padding:10px 14px;font-size:.9rem}
+.pin{border:1px solid var(--line);border-left:4px solid var(--teal);background:var(--surface);padding:12px 16px;display:grid;gap:6px}
+.pin h3{font-weight:700}
 .tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-top:-24px}
 .tabs a{font-family:var(--f-data);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:10px 16px;border:1px solid transparent;border-bottom:0;margin-bottom:-1px}
 .tabs a[aria-current="page"]{color:var(--ink);background:var(--surface);border-color:var(--line)}
@@ -271,14 +273,21 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     d.projects.concat(d.toWatch||[],d.ownerTestsOther||[]).forEach(function(p){(p.ownerTests||[]).forEach(function(x){t.push({p:p,x:x});});});
     if(!t.length)return '';
     t.sort(function(a,b){return (b.x.date||'').localeCompare(a.x.date||'');});
-    return '<section><div class="head"><h2>Site owner\'s play test</h2><span class="label">One tester · not graded</span></div>'+t.map(function(o){
+    return '<section><details class="fold"><summary>Site owner\'s play test · one tester, not graded</summary>'+t.map(function(o){
       var x=o.x,facts=['<span class="src">'+esc(o.p.name)+'</span>'];
       if(x.date)facts.push('<span>'+esc(day(x.date+'T00:00:00Z'))+'</span>');
       if(x.fps)facts.push('<span>'+esc(x.fps)+(x.rt?', RT '+esc(x.rt):' (RT state not stated)')+'</span>');
       if(x.resolution)facts.push('<span>'+esc(x.resolution)+'</span>');
       if(x.hardware)facts.push('<span>'+esc(x.hardware)+'</span>');
       return '<div class="facts">'+facts.join('')+'</div><p class="lede">'+esc(x.text).split(/\n\s*\n/).join('</p><p class="lede">')+'</p>'+(x.tip?'<p class="muted"><b>Tip:</b> '+esc(x.tip)+'</p>':'');
-    }).join('')+'</section>';
+    }).join('')+'</details></section>';
+  }
+
+  // Notes the site owner pins (manual.json notes with "pinned": true) show first on the Tracker tab.
+  function pinnedHtml(d){
+    return (d.notes||[]).filter(function(n){return n&&n.pinned;}).map(function(n){
+      return '<section><div class="pin" role="note"><span class="label">Note · '+esc(day(n.t))+'</span>'+(n.title?'<h3>'+esc(n.title)+'</h3>':'')+'<p class="lede">'+esc(n.text)+'</p></div></section>';
+    }).join('');
   }
 
   function rowHtml(p,i){
@@ -488,7 +497,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
       (tab==='hardware'?hardwareHtml(d):tab==='watch'?watchHtml(d,thr):trackerBody(d,thr));
     html=html; renderOut(html);
   }
-  var CL=[],TD=null,DY=null;
+  var CL=[],DY=null;
   function dailyHtml(){
     if(!DY||!DY.days||!DY.days.length)return '';
     var days=DY.days.slice(0,7);
@@ -501,20 +510,16 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
         '<h3>Still to work on</h3><ul class="lede">'+(todo||'<li class="muted">Nothing listed.</li>')+'</ul></details>';}).join('')+
       '<p class="muted">Read from public pull requests and issues. Open pull requests are proposals, not improvements. Performance figures are the authors\' own.</p></section>';
   }
-  function takedownHtml(){
-    if(!TD||!TD.text)return '';
-    return '<section><div class="notice" role="status"><strong>Repositories are being taken down.</strong> '+esc(TD.text)+
-      ' <span class="muted">Named: '+TD.namedProjects.map(esc).join(', ')+'. Read automatically from the archive on every check. Source: <a href="'+esc(TD.source.url)+'" target="_blank" rel="noopener">'+esc(TD.source.name)+'</a>, checked '+esc(when(TD.updated))+'.</span></div></section>';
-  }
   function changelogHtml(){
     if(!CL.length)return '';
     return '<section><details class="fold"><summary>Changelog</summary><ul class="lede">'+CL.map(function(n){return '<li><span class="mono">'+esc(when(n.t))+'</span> '+(n.kind==='site'?'<span class="muted">Site</span> ':'<span class="muted">Data</span> ')+esc(n.text)+'</li>';}).join('')+'</ul></details></section>';
   }
   function trackerBody(d,thr){
-    return ownerTestsHtml(d)+statsHtml(d)+
+    var notes=(d.notes||[]).filter(function(n){return !(n&&n.pinned);});
+    return pinnedHtml(d)+ownerTestsHtml(d)+statsHtml(d)+
       ((d.errors&&d.errors.length)?'<div class="notice" role="status">The last check could not reach every source: '+esc(d.errors.join('; '))+'. Figures from that source come from its last good copy.</div>':'')+
-      takedownHtml()+groupsHtml(d)+standingsHtml(d)+honoursHtml(d,thr)+timelineHtml(d)+chartHtml(H,thr)+
-      ((d.notes&&d.notes.length)?'<section><div class="head"><h2>Check notes</h2></div><ul class="lede">'+d.notes.map(function(n){return '<li><span class="mono">'+esc(when(n.t))+'</span> '+esc(n.text||n)+'</li>';}).join('')+'</ul></section>':'')+
+      groupsHtml(d)+standingsHtml(d)+honoursHtml(d,thr)+timelineHtml(d)+chartHtml(H,thr)+
+      (notes.length?'<section><div class="head"><h2>Check notes</h2></div><ul class="lede">'+notes.map(function(n){return '<li><span class="mono">'+esc(when(n.t))+'</span> '+esc(n.text||n)+'</li>';}).join('')+'</ul></section>':'')+
       dailyHtml()+changelogHtml()+
       ((d.rtOffOnly&&d.rtOffOnly.length)?'<section><details class="fold"><summary>'+d.rtOffOnly.length+' projects excluded: no frame rate measured with RT on</summary><p class="muted">The frame rate that counts is with ray tracing on. These projects only report frame rates with RT off, or do not say, so they are left out until an RT-on figure appears. They are checked daily for one.</p><table class="wtable"><tbody>'+
         d.rtOffOnly.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+repo(x.repo)+'</td><td class="muted">'+esc(x.medianFps)+' fps '+(x.fpsRt==='off'?'with RT off':'with RT state not stated')+' ('+esc(SRC[x.source]||x.source)+')'+(x.takenDown?', repo taken down':'')+'</td></tr>';}).join('')+'</tbody></table></details></section>':'')+
@@ -566,9 +571,8 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     fetch('data/tracker.json'+bust).then(function(r){if(!r.ok)throw new Error('tracker.json returned '+r.status);return r.json();}),
     fetch('data/history.json'+bust).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
     fetch('data/changelog.json'+bust).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
-    fetch('data/takedowns.json'+bust).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
     fetch('data/daily.json'+bust).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
-  ]).then(function(r){D=r[0];H=r[1];CL=(r[2]&&r[2].entries)||[];TD=r[3];DY=r[4];render();})
+  ]).then(function(r){D=r[0];H=r[1];CL=(r[2]&&r[2].entries)||[];DY=r[3];render();})
     .catch(function(e){document.querySelector('.sub').textContent='The data did not load ('+e.message+'). Reload the page; if it keeps failing, the last check may have broken.';});
 })();
 </script>
