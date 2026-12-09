@@ -7,12 +7,12 @@
    "repo": "skuza-oss/vodka",
    "bwName": "vodka",
    "bwUpdated": "2026-12-09T18:51:29Z",
-   "checkedAt": "2026-12-09T21:15:00Z",
+   "checkedAt": "2026-12-09T21:45:00Z",
    "medianFps": 30.0,
-   "low1": 23.4,
+   "low1": 18.0,
    "p99Ms": 40.0,
-   "vram": 7.9,
-   "ram": null,
+   "vram": 8.9,
+   "ram": 28.45,
    "rt": "partial",
    "rtNote": "BuildWatch tested it with RT on (2560x1440 output from a 1280x720 render with DLSS Performance, frame generation off). The README's benchmarks are with hardware RT on, and its launcher hides the RT-off switch under Advanced because the game's lighting breaks without RT. Neither says the RT lighting matches the console, and RT glass reflections still miss the player's body (a known issue), so partial",
    "artefacts": "minor",
@@ -27,8 +27,8 @@
      "NVIDIA"
     ]
    },
-   "crossCheck": "BuildWatch (updated 9 Dec 18:51, new test): 2560x1440 output, DLSS Performance (1280x720 render) with RCAS sharpening, RT on, frame generation off: 28.8 fps average, 30.0 median, 30.5 max, 20.4 min over 38,338 frames (~22m45s, menus excluded), 33.3 ms median frame time, 35.9 ms 95th and 40.0 ms 99th percentile (25.0 fps 1% low); test hardware and memory use not stated. README (v0.4.13, read 9 Dec): the author's v0.4.0 benchmark on an RTX 3070 8 GB with a Ryzen 5 7600, Series S preset, 1080p DLSS Quality (720p render), hardware RT on, no frame generation: 30.4 fps median and 23.4 fps 1% low (42.8 ms 99th percentile) in a 120-second open-world run, 47.0 fps median in the prologue, peak VRAM 6.1 GB. Issues (read 9 Dec, 51 so far): a tester on an RTX 3070 8 GB (v0.4.9, Series X preset, 3x frame generation, RT state not stated) reports median base frame rates of 25.5, 22.2 and 17.95 fps as scenes get heavier and video memory allocation peaking at 7.9 GB against a 6.9 GB budget; another reports VRAM climbing on an 8 GB card until play turns choppy. One open PR proposes native/DLAA upscaler modes. A fork of CNF's larp (via LarpCity), NVIDIA-only since v0.4.12. Listed on PortWatch on 9 Dec with no reports yet.",
-   "skeptic": "Took BuildWatch's 30.0 fps median (below the README's 30.4 city median; the prologue's 47 is not used) and the README's 23.4 fps city 1% low, which is worse than BuildWatch's 40.0 ms 99th percentile (25.0 fps); worst figure wins. Rendered fps, no frame generation, both at a 720p render. The tester's 17.95 fps in the heaviest scenes is not used: RT state not stated, Series X preset, and medians per scene load rather than for the session. VRAM is the worst stated use (7.9 GB allocated on an 8 GB card), not a card size; RAM use is not stated. Fails fps either way.",
+   "crossCheck": "BuildWatch (updated 9 Dec 18:51, new test): 2560x1440 output, DLSS Performance (1280x720 render) with RCAS sharpening, RT on, frame generation off: 28.8 fps average, 30.0 median, 30.5 max, 20.4 min over 38,338 frames (~22m45s, menus excluded), 33.3 ms median frame time, 35.9 ms 95th and 40.0 ms 99th percentile (25.0 fps 1% low); test hardware and memory use not stated. README (v0.4.13, read 9 Dec): the author's v0.4.0 benchmark on an RTX 3070 8 GB with a Ryzen 5 7600, Series S preset, 1080p DLSS Quality (720p render), hardware RT on, no frame generation: 30.4 fps median and 23.4 fps 1% low (42.8 ms 99th percentile) in a 120-second open-world run, 47.0 fps median in the prologue, peak VRAM 6.1 GB. Issues (read 9 Dec, 51 so far): a tester on an RTX 3070 8 GB (v0.4.9, Series X preset, 3x frame generation, RT state not stated) reports median base frame rates of 25.5, 22.2 and 17.95 fps as scenes get heavier and video memory allocation peaking at 7.9 GB against a 6.9 GB budget; another reports VRAM climbing on an 8 GB card until play turns choppy. One open PR proposes native/DLAA upscaler modes. A fork of CNF's larp (via LarpCity), NVIDIA-only since v0.4.12. Listed on PortWatch on 9 Dec with no reports yet. BuildWatch's video of the test (one frame, shared by the site owner on 9 Dec), driving on Catalan Island: the game's own overlay reads 27 fps (37.7 ms), 1% low 18 fps (56.0 ms), 0.1% low 14 fps, GPU at 99%, game RAM 10.5 GB, VRAM 8.9 GB used of a 14.0 GB budget on a card reporting 14.9 GB, 529 MB of it for ray tracing; a second overlay reads 28,450 MB of RAM in use on the whole PC. 16.9 GB of shared GPU memory suggests a 32 GB PC.",
+   "skeptic": "Took BuildWatch's 30.0 fps median (below the README's 30.4 city median; the prologue's 47 is not used; the video's 25-27 fps readings are single moments, not a median). The 1% lows are the worst stated: 18 fps on the overlay of BuildWatch's video while driving (window length not shown), below its whole-test 40.0 ms 99th percentile (25.0 fps) and the README's 23.4 fps city figure. Rendered fps, no frame generation, at a 720p render. The tester's 17.95 fps in the heaviest scenes is not used: RT state not stated, Series X preset, and medians per scene load rather than for the session. VRAM is the worst stated use (8.9 GB in the video), not a card size. RAM is the worst stated figure, 28.45 GB in use on the whole PC (capture software included) rather than the game's own 10.5 GB; it is one moment of the video, not a stated session peak, but it is well under 32 GB. Fails fps either way.",
    "fpsRt": "on",
    "links": [
     {
