@@ -64,6 +64,37 @@
    "specRayTracing": "On"
   },
   {
+   "name": "larp-dilih",
+   "url": "https://github.com/RicerBoy/DropItLikeItsHot/releases",
+   "updated": "2026-12-08T23:04:39Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "larp-dilih v1.2.4 hits 26.64 Avg FPS (47.5 Max) at 1440p with High RT & BVH, DLSS Balanced, and No Frame Gen, with a tight 516.6 ms worst spike.",
+   "details": "larp-dilih (v1.2.4 by RicerBoy, launcher 1.2.4.2) is a CNF + DILIH fork with ported 1:1 KB+M support and native input fixes. Tested on an NVIDIA RTX 5060 Ti 16GB (driver 617.14) and 6-core/12-thread CPU at 2560 × 1440 output with DLSS Balanced (Preset M, 1488 × 832 max render), Frame Gen Off, and High ray tracing/BVH (bvh_quality high, rt_directional_shadows high, shadow_soft_shadows high). Across 155 active gameplay windows (21,461 frames over ~13m 25s, excluding 60 FPS menu scenes), it averaged 26.64 FPS (24.8 Median, 47.5 Max, 16.8 Min) with a 39.8 ms median frame time (46.2 ms p95, 51.3 ms p99) and a 516.6 ms worst spike.",
+   "metrics": {
+    "story": "N/A",
+    "stability": "91%",
+    "graphics": "91%",
+    "fps": "26.6"
+   },
+   "pros": [
+    "26.64 Avg FPS (24.8 Median, 47.5 Max) at 2560 × 1440 with High RT/BVH, DLSS Balanced (Preset M), and Frame Gen Off.",
+    "Tight 516.6 ms worst-case frame-time spike and 39.8 ms median pacing across 21,461 active gameplay frames (~13m 25s).",
+    "85 usable shader replacements active (0 refused) with 5,369 cached pipelines loaded and 1:1 native mouse look."
+   ],
+   "cons": [
+    "Skipped shadow shader replacement 191ecaed66eea3b1 on driver 617.14; 86 new pipelines compiled mid-session (longest 6,767.1 ms).",
+    "4 late-session windows dropped frames without a host pipeline; commit memory reached 49,480 MB (10,383 MB VRAM of 15,282 MB budget)."
+   ],
+   "frameTime": {
+    "totalFrames": 21461,
+    "medianMs": 39.8,
+    "p95Ms": 46.2,
+    "p99Ms": 51.3
+   },
+   "specRayTracing": "High (BVH High, Soft Shadows High)"
+  },
+  {
    "name": "OceanDrive",
    "url": "https://oceanport.site/SpaYco/OceanDrive",
    "updated": "2026-12-07T17:39:00Z",
@@ -124,37 +155,6 @@
     "medianMs": 41.6,
     "p95Ms": 78.0,
     "p99Ms": 101.0
-   },
-   "specRayTracing": "On"
-  },
-  {
-   "name": "larp-dilih",
-   "url": "https://github.com/RicerBoy/DropItLikeItsHot/releases",
-   "updated": "2026-12-07T20:53:00Z",
-   "verified": true,
-   "vendor": "nvidia",
-   "desc": "larp-dilih v1.2.3 hits 19.93 Avg FPS at full 4K (3840 × 2160) with RT On and no Frame Gen, with tight frame-time spikes.",
-   "details": "larp-dilih (v1.2.3 by RicerBoy) is a CNF + DILIH fork with ported KB+M support and community fixes. Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 3840 × 2160 (4K) output (1920 × 1088 max DLSS render, Preset M, Frame Gen Off, RT On). Across 79 active gameplay windows (8,402 frames over ~10m 19s), it averaged 19.93 FPS (19.7 Median, 25.8 Max, 7.8 Min) with a 51.0 ms median frame time (57.9 ms p95, 61.9 ms p99) and a tight 654.8 ms worst spike.",
-   "metrics": {
-    "story": "N/A",
-    "stability": "90%",
-    "graphics": "90%",
-    "fps": "19.9"
-   },
-   "pros": [
-    "19.93 Avg FPS (19.7 Median) at full 4K (3840 × 2160) output with RT On and Frame Gen Off, edging out CNF's 19 FPS at 4K.",
-    "Tight worst-case frame-time spike (654.8 ms max vs 2,425.2 ms on larpcity 1.2.6) and 90% stability.",
-    "85 usable shader replacements active with 0 refused; ported 1:1 KB+M and map/menu hooks."
-   ],
-   "cons": [
-    "Runs with lowered quality overrides (bvh_quality low, rt_directional_shadows medium, shadow_soft_shadows low) and skipped shadow shader 191ecaed66eea3b1 on driver 617.14.",
-    "27 frames dropped without a host pipeline during play (700 pipelines compiled without cached blobs, 8,000+ draws skipped)."
-   ],
-   "frameTime": {
-    "totalFrames": 8402,
-    "medianMs": 51.0,
-    "p95Ms": 57.9,
-    "p99Ms": 61.9
    },
    "specRayTracing": "On"
   },

@@ -1,6 +1,42 @@
 {
   "days": [
     {
+      "date": "2026-12-09",
+      "coveredUntil": "2026-12-09T00:09:35Z",
+      "intro": "VictoryX merged a long run of speed and smoothness work plus an installer and an in-launcher updater; the others merged little beyond documentation. LarpCity published v1.3.0 test builds for AMD, Linux and NVIDIA. None of this has yet produced new community RT-on frame rates that change the standings.",
+      "projects": [
+        {
+          "name": "VictoryX",
+          "repo": "VictoryX-dev/VictoryX",
+          "improved": [
+            "Aims to cut hitches when the world streams in, for example driving into a new area: texture uploads, mipmaps and archive reads were reworked so a burst of new textures no longer stalls the frame. No figures given.",
+            "Many changes that lower the processor's work per frame (less locking between threads, fewer repeated checks on each draw, faster texture decompression with AVX2/AVX-512, faster decompression of game archives). This may raise fps where the processor is the limit; the authors state no frame rates.",
+            "On processors with two core clusters (such as dual-CCD Ryzen chips) the game's threads are kept together where possible and background work is moved aside, which may make frame times more even. Archive loading on Windows 11 now reads in parallel (Windows 10 keeps the old way), and the shader cache is stored compressed, taking less disk space.",
+            "Frame generation shows its frames on the display's own queue for steadier pacing (generated frames never count toward our fps).",
+            "DualSense adaptive triggers and light bar work again: they had stopped for everyone since the release that began shipping SDL3.",
+            "Installs with a regular Windows installer (desktop and Start menu shortcuts, uninstall from Windows' app list); the launcher gains an Update button that installs the newest release (first fixed the same day, as it could not start the installer), a Close game button that quits cleanly, a 'Recommended for my PC' preset and a fix-problems tool.",
+            "Documentation, branding, release automation and CI changes; none affects play."
+          ]
+        },
+        {
+          "name": "victory-bogdy",
+          "repo": "ByBogdy/victory-bogdy",
+          "improved": [
+            "Documentation only: its pages now recommend version 1.5 and launcher 1.1.0 and publish their release notes; the merged changes themselves do not change how the game runs."
+          ]
+        }
+      ],
+      "todo": [
+        "larp-amd: crashes a few minutes into Chapter 1 and in the diving mission on RX 7900 XT, a reproducible GPU hang at the lumber yard, and fps falling from 30 to 6 on an RX 6700 XT until the game is restarted.",
+        "larp-amd: on Linux/Proton, testers report that ray tracing is switched off for everyone because one shader instruction is not supported under Wine.",
+        "larp-dilih: blocky shadows that grow worse over a session and smearing under lamp light with RT local shadows above Low; one player reports higher video memory use since 1.2.4.2, another cannot get past the loading screen since 1.2.4.",
+        "MiniXS: textures flicker black after a few minutes on an RTX 3060 Ti 8 GB with version 2.1.0.",
+        "SlaktarnVI: an AMD graphics reset around the boat intro on Linux with an RX 9070 XT, missing or black indoor textures on an RX 7900 GRE, and shaders failing to prepare.",
+        "VIctory-Hydra: crashes before the game starts, and an illegal-instruction crash on Intel processors about 30 seconds into play.",
+        "VictoryX: its own open work items include black shorelines at a distance, occasionally stretched geometry and frame-time spikes while travelling."
+      ]
+    },
+    {
       "date": "2026-12-08",
       "coveredUntil": "2026-12-08T00:09:55Z",
       "intro": "A quiet day: a few bug fixes and launcher improvements were merged, but no project published new RT-on frame rates that change the standings. BuildWatch tested a new CNF-based fork, larp-dilih, with RT on at 4K output.",

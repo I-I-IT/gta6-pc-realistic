@@ -1,6 +1,6 @@
 {
  "about": "Hand-graded from BuildWatch's own tests (buildwatch.online, builds.js), cross-checked with PortWatch's few RT-on reports and the repo's README, issues and pull requests. Worst figure wins. BuildWatch's scores and 'Playable' labels are never used. See CLAUDE.md.",
- "checkedAt": "2026-12-08T21:13:00Z",
+ "checkedAt": "2026-12-09T00:15:00Z",
  "entries": [
   {
    "name": "Vesper",
@@ -585,18 +585,19 @@
    "name": "larp-dilih",
    "repo": "RicerBoy/DropItLikeItsHot",
    "bwName": "larp-dilih",
-   "bwUpdated": "2026-12-07T20:53:00Z",
-   "checkedAt": "2026-12-08T00:30:00Z",
-   "medianFps": 19.7,
+   "bwUpdated": "2026-12-08T23:04:39Z",
+   "checkedAt": "2026-12-09T00:15:00Z",
+   "medianFps": 24.8,
    "low1": null,
-   "vram": null,
-   "ram": null,
+   "p99Ms": 51.3,
+   "vram": 10.4,
+   "ram": 49.5,
    "rt": "partial",
-   "rtNote": "BuildWatch tested v1.2.3 with RT on at 3840x2160 output (1920x1088 DLSS render, frame generation off), but with lowered RT quality overrides (BVH quality low, RT directional shadows medium, soft shadows low). Nothing says the RT lighting matches the console, so partial",
+   "rtNote": "BuildWatch re-tested v1.2.4 (launcher 1.2.4.2) with ray tracing on at High (BVH quality high, RT directional shadows high, soft shadows high), 2560x1440 output from a 1488x832 DLSS Balanced render, frame generation off. Neither BuildWatch nor the project says the RT lighting matches the console, so partial",
    "artefacts": "minor",
-   "artefactNote": "BuildWatch lists no visible artefacts but notes a skipped shadow shader, 27 frames dropped without a pipeline and 8,000+ skipped draws; the project's known-issues file lists blocky 16x16 shadow tiles (a base larp bug), worked around by low soft shadows, as used in the test",
+   "artefactNote": "BuildWatch lists no visible artefacts but notes a skipped shadow shader replacement, 86 pipelines compiled mid-session (the longest took 6.8 s) and dropped frames in 4 late windows. Open issues on 1.2.4.x report blocky shadows that worsen over a session and smearing under lamp light with RT local shadows above Low (a base larp bug the project's known-issues file also lists)",
    "stability": null,
-   "stabilityNote": "No crash stated in BuildWatch's ~10-minute session (worst spike 654.8 ms); the known-issues file lists an open GPU device-removed crash on an RTX 3090 (v1.0). One session cannot show at most one crash per 5 hours",
+   "stabilityNote": "No crash stated in BuildWatch's ~13-minute session (worst spike 516.6 ms). Open issues: one player cannot get past the loading screen since 1.2.4 (worked on 1.2.3), one crash on load after shader compile on an AMD card; 1.2.4.1 fixed a crash after about 100 minutes on 24 GB cards. One session cannot show at most one crash per 5 hours",
    "platforms": {
     "os": [
      "Windows"
@@ -605,10 +606,9 @@
      "NVIDIA"
     ]
    },
-   "crossCheck": "BuildWatch: v1.2.3 on an RTX 5060 Ti 16 GB, Ryzen 5 7600X, 32 GB RAM, 4K output from a 1920x1088 DLSS render, RT on, frame generation off: 19.93 fps average, 19.7 median, 7.8 min, 51.0 ms median frame time, 61.9 ms 99th percentile (16.2 fps 1% low), over 8,402 frames (~10 minutes). README (read 8 Dec): setup steps only, no fps figures. CHANGELOG 1.2: the author reports RAM staying flat over a 45-minute session after a memory-leak fix (author's figure, not used). Not on PortWatch. Issues and PRs not read this run.",
-   "skeptic": "Took the 19.7 fps median rather than the 19.93 average or 25.8 peak, and the 61.9 ms 99th percentile as stated; rendered fps (no frame generation). RT quality was lowered, so RT is only partial. Fails fps either way.",
+   "crossCheck": "BuildWatch (updated 8 Dec 23:04): v1.2.4 on an RTX 5060 Ti 16 GB, 6-core/12-thread CPU, 2560x1440 output, DLSS Balanced, RT High, frame generation off: 26.64 fps average, 24.8 median, 47.5 max, 16.8 min over 21,461 frames (~13.5 minutes, menus excluded), 39.8 ms median frame time, 51.3 ms 99th percentile (19.5 fps 1% low); 10,383 MB VRAM of a 15,282 MB budget; commit memory reached 49,480 MB. Its earlier test (v1.2.3, 4K output, lowered RT) gave 19.7 fps median. README (read 9 Dec): setup and options, no fps figures. CHANGELOG 1.2.4.1/1.2.4.2: video-memory growth fix on large cards, controller and keyboard fixes. Newest issues (9 Dec): VRAM use reported up on an 8 GB card since 1.2.4.2, a load-screen failure since 1.2.4, blocky and smeared RT shadows, a 20 fps lock after a restart. Not on PortWatch.",
+   "skeptic": "Took the 24.8 fps median rather than the 26.64 average or 47.5 peak, and the 51.3 ms 99th percentile as stated (19.5 fps 1% low); rendered fps, no frame generation. RAM is BuildWatch's commit memory figure (49.5 GB), counted as RAM use as for other entries' commit figures (worst figure wins), so it fails the 32 GB rule. VRAM is the stated use, not the card's size. RT is not stated to match the console, so partial. Fails fps either way.",
    "fpsRt": "on",
-   "p99Ms": 61.9,
    "links": [
     {
      "label": "GitHub repo",

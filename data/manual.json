@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-08T21:16:00Z",
+  "lastCheck": "2026-12-09T00:15:00Z",
   "notes": [
+    {
+      "t": "2026-12-09T00:15:00Z",
+      "text": "MiniXS stays the leader but is back to 4 of 6 rules: with 41 RT-on PortWatch reports its picture rating with RT on fell to 0.88, under the bar again (23.4 fps median with RT on, needs 35). BuildWatch re-tested larp-dilih (RicerBoy/DropItLikeItsHot) v1.2.4 with RT on at High: 24.8 fps median, 1% lows 19.5, so it moves up from the under-20 fps list into the standings (2/6; it also fails RAM on the 49.5 GB of memory committed). New AMD/Linux fork larp-xmem (DekompileDisDih/larp-xmem) added from its README: claimed 28.8 fps rendered with RT on in a heavy scene on an RX 9060 XT, 1% lows 22.6 (unverified, 2/6). LarpCity published v1.3.0 test builds for AMD, Linux and NVIDIA."
+    },
     {
       "t": "2026-12-08T21:16:00Z",
       "text": "MiniXS (Androtim/MiniXS, 33 RT-on PortWatch reports) is the first build to pass 5 of the 6 rules: its picture rating with RT on rose to 0.93, enough to pass. Frame rate is the only rule left: 23.6 fps median with RT on, it needs 35 (with 1% lows of 25). victory-bogdy's BuildWatch entry no longer counts, because BuildWatch never tested it itself (the figures were the developer's own); PortWatch's 27 RT-on reports grade it (3/6, 25.5 fps). Flint-VI left the standings (no update in 48 hours)."
@@ -383,6 +387,34 @@
       "skeptic": "Only the RTX 4050 Laptop row of the README's table is a measurement (the other rows are the launcher's guesses, not used). Took the busy end of its open-world range (18 fps in the city with heavy traffic, 1280x720 scene upscaled with DLSS Quality, frame generation off) rather than the quiet-area 27 or the lower-resolution 20-35. The README does not say whether ray tracing was on, so the figure is RT state not stated and the project stays out of the standings. 6 GB and 32 GB are the test PC's installed memory, not usage.",
       "note": "Self-reported by the developer on one RTX 4050 Laptop 6 GB with an i5-13500H and 32 GB under Windows, Series S profile, frame generation off, RT state not stated; a Darner-based build. 11 PortWatch RT-on reports, too few to grade; unverified.",
       "fpsRt": null
+    },
+    {
+      "name": "larp-xmem",
+      "repo": "DekompileDisDih/larp-xmem",
+      "checkedAt": "2026-12-09T00:15:00Z",
+      "sourceUrl": "https://github.com/DekompileDisDih/larp-xmem#readme",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 28.8,
+      "low1": 22.6,
+      "vram": 10.0,
+      "ram": 7.0,
+      "rt": "partial",
+      "artefacts": null,
+      "artefactNote": "Not described in the README",
+      "stability": null,
+      "stabilityNote": "Not stated; no session length given",
+      "platforms": {
+        "os": [
+          "Linux"
+        ],
+        "gpu": [
+          "AMD"
+        ]
+      },
+      "skeptic": "Took 28.8 fps, the heavy-scene (7.7k draws) low end of the stated 28.8-37.5 real rendered fps with RT on, and ignored the 58-75 fps shown with 2x frame generation. 1% low from the worst stated 99th-percentile frame time (44.2 ms, 22.6 fps). RAM and VRAM are the top of the stated ranges (7.0 GB process RAM, 10.0 GB VRAM). RT counted as partial: RT is on, but the README does not say the lighting matches the console.",
+      "note": "Self-reported by the maintainer on one RX 9060 XT (16 GB) under Linux (Proton) at 3440x1440 ultrawide with FSR 4 Quality/Balanced, RT on, rendered frames before frame generation, against stock larp 1.2.3-linux. No PortWatch reports yet; unverified.",
+      "fpsRt": "on"
     }
   ],
   "watchlist": [
