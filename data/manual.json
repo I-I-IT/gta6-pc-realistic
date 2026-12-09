@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-09T12:11:00Z",
+  "lastCheck": "2026-12-09T15:20:00Z",
   "notes": [
+    {
+      "t": "2026-12-09T15:20:00Z",
+      "text": "PortWatch moved its Lab off Cloudflare to its own server on 9 Dec, after its old host reportedly answered with error 451 (unavailable for legal reasons). It answers again; its newest figures are from 12:22 UTC. Standings unchanged: MiniXS still leads at 5 of 6 rules (23.7 fps median with RT on, 47 reports; only fps fails)."
+    },
     {
       "t": "2026-12-09T12:11:00Z",
       "text": "kestrel-next (niansi12580/kestrel-next), a new AMD-first runtime for Windows, appeared on PortWatch with a single RT-on report that did not get past loading. Its README claims 29.6 fps median with RT on and 19.7 fps 1% lows on an RX 7900 XTX with a Ryzen 9 9900X (1440p upscaled to 4K, no frame generation), so it joins the standings as an unverified claim; it fails the fps rule either way. Its only figure on a weaker CPU is with RT off (18.3 fps median). MiniXS still leads at 5 of 6 rules (23.6 fps median with RT on at 47 reports)."
@@ -433,7 +437,7 @@
     {
       "name": "kestrel-next",
       "repo": "niansi12580/kestrel-next",
-      "checkedAt": "2026-12-09T12:11:00Z",
+      "checkedAt": "2026-12-09T15:20:00Z",
       "sourceUrl": "https://github.com/niansi12580/kestrel-next#readme",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
@@ -454,8 +458,8 @@
           "AMD"
         ]
       },
-      "skeptic": "Took 29.6 fps, the only median stated with RT on (DXR 1.1, 2560x1440 rendered and upscaled to 4K with FSR Quality, no frame generation), rather than the 30.4-33.1 fps averages, the 41.5 peak or the 60-67 fps shown with 2x frame generation. 1% low is the worst stated with RT on (19.7 fps, from its 75-second benchmark; another run gives a 21.6 median 1% low). VRAM is the top of the stated 9.5-11.2 GB use at that resolution, which includes RT (RT off is said to save about 1.5 GB). RAM is the worst stated use, 9.2 GB on a 2014 workstation CPU with RT off (5.1-6.6 GB on the main machine). All RT-on figures come from one top-end machine (Ryzen 9 9900X, RX 7900 XTX); the only figure on a weaker CPU is with RT off (18.3 fps median, 10.9 fps 1% low), so it is not used, but RT on there could only be slower. The README also contradicts itself on the RT-off average for the same machine (34.9 in its table, 29.4 in its CPU comparison). RT counted as partial: the README does not say the lighting matches the console. PortWatch's only report (RT on) did not get past loading.",
-      "note": "Self-reported by the maintainer for v0.9.0 on one AMD Radeon RX 7900 XTX (24 GB) with a Ryzen 9 9900X and 16 GB of single-channel DDR5 under Windows, 1440p upscaled to 4K with FSR Quality, RT on, rendered frames before frame generation. One PortWatch report so far; unverified.",
+      "skeptic": "Took 29.6 fps, the only median stated with RT on (DXR 1.1, 2560x1440 rendered and upscaled to 4K with FSR Quality, no frame generation), rather than the 30.4-33.1 fps averages, the 41.5 peak or the 60-67 fps shown with 2x frame generation. 1% low is the worst stated with RT on (19.7 fps, from its 75-second benchmark; another run gives a 21.6 median 1% low). VRAM is the top of the stated 9.5-11.2 GB use at that resolution, which includes RT (RT off is said to save about 1.5 GB). RAM is the worst stated use, 9.2 GB on a 2014 workstation CPU with RT off (5.5-6.6 GB on the main machine). All RT-on figures come from one top-end machine (Ryzen 9 9900X, RX 7900 XTX); the only figure on a weaker CPU is with RT off (18.3 fps median, 10.9 fps 1% low), so it is not used, but RT on there could only be slower. The README also contradicts itself on the RT-off average for the same machine (34.9 in its table, 29.4 in its CPU comparison). RT counted as partial: the README does not say the lighting matches the console. PortWatch's 3 RT-on reports so far all reach the world but none gives a frame rate, so they neither confirm nor contradict these figures.",
+      "note": "Self-reported by the maintainer on one AMD Radeon RX 7900 XTX (24 GB) with a Ryzen 9 9900X and 16 GB of single-channel DDR5 under Windows, 1440p upscaled to 4K with FSR Quality, RT on, rendered frames before frame generation; first stated for v0.9.0, the same figures are now labelled v0.9.3. 3 PortWatch RT-on reports so far, none with a frame rate; unverified.",
       "fpsRt": "on"
     }
   ],
