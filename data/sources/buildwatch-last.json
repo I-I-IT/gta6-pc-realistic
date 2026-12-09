@@ -1,14 +1,49 @@
 {
- "updated": "2026-12-07T21:38:00Z",
+ "updated": "2026-12-09T18:51:29Z",
  "projects": [
+  {
+   "name": "vodka",
+   "url": "https://github.com/skuza-oss/vodka",
+   "updated": "2026-12-09T18:51:29Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "#1 overall at 94%: high-performance Windows D3D12 Xbox Series compatibility layer by skuza — almost running 30 FPS stable, the best build yet with very minimal shader bugs.",
+   "details": "vodka (by skuza-oss) is a high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher, and the #1 verified NVIDIA/Windows build at 94% overall (93% stability, 87% graphics). It is the best build yet with very minimal shader bugs (107 usable shader replacements, 64 with structure views, 0 refused) and is almost running 30 FPS stable during gameplay. Tested at 2560 × 1440 output (NVIDIA DLSS Performance + AMD RCAS 0.2 sharpening, Frame Gen Off, RT On). Excluding 60 FPS menu/idle screens, 261 active gameplay windows (38,338 frames across ~22m 45s) averaged 28.8 FPS (30.0 Median, 30.5 Max, 20.4 Min excluding a single pipeline load stall) with a 33.3 ms median frame time (35.9 ms p95, 40.0 ms p99). Shaders are perfect, though after ~10 minutes of gameplay the road/street turns a bit darker/blacker or shows some noise.",
+   "metrics": {
+    "story": "N/A",
+    "stability": "93%",
+    "graphics": "87%",
+    "fps": "29"
+   },
+   "pros": [
+    "Best build yet with very minimal shader bugs — shaders are perfect (107 usable shader replacements, 64 with structure views, 0 refused).",
+    "Almost running 30 FPS stable in gameplay: 28.8 Avg FPS and 30.0 Median FPS with a 33.3 ms median frame time across 38,338 frames.",
+    "99.3% of gameplay frames stay under 50 ms (35.9 ms p95, 40.0 ms p99) with Streamline/Reflex and DLSS Performance + AMD RCAS.",
+    "25,753 shaders prepared cleanly with Streamline and ray-tracing structure hooks active."
+   ],
+   "cons": [
+    "After ~10 minutes of gameplay, the road/street turns a bit darker/blacker or develops some visual noise.",
+    "Occasional frame-time spikes during heavy pipeline creation or area streaming (longest 9,561.7 ms)."
+   ],
+   "frameTime": {
+    "totalFrames": 38338,
+    "medianMs": 33.3,
+    "p95Ms": 35.9,
+    "p99Ms": 40.0
+   },
+   "specRayTracing": "On"
+  },
   {
    "name": "larpcity",
    "url": "https://github.com/gamingwithhomie/larp",
    "updated": "2026-12-07T18:53:00Z",
    "verified": true,
-   "vendor": "nvidia",
-   "desc": "#1 overall at 93% (CNF fork): v1.2.6 fixed a lot of shader issues and bugs, and improved performance, though there is some stuttering.",
-   "details": "larpcity (v1.2.6 by gamingwithhomie) is a CNF fork and the #1 verified NVIDIA/Windows build at 93% overall (85% stability, 90% graphics). The 1.2.6 update fixed a lot of shader issues and bugs and noticeably improved KB+M support (1:1 Raw Input mouse camera, keyboard vehicle driving, and map mouse controls). Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440 output (1280 × 720 render via NVIDIA DLSS Preset M, Frame Gen Off, RT On). Excluding 60 FPS menu/map screens, 94 active gameplay windows (13,499 frames over ~8m 06s) averaged 28.0 FPS (26.9 Median, 53.6 Max, 11.9 Min) with a 34.8 ms median frame time (43.6 ms p95, 62.9 ms p99) and VRAM climbing cleanly from 7.37 GB to 9.43 GB.",
+   "vendor": [
+    "nvidia",
+    "amd"
+   ],
+   "desc": "#2 overall at 93% (CNF fork): v1.2.6 fixed a lot of shader issues and bugs, and improved performance, though there is some stuttering.",
+   "details": "larpcity (v1.2.6 by gamingwithhomie) is a CNF fork and the #2 verified NVIDIA/Windows build at 93% overall (85% stability, 90% graphics). The 1.2.6 update fixed a lot of shader issues and bugs and noticeably improved KB+M support (1:1 Raw Input mouse camera, keyboard vehicle driving, and map mouse controls). Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440 output (1280 × 720 render via NVIDIA DLSS Preset M, Frame Gen Off, RT On). Excluding 60 FPS menu/map screens, 94 active gameplay windows (13,499 frames over ~8m 06s) averaged 28.0 FPS (26.9 Median, 53.6 Max, 11.9 Min) with a 34.8 ms median frame time (43.6 ms p95, 62.9 ms p99) and VRAM climbing cleanly from 7.37 GB to 9.43 GB.",
    "metrics": {
     "story": "N/A",
     "stability": "85%",
@@ -38,8 +73,8 @@
    "updated": "2026-12-07T17:39:00Z",
    "verified": true,
    "vendor": "nvidia",
-   "desc": "#2 Visual Parity build: very, very, very stable at 19 FPS in 4K output with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing.",
-   "details": "Top-ranked #2 Visual Parity build, combining 16 GB of dedicated VRAM headroom with crisp 4K (3840 × 2160) NVIDIA DLSS Quality output (2560 × 1440 max render resolution), best-in-class anti-aliasing, and ray tracing, tested with DLSS Frame Generation turned off. Tested on an NVIDIA RTX 5060 Ti 16 GB, AMD Ryzen 5 7600X, and 32 GB of RAM with a 60 FPS cap. Across 75 logged gameplay samples (6,340 frames over roughly 9 minutes), it held a very steady 19 Avg FPS (16.1 Median FPS, 63.8 ms average frame time, 34.6 FPS peak, 9.1 FPS low) with barely a single dropped frame. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
+   "desc": "#3 Visual Parity build: very, very, very stable at 19 FPS in 4K output with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing.",
+   "details": "Top-ranked #3 Visual Parity build, combining 16 GB of dedicated VRAM headroom with crisp 4K (3840 × 2160) NVIDIA DLSS Quality output (2560 × 1440 max render resolution), best-in-class anti-aliasing, and ray tracing, tested with DLSS Frame Generation turned off. Tested on an NVIDIA RTX 5060 Ti 16 GB, AMD Ryzen 5 7600X, and 32 GB of RAM with a 60 FPS cap. Across 75 logged gameplay samples (6,340 frames over roughly 9 minutes), it held a very steady 19 Avg FPS (16.1 Median FPS, 63.8 ms average frame time, 34.6 FPS peak, 9.1 FPS low) with barely a single dropped frame. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
    "metrics": {
     "story": "N/A",
     "stability": "90%",
@@ -327,71 +362,6 @@
    "specRayTracing": null
   },
   {
-   "name": "VIctory-MA",
-   "url": "https://github.com/MahanYTT/VIctory-MA",
-   "updated": "2026-12-07T17:39:00Z",
-   "verified": true,
-   "vendor": "nvidia",
-   "desc": "VIctory-NVIDIA fork that brings in Darner's stability, speed and memory updates, with DLSS, frame generation and an in-game settings menu. No crashes in testing and a clean picture, a little slower than Darner.",
-   "details": "Fork of VIctory-NVIDIA (built on foxhound and VIctory) that ports Darner's stability, performance and memory updates plus fixes from Mandy and Neo. It adds DLSS, DLSS and FSR frame generation, an F1 settings menu and an F3 telemetry panel. Tested from source (release v2026.12.02-ma.3) on the Series S profile, DLSS Quality and no frame generation, on the 8 GB test card with 32 GB of RAM. Video memory peaked at 7.9 GB and RAM at 19 GB. Ray tracing is off by default, as the README says; heavy cutscenes can still hitch while new shaders stream in.",
-   "metrics": {
-    "story": "N/A",
-    "stability": "80%",
-    "graphics": "82%",
-    "fps": "15"
-   },
-   "pros": [
-    "No crashes or freezes in testing; both saves load and run the full five minutes.",
-    "About 17 fps on average: 20.3 in the prologue (up to 32) and 14.5 in the open world.",
-    "Clean picture in the prologue and the open world, faces and foliage drawn.",
-    "F1 settings menu, F3 telemetry panel, keyboard, mouse and DualSense support."
-   ],
-   "cons": [
-    "Slower than Darner, whose updates it carries: on the same test Darner ran the open world at 16.7 fps.",
-    "A white frame at the start of the prologue and very dark scenes in the canteen and cell block.",
-    "Drops to 1-2 fps in busy prologue scenes.",
-    "Ray tracing off by default; the author says turning it on is slow and shows artefacts."
-   ],
-   "frameTime": {
-    "totalFrames": 8923,
-    "medianMs": 64.41,
-    "p95Ms": 96.89,
-    "p99Ms": 133.77
-   },
-   "specRayTracing": null
-  },
-  {
-   "name": "Leila",
-   "url": "https://github.com/tshadofr/Leila",
-   "updated": "2026-12-07T17:39:00Z",
-   "verified": true,
-   "vendor": "nvidia",
-   "desc": "One-click launcher on VIctory-NVIDIA with its own engine patches, DLSS and a mod menu. Clean picture, no crashes in testing.",
-   "details": "Tested at v1.0.0: its engine built from source as its build script does (VIctory-NVIDIA plus 32 patches), started with its launcher's default settings (Series S, DLSS Quality, no frame generation) and its preload. 16.8 fps in the prologue and 12.7 in the open world (highest 25 and 18).",
-   "metrics": {
-    "story": "N/A",
-    "stability": "68%",
-    "graphics": "75%",
-    "fps": "14"
-   },
-   "pros": [
-    "16.8 fps in the prologue and 12.7 in the open world.",
-    "Clean picture in both saves.",
-    "No crashes or freezes in testing."
-   ],
-   "cons": [
-    "Video memory nearly full on 8 GB cards.",
-    "Its launcher updates itself from the developer's releases."
-   ],
-   "frameTime": {
-    "totalFrames": 8400,
-    "medianMs": 66.8,
-    "p95Ms": 132.6,
-    "p99Ms": 182.9
-   },
-   "specRayTracing": "Off"
-  },
-  {
    "name": "JAXE",
    "url": "https://git.gtahub.st/MrEikka/jaxe",
    "updated": "2026-12-07T17:39:00Z",
@@ -483,33 +453,6 @@
    ]
   },
   {
-   "name": "victory-lowmem",
-   "url": "https://github.com/lmaoroflexe/victory-lowmem",
-   "updated": "2026-12-07T17:39:00Z",
-   "verified": true,
-   "vendor": "nvidia",
-   "desc": "Made for low-end PCs: a VIctory fork built and tested by its author on a 6 GB card with 16 GB of RAM. The steadiest low-end build so far: no crashes, few drops and a clean picture, with faces drawn.",
-   "details": "Fork of VIctory-NVIDIA for PCs with a 6 GB card and 16 GB of RAM. The author built and tested it on an RTX 3050 6 GB with 16 GB of RAM (Series S profile, DLSS Ultra Performance) and reports about 9 fps there, with a large page file and background programs closed; the fork's README says 16 GB is what it was made and tested on. Tested here with its own Play-lowmem.cmd settings on the Series S profile, DLSS Quality and no frame generation, on the 8 GB test card with 32 GB of RAM. The game averaged 7 to 12 GB of RAM, with short peaks of about 19 GB: with 32 GB free RAM never got low, so the fork's memory trim (which hands memory back to Windows when free RAM falls below 1.2 GB) never had to step in. On a 16 GB PC that trim keeps the game's use down. Video memory peaked at 7.4 GB here; the fork keeps a 6 GB card at its budget.",
-   "metrics": {
-    "story": "N/A",
-    "stability": "85%",
-    "graphics": "84%",
-    "fps": "16"
-   },
-   "pros": [
-    "No crashes or freezes in testing; both saves load and run the full five minutes.",
-    "About 16 fps on average: 19.1 in the prologue (up to 27) and 12.4 in the open world.",
-    "Steadiest frame rate of the low-end builds: the open world never dropped below 9 fps.",
-    "Clean picture in the prologue and the open world, faces and foliage drawn.",
-    "Memory settings for 16 GB PCs: hands unused memory back to Windows when free RAM runs low (author's test PC: RTX 3050 6 GB, 16 GB of RAM)."
-   ],
-   "cons": [
-    "The 6 GB card / 16 GB of RAM results are the author's own; we tested on an 8 GB card with 32 GB of RAM.",
-    "On 16 GB the author recommends a large page file and closing other programs: stutter follows free RAM.",
-    "A few drops to about 5 fps in busy prologue scenes."
-   ]
-  },
-  {
    "name": "Miranda",
    "url": "https://github.com/OBERON-gg/miranda",
    "updated": "2026-12-07T17:39:00Z",
@@ -530,34 +473,6 @@
    "cons": [
     "Ran out of memory and crashed once during testing.",
     "Frequent frame drops in busy scenes; video memory nearly full on 8 GB cards."
-   ]
-  },
-  {
-   "name": "Project Echidna",
-   "url": "https://github.com/fauxn9/Project-Echidna",
-   "updated": "2026-12-07T17:39:00Z",
-   "verified": true,
-   "vendor": "nvidia",
-   "desc": "Made for low-end PCs: a Leonida fork tuned for a 6 GB RTX 2060 with 16 GB of RAM, aiming at a steady 30 fps on the Series S profile. The lightest on video memory of the low-end builds tested, no crashes, but shaders compiling during play cause white frames and stalls.",
-   "details": "Performance fork of the Leonida Direct3D 12 runtime (VIctory lineage), developed for one fixed PC: Core i7-10700K, RTX 2060 6 GB, 16 GB of RAM, PCIe 3.0. The author reports 24-26 fps in calm scenes and 14-19 fps in busy ones on that PC, with dips to 4-10 fps at loading transitions when Windows pages memory to the SSD; the stated goal, a steady 30 fps, is not reached yet. The README's rule is that no change may cost RAM for frame rate, and it says the game alone commits 17.4-17.8 GB. Tested from source (f360d50) with the author's 720p Series S launcher and the README's settings for 6 GB cards and 16 GB of RAM, the game's own upscaler, no frame generation, on the 8 GB test card with 32 GB of RAM. It ran without the launcher's shader precompile pass, so first-time shader compiles showed up during the measured prologue. Video memory peaked at 6.8 GB, the lowest of the low-end builds tested; RAM averaged about 20 GB, with a peak of 22.6 GB.",
-   "metrics": {
-    "story": "N/A",
-    "stability": "70%",
-    "graphics": "72%",
-    "fps": "15"
-   },
-   "pros": [
-    "No crashes in testing; both saves load and run the full five minutes.",
-    "About 15 fps on average: 15.7 in the prologue (up to 31) and 13.9 in the open world (up to 21).",
-    "Lowest video memory of the low-end builds: peak 6.8 GB on the Series S profile at 720p.",
-    "Clean picture in the open world once the shaders are compiled, faces drawn.",
-    "Settings documented for 6 GB cards and 16 GB of RAM (texture budget, staging reserve, memory windows)."
-   ],
-   "cons": [
-    "Shaders compiling during play: white frames and stalls to 0 fps in the prologue.",
-    "High RAM use: about 20 GB on average here; on a 16 GB PC the author reports dips while Windows pages to the SSD.",
-    "720p with the game's own upscaler: softer picture than the DLSS builds.",
-    "The RTX 2060 6 GB / 16 GB results are the author's own; we tested on an 8 GB card with 32 GB of RAM."
    ]
   },
   {
@@ -610,57 +525,6 @@
     "About 13% of draws skipped in the prologue (missing pipelines).",
     "Video memory nearly full on 8 GB cards; some textures don't fit.",
     "Ray tracing (its own default) costs a lot of speed."
-   ]
-  },
-  {
-   "name": "Whiplash",
-   "url": "#",
-   "updated": "2026-12-07T17:39:00Z",
-   "verified": true,
-   "vendor": "nvidia",
-   "desc": "High-end private build targeting 1:1 console parity.",
-   "details": "Project Whiplash is a restricted access effort focusing on reaching visual and performance parity with the Xbox Series X version. It targets 1440p native rendering with advanced ray tracing optimizations for both NVIDIA and AMD hardware.",
-   "metrics": {
-    "story": "N/A",
-    "stability": "80%",
-    "graphics": "90%",
-    "fps": "12"
-   },
-   "pros": [
-    "Targeting 1:1 visual match with Xbox Series X version.",
-    "Unified optimizations for both NVIDIA and AMD architectures.",
-    "Experimental 1440p native rendering support."
-   ],
-   "cons": [
-    "shit fps",
-    "not ready yet at all."
-   ]
-  },
-  {
-   "name": "VIctory-RTX3050-4gb",
-   "url": "https://github.com/ImTaneax/VIctory-RTX3050-4gb",
-   "updated": "2026-12-07T17:39:00Z",
-   "verified": true,
-   "vendor": "nvidia",
-   "desc": "Made for low-end PCs: a VIctory fork tuned for 4 GB NVIDIA laptops with 16 GB of RAM. Runs without crashing, but slowly, and people are missing their faces: only their hair is drawn, and the player has no head.",
-   "details": "Built on snre-fluar's RTX 3050 laptop fork with parts from VIctory-NVIDIA, Whiplash-NVIDIA, foxhound and other forks. Tested with the author's own DLSS start (no frame generation) on the Series S profile, DLSS Quality instead of the author's Balanced. Not tested on a low-end PC yet: on the 8 GB test card its low-memory settings (for 6 GB of video memory or less and 20 GB of RAM or less) do not switch on.",
-   "metrics": {
-    "story": "N/A",
-    "stability": "80%",
-    "graphics": "70%",
-    "fps": "5"
-   },
-   "pros": [
-    "No crashes or freezes in testing; both saves load in about 70 to 80 seconds.",
-    "About 5 fps on average: 6.2 in the prologue (up to 13) and 4.3 in the open world.",
-    "DLSS works on the Series S profile."
-   ],
-   "cons": [
-    "Heads and faces are not drawn: only hair shows, and the player has no head in the open world.",
-    "The picture stays black for the first minute and a half in the world; people look see-through in later prologue scenes and some branches are solid black.",
-    "Slow: about 5 fps on an 8 GB card, with frequent drops.",
-    "Made for low-end PCs (4 GB of video memory, 16 GB of RAM), but not tested on one yet.",
-    "Video memory nearly full on 8 GB cards; about 4% of draws skipped."
    ]
   }
  ]

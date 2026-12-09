@@ -1,7 +1,46 @@
 {
  "about": "Hand-graded from BuildWatch's own tests (buildwatch.online, builds.js), cross-checked with PortWatch's few RT-on reports and the repo's README, issues and pull requests. Worst figure wins. BuildWatch's scores and 'Playable' labels are never used. See CLAUDE.md.",
- "checkedAt": "2026-12-09T00:15:00Z",
+ "checkedAt": "2026-12-09T21:15:00Z",
  "entries": [
+  {
+   "name": "vodka",
+   "repo": "skuza-oss/vodka",
+   "bwName": "vodka",
+   "bwUpdated": "2026-12-09T18:51:29Z",
+   "checkedAt": "2026-12-09T21:15:00Z",
+   "medianFps": 30.0,
+   "low1": 23.4,
+   "p99Ms": 40.0,
+   "vram": 7.9,
+   "ram": null,
+   "rt": "partial",
+   "rtNote": "BuildWatch tested it with RT on (2560x1440 output from a 1280x720 render with DLSS Performance, frame generation off). The README's benchmarks are with hardware RT on, and its launcher hides the RT-off switch under Advanced because the game's lighting breaks without RT. Neither says the RT lighting matches the console, and RT glass reflections still miss the player's body (a known issue), so partial",
+   "artefacts": "minor",
+   "artefactNote": "BuildWatch calls the shaders clean but says that after about 10 minutes the road turns a bit darker or noisy. Open issues on recent versions: cutscenes and the cinematic camera turn almost white on two RTX 5070-class PCs, the player's and car's shadows gone since v0.4.12, the player's body missing in RT glass reflections, coloured lighting glitches on the Series S profile; black flickering cars and terrain were fixed in v0.4.12",
+   "stability": null,
+   "stabilityNote": "No crash stated in BuildWatch's ~23-minute session; frame-time spikes during pipeline creation or streaming, the longest 9.6 s. Two testers on RTX 3070 cards report 55- to 57-minute sessions ending normally; open issues report a crash in chapter 2, a crash in the opening cutscene on v0.4.6, multi-second freezes on an RTX 2060 and crashes on AMD cards (now NVIDIA-only). One session cannot show at most one crash per 5 hours",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "crossCheck": "BuildWatch (updated 9 Dec 18:51, new test): 2560x1440 output, DLSS Performance (1280x720 render) with RCAS sharpening, RT on, frame generation off: 28.8 fps average, 30.0 median, 30.5 max, 20.4 min over 38,338 frames (~22m45s, menus excluded), 33.3 ms median frame time, 35.9 ms 95th and 40.0 ms 99th percentile (25.0 fps 1% low); test hardware and memory use not stated. README (v0.4.13, read 9 Dec): the author's v0.4.0 benchmark on an RTX 3070 8 GB with a Ryzen 5 7600, Series S preset, 1080p DLSS Quality (720p render), hardware RT on, no frame generation: 30.4 fps median and 23.4 fps 1% low (42.8 ms 99th percentile) in a 120-second open-world run, 47.0 fps median in the prologue, peak VRAM 6.1 GB. Issues (read 9 Dec, 51 so far): a tester on an RTX 3070 8 GB (v0.4.9, Series X preset, 3x frame generation, RT state not stated) reports median base frame rates of 25.5, 22.2 and 17.95 fps as scenes get heavier and video memory allocation peaking at 7.9 GB against a 6.9 GB budget; another reports VRAM climbing on an 8 GB card until play turns choppy. One open PR proposes native/DLAA upscaler modes. A fork of CNF's larp (via LarpCity), NVIDIA-only since v0.4.12. Listed on PortWatch on 9 Dec with no reports yet.",
+   "skeptic": "Took BuildWatch's 30.0 fps median (below the README's 30.4 city median; the prologue's 47 is not used) and the README's 23.4 fps city 1% low, which is worse than BuildWatch's 40.0 ms 99th percentile (25.0 fps); worst figure wins. Rendered fps, no frame generation, both at a 720p render. The tester's 17.95 fps in the heaviest scenes is not used: RT state not stated, Series X preset, and medians per scene load rather than for the session. VRAM is the worst stated use (7.9 GB allocated on an 8 GB card), not a card size; RAM use is not stated. Fails fps either way.",
+   "fpsRt": "on",
+   "links": [
+    {
+     "label": "GitHub repo",
+     "url": "https://github.com/skuza-oss/vodka"
+    },
+    {
+     "label": "Mirror (GTA HUB)",
+     "url": "https://git.gtahub.st/skuza/vodka"
+    }
+   ]
+  },
   {
    "name": "Vesper",
    "repo": "monte-alt/vesper",
