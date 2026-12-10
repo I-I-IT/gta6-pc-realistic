@@ -1,6 +1,6 @@
 {
  "about": "Hand-graded from BuildWatch's own tests (buildwatch.online, builds.js), cross-checked with PortWatch's few RT-on reports and the repo's README, issues and pull requests. Worst figure wins. BuildWatch's scores and 'Playable' labels are never used. See CLAUDE.md.",
- "checkedAt": "2026-12-10T06:16:00Z",
+ "checkedAt": "2026-12-10T15:13:00Z",
  "entries": [
   {
    "name": "VIvidia",
@@ -576,39 +576,48 @@
   {
    "name": "JAXE",
    "repo": "eikkapine/jaxe",
-   "gitUrls": ["https://git.gtahub.st/MrEikka/jaxe"],
-   "links": [{"label": "Official repo (GTA HUB)", "url": "https://git.gtahub.st/MrEikka/jaxe"}],
+   "gitUrls": [
+    "https://git.gtahub.st/MrEikka/jaxe"
+   ],
+   "links": [
+    {
+     "label": "Official repo (GTA HUB)",
+     "url": "https://git.gtahub.st/MrEikka/jaxe"
+    }
+   ],
    "bwName": "JAXE",
-   "bwUpdated": "2026-12-07T17:39:00Z",
-   "checkedAt": "2026-12-08T18:40:00Z",
-   "medianFps": 13,
-   "low1": 1.7,
-   "p99Ms": 181.16,
-   "vram": null,
+   "bwUpdated": "2026-12-10T13:47:00Z",
+   "checkedAt": "2026-12-10T15:13:00Z",
+   "medianFps": 51.0,
+   "low1": null,
+   "p99Ms": 23.3,
+   "vram": 8.18,
    "ram": null,
-   "rt": null,
-   "rtNote": "BuildWatch now states ray tracing was off",
-   "artefacts": null,
-   "artefactNote": "No artefact list given",
+   "rt": "partial",
+   "rtNote": "BuildWatch re-tested it with RT on (Xbox Series X profile, 1920x1080 output with FSR 4.1.2 at native resolution, frame generation off). Neither BuildWatch nor the README says the RT lighting matches the console, and testers' settings show reduced RT shadow options (RT directional shadows low, RT dynamic shadows off), so partial",
+   "artefacts": "breaking",
+   "artefactNote": "BuildWatch's RX 9070 XT test lists no artefacts, but open issues on the current version (v2026.12.09.3) from several RX 6000 owners report lighting and reflections flickering black, black and blocky water reflections, pitch-black shadowed ground in daylight and flickering shadows; one tester says most of these do not show on the Series S profile",
    "stability": null,
-   "stabilityNote": "No crashes or freezes in BuildWatch's two benchmarks; short sessions cannot show at most one crash per 5 hours",
+   "stabilityNote": "No crash in BuildWatch's ~9-minute session (no frame over 50 ms; longest spike 34.4 ms). Open issues on the 9 Dec versions: crash logs from two testers (RX 9070 XT, RX 7900 XT) with no rate stated, an instant crash at start on 12.09.2 (RX 6700 XT), and one tester's frame rate falling to about 8 fps after 15-20 minutes until a restart; the freezes on 12.09.1 were fixed. One session cannot show at most one crash per 5 hours",
    "platforms": {
     "os": [
      "Windows"
     ],
     "gpu": [
-     "NVIDIA",
      "AMD"
     ]
    },
-   "crossCheck": "The GitHub repo is gone; the project now lives on GTA HUB (MrEikka/jaxe, the address BuildWatch links, with new versions pushed on 8 Dec). BuildWatch's current test (ray tracing off): 13 fps overall, a median frame time of 70.7 ms (14.1 fps), a 99th-percentile frame time of 181.2 ms (5.5 fps), a 1.7 fps 1% low in the open world, about 27-30 fps in the prologue, and high VRAM and RAM use (no figures). The README on GTA HUB gives no measurements. No PortWatch reports under this name.",
-   "skeptic": "Took BuildWatch's 13 fps overall (lower than the 14.1 fps its median frame time gives) and the 1.7 fps open-world 1% low (worse than the 5.5 fps from the 99th percentile), rather than the 27-30 fps prologue range. All with RT off, so it stays out of the standings.",
-   "fpsRt": "off"
+   "crossCheck": "BuildWatch's new test (10 Dec) on an RX 9070 XT 16 GB, Series X profile, 1080p native (FSR 4.1.2 Native), RT on, frame generation off: 51.5 fps average, 51.0 median, 41.0 minimum, 60 maximum, 19.4 ms median and 23.3 ms 99th-percentile frame time (42.9 fps 1% low), VRAM 5.82 to 8.18 GB over about 9 minutes; it now lists the build as AMD-only and notes the story has not been played through. Its earlier test (7 Dec, RT off, older version) gave 13 fps overall. README on GTA HUB (MrEikka/jaxe, last push 9 Dec, v2026.12.09.3): AMD Radeon RX 6000 and newer, High end or Low end profiles, no measurements. Issues: lighting and reflection glitches and crash logs on the current version (see artefacts and stability); one RX 6700 XT tester reports about 40-50 fps with frame generation on (RT state not stated), which does not count. Pull requests: launcher changes only (open: French interface, HDR fix). No PortWatch reports under this name.",
+   "skeptic": "Took BuildWatch's 51.0 fps median rather than the 51.5 average or 60 peak, and its 23.3 ms 99th percentile as stated (no separate 1% low given); rendered fps at native 1080p with frame generation off on a high-end RX 9070 XT, so weaker cards will be slower. VRAM is the peak observed (8.18 GB); RAM has no figure (BuildWatch only says it is low). Artefacts set to breaking from testers' issues on RX 6000 cards (worst report wins) although BuildWatch's own test on a newer card shows none. RT marked partial because nobody says it matches the console, so the frame rate cannot pass the rule yet.",
+   "fpsRt": "on"
   },
   {
    "name": "CNF",
    "repo": "gamingwithhomie/larp",
-   "aliases": ["larpcity/larp"],
+   "aliases": [
+    "larpcity/larp",
+    "git.larpcity.xyz/larpcity/larp"
+   ],
    "bwName": "larpcity",
    "bwUpdated": "2026-12-07T18:53:00Z",
    "checkedAt": "2026-12-07T21:20:00Z",
@@ -630,7 +639,7 @@
      "NVIDIA"
     ]
    },
-   "crossCheck": "BuildWatch re-tested this repo as \"larpcity\" v1.2.4 on an RTX 5060 Ti 16 GB, Ryzen 5 7600X, 32 GB RAM, RT on, frame generation off, 720p render upscaled to 1440p: 28.0 fps average, 26.9 median, 34.8 ms median frame time, 62.9 ms 99th percentile (15.9 fps 1% low), VRAM 7.37 to 9.43 GB, over about 8 minutes of gameplay. Its v1.2.3 test (native 1440p, RT on) stated 25 fps with a 63.0 ms 99th percentile and black shaders after 15-30 minutes. BuildWatch's separate \"CNF\" test (the Fluxer build this repo forks) is a different build, kept in skipped. README (re-read 7 Dec): no new figures; a maintainer A/B on an RTX 3070 Ti reports 20.9 to 23.4 median fps, RT on by default (author's figure, not used); no mention of black shaders. PortWatch's RT-on reports grade this build as the main evaluation. Issues and PRs not read this run.",
+   "crossCheck": "BuildWatch re-tested this repo as \"larpcity\" v1.2.4 on an RTX 5060 Ti 16 GB, Ryzen 5 7600X, 32 GB RAM, RT on, frame generation off, 720p render upscaled to 1440p: 28.0 fps average, 26.9 median, 34.8 ms median frame time, 62.9 ms 99th percentile (15.9 fps 1% low), VRAM 7.37 to 9.43 GB, over about 8 minutes of gameplay. Its v1.2.3 test (native 1440p, RT on) stated 25 fps with a 63.0 ms 99th percentile and black shaders after 15-30 minutes. BuildWatch's separate \"CNF\" test (the Fluxer build this repo forks) is a different build, kept in skipped. README (re-read 7 Dec): no new figures; a maintainer A/B on an RTX 3070 Ti reports 20.9 to 23.4 median fps, RT on by default (author's figure, not used); no mention of black shaders. PortWatch's RT-on reports grade this build as the main evaluation. Issues and PRs not read this run. On 10 Dec the project moved its development, releases and issues to its own Forgejo server (git.larpcity.xyz/larpcity/larp), as its maintainer's GitHub account is suspended; PortWatch now lists that address, added as an alias and git home so the rows stay merged.",
    "skeptic": "Took the 26.9 fps median rather than the 28.0 average or 53.6 peak, and the 62.9 ms 99th percentile as stated; rendered fps at a 720p internal resolution (DLSS upscaling, no frame generation). VRAM is the peak observed use (9.43 GB). Artefacts lowered to minor only because BuildWatch no longer reports the black shaders on v1.2.4; still fails fps either way.",
    "fpsRt": "on",
    "links": [
@@ -648,6 +657,7 @@
     }
    ],
    "gitUrls": [
+    "https://git.larpcity.xyz/larpcity/larp",
     "https://git.gtahub.st/gamingwithhomie69/larpcity",
     "https://git.gtahub.st/recklessfish/CNF-Larp"
    ],
@@ -721,6 +731,10 @@
   {
    "bwName": "VIctory Bogdy",
    "why": "Not tested by BuildWatch (marked unverified): its figures are the developer's own short beta.15 sessions (22.8 real fps without RT, 19.2 with RT LITE), and its current average is N/A. Removed on 8 Dec 2026 under the rule to skip builds BuildWatch has not tested itself; PortWatch's 26 RT-on reports grade the build instead."
+  },
+  {
+   "bwName": "GIMZZY (4.5 update)",
+   "why": "BuildWatch's third listing of GIMZZY. Still no public repo (Discord invite only), so it cannot be matched to a project; its figures (29.3 fps average, 35.1 ms 99th percentile) are also with 2x frame generation and a 30 fps cap, so they would not count as rendered fps anyway."
   }
  ]
 }
