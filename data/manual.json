@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-10T16:50:00Z",
+  "lastCheck": "2026-12-10T18:10:00Z",
   "notes": [
+    {
+      "t": "2026-12-10T18:10:00Z",
+      "text": "victory-bogdy (ByBogdy/victory-bogdy, 43 RT-on PortWatch reports) leads again at 4 of the 6 rules: its crash rate with RT on is 0.2 per hour, within the limit, while MiniXS's rose to 0.22 per hour at 89 reports, over it, so MiniXS drops to 3 of 6. vodka (skuza-oss/vodka) now has 29 RT-on PortWatch reports and is graded from them: 3 of 6 (23.6 fps median with RT on; its RT rated 0.73, under the 0.8 bar). New on PortWatch, with no reports yet: Port Gellhorn (luannzin/port-gellhorn), a larp-based build tuned for an RX 7600 8 GB that keeps ray tracing on in every profile, enters the standings at 2 of 6 from its own README (33 fps with RT on, the low end of what it states, and 18 fps 1% lows; unverified). LimberDev (rxmanocontact-del/LimberDev-main) states 26 to 30 fps with the game's ray tracing not working, so it is listed with the RT-off builds; bandaid (dasidk/bandaid) states no figures."
+    },
     {
       "t": "2026-12-10T16:50:00Z",
       "text": "First use of the new frame-spike rule (no frame over 150 ms outside loading menus): BuildWatch states the worst frame for two of its RT-on tests. JAXE's longest spike is 34.4 ms, within the limit, but its frame rate still cannot count until its ray tracing is shown to match the console (1/6). larp-dilih's worst spike is 516.6 ms, over the limit (it already failed on frame rate). ReVIctory leaves the standings again at 19.9 fps median with RT on, just under 20. New on PortWatch: sixmoon2 (srmooon/sixmoon2), the third generation of sixmoon, with no reports yet; its README states about 51 to 55 fps on an RTX 5090 with the RT state not stated, so it is listed with the RT-off builds."
@@ -118,10 +122,6 @@
     {
       "t": "2026-12-06T10:15Z",
       "text": "larp-amd is the new leader (4/6 rules) after reaching 29 RT-on PortWatch reports (median 28.3 fps, 12.7 GB VRAM); it still fails the fps and crash rules."
-    },
-    {
-      "t": "2026-12-05T14:30:00Z",
-      "text": "Site owner played VIctory-xmem at 1080p on an RX 7900 XT under Fedora, with RT on (project default): playable but around 20 fps with drops, face and car/interior artefacts, a bit blurry. Shown at the top of the Tracker tab; one tester, not graded."
     }
   ],
   "entries": [
@@ -599,6 +599,65 @@
       "skeptic": "Took the low end of the about 51 to 55 fps it states for one save at 1440p with DLSS Quality and frame generation off, on an RTX 5090 with a Ryzen 9 9950X3D, the fastest consumer hardware, so weaker cards will be slower; it gives no other scene or card. The README does not say whether ray tracing was on, so the figure is RT state not stated and the project stays out of the standings. About 10 GB is the game's RAM use it states. The 34 fps it gives for the older sixmoon 1.3 is not used. NVIDIA RTX cards only by its own requirements.",
       "note": "Self-reported by the developer: about 51 to 55 fps on one save on an RTX 5090 at 1440p, DLSS Quality, no frame generation, RT state not stated. The README calls it sixmoon 3, the third generation of sixmoon (a separate, inactive build on PortWatch); this GitHub repo now holds the installer and README, and the code moved to the project's own git server, which the cloud check cannot reach. 0 RT-on PortWatch reports; unverified.",
       "fpsRt": null
+    },
+    {
+      "name": "Port Gellhorn",
+      "repo": "luannzin/port-gellhorn",
+      "checkedAt": "2026-12-10T18:10:00Z",
+      "sourceUrl": "https://github.com/luannzin/port-gellhorn#status",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 33,
+      "low1": 18,
+      "maxFrameMs": 309,
+      "vram": 7.0,
+      "ram": 17.0,
+      "rt": "partial",
+      "rtNote": "RT on (larp's ray tracing, kept on in every profile, on the Series S profile, which the README says already has the game's lowest ray tracing settings), but it does not say the lighting matches the console, and its RX 7600 profile draws at half size with world detail lowered",
+      "artefacts": null,
+      "artefactNote": "Not rated; the README lists about two seconds of wrong light as the world first shows on AMD cards (ray tracing held back to keep the card from being lost) and says the picture with ray tracing off is badly wrong, which no profile uses",
+      "stability": null,
+      "stabilityNote": "No crash rate stated; a fix keeps AMD cards from being lost at world entry (8 boots of 8), NVIDIA cards can lose the device after some minutes unless a driver setting is raised, and a laptop RX 7600S had random crashes with the cause not found",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "AMD"
+        ]
+      },
+      "skeptic": "Took 33 fps, the low end of the 33 to 38 fps it states for the prologue's cell on release 0.11.0, below its 33.6 inside a house and 36.0 to 37.5 in the city, all on its RX 7600 profile (Series S profile, FSR drawing at half size shown at 1080p, the game's world detail lowered to 0.35, frame generation off, so the game's own detail is slower: 27.5 fps at that detail on 0.8.5). The only 1% low it states is 18 fps, from its own performance panel in the city on a 0.10 release (shown in a README screenshot). The worst frame taken is 309 ms from a 5-minute city run on its larp engine (0.8.0 work, in RESEARCH.md); its newest stated worst frame, 165 ms on 0.9.0, is also over 150 ms. VRAM is the most it states on the card (7.0 GB of an 8 GB card), RAM the most the game held (17.0 GB of private memory); 16 GB is the PC's installed RAM, not usage. Frame-generated frames are not counted. RT counted as partial: it does not say the lighting matches the console.",
+      "note": "Self-reported by the developer on one PC: Radeon RX 7600 8 GB, a 2016 14-core Xeon E5-2680 v4 and 16 GB of RAM under Windows 10, release 0.11.0 (a larp-based build, formerly ReVIctory-based), its RX 7600 profile with RT on and rendered frames only. 0 RT-on PortWatch reports; unverified.",
+      "fpsRt": "on"
+    },
+    {
+      "name": "LimberDev",
+      "repo": "rxmanocontact-del/LimberDev-main",
+      "checkedAt": "2026-12-10T18:10:00Z",
+      "sourceUrl": "https://github.com/rxmanocontact-del/LimberDev-main#performance-snapshot-and-known-limitations",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 26,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "rt": "off",
+      "rtNote": "The README says the game's own ray tracing does not work in its documented setup: indirect light and reflections are estimated instead",
+      "artefacts": null,
+      "artefactNote": "Not rated; the README says some visual passes such as heat haze may be missing and that turning the game's ray tracing on can give a wrong picture",
+      "stability": null,
+      "stabilityNote": "No crash rate stated; it reports no crashes or lost devices during its measured runs, which cannot show at most one crash per 5 hours",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "NVIDIA"
+        ]
+      },
+      "skeptic": "Took 26 fps, the low end of the 'mostly 26 to 30 rendered fps' it states for the opening areas (Series X profile, 1440p with DLSS Quality, one RTX 4060 Ti PC); frame-generated output is not counted, as the README itself says. The game's own ray tracing does not work in that setup, so the figure is with RT off and the project stays out of the standings. Its earlier 15 to 17 fps Series S baseline is from an older build and not used. 16 GB is the test PC's installed RAM, not usage; no VRAM use is stated.",
+      "note": "Self-reported by the maintainer on one PC (14th-gen Core i5, 16 GB RAM, RTX 4060 Ti, Windows 11), Series X profile at 1440p with DLSS Quality, rendered frames, with the game's ray tracing not working (its lighting is estimated). An NVIDIA-only build. 0 RT-on PortWatch reports; unverified.",
+      "fpsRt": "off"
     }
   ],
   "watchlist": [
