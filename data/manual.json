@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-10T09:10:00Z",
+  "lastCheck": "2026-12-10T12:15:00Z",
   "notes": [
+    {
+      "t": "2026-12-10T12:15:00Z",
+      "text": "LarpCity (larpcity/larp) says its code, releases, issues and pull requests are moving to the project's own git server, since its maintainer's GitHub account was suspended, and that its GitHub repo will no longer be updated. For now the GitHub repo still took merges today, so the project stays active here. Standings unchanged."
+    },
     {
       "t": "2026-12-10T06:16:00Z",
       "text": "VIvidia (RedLightDOWN/VIvidia) returns to the standings: its rewritten README states, for the first time, a frame rate with ray tracing on, 35.0 rendered fps in its heaviest city scenes on an RTX 4090 (2560x1440 from DLSS Balanced, frame generation on but not counted). That is the developer's own figure on the fastest consumer card, unverified, with no 1% low. BuildWatch's own earlier test of it (11.5 fps in the open world, RT state not stated) is now graded too, so it sits at 1 of the 6 rules, failing frame rate and RT. VictoryX has renamed itself Project ReVIve; it is listed as ReVIve (VictoryX), standings unchanged."
@@ -118,10 +122,6 @@
     {
       "t": "2026-12-04T08:25:00Z",
       "text": "Take-Two filed ten more DMCA notices on 3 December. Taken down: mandy (Leonida Continued), XCL, Kelvaroq, TuxBox, Xbox2Windows, VIctory-RDNA, VIctory-macOS, OpenScarlett, ruff-lab and Flamingo, some with over a thousand forks."
-    },
-    {
-      "t": "2026-12-01T13:10:00Z",
-      "text": "Added BuildWatch as a source for builds with fewer than 25 PortWatch RT-on reports, cross-checked with PortWatch's few reports and each repo's README, issues and PRs. Hyphenn matched to fxceless/victory-fork, which BuildWatch lists as \"hyphen\"."
     }
   ],
   "entries": [
@@ -541,6 +541,35 @@
       },
       "skeptic": "Took the slowest current figure in its table: 19.2 real fps on a busy street with build 0.21 at the game's own graphics settings (DLSS Balanced; frame generation's 38.4 on screen not counted), not 24.4 at Medium or 35.7 at Low with the window in the background. The newest release (0.22.1) was not measured by its authors. The README does not say whether ray tracing was on, so the figure is RT state not stated and the project stays out of the standings. 8 GB and 32 GB are the test PC's installed memory, not usage. A player's AMD report (RX 6600 XT, 6-12 fps once video memory filled) is from the older build 0.20, before 0.21's AMD memory settings.",
       "note": "Self-reported by the developer on one RTX 4060 8 GB with a Ryzen 5 7500F and 32 GB under Windows 11, build 0.21, frame generation not counted, RT state not stated; a Darner-based build. 3 RT-on PortWatch reports, too few to grade; unverified.",
+      "fpsRt": null
+    },
+    {
+      "name": "vigilante",
+      "repo": "vi-gilante/vigilante",
+      "checkedAt": "2026-12-10T12:15:00Z",
+      "sourceUrl": "https://github.com/vi-gilante/vigilante#vigilante",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 18,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "rt": null,
+      "artefacts": null,
+      "artefactNote": "Not rated; it says one setting bands colours, some builds showed posterised colours with one of its default profiles (cause not found), and the picture on AMD has not been confirmed",
+      "stability": null,
+      "stabilityNote": "No crash rate stated; its AMD test ran about 5 minutes without a crash, and it lists GPU device removal in play on AMD RDNA2 cards as a known issue",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "NVIDIA",
+          "AMD"
+        ]
+      },
+      "skeptic": "The only average frame rate it states is about 18 fps with freezes of 1 to 4.5 seconds, from one roughly 5-minute test of an earlier build on an RX 6750 XT; its NVIDIA testing (RTX 4070) gives no average. Ray tracing is on by default in this larp-based build, but the README does not say it was on for that test, so the figure is RT state not stated and the project stays out of the standings. The 1% lows it states (1.6 fps without and 8 to 28 fps with its opt-in anti-stall options, RTX 4070, an older build) compare options rather than measure the current default, so no 1% low is taken. Its newest release (2.2.8) has not been played by its authors yet.",
+      "note": "Self-reported by the developers: about 18 fps in one short test on an RX 6750 XT under Windows with an earlier build, RT state not stated; a larp-based build with its own launcher. 0 RT-on PortWatch reports; unverified.",
       "fpsRt": null
     }
   ],
