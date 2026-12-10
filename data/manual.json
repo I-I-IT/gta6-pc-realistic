@@ -1,5 +1,5 @@
 {
-  "lastCheck": "2026-12-10T06:16:00Z",
+  "lastCheck": "2026-12-10T09:10:00Z",
   "notes": [
     {
       "t": "2026-12-10T06:16:00Z",
@@ -485,6 +485,63 @@
       "skeptic": "Took 28.9 fps, the worst RT-on median stated anywhere for the project: a tester's 17-minute v0.11.0 play session on an RX 9070 XT 16 GB with an i5-14600KF (2560x1440 from a 960p render with FSR 4 Quality, RT on), in downtown, native frames before frame generation, with some shadow, particle and tree settings lowered (so full settings could only be slower); outside downtown the same session gives 37.3. It replaces the README's 29.6 (a benchmark on an RX 7900 XTX), a play session in the slowest area weighing more than a bench. 1% low stays the README's worst RT-on figure (19.7 fps, from its 75-second benchmark): the tester gives only a 10th percentile (26.2), which is not a 1% low. VRAM is the tester's 12.3 GB in use (of a 13.35 GB budget, with automatic texture detail), above the README's 9.5-11.2 GB. RAM is the README's worst stated use, 9.2 GB on a 2014 workstation CPU with RT off (5.5-6.6 GB on the main machine). The README (v0.14.0, re-read 10 Dec) still states only 31.5-33.1 fps averages with RT on and no median or 1% low. RT counted as partial: neither source says the lighting matches the console. PortWatch's 3 reports give no RT-on frame rate, so they neither confirm nor contradict these figures.",
       "note": "Worst figures stated by the project and its testers, all with RT on and rendered frames before frame generation: a tester's 28.9 fps median downtown on an RX 9070 XT (1440p from 960p with FSR 4 Quality, Windows 11, v0.11.0, 12.3 GB of video memory in use), and the maintainer's 19.7 fps 1% low on an RX 7900 XTX (1440p upscaled to 4K). Unverified; PortWatch's 3 reports give no RT-on frame rate.",
       "fpsRt": "on"
+    },
+    {
+      "name": "Ravana",
+      "repo": "iamsandakelum/ravana",
+      "checkedAt": "2026-12-10T09:10:00Z",
+      "sourceUrl": "https://github.com/iamsandakelum/ravana#performance",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 12,
+      "low1": null,
+      "vram": null,
+      "ram": 14,
+      "rt": null,
+      "artefacts": null,
+      "artefactNote": "Not rated; the README says corrupted graphics or missing textures can need a shader warm-up run, and that with ray tracing off shaded areas get estimated light, less smooth than the console's traced light",
+      "stability": null,
+      "stabilityNote": "No crash rate stated; with hardware ray tracing a GPU stop during a structure build was seen in earlier tests, which it says hours of play have not shown since",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "NVIDIA"
+        ]
+      },
+      "skeptic": "Took the low end of the 12 to 17 fps it states for the story on its reference laptop, not the 30 fps start-screen sample in its run-panel illustration. The README does not say whether ray tracing was on for that figure (ray tracing is off by default), so the figure is RT state not stated and the project stays out of the standings. 14 GB is the game's RAM use it states; 8 GB is the laptop GPU's size, not usage. Frame-generated frames are not counted, as the README itself says.",
+      "note": "Self-reported by the developer on one RTX 5070 Laptop GPU 8 GB with a Core i9-14900HX and 32 GB under Windows 11, frame generation not counted, RT state not stated. 0 RT-on PortWatch reports; unverified.",
+      "fpsRt": null
+    },
+    {
+      "name": "LinkoArts-build",
+      "repo": "linkoovosh/LinkoArts-build",
+      "checkedAt": "2026-12-10T09:10:00Z",
+      "sourceUrl": "https://github.com/linkoovosh/LinkoArts-build#what-to-expect-honestly",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 19.2,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "rt": null,
+      "artefacts": null,
+      "artefactNote": "Not rated; it says its Low graphics setting brings nearer model pop-in (about 145 m) and plainer shadows",
+      "stability": null,
+      "stabilityNote": "No crash rate stated; after new shaders the first 1-3 minutes can stutter and freeze for up to 20 seconds while the driver builds pipelines",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "NVIDIA",
+          "AMD"
+        ]
+      },
+      "skeptic": "Took the slowest current figure in its table: 19.2 real fps on a busy street with build 0.21 at the game's own graphics settings (DLSS Balanced; frame generation's 38.4 on screen not counted), not 24.4 at Medium or 35.7 at Low with the window in the background. The newest release (0.22.1) was not measured by its authors. The README does not say whether ray tracing was on, so the figure is RT state not stated and the project stays out of the standings. 8 GB and 32 GB are the test PC's installed memory, not usage. A player's AMD report (RX 6600 XT, 6-12 fps once video memory filled) is from the older build 0.20, before 0.21's AMD memory settings.",
+      "note": "Self-reported by the developer on one RTX 4060 8 GB with a Ryzen 5 7500F and 32 GB under Windows 11, build 0.21, frame generation not counted, RT state not stated; a Darner-based build. 3 RT-on PortWatch reports, too few to grade; unverified.",
+      "fpsRt": null
     }
   ],
   "watchlist": [
