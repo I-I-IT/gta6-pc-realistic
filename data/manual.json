@@ -1,6 +1,14 @@
 {
-  "lastCheck": "2026-12-10T03:12:00Z",
+  "lastCheck": "2026-12-10T06:16:00Z",
   "notes": [
+    {
+      "t": "2026-12-10T06:16:00Z",
+      "text": "VIvidia (RedLightDOWN/VIvidia) returns to the standings: its rewritten README states, for the first time, a frame rate with ray tracing on, 35.0 rendered fps in its heaviest city scenes on an RTX 4090 (2560x1440 from DLSS Balanced, frame generation on but not counted). That is the developer's own figure on the fastest consumer card, unverified, with no 1% low. BuildWatch's own earlier test of it (11.5 fps in the open world, RT state not stated) is now graded too, so it sits at 1 of the 6 rules, failing frame rate and RT. VictoryX has renamed itself Project ReVIve; it is listed as ReVIve (VictoryX), standings unchanged."
+    },
+    {
+      "t": "2026-12-10T06:16:00Z",
+      "text": "MiniXS (Androtim/MiniXS) leads again at 4 of the 6 rules (24.0 fps median with RT on at 72 RT-on PortWatch reports): victory-bogdy's crash rate with RT on rose to 0.26 per hour at 41 reports, over the 0.2 limit, so it drops back to 3 of 6. vodka moves to 2 of 6: PortWatch's 12 RT-on reports rate its picture 0.85 (shadows weak), under the bar."
+    },
     {
       "t": "2026-12-10T03:12:00Z",
       "text": "victory-bogdy (ByBogdy/victory-bogdy, 40 RT-on PortWatch reports) is the new leader at 4 of the 6 rules, level with MiniXS and ahead on frame rate: its crash rate with RT on fell to 0.14 per hour, under the limit again. It still fails frame rate (25.0 fps median with RT on, needs 35) and picture (rated 0.85). vodka now also fails the crash rule: PortWatch's 9 RT-on reports give 0.3 crashes per hour (still 3 of 6). Flint-VI is back in the standings after an update (1 of 6)."
@@ -114,14 +122,6 @@
     {
       "t": "2026-12-01T13:10:00Z",
       "text": "Added BuildWatch as a source for builds with fewer than 25 PortWatch RT-on reports, cross-checked with PortWatch's few reports and each repo's README, issues and PRs. Hyphenn matched to fxceless/victory-fork, which BuildWatch lists as \"hyphen\"."
-    },
-    {
-      "t": "2026-11-30T23:30:00Z",
-      "text": "Added klbf-lab and mandy from their own READMEs. Leonida Continued (ubiquitarianism/leonida) now redirects to ProjectLeonida/mandy, so they are one project. No repo named xlbf-lab exists; klbf-lab is the match."
-    },
-    {
-      "t": "2026-12-01T06:12:00Z",
-      "text": "New leader foxhound (2/6) after Eikkapine's AMD Victory Build dropped from 3/6 to 2/6 on fresh PortWatch reports. Still no playable project. Hyphenn not found on GitHub search."
     }
   ],
   "entries": [
@@ -233,19 +233,20 @@
     {
       "name": "VIvidia",
       "repo": "RedLightDOWN/VIvidia",
-      "checkedAt": "2026-12-01T13:10:00Z",
-      "sourceUrl": "https://github.com/RedLightDOWN/VIvidia#readme",
+      "checkedAt": "2026-12-10T06:16:00Z",
+      "sourceUrl": "https://github.com/RedLightDOWN/VIvidia/blob/main/docs/findings.md",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
-      "medianFps": 14,
+      "medianFps": 35.0,
       "low1": null,
       "vram": null,
       "ram": null,
-      "rt": null,
-      "artefacts": "breaking",
-      "artefactNote": "README (via BuildWatch's summary of the developer's report): black pixel clusters near fog, gray mosaic on water, rainbow skin on some NPCs",
+      "rt": "partial",
+      "rtNote": "The README says hardware ray tracing runs by default and its benchmark ran with it on, but it does not say the RT lighting matches the console, so partial",
+      "artefacts": null,
+      "artefactNote": "The current README and docs list no artefacts. An earlier developer report (black pixels near fog, gray mosaic on water, rainbow skin on some NPCs) is no longer in them, and BuildWatch's own test of an earlier build saw a clean picture",
       "stability": null,
-      "stabilityNote": "Not reported",
+      "stabilityNote": "Not stated",
       "platforms": {
         "os": [
           "Windows"
@@ -254,9 +255,9 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Slowest stated figure (14 fps in heavy scenes, RTX 4090, native 720p, RT off) is used; RT is optional and slower. BuildWatch lists it but has not tested it, and its 12 fps figure is an estimate, so it is not used.",
-      "note": "Self-reported on one RTX 4090 with an i9-13900K, RT off. No community testing.",
-      "fpsRt": "off"
+      "skeptic": "Took the slowest stated frame rate with RT on: 35.0 rendered fps in the heaviest city scenes (up to 11,955 draws per frame), rather than 37.0 or the 41-48 of standard scenes. Measured on one RTX 4090, the fastest consumer card, at 2560x1440 from a 1488x832 render (DLSS Balanced) with 2x frame generation on; the 70-74 fps output with generated frames is not used. Bench scenes from about 42 samples, not a play session. The same table gives frame times up to 28.7 ms, just under 35 fps, and the setup lists a 60 fps cap although the generated output is quoted above 60, so the figure is read with extra caution. No 1% low stated. 24 GB is the card's size, not usage, so VRAM is left empty. A README cannot make a build playable.",
+      "note": "Self-reported by the developer on one RTX 4090 under Windows, RT on, 2560x1440 with DLSS Balanced and 2x frame generation (rendered frames counted), builds of 8-10 Dec. Not on PortWatch; unverified.",
+      "fpsRt": "on"
     },
     {
       "name": "Flint-VI",
@@ -315,7 +316,7 @@
       "fpsRt": "on"
     },
     {
-      "name": "VictoryX",
+      "name": "ReVIve (VictoryX)",
       "repo": "VictoryX-dev/VictoryX",
       "checkedAt": "2026-12-08T16:08:00Z",
       "sourceUrl": "https://github.com/VictoryX-dev/VictoryX#performance",
@@ -339,8 +340,11 @@
         ]
       },
       "skeptic": "Took the slowest scene of the current build's benchmark (driving, 35.6 fps average, 4K output with FSR 4 Quality, RT on, frame generation off) rather than the 38.4 mean of all seven scenes, and the worst 1% low stated (15.8, driving east). Only fixed-scene bench runs are given, no play session. 16 GB and 32 GB are the test PC's installed memory, not usage, so VRAM and RAM are left empty. RT counted as partial: ray tracing is on, but the README does not say the lighting matches the console.",
-      "note": "Self-reported by the developers' benchmark on one Radeon RX 9070 XT with a Ryzen 7 7800X3D and 32 GB under Windows 11, Series X profile, RT on, build 2026.12.08-r6 (mean of two runs). 3 PortWatch RT-on reports, none with a frame rate; unverified.",
-      "fpsRt": "on"
+      "note": "Self-reported by the developers' benchmark on one Radeon RX 9070 XT with a Ryzen 7 7800X3D and 32 GB under Windows 11, Series X profile, RT on, build 2026.12.08-r6 (mean of two runs). 3 PortWatch RT-on reports, none with a frame rate; unverified. The project renamed itself Project ReVIve on 10 Dec; its README now links VictoryX-dev/Revive, and the old address still leads to the same repo.",
+      "fpsRt": "on",
+      "aliases": [
+        "VictoryX-dev/Revive"
+      ]
     },
     {
       "name": "ReVictory-RT",
