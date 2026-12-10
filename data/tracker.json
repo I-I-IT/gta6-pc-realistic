@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T16:33:23Z",
+ "generated": "2026-12-10T16:48:48Z",
  "rules": {
   "fps": "Median of at least 35 fps, with 1% lows of at least 25 fps and no frame spike over 150 ms outside loading menus",
   "rt": "Ray-traced lighting on, at Xbox Series S quality or better",
@@ -37,7 +37,7 @@
     "testers": 4420,
     "reports": 7994
    },
-   "via": "github"
+   "via": "direct"
   },
   "vuyp": {
    "url": "https://github.com/vuyp/gta6-pc-race",
@@ -46,9 +46,9 @@
   "buildwatch": {
    "url": "https://buildwatch.online/",
    "updated": "2026-12-10T13:47:00Z",
-   "via": "cached copy",
+   "via": "direct",
    "graded": 22,
-   "gradedAt": "2026-12-10T15:13:00Z",
+   "gradedAt": "2026-12-10T16:50:00Z",
    "pending": [
     {
      "name": "larpcity",
@@ -78,20 +78,22 @@
    ]
   },
   "manual": {
-   "entries": 15,
-   "lastCheck": "2026-12-10T15:13:00Z"
+   "entries": 16,
+   "lastCheck": "2026-12-10T16:50:00Z"
   },
   "fluxer": {
-   "connected": false,
-   "checked": null
+   "connected": true,
+   "checked": "2026-12-10T16:48:50Z"
   }
  },
  "errors": [
-  "BuildWatch: curl: (22) The requested URL returned error: 403",
-  "PortWatch stats: RT-on ratings not fetched for 14 builds (victory-nvidia, foxhound, eikkapine-s-amd-victory-build, victory-xmem, mandy); their last good copy is used",
   "GitHub: could not check activity for 3 repos, so they are kept in"
  ],
  "notes": [
+  {
+   "t": "2026-12-10T16:50:00Z",
+   "text": "First use of the new frame-spike rule (no frame over 150 ms outside loading menus): BuildWatch states the worst frame for two of its RT-on tests. JAXE's longest spike is 34.4 ms, within the limit, but its frame rate still cannot count until its ray tracing is shown to match the console (1/6). larp-dilih's worst spike is 516.6 ms, over the limit (it already failed on frame rate). ReVIctory leaves the standings again at 19.9 fps median with RT on, just under 20. New on PortWatch: sixmoon2 (srmooon/sixmoon2), the third generation of sixmoon, with no reports yet; its README states about 51 to 55 fps on an RTX 5090 with the RT state not stated, so it is listed with the RT-off builds."
+  },
   {
    "t": "2026-12-10T15:13:00Z",
    "text": "JAXE (MrEikka/jaxe on GTA HUB) returns to the standings: BuildWatch's new test with RT on (RX 9070 XT, 1080p at native resolution, frame generation off) gives 51.0 fps median and 42.9 fps 1% lows, the first BuildWatch test to clear the frame-rate numbers with RT on. It still passes only 1 of 6 rules: nobody says its ray tracing matches the console, so that frame rate cannot count yet, and testers on RX 6000 cards report lighting and reflections flickering black on the current version. ReVIctory is back in the standings at 20.0 fps median with RT on (83 RT-on reports). LarpCity now develops on its own git server; PortWatch lists it there and the tracker keeps it as one row."
@@ -209,10 +211,6 @@
   {
    "t": "2026-12-05T14:30:00Z",
    "text": "Site owner played VIctory-xmem at 1080p on an RX 7900 XT under Fedora, with RT on (project default): playable but around 20 fps with drops, face and car/interior artefacts, a bit blurry. Shown at the top of the Tracker tab; one tester, not graded."
-  },
-  {
-   "t": "2026-12-04T09:00:00Z",
-   "text": "Projects with no frame rate measured with ray tracing on are now excluded. ReVIctory leads at 3/6; Project Echidna, the previous leader, has only a BuildWatch figure with the RT state not stated."
   }
  ],
  "projects": [
@@ -320,8 +318,8 @@
       "ram": 11.0,
       "crashesPerHour": 0.33,
       "render": 0.86,
-      "rtRating": 0.81,
-      "lightingRating": 0.91,
+      "rtRating": 0.8,
+      "lightingRating": 0.9,
       "featureSource": "stats"
      },
      "checks": {
@@ -331,7 +329,7 @@
       },
       "rt": {
        "state": "pass",
-       "why": "RT rated 0.81, lighting 0.91 (from RT-on reports on PortWatch's stats, unweighted)"
+       "why": "RT rated 0.80, lighting 0.90 (from RT-on reports on PortWatch's stats, unweighted)"
       },
       "image": {
        "state": "fail",
@@ -445,7 +443,7 @@
      "text": "I merged the Linux and AMD branches with Claude Code, with no issues. You need to build a few things, but it takes less than 10 minutes in total.\n\nThe first pipeline prep takes time (very slow after 50,000). The game launches, but the controls do not react while the pipelines are being prepared. It took about 10 minutes.\n\nAfter I launched the game from the home menu, it compiled pipelines (about 23,000) while the intro slides were playing. The compiling takes longer than the intro scene (a black screen just remains), but at least you still get the music in your ears for a while. An improvement could be to slow down the intro, but I guess this only matters on the first run. On the second pipeline prep, I counted 57 seconds per 1,000 pipelines compiled, but in total it is faster, because the first pipelines are faster. For example, going from 18,000 to 21,000 took less than 50 seconds. Pipeline 22,867 is taking a hell of a long time (30+ seconds). Edit: apparently the black screen was because of a disconnected controller.\n\nThe graphics are next level. It is fluid for the most part, but a few freezes make it a bit unpleasant. The only real graphical issue is the water in pools always flickering (appearing and disappearing), which is really unpleasant and takes you out of it. Compared to xmem, the lack of any artefacts except the water is impressive. I would say we are very close to console performance; in fact, we are probably around Xbox Series S level.\n\nThis is a personal review: every rating here stays based on PortWatch and BuildWatch."
     }
    ],
-   "pushedAt": null,
+   "pushedAt": "2026-12-10T14:42:06Z",
    "fpsRtOn": 24.0,
    "fpsRtOnSource": "portwatch",
    "passed": 3,
@@ -525,7 +523,7 @@
      "AMD"
     ]
    },
-   "pushedAt": "2026-12-10T01:14:01Z",
+   "pushedAt": "2026-12-10T16:46:48Z",
    "fpsRtOn": 23.6,
    "fpsRtOnSource": "portwatch",
    "passed": 3,
@@ -936,7 +934,7 @@
       "route": "BuildWatch test, cross-checked",
       "selfReported": false,
       "fpsRt": "on",
-      "skeptic": "Took the 24.8 fps median rather than the 26.64 average or 47.5 peak, and the 51.3 ms 99th percentile as stated (19.5 fps 1% low); rendered fps, no frame generation. RAM is BuildWatch's commit memory figure (49.5 GB), counted as RAM use as for other entries' commit figures (worst figure wins), so it fails the 32 GB rule. VRAM is the stated use, not the card's size. RT is not stated to match the console, so partial. Fails fps either way.",
+      "skeptic": "Took the 24.8 fps median rather than the 26.64 average or 47.5 peak, and the 51.3 ms 99th percentile as stated (19.5 fps 1% low); rendered fps, no frame generation. RAM is BuildWatch's commit memory figure (49.5 GB), counted as RAM use as for other entries' commit figures (worst figure wins), so it fails the 32 GB rule. VRAM is the stated use, not the card's size. RT is not stated to match the console, so partial. Fails fps either way. Worst frame: BuildWatch's stated 516.6 ms worst spike in active gameplay (60 fps menu scenes excluded), over the 150 ms limit.",
       "medianFps": 24.8,
       "low1": 19.5,
       "vram": 10.4,
@@ -976,7 +974,7 @@
      "status": "not-playable",
      "lanes": null,
      "asOf": "2026-12-08T23:04:39Z",
-     "checkedAt": "2026-12-09T00:15:00Z"
+     "checkedAt": "2026-12-10T16:50:00Z"
     }
    ],
    "platforms": {
@@ -1079,6 +1077,86 @@
    "failed": 4,
    "status": "not-playable",
    "primary": "portwatch"
+  },
+  {
+   "id": "eikkapine/jaxe",
+   "name": "JAXE",
+   "repo": "eikkapine/jaxe",
+   "evaluations": [
+    {
+     "source": "buildwatch",
+     "metrics": {
+      "route": "BuildWatch test, cross-checked",
+      "selfReported": false,
+      "fpsRt": "on",
+      "skeptic": "Took BuildWatch's 51.0 fps median rather than the 51.5 average or 60 peak, and its 23.3 ms 99th percentile as stated (no separate 1% low given); rendered fps at native 1080p with frame generation off on a high-end RX 9070 XT, so weaker cards will be slower. VRAM is the peak observed (8.18 GB); RAM has no figure (BuildWatch only says it is low). Artefacts set to breaking from testers' issues on RX 6000 cards (worst report wins) although BuildWatch's own test on a newer card shows none. RT marked partial because nobody says it matches the console, so the frame rate cannot pass the rule yet. Worst frame: BuildWatch's stated 34.4 ms longest spike over its ~9-minute session (105 active gameplay windows, 60 fps menus excluded; no frame over 50 ms), on the current version. The multi-second freezes in testers' issues were on 12.09.1 and reported fixed; the 5 fps one tester reports in one mission's transition (RX 6600, an older 12.08 version) and the 8 fps after 15-20 minutes another reports with frame generation on are not frame times measured on the current version, so they are not taken; a spike over 150 ms stated for the current version would fail the rule.",
+      "medianFps": 51.0,
+      "low1": 42.9,
+      "vram": 8.18,
+      "ram": null,
+      "note": null,
+      "crossCheck": "BuildWatch's new test (10 Dec) on an RX 9070 XT 16 GB, Series X profile, 1080p native (FSR 4.1.2 Native), RT on, frame generation off: 51.5 fps average, 51.0 median, 41.0 minimum, 60 maximum, 19.4 ms median and 23.3 ms 99th-percentile frame time (42.9 fps 1% low), VRAM 5.82 to 8.18 GB over about 9 minutes; it now lists the build as AMD-only and notes the story has not been played through. Its earlier test (7 Dec, RT off, older version) gave 13 fps overall. README on GTA HUB (MrEikka/jaxe, last push 9 Dec, v2026.12.09.3): AMD Radeon RX 6000 and newer, High end or Low end profiles, no measurements. Issues: lighting and reflection glitches and crash logs on the current version (see artefacts and stability); one RX 6700 XT tester reports about 40-50 fps with frame generation on (RT state not stated), which does not count. Pull requests: launcher changes only (open: French interface, HDR fix). No PortWatch reports under this name. Re-read 10 Dec 16:50 UTC for the frame-spike rule: no new issues since 07:46 UTC; BuildWatch states a 34.4 ms longest spike in its test.",
+      "sourceUrl": "https://buildwatch.online/",
+      "maxFrameMs": 34.4
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "Median 51 fps, 1% lows 42.9, worst frame 34.4 ms, but not measured with console-quality RT on"
+      },
+      "rt": {
+       "state": "fail",
+       "why": "BuildWatch re-tested it with RT on (Xbox Series X profile, 1920x1080 output with FSR 4.1.2 at native resolution, frame generation off). Neither BuildWatch nor the README says the RT lighting matches the console, and testers' settings show reduced RT shadow options (RT directional shadows low, RT dynamic shadows off), so partial"
+      },
+      "image": {
+       "state": "fail",
+       "why": "BuildWatch's RX 9070 XT test lists no artefacts, but open issues on the current version (v2026.12.09.3) from several RX 6000 owners report lighting and reflections flickering black, black and blocky water reflections, pitch-black shadowed ground in daylight and flickering shadows; one tester says most of these do not show on the Series S profile"
+      },
+      "vram": {
+       "state": "pass",
+       "why": "8.18 GB VRAM"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No crash in BuildWatch's ~9-minute session (no frame over 50 ms; longest spike 34.4 ms). Open issues on the 9 Dec versions: crash logs from two testers (RX 9070 XT, RX 7900 XT) with no rate stated, an instant crash at start on 12.09.2 (RX 6700 XT), and one tester's frame rate falling to about 8 fps after 15-20 minutes until a restart; the freezes on 12.09.1 were fixed. One session cannot show at most one crash per 5 hours"
+      }
+     },
+     "passed": 1,
+     "failed": 2,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-12-10T13:47:00Z",
+     "checkedAt": "2026-12-10T16:50:00Z"
+    }
+   ],
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "AMD"
+    ]
+   },
+   "links": [
+    {
+     "label": "Official repo (GTA HUB)",
+     "url": "https://git.gtahub.st/MrEikka/jaxe"
+    }
+   ],
+   "gitUrls": [
+    "https://git.gtahub.st/MrEikka/jaxe"
+   ],
+   "pushedAt": "2026-12-09T17:11:30Z",
+   "fpsRtOn": 51.0,
+   "fpsRtOnSource": "buildwatch",
+   "passed": 1,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "buildwatch"
   },
   {
    "id": "redlightdown/vividia",
@@ -2064,12 +2142,6 @@
    "reportsTotal": 1
   },
   {
-   "name": "sixmoon2",
-   "repo": "srmooon/sixmoon2",
-   "reportsRtOn": 0,
-   "reportsTotal": 0
-  },
-  {
    "name": "ViceMon",
    "repo": "PEVsufferer/ViceMon",
    "reportsRtOn": 0,
@@ -2102,7 +2174,7 @@
    "repo": "iceboerg00/larp-amd",
    "pushedAt": "2026-12-08T09:21:28Z",
    "why": "No update in 48 hours",
-   "passed": 3
+   "passed": 2
   },
   {
    "name": "VIctory-Hydra",
@@ -2546,13 +2618,6 @@
    "passed": 0
   },
   {
-   "name": "JAXE",
-   "repo": "eikkapine/jaxe",
-   "pushedAt": null,
-   "why": "Repo not found (deleted, renamed or private)",
-   "passed": 1
-  },
-  {
    "name": "five-star-recomp",
    "repo": "ThatRecompDev/five-star-recomp",
    "pushedAt": null,
@@ -2631,7 +2696,7 @@
    "medianFps": 19.0,
    "passed": 2,
    "takenDown": false,
-   "pushedAt": "2026-12-10T16:30:10Z"
+   "pushedAt": "2026-12-10T16:40:10Z"
   },
   {
    "name": "VIctory-xmem",
@@ -2647,7 +2712,7 @@
    "medianFps": 14.6,
    "passed": 0,
    "takenDown": true,
-   "pushedAt": null
+   "pushedAt": "2026-12-10T02:49:58Z"
   },
   {
    "name": "Whiplash-NVIDIA",
@@ -2675,6 +2740,14 @@
   }
  ],
  "rtOffOnly": [
+  {
+   "name": "sixmoon2",
+   "repo": "srmooon/sixmoon2",
+   "medianFps": 51.0,
+   "fpsRt": null,
+   "source": "manual",
+   "takenDown": false
+  },
   {
    "name": "VI-BR-PORT",
    "repo": "edsuuu/VI-BR-PORT",
@@ -3904,9 +3977,7 @@
    "note": "Reddit is not read yet: the cloud check cannot reach it."
   },
   "cardsRefreshed": "2026-12-10T12:10:12Z",
-  "warnings": [
-   "PortWatch stats: per-card figures not fetched for 1 builds; their last good copy is used"
-  ]
+  "warnings": []
  },
  "timeline": {
   "earlier": [
@@ -4068,7 +4139,7 @@
      },
      {
       "metric": "lighting",
-      "best": 0.91,
+      "best": 0.9,
       "target": 0.8,
       "op": ">="
      },
@@ -4139,7 +4210,7 @@
      },
      {
       "metric": "lighting",
-      "best": 0.91,
+      "best": 0.9,
       "target": 0.8,
       "op": ">="
      },
@@ -4222,7 +4293,7 @@
      },
      {
       "metric": "lighting",
-      "best": 0.91,
+      "best": 0.9,
       "target": 0.8,
       "op": ">="
      },
@@ -4328,7 +4399,7 @@
   "best": {
    "fps": 24.3,
    "render": 0.88,
-   "lighting": 0.91,
+   "lighting": 0.9,
    "rt": 0.82,
    "crash": 0.03
   },

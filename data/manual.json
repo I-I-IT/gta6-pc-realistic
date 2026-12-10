@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-10T15:13:00Z",
+  "lastCheck": "2026-12-10T16:50:00Z",
   "notes": [
+    {
+      "t": "2026-12-10T16:50:00Z",
+      "text": "First use of the new frame-spike rule (no frame over 150 ms outside loading menus): BuildWatch states the worst frame for two of its RT-on tests. JAXE's longest spike is 34.4 ms, within the limit, but its frame rate still cannot count until its ray tracing is shown to match the console (1/6). larp-dilih's worst spike is 516.6 ms, over the limit (it already failed on frame rate). ReVIctory leaves the standings again at 19.9 fps median with RT on, just under 20. New on PortWatch: sixmoon2 (srmooon/sixmoon2), the third generation of sixmoon, with no reports yet; its README states about 51 to 55 fps on an RTX 5090 with the RT state not stated, so it is listed with the RT-off builds."
+    },
     {
       "t": "2026-12-10T15:13:00Z",
       "text": "JAXE (MrEikka/jaxe on GTA HUB) returns to the standings: BuildWatch's new test with RT on (RX 9070 XT, 1080p at native resolution, frame generation off) gives 51.0 fps median and 42.9 fps 1% lows, the first BuildWatch test to clear the frame-rate numbers with RT on. It still passes only 1 of 6 rules: nobody says its ray tracing matches the console, so that frame rate cannot count yet, and testers on RX 6000 cards report lighting and reflections flickering black on the current version. ReVIctory is back in the standings at 20.0 fps median with RT on (83 RT-on reports). LarpCity now develops on its own git server; PortWatch lists it there and the tracker keeps it as one row."
@@ -118,10 +122,6 @@
     {
       "t": "2026-12-05T14:30:00Z",
       "text": "Site owner played VIctory-xmem at 1080p on an RX 7900 XT under Fedora, with RT on (project default): playable but around 20 fps with drops, face and car/interior artefacts, a bit blurry. Shown at the top of the Tracker tab; one tester, not graded."
-    },
-    {
-      "t": "2026-12-04T09:00:00Z",
-      "text": "Projects with no frame rate measured with ray tracing on are now excluded. ReVIctory leads at 3/6; Project Echidna, the previous leader, has only a BuildWatch figure with the RT state not stated."
     }
   ],
   "entries": [
@@ -570,6 +570,34 @@
       },
       "skeptic": "The only average frame rate it states is about 18 fps with freezes of 1 to 4.5 seconds, from one roughly 5-minute test of an earlier build on an RX 6750 XT; its NVIDIA testing (RTX 4070) gives no average. Ray tracing is on by default in this larp-based build, but the README does not say it was on for that test, so the figure is RT state not stated and the project stays out of the standings. The 1% lows it states (1.6 fps without and 8 to 28 fps with its opt-in anti-stall options, RTX 4070, an older build) compare options rather than measure the current default, so no 1% low is taken. Its newest release (2.2.8) has not been played by its authors yet.",
       "note": "Self-reported by the developers: about 18 fps in one short test on an RX 6750 XT under Windows with an earlier build, RT state not stated; a larp-based build with its own launcher. 0 RT-on PortWatch reports; unverified.",
+      "fpsRt": null
+    },
+    {
+      "name": "sixmoon2",
+      "repo": "srmooon/sixmoon2",
+      "checkedAt": "2026-12-10T16:50:00Z",
+      "sourceUrl": "https://github.com/srmooon/sixmoon2#numbers",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 51,
+      "low1": null,
+      "vram": null,
+      "ram": 10,
+      "rt": null,
+      "artefacts": null,
+      "artefactNote": "Not rated; the README describes no artefacts either way",
+      "stability": null,
+      "stabilityNote": "No crash rate stated",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "NVIDIA"
+        ]
+      },
+      "skeptic": "Took the low end of the about 51 to 55 fps it states for one save at 1440p with DLSS Quality and frame generation off, on an RTX 5090 with a Ryzen 9 9950X3D, the fastest consumer hardware, so weaker cards will be slower; it gives no other scene or card. The README does not say whether ray tracing was on, so the figure is RT state not stated and the project stays out of the standings. About 10 GB is the game's RAM use it states. The 34 fps it gives for the older sixmoon 1.3 is not used. NVIDIA RTX cards only by its own requirements.",
+      "note": "Self-reported by the developer: about 51 to 55 fps on one save on an RTX 5090 at 1440p, DLSS Quality, no frame generation, RT state not stated. The README calls it sixmoon 3, the third generation of sixmoon (a separate, inactive build on PortWatch); this GitHub repo now holds the installer and README, and the code moved to the project's own git server, which the cloud check cannot reach. 0 RT-on PortWatch reports; unverified.",
       "fpsRt": null
     }
   ],

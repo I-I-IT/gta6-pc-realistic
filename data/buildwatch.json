@@ -1,6 +1,6 @@
 {
  "about": "Hand-graded from BuildWatch's own tests (buildwatch.online, builds.js), cross-checked with PortWatch's few RT-on reports and the repo's README, issues and pull requests. Worst figure wins. BuildWatch's scores and 'Playable' labels are never used. See CLAUDE.md.",
- "checkedAt": "2026-12-10T15:13:00Z",
+ "checkedAt": "2026-12-10T16:50:00Z",
  "entries": [
   {
    "name": "VIvidia",
@@ -587,7 +587,7 @@
    ],
    "bwName": "JAXE",
    "bwUpdated": "2026-12-10T13:47:00Z",
-   "checkedAt": "2026-12-10T15:13:00Z",
+   "checkedAt": "2026-12-10T16:50:00Z",
    "medianFps": 51.0,
    "low1": null,
    "p99Ms": 23.3,
@@ -607,9 +607,10 @@
      "AMD"
     ]
    },
-   "crossCheck": "BuildWatch's new test (10 Dec) on an RX 9070 XT 16 GB, Series X profile, 1080p native (FSR 4.1.2 Native), RT on, frame generation off: 51.5 fps average, 51.0 median, 41.0 minimum, 60 maximum, 19.4 ms median and 23.3 ms 99th-percentile frame time (42.9 fps 1% low), VRAM 5.82 to 8.18 GB over about 9 minutes; it now lists the build as AMD-only and notes the story has not been played through. Its earlier test (7 Dec, RT off, older version) gave 13 fps overall. README on GTA HUB (MrEikka/jaxe, last push 9 Dec, v2026.12.09.3): AMD Radeon RX 6000 and newer, High end or Low end profiles, no measurements. Issues: lighting and reflection glitches and crash logs on the current version (see artefacts and stability); one RX 6700 XT tester reports about 40-50 fps with frame generation on (RT state not stated), which does not count. Pull requests: launcher changes only (open: French interface, HDR fix). No PortWatch reports under this name.",
-   "skeptic": "Took BuildWatch's 51.0 fps median rather than the 51.5 average or 60 peak, and its 23.3 ms 99th percentile as stated (no separate 1% low given); rendered fps at native 1080p with frame generation off on a high-end RX 9070 XT, so weaker cards will be slower. VRAM is the peak observed (8.18 GB); RAM has no figure (BuildWatch only says it is low). Artefacts set to breaking from testers' issues on RX 6000 cards (worst report wins) although BuildWatch's own test on a newer card shows none. RT marked partial because nobody says it matches the console, so the frame rate cannot pass the rule yet.",
-   "fpsRt": "on"
+   "crossCheck": "BuildWatch's new test (10 Dec) on an RX 9070 XT 16 GB, Series X profile, 1080p native (FSR 4.1.2 Native), RT on, frame generation off: 51.5 fps average, 51.0 median, 41.0 minimum, 60 maximum, 19.4 ms median and 23.3 ms 99th-percentile frame time (42.9 fps 1% low), VRAM 5.82 to 8.18 GB over about 9 minutes; it now lists the build as AMD-only and notes the story has not been played through. Its earlier test (7 Dec, RT off, older version) gave 13 fps overall. README on GTA HUB (MrEikka/jaxe, last push 9 Dec, v2026.12.09.3): AMD Radeon RX 6000 and newer, High end or Low end profiles, no measurements. Issues: lighting and reflection glitches and crash logs on the current version (see artefacts and stability); one RX 6700 XT tester reports about 40-50 fps with frame generation on (RT state not stated), which does not count. Pull requests: launcher changes only (open: French interface, HDR fix). No PortWatch reports under this name. Re-read 10 Dec 16:50 UTC for the frame-spike rule: no new issues since 07:46 UTC; BuildWatch states a 34.4 ms longest spike in its test.",
+   "skeptic": "Took BuildWatch's 51.0 fps median rather than the 51.5 average or 60 peak, and its 23.3 ms 99th percentile as stated (no separate 1% low given); rendered fps at native 1080p with frame generation off on a high-end RX 9070 XT, so weaker cards will be slower. VRAM is the peak observed (8.18 GB); RAM has no figure (BuildWatch only says it is low). Artefacts set to breaking from testers' issues on RX 6000 cards (worst report wins) although BuildWatch's own test on a newer card shows none. RT marked partial because nobody says it matches the console, so the frame rate cannot pass the rule yet. Worst frame: BuildWatch's stated 34.4 ms longest spike over its ~9-minute session (105 active gameplay windows, 60 fps menus excluded; no frame over 50 ms), on the current version. The multi-second freezes in testers' issues were on 12.09.1 and reported fixed; the 5 fps one tester reports in one mission's transition (RX 6600, an older 12.08 version) and the 8 fps after 15-20 minutes another reports with frame generation on are not frame times measured on the current version, so they are not taken; a spike over 150 ms stated for the current version would fail the rule.",
+   "fpsRt": "on",
+   "maxFrameMs": 34.4
   },
   {
    "name": "CNF",
@@ -668,7 +669,7 @@
    "repo": "RicerBoy/DropItLikeItsHot",
    "bwName": "larp-dilih",
    "bwUpdated": "2026-12-08T23:04:39Z",
-   "checkedAt": "2026-12-09T00:15:00Z",
+   "checkedAt": "2026-12-10T16:50:00Z",
    "medianFps": 24.8,
    "low1": null,
    "p99Ms": 51.3,
@@ -689,14 +690,15 @@
     ]
    },
    "crossCheck": "BuildWatch (updated 8 Dec 23:04): v1.2.4 on an RTX 5060 Ti 16 GB, 6-core/12-thread CPU, 2560x1440 output, DLSS Balanced, RT High, frame generation off: 26.64 fps average, 24.8 median, 47.5 max, 16.8 min over 21,461 frames (~13.5 minutes, menus excluded), 39.8 ms median frame time, 51.3 ms 99th percentile (19.5 fps 1% low); 10,383 MB VRAM of a 15,282 MB budget; commit memory reached 49,480 MB. Its earlier test (v1.2.3, 4K output, lowered RT) gave 19.7 fps median. README (read 9 Dec): setup and options, no fps figures. CHANGELOG 1.2.4.1/1.2.4.2: video-memory growth fix on large cards, controller and keyboard fixes. Newest issues (9 Dec): VRAM use reported up on an 8 GB card since 1.2.4.2, a load-screen failure since 1.2.4, blocky and smeared RT shadows, a 20 fps lock after a restart. Not on PortWatch.",
-   "skeptic": "Took the 24.8 fps median rather than the 26.64 average or 47.5 peak, and the 51.3 ms 99th percentile as stated (19.5 fps 1% low); rendered fps, no frame generation. RAM is BuildWatch's commit memory figure (49.5 GB), counted as RAM use as for other entries' commit figures (worst figure wins), so it fails the 32 GB rule. VRAM is the stated use, not the card's size. RT is not stated to match the console, so partial. Fails fps either way.",
+   "skeptic": "Took the 24.8 fps median rather than the 26.64 average or 47.5 peak, and the 51.3 ms 99th percentile as stated (19.5 fps 1% low); rendered fps, no frame generation. RAM is BuildWatch's commit memory figure (49.5 GB), counted as RAM use as for other entries' commit figures (worst figure wins), so it fails the 32 GB rule. VRAM is the stated use, not the card's size. RT is not stated to match the console, so partial. Fails fps either way. Worst frame: BuildWatch's stated 516.6 ms worst spike in active gameplay (60 fps menu scenes excluded), over the 150 ms limit.",
    "fpsRt": "on",
    "links": [
     {
      "label": "GitHub repo",
      "url": "https://github.com/RicerBoy/DropItLikeItsHot"
     }
-   ]
+   ],
+   "maxFrameMs": 516.6
   }
  ],
  "skipped": [
