@@ -32,7 +32,7 @@ PORTWATCH_HOST = "portwatch-vi.xyz"
 
 # ---- Our rules -------------------------------------------------------------
 RULES = {
-    "fps":       "Median of at least 35 fps, with 1% lows of at least 25 fps",
+    "fps":       "Median of at least 35 fps, with 1% lows of at least 25 fps and no frame spike over 150 ms outside loading menus",
     "rt":        "Ray-traced lighting on, at Xbox Series S quality or better",
     "image":     "No immersion-breaking artefacts",
     "vram":      "16 GB of VRAM or less",
@@ -40,6 +40,7 @@ RULES = {
     "stability": "No crashes, or very rare ones (at most 1 per 5 hours)",
 }
 MEDIAN_MIN, LOW_MIN, VRAM_MAX, RAM_MAX = 35.0, 25.0, 16.0, 32.0   # RAM: site owner lowered 40 -> 32 GB on 7 Dec 2026
+SPIKE_MAX_MS = 150.0              # site owner (10 Dec): no frame spike over 150 ms outside loading menus
 CRASH_MAX_PER_HOUR = 0.2          # "very rare" = at most one crash per 5 hours
 MIN_REPORTS = 25                  # site owner (1 Dec): standings rely only on builds with 25+ RT-on reports
 WATCH_MIN = 15                    # 15-24 RT-on reports: shown on the To Watch tab, never in the standings
@@ -179,11 +180,32 @@ def repo_activity(repos, errors):
 BUILDWATCH_URL = "https://buildwatch.online/builds.js"
 
 
+def apply_spike(checks, m, max_ms, p99_ms):
+    """Frame-spike part of the frame rate rule: no frame over SPIKE_MAX_MS outside loading menus.
+    A known worst frame over the limit fails. So does a 99th percentile over it (1% of frames were that slow, so
+    spikes that long certainly happened). A pass needs the worst frame time to be known and within the limit;
+    a median and 1% lows that pass with no worst frame time on record stay 'unknown'."""
+    c = checks["fps"]
+    if c["state"] == "fail":
+        return
+    worst = max((v for v in (max_ms, p99_ms) if v is not None), default=None)
+    if max_ms is not None:
+        m["maxFrameMs"] = max_ms
+    if worst is not None and worst > SPIKE_MAX_MS:
+        src = f"worst frame {max_ms:g} ms" if max_ms is not None and max_ms >= (p99_ms or 0) else f"99th percentile {p99_ms:g} ms"
+        checks["fps"] = chk("fail", f"{c['why']}; frame spike over {SPIKE_MAX_MS:g} ms ({src}) outside loading menus")
+    elif c["state"] == "pass":
+        if max_ms is None:
+            checks["fps"] = chk("unknown", c["why"] + f"; worst frame time not published, needs no spike over {SPIKE_MAX_MS:g} ms outside loading menus")
+        else:
+            checks["fps"] = chk("pass", c["why"] + f", worst frame {max_ms:g} ms")
+
+
 def bw_frametime(p):
     """BuildWatch's own measured frame-time percentiles (benchmark.frameTime), kept as data."""
     b = p.get("benchmark") or {}
     ft = b.get("frameTime") or {}
-    out = {k: ft.get(k) for k in ("totalFrames", "medianMs", "p95Ms", "p99Ms") if ft.get(k) is not None}
+    out = {k: ft.get(k) for k in ("totalFrames", "medianMs", "p95Ms", "p99Ms", "maxMs") if ft.get(k) is not None}
     rt = (b.get("specs") or {}).get("rayTracing")
     return {"frameTime": out, "specRayTracing": rt} if out else {}
 
@@ -287,7 +309,7 @@ def chk(state, why):
 
 
 # ---- Graders: each returns {metrics, checks{key:{state,why}}} -------------
-def grade_portwatch(b, p99_ms=None, rt_stats=None):
+def grade_portwatch(b, p99_ms=None, rt_stats=None, max_ms=None):
     on = (b.get("modes") or {}).get("on")
     # Feature ratings must come from RT-on runs. community.json has them only for the build's published mode:
     # when that is RT on, use them (PortWatch's weighted figures); when it is RT off, use the RT-on counts from
@@ -343,6 +365,7 @@ def grade_portwatch(b, p99_ms=None, rt_stats=None):
             checks["fps"] = chk("fail", f"Median {med:g} fps, but 1% lows {low:.1f} fps (BuildWatch 99th percentile {p99_ms:g} ms); needs {LOW_MIN:g}")
         else:
             checks["fps"] = gate("pass", f"Median {med:g} fps, 1% lows {low:.1f} fps (BuildWatch 99th percentile {p99_ms:g} ms)")
+    apply_spike(checks, m, max_ms, p99_ms)
 
     rt, li = m["rtRating"], m["lightingRating"]
     m["featureSource"] = feat_src
@@ -448,6 +471,7 @@ def grade_manual(e, bw=False):
         checks["fps"] = chk("unknown", f"Median {med:g} fps passes; 1% lows are waiting for BuildWatch's 99th-percentile frame time")
     else:
         checks["fps"] = chk("pass", f"Median {med:g} fps, 1% lows {low:g}")
+    apply_spike(checks, m, num(e.get("maxFrameMs")), p99)
     rt = e.get("rt")
     rn = e.get("rtNote")
     checks["rt"] = {"full": chk("pass", rn or "Full RT lighting"), "partial": chk("fail", rn or "Reduced or partial RT"),
@@ -553,7 +577,7 @@ def main():
     if pw:
         for bid, b in (pw.get("builds") or {}).items():
             _bw = next((x for x in bwg.get("entries", []) if (x.get("repo") or "").lower() == (b.get("repo") or "").lower() and b.get("repo")), None)
-            m, c = grade_portwatch(b, num((_bw or {}).get("p99Ms")), rt_stats.get(bid))
+            m, c = grade_portwatch(b, num((_bw or {}).get("p99Ms")), rt_stats.get(bid), num((_bw or {}).get("maxFrameMs")))
             vend = [v for v, x in (b.get("byVendor") or {}).items() if (x or {}).get("reports", 0) >= 1]
             add(b.get("name") or bid, b.get("repo"), "portwatch", m, c, {"asOf": pw.get("updated")},
                 {"gpu": vend})
@@ -787,7 +811,7 @@ def main():
     tracker = {
         "generated": t,
         "rules": RULES,
-        "thresholds": {"medianFps": MEDIAN_MIN, "low1Fps": LOW_MIN, "vramGb": VRAM_MAX, "ramGb": RAM_MAX,
+        "thresholds": {"medianFps": MEDIAN_MIN, "low1Fps": LOW_MIN, "spikeMs": SPIKE_MAX_MS, "vramGb": VRAM_MAX, "ramGb": RAM_MAX,
                        "crashesPerHour": CRASH_MAX_PER_HOUR, "minReports": MIN_REPORTS, "slowFps": SLOW_FPS, "watchMinReports": WATCH_MIN,
                        "activeHours": ACTIVE_HOURS,
                        "rtRating": RT_FEATURE_MIN, "renderRating": RENDER_MIN, "featureFloor": FEATURE_FLOOR},

@@ -5,7 +5,10 @@ A scheduled Claude run does the check below every 6 hours. Follow it exactly.
 
 ## The bar (never change it)
 A project is playable only when ONE evaluation passes all six:
-1. Median ≥ 35 fps **and** 1% lows ≥ 25 fps
+1. Median ≥ 35 fps **and** 1% lows ≥ 25 fps **and** no frame spike over 150 ms outside loading menus (site owner,
+   10 Dec 2026). A known worst frame, or a 99th-percentile frame time, over 150 ms fails; a pass needs the worst
+   frame time on record (`maxFrameMs` in a hand-checked entry, the largest non-menu frame a project reports; take
+   the worst stated, and never count loading screens or menus). Without it the rule stays "unknown".
 2. Ray-traced lighting on, at Xbox Series S quality or better (RT off = fail: it breaks the lighting)
 3. No immersion-breaking artefacts
 4. ≤ 16 GB VRAM
