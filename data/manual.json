@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-10T00:20:00Z",
+  "lastCheck": "2026-12-10T03:12:00Z",
   "notes": [
+    {
+      "t": "2026-12-10T03:12:00Z",
+      "text": "victory-bogdy (ByBogdy/victory-bogdy, 40 RT-on PortWatch reports) is the new leader at 4 of the 6 rules, level with MiniXS and ahead on frame rate: its crash rate with RT on fell to 0.14 per hour, under the limit again. It still fails frame rate (25.0 fps median with RT on, needs 35) and picture (rated 0.85). vodka now also fails the crash rule: PortWatch's 9 RT-on reports give 0.3 crashes per hour (still 3 of 6). Flint-VI is back in the standings after an update (1 of 6)."
+    },
     {
       "t": "2026-12-10T00:20:00Z",
       "text": "MiniXS (Androtim/MiniXS) stays the leader but is back to 4 of the 6 rules: with 61 RT-on PortWatch reports its picture rating with RT on fell to 0.88, under the 0.90 bar again, and its frame rate still fails (23.3 fps median with RT on, needs 35). kestrel-next's figures now include a tester's RT-on play session on an RX 9070 XT, 28.9 fps median downtown (unverified), slower than its README's 29.6; it stays at 2 of 6."
@@ -118,10 +122,6 @@
     {
       "t": "2026-12-01T06:12:00Z",
       "text": "New leader foxhound (2/6) after Eikkapine's AMD Victory Build dropped from 3/6 to 2/6 on fresh PortWatch reports. Still no playable project. Hyphenn not found on GitHub search."
-    },
-    {
-      "t": "2026-12-01T08:30:00Z",
-      "text": "Read foxhound's own README: ray tracing is off (lighting is an estimate), frame rate not stable at 30 fps and 16 to 21 fps in heavy scenes. Its repo is readmet3xt-lab/foxhound. VIctory-xmem now leads at 3/6."
     }
   ],
   "entries": [
@@ -261,7 +261,7 @@
     {
       "name": "Flint-VI",
       "repo": "VexFlint/Flint-VI",
-      "checkedAt": "2026-12-08T06:15:00Z",
+      "checkedAt": "2026-12-10T03:12:00Z",
       "sourceUrl": "https://github.com/VexFlint/Flint-VI#readme",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
@@ -273,7 +273,7 @@
       "artefacts": null,
       "artefactNote": "Not reported",
       "stability": null,
-      "stabilityNote": "README says 0 crashes in its test run but does not say how long the run was",
+      "stabilityNote": "An earlier README said 0 crashes in its test run but did not say how long the run was; the current README says the same of its daily-play mode",
       "platforms": {
         "os": [
           "Linux"
@@ -282,8 +282,8 @@
           "AMD"
         ]
       },
-      "skeptic": "Lowest end of the stated ~31-32 fps open-world range is used, from the maintainer's mode with Series X ray tracing on and frame generation off (rendered 1440p, FSR Quality, 4K output); the daily-play mode uses 2x frame generation and is ignored. RT is counted as partial because the README names the Series X RT preset but does not say the lighting matches the console. 32 GB is installed RAM, not usage, so RAM is left empty.",
-      "note": "Self-reported by the maintainer on one RX 9070 XT with a Ryzen 7 5700X3D under CachyOS Linux and Proton, RT on. Only 1 PortWatch report, none with RT on; unverified.",
+      "skeptic": "Kept the lowest end of the ~31-32 fps open-world range that an earlier README gave for the maintainer's mode with Series X ray tracing on and frame generation off (rendered 1440p, FSR Quality, 4K output), with 11.2 GB VRAM from the same mode. The v0.2.0 README (re-read 10 Dec, now based on LarpCity v1.3.1-linux-rc.3) no longer gives a figure for that RT-on mode; its new daily-play figure (~37-45 fps at 1440p, ~9.4 GB VRAM, frame generation off) does not state the RT state and is higher, so it is not used. RT is counted as partial because the README names the Series X RT preset but does not say the lighting matches the console. 64 GB is installed RAM, not usage, so RAM is left empty.",
+      "note": "Self-reported by the maintainer on one RX 9070 XT with a Ryzen 7 5700X3D under CachyOS Linux and Proton, RT on, in an earlier version of the README. Only 2 PortWatch RT-on reports, none with a frame rate; unverified.",
       "fpsRt": "on"
     },
     {
