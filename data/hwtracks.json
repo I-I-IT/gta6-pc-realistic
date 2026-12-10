@@ -1,6 +1,6 @@
 {
   "about": "Hardware support tracks (site owner, 8 Dec 2026), kept by hand by the scheduled check from tracked projects' issues and pull requests (scripts/hw_watch.py finds leads). Plain-language summaries, repo links only, figures are the authors' or testers' own with their RT state. Never graded. See CLAUDE.md.",
-  "checkedAt": "2026-12-09T00:15:00Z",
+  "checkedAt": "2026-12-10T00:45:00Z",
   "reddit": {
     "reachable": false,
     "note": "Reddit is not read yet: the cloud check cannot reach it."
@@ -50,6 +50,42 @@
         "note": "Its README's own figure (v0.4.0, a 120-second open-world run on the Series S preset, 1080p from a 720p render, no frame generation; 1% lows 23.4 fps), unverified. A tester on the same card reports 18-26 fps on the heavier Series X preset with the RT state not stated."
       },
       "items": [
+        {
+          "date": "2026-12-10",
+          "project": "victory-bogdy",
+          "repo": "ByBogdy/victory-bogdy",
+          "kind": "pr",
+          "number": 128,
+          "state": "open",
+          "text": "Proposed for V1.8: a video-memory saving mode that its start script turns on for cards with 8 GB or less (keeps fewer texture levels in memory and aims to use 88% of the card's memory). A proposal, not merged yet; the author's own test was on a 16 GB card."
+        },
+        {
+          "date": "2026-12-09",
+          "project": "LarpCity",
+          "repo": "larpcity/larp",
+          "kind": "issue",
+          "number": 5146,
+          "state": "open",
+          "text": "A tester on an RTX 3070 8 GB played about three hours on the second v1.3.1 test build and the frame rate held steady; before, it collapsed to 2-10 fps after 15-90 minutes and needed a restart. The fix for cards under 10 GB works on that setup (no frame rate or RT state given)."
+        },
+        {
+          "date": "2026-12-09",
+          "project": "LarpCity",
+          "repo": "larpcity/larp",
+          "kind": "issue",
+          "number": 4803,
+          "state": "open",
+          "text": "A tester on an RTX 3070 Laptop 8 GB reports the first v1.3.1 test build about a quarter slower than v1.3.0 on the same route and settings (RT shadows on Low, frame generation on), with the game's memory use up from about 4.8 to 8.2 GB."
+        },
+        {
+          "date": "2026-12-09",
+          "project": "victory-rx580",
+          "repo": "bymsec/victory-rx580",
+          "kind": "issue",
+          "number": 101,
+          "state": "open",
+          "text": "A tester ran an RX 570 8 GB, a 2017 card, for 1 hour 20 minutes: it reaches the world at up to 14 fps without frame generation (RT state not stated), with textures slow to appear, black boxes on water and a stutter every few seconds while driving."
+        },
         {
           "date": "2026-12-09",
           "project": "vodka",
@@ -190,6 +226,24 @@
         "note": "Its README's own measurement in a busy part of the city, upscaled from 1280x720; unverified."
       },
       "items": [
+        {
+          "date": "2026-12-09",
+          "project": "LarpCity",
+          "repo": "larpcity/larp",
+          "kind": "pr",
+          "number": 4495,
+          "state": "open",
+          "text": "Proposed speed work for 6 GB laptop cards: the author reports an RTX 3060 Laptop 6 GB going from 18-22 fps to about 27-29 fps with the card fully busy, and fewer streaming hitches. Measured with frame generation on and the RT state not stated, so it is not clear these are rendered frames. A proposal, not merged yet."
+        },
+        {
+          "date": "2026-12-09",
+          "project": "LarpCity",
+          "repo": "larpcity/larp",
+          "kind": "issue",
+          "number": 5194,
+          "state": "open",
+          "text": "Testers ran v1.3.0 on a GTX 1660 6 GB, a card with no ray-tracing hardware, at 720p on an experimental branch: after leaving out the shaders that need newer ray tracing, no graphics pipelines were refused in the part of play they checked, but five shadow shaders still fail and their fallbacks are untested in game."
+        },
         {
           "date": "2026-12-09",
           "project": "LarpCity",

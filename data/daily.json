@@ -1,6 +1,53 @@
 {
   "days": [
     {
+      "date": "2026-12-10",
+      "coveredUntil": "2026-12-10T00:10:09Z",
+      "intro": "LarpCity merged a large batch of fixes and speed work: less processor time spent waiting, new shaders no longer compiled twice, and fixes for rare crashes and clipped audio. vodka merged ports of that speed work, a fix for exploding foliage and sharper picture modes. MiniXS fixed how it reads video memory on laptops. None of this has yet produced new community RT-on frame rates; MiniXS still leads but fails the picture rule again.",
+      "projects": [
+        {
+          "name": "LarpCity",
+          "repo": "larpcity/larp",
+          "improved": [
+            "Less processor time wasted: a thread that kept spinning while it waited for the graphics card now sleeps until it is woken, and per-frame bookkeeping of graphics memory is reused instead of rebuilt every frame. This may raise fps where the processor is the limit; no figures given.",
+            "Shorter stalls the first time new materials appear with an empty shader cache: several workers no longer compile the same new shader at once (the author says one new pipeline takes about 5 seconds to compile on NVIDIA). From v1.3.0 on, an update only re-prepares the shaders it changed, so the wait after updating is shorter.",
+            "Fixes for rare crashes: an out-of-date memory answer that could crash the game inside its own error handler, unusual shader code that made shader preparation stop with an error, and missing safety checks when saving and in an in-game dialog box.",
+            "Touches shadows and ray tracing: the tiled shadow shaders now translate exactly on cards that run shaders 32 lanes wide (NVIDIA among them), and rays given a negative starting distance are now clamped. These may fix shadow or RT artefacts on some cards; no before and after shown.",
+            "Loud sounds no longer clip for a few milliseconds at every seam in the audio stream, which could be heard as clicks.",
+            "Frame generation: when the driver refuses DLSS frame generation, FSR now takes over instead of nothing, and a flicker of a driven car's bumper and wheels in generated frames is fixed (generated frames never count toward our fps).",
+            "On-screen button prompts now switch live to the last device used (keyboard and mouse, PlayStation or Xbox pad); the example controls file no longer overrides the launcher's settings; a too-high rumble strength set at launch is capped like the in-game slider.",
+            "A warning now names the setting when a streaming memory budget set too low starves texture streaming, a cause of blurry or missing textures in some reports.",
+            "Documentation, CI, mirror, test tooling and diagnostics changes; none affects play."
+          ]
+        },
+        {
+          "name": "vodka",
+          "repo": "skuza-oss/vodka",
+          "improved": [
+            "Palms, plants and ground cover no longer burst into stretched spikes: four hand-written replacement shaders that mixed up pieces of these meshes are no longer used (v0.4.9).",
+            "Brings over LarpCity's processor-side speed work for busy city streets: less locking between threads, streaming threads no longer burn a whole core when video memory is full, faster handling of large textures and of one Xbox instruction on Intel processors. The author reports about 7% higher median fps in a city test on an RTX 3070; unverified.",
+            "Two sharper picture options: native resolution (DLAA or native anti-aliasing, Series X profile only) and an Ultra Quality step that renders 1472x832 for a 1080p picture, between Quality and native. They render more pixels, so expect a lower frame rate than the default.",
+            "The launcher no longer keeps starting copies of itself when it is picked by mistake instead of the game, and its message after a graphics card reset now offers only the fixes not yet applied."
+          ]
+        },
+        {
+          "name": "MiniXS",
+          "repo": "Androtim/MiniXS",
+          "improved": [
+            "On PCs with two graphics chips (most gaming laptops), the start-up check of video memory now reads the dedicated graphics card instead of the integrated one, so the settings chosen at start fit the card the game runs on."
+          ]
+        }
+      ],
+      "todo": [
+        "vodka: a crash with a memory-corruption code after 15-30 minutes of play, white screens during cutscenes, the main character's and car's shadows missing since v0.4.12, no character reflections in windows, cars or water, and blown-out bloom at night and in 21:9 cutscenes on an RTX 5070 Ti.",
+        "larp-amd: driver timeouts on 4.6.1 across several Radeon cards, some during mission cutscenes; one tester's whole PC crashes 30-90 seconds after entering the world on an RX 6750 XT; about 2 fps and a crash at the first cutscene on an Intel Arc A750.",
+        "LarpCity: the first v1.3.1 test build is reported about a quarter slower than v1.3.0 on an 8 GB laptop card, with more memory used; a crash when turning the narrator on or off in the settings; the phone stuck on a black screen and no character switching while driving.",
+        "larp-dilih: crashes after about 30 minutes and low-memory crashes after a couple of hours, palm leaves casting solid triangular shadows, and black voids in fast montage scenes on slower SATA SSDs.",
+        "victory-bogdy: a crash report on the new v1.7.0.",
+        "kestrel-next: a tester on an RX 9070 XT reports that automatic texture detail drops to quarter resolution a few minutes into every session on a 16 GB card, leaving the picture blurry."
+      ]
+    },
+    {
       "date": "2026-12-09",
       "coveredUntil": "2026-12-09T00:09:35Z",
       "intro": "VictoryX merged a long run of speed and smoothness work plus an installer and an in-launcher updater; the others merged little beyond documentation. LarpCity published v1.3.0 test builds for AMD, Linux and NVIDIA. None of this has yet produced new community RT-on frame rates that change the standings.",

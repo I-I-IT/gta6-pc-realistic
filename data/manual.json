@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-09T23:22:00Z",
+  "lastCheck": "2026-12-10T00:45:00Z",
   "notes": [
+    {
+      "t": "2026-12-10T00:45:00Z",
+      "text": "MiniXS (Androtim/MiniXS) stays the leader but is back to 4 of the 6 rules: with 61 RT-on PortWatch reports its picture rating with RT on fell to 0.88, under the 0.90 bar again, and its frame rate still fails (23.3 fps median with RT on, needs 35). kestrel-next's figures now include a tester's RT-on play session on an RX 9070 XT, 28.9 fps median downtown (unverified), slower than its README's 29.6; it stays at 2 of 6."
+    },
     {
       "t": "2026-12-09T23:22:00Z",
       "text": "LarpCity (larpcity/larp): its maintainer's GitHub account (gamingwithhomie) has been suspended and no longer shows on GitHub. The project's repo carries on under the larpcity organisation on GitHub (updated tonight), and development now also takes place on GTA HUB (gamingwithhomie69/larpcity), which follows GitHub's main branch and takes its own pull requests. Standings unchanged."
@@ -453,13 +457,13 @@
     {
       "name": "kestrel-next",
       "repo": "niansi12580/kestrel-next",
-      "checkedAt": "2026-12-09T21:15:00Z",
-      "sourceUrl": "https://github.com/niansi12580/kestrel-next#readme",
-      "route": "Project's own README (self-reported, unverified)",
+      "checkedAt": "2026-12-10T00:45:00Z",
+      "sourceUrl": "https://github.com/niansi12580/kestrel-next/issues/1",
+      "route": "Tester's report in the project's issues and the project's own README (self-reported, unverified)",
       "stage": "In-game",
-      "medianFps": 29.6,
+      "medianFps": 28.9,
       "low1": 19.7,
-      "vram": 11.2,
+      "vram": 12.3,
       "ram": 9.2,
       "rt": "partial",
       "artefacts": null,
@@ -474,8 +478,8 @@
           "AMD"
         ]
       },
-      "skeptic": "Took 29.6 fps, the only median stated with RT on (DXR 1.1, 2560x1440 rendered and upscaled to 4K with FSR Quality, no frame generation), rather than the 30.4-33.1 fps averages, the 41.5 peak or the 60-67 fps shown with 2x frame generation. 1% low is the worst stated with RT on (19.7 fps, from its 75-second benchmark; another run gives a 21.6 median 1% low). VRAM is the top of the stated 9.5-11.2 GB use at that resolution, which includes RT (RT off is said to save about 1.5 GB). RAM is the worst stated use, 9.2 GB on a 2014 workstation CPU with RT off (5.5-6.6 GB on the main machine). All RT-on figures come from one top-end machine (Ryzen 9 9900X, RX 7900 XTX); the only figure on a weaker CPU is with RT off (18.3 fps median, 10.9 fps 1% low), so it is not used, but RT on there could only be slower. The README also contradicts itself on the RT-off average for the same machine (34.9 in its table, 29.4 in its CPU comparison). RT counted as partial: the README does not say the lighting matches the console. PortWatch's 3 RT-on reports so far all reach the world but none gives a frame rate, so they neither confirm nor contradict these figures. The v0.10.0 README (re-read 9 Dec 21:15) drops the median, the 1% lows and the VRAM figures and states only 31.5-33.1 fps averages with RT on (78.5 peak, no crashes) and 5.5-6.6 GB of RAM on the same machine; the earlier figures stay because they are the worst the project has stated.",
-      "note": "Self-reported by the maintainer on one AMD Radeon RX 7900 XTX (24 GB) with a Ryzen 9 9900X and 16 GB of single-channel DDR5 under Windows, 1440p upscaled to 4K with FSR Quality, RT on, rendered frames before frame generation; first stated for v0.9.0. The v0.10.0 README (9 Dec) keeps only 31.5-33.1 fps averages with RT on and no longer states a median, 1% low or VRAM use, so the earlier stated figures are kept. 3 PortWatch RT-on reports so far, none with a frame rate; unverified.",
+      "skeptic": "Took 28.9 fps, the worst RT-on median stated anywhere for the project: a tester's 17-minute v0.11.0 play session on an RX 9070 XT 16 GB with an i5-14600KF (2560x1440 from a 960p render with FSR 4 Quality, RT on), in downtown, native frames before frame generation, with some shadow, particle and tree settings lowered (so full settings could only be slower); outside downtown the same session gives 37.3. It replaces the README's 29.6 (a benchmark on an RX 7900 XTX), a play session in the slowest area weighing more than a bench. 1% low stays the README's worst RT-on figure (19.7 fps, from its 75-second benchmark): the tester gives only a 10th percentile (26.2), which is not a 1% low. VRAM is the tester's 12.3 GB in use (of a 13.35 GB budget, with automatic texture detail), above the README's 9.5-11.2 GB. RAM is the README's worst stated use, 9.2 GB on a 2014 workstation CPU with RT off (5.5-6.6 GB on the main machine). The README (v0.14.0, re-read 10 Dec) still states only 31.5-33.1 fps averages with RT on and no median or 1% low. RT counted as partial: neither source says the lighting matches the console. PortWatch's 3 reports give no RT-on frame rate, so they neither confirm nor contradict these figures.",
+      "note": "Worst figures stated by the project and its testers, all with RT on and rendered frames before frame generation: a tester's 28.9 fps median downtown on an RX 9070 XT (1440p from 960p with FSR 4 Quality, Windows 11, v0.11.0, 12.3 GB of video memory in use), and the maintainer's 19.7 fps 1% low on an RX 7900 XTX (1440p upscaled to 4K). Unverified; PortWatch's 3 reports give no RT-on frame rate.",
       "fpsRt": "on"
     }
   ],
