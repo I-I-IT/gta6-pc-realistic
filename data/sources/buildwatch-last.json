@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-10T13:47:00Z",
+ "updated": "2026-12-10T17:52:00Z",
  "projects": [
   {
-   "name": "vodka",
+   "name": "vodka 0.5",
    "url": "https://github.com/skuza-oss/vodka",
-   "updated": "2026-12-09T18:51:29Z",
+   "updated": "2026-12-10T17:52:00Z",
    "verified": true,
    "vendor": "nvidia",
    "desc": "#1 overall at 94%: high-performance Windows D3D12 Xbox Series compatibility layer by skuza — almost running 30 FPS stable, the best build yet with very minimal shader bugs.",
-   "details": "vodka (by skuza-oss) is a high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher, and the #1 verified NVIDIA/Windows build at 94% overall (94% stability, 87% graphics). It is the best build yet with very minimal shader bugs (107 usable shader replacements, 64 with structure views, 0 refused) and is almost running 30 FPS stable during gameplay. Tested at 2560 × 1440 output (NVIDIA DLSS Performance + AMD RCAS 0.2 sharpening, Frame Gen Off, RT On). Excluding 60 FPS menu/idle screens, 261 active gameplay windows (38,338 frames across ~22m 45s) averaged 28.8 FPS (30.0 Median, 30.5 Max, 20.4 Min excluding a single pipeline load stall) with a 33.3 ms median frame time (35.9 ms p95, 40.0 ms p99). Shaders are perfect, though after ~10 minutes of gameplay the road/street turns a bit darker/blacker or shows some noise.",
+   "details": "vodka (by skuza-oss) is a high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher, and the #1 verified NVIDIA/Windows build at 94% overall (94% stability, 87% graphics). Updated on Dec 10 (build 3fa1cddc992a-20261210023543) with libdeflate 1.27, 8-shard fed graphics heap, 256 MB arena page retention, libopus 1.5.2, and 12 GB driver shader cache views. Tested at 2560 × 1440 output (NVIDIA DLSS Performance 1280×720→1440p + AMD RCAS 0.2 sharpening, Frame Gen Off, RT On). At the 30 FPS cap across 215 active gameplay windows (31,510 frames, ~17.9m), it averaged 28.6 FPS (29.9 Median, 31.2 Max, 3.2 Min during pipeline stalls) with a 33.4 ms median frame time (39.9 ms p95, 47.3 ms p99, 4,471.0 ms longest — less than half of Dec 9's 9,561.7 ms spike). With frame_rate=60 unlocked (3,884 frames), gameplay averaged 32.2 FPS (30.9 Median, 40.9 Max, 21.8 Min).",
    "metrics": {
     "story": "N/A",
     "stability": "94%",
@@ -16,26 +16,27 @@
     "fps": "29"
    },
    "pros": [
+    "No shader issues/bugs.",
     "Best build yet with very minimal shader bugs — shaders are perfect (107 usable shader replacements, 64 with structure views, 0 refused).",
     "Almost running 30 FPS stable in gameplay: 28.8 Avg FPS and 30.0 Median FPS with a 33.3 ms median frame time across 38,338 frames.",
     "99.3% of gameplay frames stay under 50 ms (35.9 ms p95, 40.0 ms p99) with Streamline/Reflex and DLSS Performance + AMD RCAS.",
-    "25,753 shaders prepared cleanly with Streamline and ray-tracing structure hooks active."
+    "25,753 shaders prepared cleanly with Streamline and ray-tracing structure hooks active.",
+    "this guy is really on vodka"
    ],
    "cons": [
-    "After ~10 minutes of gameplay, the road/street turns a bit darker/blacker or develops some visual noise.",
     "Occasional frame-time spikes during heavy pipeline creation or area streaming (longest 9,561.7 ms)."
    ],
    "frameTime": {
-    "totalFrames": 38338,
-    "medianMs": 33.3,
-    "p95Ms": 35.9,
-    "p99Ms": 40
+    "totalFrames": 31510,
+    "medianMs": 33.4,
+    "p95Ms": 39.9,
+    "p99Ms": 47.3
    },
    "specRayTracing": "On"
   },
   {
    "name": "larpcity",
-   "url": "https://github.com/larpcity/larp",
+   "url": "https://git.larpcity.xyz/",
    "updated": "2026-12-07T18:53:00Z",
    "verified": true,
    "vendor": [

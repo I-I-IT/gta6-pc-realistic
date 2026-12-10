@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-10T18:10:00Z",
+  "lastCheck": "2026-12-10T21:08:00Z",
   "notes": [
+    {
+      "t": "2026-12-10T21:08:00Z",
+      "text": "MiniXS (Androtim/MiniXS, 95 RT-on PortWatch reports) leads again, at 3 of the 6 rules: victory-bogdy's crash rate with RT on rose to 0.21 per hour, just over the limit, so the four leading builds (MiniXS, LarpCity, victory-bogdy, vodka) all pass 3 of 6 and MiniXS is ahead on frame rate (24.6 fps median with RT on). BuildWatch re-tested vodka (skuza-oss/vodka) on v0.5.1 with RT on: 29.9 fps median and 21.1 fps 1% lows at a 720p render, and a 4.5-second stall inside gameplay, far over the 150 ms limit. ReVIctory is back in the standings at 20.1 fps median with RT on. New on PortWatch, with no reports yet: Boxon (CaullenOmdahl/Boxon), its own Linux runtime for AMD cards, enters the standings at 1 of 6 from its README (21.6 fps median and 12.3 fps 1% lows with RT on on an RX 6800, unverified; its own issues report 306 to 329 ms frames in cutscenes). SlaktarnVI leaves the standings after 48 hours without a push; Kestrel (AGVibecoder/Kestrel) is active again but states no frame rates."
+    },
     {
       "t": "2026-12-10T18:10:00Z",
       "text": "victory-bogdy (ByBogdy/victory-bogdy, 43 RT-on PortWatch reports) leads again at 4 of the 6 rules: its crash rate with RT on is 0.2 per hour, within the limit, while MiniXS's rose to 0.22 per hour at 89 reports, over it, so MiniXS drops to 3 of 6. vodka (skuza-oss/vodka) now has 29 RT-on PortWatch reports and is graded from them: 3 of 6 (23.6 fps median with RT on; its RT rated 0.73, under the 0.8 bar). New on PortWatch, with no reports yet: Port Gellhorn (luannzin/port-gellhorn), a larp-based build tuned for an RX 7600 8 GB that keeps ray tracing on in every profile, enters the standings at 2 of 6 from its own README (33 fps with RT on, the low end of what it states, and 18 fps 1% lows; unverified). LimberDev (rxmanocontact-del/LimberDev-main) states 26 to 30 fps with the game's ray tracing not working, so it is listed with the RT-off builds; bandaid (dasidk/bandaid) states no figures."
@@ -118,10 +122,6 @@
     {
       "t": "2026-12-06T15:09:00Z",
       "text": "larp: v1.1.9 (NVIDIA + Linux/Proton) and v1.1.8-AMD released; no new measurements, standings unchanged."
-    },
-    {
-      "t": "2026-12-06T10:15Z",
-      "text": "larp-amd is the new leader (4/6 rules) after reaching 29 RT-on PortWatch reports (median 28.3 fps, 12.7 GB VRAM); it still fails the fps and crash rules."
     }
   ],
   "entries": [
@@ -658,6 +658,36 @@
       "skeptic": "Took 26 fps, the low end of the 'mostly 26 to 30 rendered fps' it states for the opening areas (Series X profile, 1440p with DLSS Quality, one RTX 4060 Ti PC); frame-generated output is not counted, as the README itself says. The game's own ray tracing does not work in that setup, so the figure is with RT off and the project stays out of the standings. Its earlier 15 to 17 fps Series S baseline is from an older build and not used. 16 GB is the test PC's installed RAM, not usage; no VRAM use is stated.",
       "note": "Self-reported by the maintainer on one PC (14th-gen Core i5, 16 GB RAM, RTX 4060 Ti, Windows 11), Series X profile at 1440p with DLSS Quality, rendered frames, with the game's ray tracing not working (its lighting is estimated). An NVIDIA-only build. 0 RT-on PortWatch reports; unverified.",
       "fpsRt": "off"
+    },
+    {
+      "name": "Boxon",
+      "repo": "CaullenOmdahl/Boxon",
+      "checkedAt": "2026-12-10T21:08:00Z",
+      "sourceUrl": "https://github.com/CaullenOmdahl/Boxon#benchmarks",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 21.6,
+      "low1": 12.3,
+      "maxFrameMs": 329,
+      "vram": 12.9,
+      "ram": null,
+      "rt": "partial",
+      "rtNote": "Three of its four benchmark presets (Series S, Series X, Max) run with its ray tracing on, and its frame-time breakdown includes building the ray tracing structures; it does not say the lighting matches the console",
+      "artefacts": null,
+      "artefactNote": "Not stated in the README; its issues are about stalls and test tooling, not the picture",
+      "stability": null,
+      "stabilityNote": "No crash rate stated; its own issues describe freezes of over 100 ms as video memory is shuffled in the first seconds in the world, and slow-downs to 2 to 4 fps in the cutscene each bench save opens with",
+      "platforms": {
+        "os": [
+          "Linux"
+        ],
+        "gpu": [
+          "AMD"
+        ]
+      },
+      "skeptic": "Took 21.6 fps, the slowest RT-on median in its README table (Series X preset, 3840x2160 output at 0.67 render scale), below its Max preset's 21.8 and Series S preset's 26.1; the 31.8 fps Bare preset has ray tracing off and is not used. 1% lows: 12.3 fps, the Series S preset's figure, which the README says varies between 12 and 22 fps across runs; the worst is taken. The worst frame is from the project's own issue #236: spike frames of 306 to 329 ms in the ~21-second cutscene that opens each bench save (Series X preset, RT on), not a loading screen, so over 150 ms; its in-world frames peak at about 145 to 155 ms in the first seconds (issue #235). VRAM is the most it states in use, 12.9 GB of a 15.2 GB budget (issue #236; the README's table peaks at 11.4 GB); 62 GiB is the PC's installed RAM, not usage, so RAM is unknown. No frame generation; rendered fps, uncapped, warm shader cache. RT counted as partial: it does not say the lighting matches the console.",
+      "note": "Self-reported by the developer on one PC: Radeon RX 6800 16 GB, Ryzen 9 5900X, CachyOS Linux with its own Wine and Mesa RADV builds, v0.7 (its own runtime, not a larp or VIctory fork), presets with RT on and rendered frames only. 0 RT-on PortWatch reports; unverified.",
+      "fpsRt": "on"
     }
   ],
   "watchlist": [
