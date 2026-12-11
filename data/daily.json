@@ -1,6 +1,35 @@
 {
   "days": [
     {
+      "date": "2026-12-11",
+      "coveredUntil": "2026-12-11T00:10:01Z",
+      "intro": "A quiet day for merged changes. victory-bogdy now points players to its V2.0, which adds an experimental NVIDIA path beside its AMD one, and vodka fixed its automatic resolution on Windows displays scaled above 100%. Most of the rest was documentation and tooling. Testers' newest reports across several builds are about long sessions: frame rates that sink, or stutter that grows, the longer the game runs.",
+      "projects": [
+        {
+          "name": "victory-bogdy",
+          "repo": "ByBogdy/victory-bogdy",
+          "improved": [
+            "Players are now sent to V2.0 (with launcher 1.4.1) instead of V1.8. V2.0 can run on NVIDIA cards as well as AMD ones: the launcher detects the card and offers both, though the author says play on NVIDIA has not been tested yet. Launcher 1.4.1 fetches the AMD upscaler and DirectX files V2.0 needs, so it no longer stops with a missing-files error at start. The author reports 23.1 rendered fps against V1.8's 20.9 in busy streets on an RX 9060 XT at 1440p, and no gain in the busiest scenes, with the RT state not stated; unverified.",
+            "A structured form for testers to send performance reports, and documentation and website updates; none affects play."
+          ]
+        },
+        {
+          "name": "vodka",
+          "repo": "skuza-oss/vodka",
+          "improved": [
+            "On Windows with display scaling above 100% (common on laptops and 4K screens), the automatic resolution now reads the screen's real size; it used to read the smaller, scaled size.",
+            "Build-script and CI fixes; none affects play."
+          ]
+        }
+      ],
+      "todo": [
+        "vodka: on v0.5.2, play that is smooth for about five minutes and then stutters more and more until it is constant (an RTX 3080 Ti laptop), frame rates sliding to about 2 fps in long sessions, graphics driver resets, surfaces in shadow drawn nearly black on the older ray-tracing path (DXR 1.0), grainy fog and clouds, and freezes of a few seconds when driving fast.",
+        "LarpCity: on the v1.3.1 test builds, a gradual fps drop over long sessions on an RX 6600 8 GB, an external RX 9060 XT falling from about 17 to 8.7 fps against the previous test build, people vanishing and a bright halo appearing in rooms every 15 seconds, random hangs on NVIDIA under Linux (a fix is proposed, not merged), and a blurry picture with rainbow smudges on an Intel Arc B570.",
+        "larp-dilih: a crash at the same spot every time on 1.3.1, frame rates falling from about 30 to 3-5 fps after a while, memory filling up on an RX 9070 XT in long sessions, blocky black patches on the ground, and the map screen pulling fps down.",
+        "victory-bogdy: random crashes and graphics card stalls on an RX 9070 XT, and no sound for one tester on V1.8."
+      ]
+    },
+    {
       "date": "2026-12-10",
       "coveredUntil": "2026-12-10T00:10:09Z",
       "intro": "LarpCity merged a large batch of fixes and speed work: less processor time spent waiting, new shaders no longer compiled twice, and fixes for rare crashes and clipped audio. vodka merged ports of that speed work, a fix for exploding foliage and sharper picture modes. MiniXS fixed how it reads video memory on laptops. None of this has yet produced new community RT-on frame rates; MiniXS still leads but fails the picture rule again.",
