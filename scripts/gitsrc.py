@@ -21,8 +21,11 @@ def _env():
     return dict(os.environ, GIT_TERMINAL_PROMPT="0")
 
 
-def _fetch(d, url, args):
-    return subprocess.run(["git", "-C", d, "fetch", "-q", "--filter=blob:none", *args, url, "HEAD"],
+ALL_BRANCHES = "+refs/heads/*:refs/remotes/o/*"
+
+
+def _fetch(d, url, args, ref="HEAD"):
+    return subprocess.run(["git", "-C", d, "fetch", "-q", "--filter=blob:none", *args, url, ref],
                           capture_output=True, timeout=120, env=_env())
 
 
@@ -33,19 +36,19 @@ def _missing(err):
             or "dmca" in err.lower() or "unavailable" in err.lower())
 
 
-def fetch_repo(d, repo, args):
+def fetch_repo(d, repo, args, ref="HEAD"):
     """Fetch HEAD of repo into bare repo d. Returns 'github', 'mirror', 'missing', 'empty' or 'error'.
     'empty': a --shallow-since fetch found no commits since that date (git reports that as an error).
     repo may also be a full https git URL (e.g. a project hosted on GTA HUB): then only that URL is read."""
     if repo.startswith("https://"):
-        f = _fetch(d, repo, args)
+        f = _fetch(d, repo, args, ref)
         if f.returncode == 0:
             return "mirror"
         since = any(a.startswith("--shallow-since") for a in args)
         if since and _fetch(d, repo, ["--depth=1"]).returncode == 0:
             return "empty"
         return "missing" if _missing(f.stderr.decode(errors="replace")) else "error"
-    f = _fetch(d, f"https://github.com/{repo}", args)
+    f = _fetch(d, f"https://github.com/{repo}", args, ref)
     if f.returncode == 0:
         return "github"
     if _missing(f.stderr.decode(errors="replace")):
@@ -53,7 +56,7 @@ def fetch_repo(d, repo, args):
     since = any(a.startswith("--shallow-since") for a in args)
     if since and _fetch(d, f"https://github.com/{repo}", ["--depth=1"]).returncode == 0:
         return "empty"              # GitHub is reachable: there were simply no commits since then
-    m = _fetch(d, f"{MIRROR}/{mirror_path(repo)}", args)
+    m = _fetch(d, f"{MIRROR}/{mirror_path(repo)}", args, ref)
     if m.returncode == 0:
         return "mirror"
     if since and _fetch(d, f"{MIRROR}/{mirror_path(repo)}", ["--depth=1"]).returncode == 0:
@@ -69,17 +72,18 @@ def _bare():
 
 
 def head_date(repo):
-    """(iso_utc_or_None, via). via: github | mirror | missing | error."""
+    """(iso_utc_or_None, via). via: github | mirror | api | missing | error.
+    The newest commit on ANY branch (site owner, 11 Dec): work often happens off the default branch (e.g. MiniXS)."""
     d = _bare()
     try:
-        via = fetch_repo(d, repo, ["--depth=1"])
+        via = fetch_repo(d, repo, ["--depth=1"], ALL_BRANCHES)
         if via == "error" and repo.startswith("https://"):
             # Some Forgejo/Gitea hosts refuse git over HTTP to scripts (e.g. OceanDrive's): ask their API instead.
             iso = _forgejo_head(repo)
             return (iso, "api") if iso else (None, via)
         if via not in ("github", "mirror"):
             return None, via
-        iso = subprocess.run(["git", "-C", d, "log", "-1", "--format=%cI", "FETCH_HEAD"],
+        iso = subprocess.run(["git", "-C", d, "log", "-1", "--all", "--format=%cI"],
                              capture_output=True, timeout=30, check=True).stdout.decode().strip()
         t = datetime.datetime.fromisoformat(iso).astimezone(datetime.timezone.utc)
         return t.replace(microsecond=0).isoformat().replace("+00:00", "Z"), via
@@ -88,16 +92,17 @@ def head_date(repo):
 
 
 def _forgejo_head(url):
+    """Newest commit on any branch, from a Forgejo/Gitea host's API."""
     m = re.match(r"(https://[^/]+)/([^/]+/[^/]+?)/?$", url)
     if not m:
         return None
     out = subprocess.run(["curl", "-sS", "-f", "-L", "-m", "30", "-H", "Accept: application/json",
-                          f"{m.group(1)}/api/v1/repos/{m.group(2)}/commits?limit=1&stat=false&verification=false&files=false"],
+                          f"{m.group(1)}/api/v1/repos/{m.group(2)}/branches?limit=50"],
                          capture_output=True, timeout=45)
     try:
-        c = json.loads(out.stdout)[0]
-        t = datetime.datetime.fromisoformat(c["commit"]["committer"]["date"]).astimezone(datetime.timezone.utc)
-        return t.replace(microsecond=0).isoformat().replace("+00:00", "Z")
+        ts = [datetime.datetime.fromisoformat(b["commit"]["timestamp"]).astimezone(datetime.timezone.utc)
+              for b in json.loads(out.stdout) if (b.get("commit") or {}).get("timestamp")]
+        return max(ts).replace(microsecond=0).isoformat().replace("+00:00", "Z") if ts else None
     except Exception:
         return None
 

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T15:14:25Z",
+ "generated": "2026-12-11T15:23:47Z",
  "rules": {
   "fps": "Median of at least 35 fps, with 1% lows of at least 25 fps and no frame spike over 150 ms outside loading menus",
   "rt": "Ray-traced lighting on, at Xbox Series S quality or better",
@@ -89,17 +89,15 @@
   "activity": {
    "url": "https://activity.wtf/",
    "via": "direct",
-   "fetched": "2026-12-11T15:13:58Z",
+   "fetched": "2026-12-11T15:23:16Z",
    "builds": 10
   },
   "fluxer": {
    "connected": true,
-   "checked": "2026-12-11T15:14:27Z"
+   "checked": "2026-12-11T15:23:51Z"
   }
  },
- "errors": [
-  "GitHub: could not check activity for 4 repos, so they are kept in"
- ],
+ "errors": [],
  "notes": [
   {
    "t": "2026-12-11T14:05:21Z",
@@ -249,7 +247,7 @@
       "ram": 12.0,
       "crashesPerHour": 0.04,
       "render": 0.88,
-      "rtRating": 0.78,
+      "rtRating": 0.77,
       "lightingRating": 0.86,
       "featureSource": "stats",
       "picture": {
@@ -268,7 +266,7 @@
       },
       "rt": {
        "state": "fail",
-       "why": "RT on but rated 0.78 (lighting 0.86); needs 0.8 for console quality (from RT-on reports on PortWatch's stats, unweighted)"
+       "why": "RT on but rated 0.77 (lighting 0.86); needs 0.8 for console quality (from RT-on reports on PortWatch's stats, unweighted)"
       },
       "image": {
        "state": "fail",
@@ -444,7 +442,7 @@
      "failed": 2,
      "status": "not-playable",
      "lanes": null,
-     "asOf": "2026-12-11T15:13:58Z",
+     "asOf": "2026-12-11T15:23:16Z",
      "runDates": [
       "2026-12-11",
       "2026-12-11"
@@ -469,8 +467,160 @@
      "url": "https://git.gtahub.st/skuza/vodka"
     }
    ],
-   "pushedAt": "2026-12-11T05:02:07Z",
+   "pushedAt": "2026-12-11T05:06:41Z",
    "fpsRtOn": 25.9,
+   "fpsRtOnSource": "portwatch",
+   "passed": 3,
+   "failed": 3,
+   "status": "not-playable",
+   "primary": "portwatch"
+  },
+  {
+   "id": "androtim/minixs",
+   "name": "MiniXS",
+   "repo": "Androtim/MiniXS",
+   "evaluations": [
+    {
+     "source": "portwatch",
+     "metrics": {
+      "route": "Community reports (PortWatch Lab)",
+      "reportsTotal": 52,
+      "reportsRtOn": 108,
+      "withEvidence": 27,
+      "fpsRtOff": 23.3,
+      "medianFps": 24.3,
+      "fpsRt": "on",
+      "low1": null,
+      "fpsRange": [
+       23.2,
+       25.5
+      ],
+      "vram": 13.2,
+      "ram": 11.0,
+      "crashesPerHour": 0.22,
+      "render": 0.88,
+      "rtRating": 0.84,
+      "lightingRating": 0.88,
+      "featureSource": "stats"
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Median 24.3 fps with RT on, needs 35"
+      },
+      "rt": {
+       "state": "pass",
+       "why": "RT rated 0.84, lighting 0.88 (from RT-on reports on PortWatch's stats, unweighted)"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture rated 0.88"
+      },
+      "vram": {
+       "state": "pass",
+       "why": "13.2 GB VRAM"
+      },
+      "ram": {
+       "state": "pass",
+       "why": "11 GB RAM"
+      },
+      "stability": {
+       "state": "fail",
+       "why": "0.22 crashes per hour, limit 0.2"
+      }
+     },
+     "passed": 3,
+     "failed": 3,
+     "status": "not-playable",
+     "lanes": {
+      "speed": 4,
+      "picture": 4,
+      "stability": 2
+     },
+     "asOf": "2026-12-11T14:52:43.100Z"
+    },
+    {
+     "source": "activity",
+     "metrics": {
+      "route": "actiVIty fair test (Series S settings, ray tracing at its lowest)",
+      "fpsRt": "on",
+      "fidelity": null,
+      "shortcuts": [],
+      "runs": [
+       {
+        "date": "2026-12-11",
+        "ours": false,
+        "gpu": "AMD Radeon RX 9070 XT",
+        "profile": "Xbox Series X",
+        "medianFps": 33.0,
+        "avgFps": 35.4,
+        "low1Fps": 27.0,
+        "p99Ms": 37.0,
+        "longestMs": 191.6,
+        "pacing": 100.0,
+        "frameLog": "per-frame",
+        "peakVramGb": 11.3,
+        "peakRamGb": 9.4,
+        "frameGen": "Off"
+       }
+      ],
+      "improbable": [
+       {
+        "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+        "medianFps": 9.0,
+        "date": "2026-12-11"
+       }
+      ],
+      "verified": false,
+      "sourceUrl": "https://activity.wtf/builds/minixs",
+      "maxFrameMs": 191.6
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Frame spike of 191.6 ms in a fair-test run on AMD Radeon RX 9070 XT (every frame logged, open world), over 150 ms"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray tracing on at its lowest in the Series S profile; its quality is not rated"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "No fidelity rating (actiVIty has not run the fair test itself)"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not measured"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not measured"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "actiVIty rates stability; it does not count crashes per hour"
+      }
+     },
+     "passed": 0,
+     "failed": 1,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-12-11T15:23:16Z",
+     "runDates": [
+      "2026-12-11",
+      "2026-12-11"
+     ]
+    }
+   ],
+   "platforms": {
+    "os": [],
+    "gpu": [
+     "NVIDIA",
+     "AMD"
+    ]
+   },
+   "pushedAt": "2026-12-11T08:43:19Z",
+   "fpsRtOn": 24.3,
    "fpsRtOnSource": "portwatch",
    "passed": 3,
    "failed": 3,
@@ -614,7 +764,7 @@
      "failed": 1,
      "status": "not-playable",
      "lanes": null,
-     "asOf": "2026-12-11T15:13:58Z",
+     "asOf": "2026-12-11T15:23:16Z",
      "runDates": [
       "2026-12-11",
       "2026-12-11"
@@ -628,7 +778,7 @@
      "AMD"
     ]
    },
-   "pushedAt": "2026-12-10T17:39:22Z",
+   "pushedAt": "2026-12-10T17:39:23Z",
    "fpsRtOn": 23.9,
    "fpsRtOnSource": "portwatch",
    "passed": 3,
@@ -836,7 +986,7 @@
      "failed": 2,
      "status": "not-playable",
      "lanes": null,
-     "asOf": "2026-12-11T15:13:58Z",
+     "asOf": "2026-12-11T15:23:16Z",
      "runDates": [
       "2026-12-11",
       "2026-12-11"
@@ -879,7 +1029,7 @@
      "text": "I merged the Linux and AMD branches with Claude Code, with no issues. You need to build a few things, but it takes less than 10 minutes in total.\n\nThe first pipeline prep takes time (very slow after 50,000). The game launches, but the controls do not react while the pipelines are being prepared. It took about 10 minutes.\n\nAfter I launched the game from the home menu, it compiled pipelines (about 23,000) while the intro slides were playing. The compiling takes longer than the intro scene (a black screen just remains), but at least you still get the music in your ears for a while. An improvement could be to slow down the intro, but I guess this only matters on the first run. On the second pipeline prep, I counted 57 seconds per 1,000 pipelines compiled, but in total it is faster, because the first pipelines are faster. For example, going from 18,000 to 21,000 took less than 50 seconds. Pipeline 22,867 is taking a hell of a long time (30+ seconds). Edit: apparently the black screen was because of a disconnected controller.\n\nThe graphics are next level. It is fluid for the most part, but a few freezes make it a bit unpleasant. The only real graphical issue is the water in pools always flickering (appearing and disappearing), which is really unpleasant and takes you out of it. Compared to xmem, the lack of any artefacts except the water is impressive. I would say we are very close to console performance; in fact, we are probably around Xbox Series S level.\n\nThis is a personal review: every rating here stays based on PortWatch and BuildWatch."
     }
    ],
-   "pushedAt": "2026-12-11T14:38:40Z",
+   "pushedAt": "2026-12-11T14:42:18Z",
    "fpsRtOn": 23.6,
    "fpsRtOnSource": "portwatch",
    "passed": 3,
@@ -1085,7 +1235,7 @@
      "failed": 0,
      "status": "no-data",
      "lanes": null,
-     "asOf": "2026-12-11T15:13:58Z",
+     "asOf": "2026-12-11T15:23:16Z",
      "runDates": [
       "2026-12-11",
       "2026-12-11"
@@ -1226,7 +1376,7 @@
      "failed": 1,
      "status": "not-playable",
      "lanes": null,
-     "asOf": "2026-12-11T15:13:58Z",
+     "asOf": "2026-12-11T15:23:16Z",
      "runDates": [
       "2026-12-10",
       "2026-12-11"
@@ -1239,7 +1389,7 @@
      "NVIDIA"
     ]
    },
-   "pushedAt": "2026-12-10T15:45:28Z",
+   "pushedAt": "2026-12-10T16:02:44Z",
    "passed": 2,
    "failed": 1,
    "status": "not-playable",
@@ -1363,7 +1513,7 @@
      "AMD"
     ]
    },
-   "pushedAt": "2026-12-10T22:55:06Z",
+   "pushedAt": "2026-12-10T23:08:20Z",
    "fpsRtOn": 33.0,
    "fpsRtOnSource": "manual",
    "passed": 2,
@@ -1493,7 +1643,7 @@
      "AMD"
     ]
    },
-   "pushedAt": "2026-12-10T14:46:45Z",
+   "pushedAt": "2026-12-10T14:46:51Z",
    "fpsRtOn": 28.9,
    "fpsRtOnSource": "manual",
    "passed": 2,
@@ -1613,7 +1763,7 @@
      "failed": 2,
      "status": "not-playable",
      "lanes": null,
-     "asOf": "2026-12-11T15:13:58Z",
+     "asOf": "2026-12-11T15:23:16Z",
      "runDates": [
       "2026-12-11",
       "2026-12-11"
@@ -1629,7 +1779,7 @@
    "gitUrls": [
     "https://oceanport.site/SpaYco/OceanDrive"
    ],
-   "pushedAt": null,
+   "pushedAt": "2026-12-11T08:33:28Z",
    "passed": 2,
    "failed": 2,
    "status": "not-playable",
@@ -1709,7 +1859,7 @@
      "url": "https://github.com/RicerBoy/DropItLikeItsHot"
     }
    ],
-   "pushedAt": "2026-12-11T00:51:34Z",
+   "pushedAt": "2026-12-11T00:51:38Z",
    "fpsRtOn": 24.8,
    "fpsRtOnSource": "buildwatch",
    "passed": 2,
@@ -1835,7 +1985,7 @@
      "AMD"
     ]
    },
-   "pushedAt": "2026-12-10T22:56:06Z",
+   "pushedAt": "2026-12-11T01:11:05Z",
    "fpsRtOn": 43.0,
    "fpsRtOnSource": "manual",
    "passed": 1,
@@ -1953,7 +2103,7 @@
      "NVIDIA"
     ]
    },
-   "pushedAt": "2026-12-10T15:25:59Z",
+   "pushedAt": "2026-12-11T12:49:01Z",
    "fpsRtOn": 35.0,
    "fpsRtOnSource": "manual",
    "passed": 1,
@@ -2079,7 +2229,7 @@
      "AMD"
     ]
    },
-   "pushedAt": "2026-12-11T14:41:28Z",
+   "pushedAt": "2026-12-11T14:46:32Z",
    "fpsRtOn": 21.0,
    "fpsRtOnSource": "manual",
    "passed": 1,
@@ -2159,7 +2309,7 @@
      "AMD"
     ]
    },
-   "pushedAt": "2026-12-10T22:03:23Z",
+   "pushedAt": "2026-12-10T22:44:30Z",
    "fpsRtOn": 20.0,
    "fpsRtOnSource": "portwatch",
    "passed": 1,
@@ -2439,7 +2589,7 @@
      "AMD"
     ]
    },
-   "pushedAt": "2026-12-11T05:25:53Z",
+   "pushedAt": "2026-12-11T09:44:28Z",
    "fpsRtOn": 35.6,
    "fpsRtOnSource": "manual",
    "passed": 0,
@@ -2805,6 +2955,12 @@
    "reportsTotal": 30
   },
   {
+   "name": "bandaid",
+   "repo": "dasidk/bandaid",
+   "reportsRtOn": 4,
+   "reportsTotal": 4
+  },
+  {
    "name": "thanos-larp",
    "repo": "LovelyCrybaby/thanos-larp",
    "reportsRtOn": 3,
@@ -2843,219 +2999,205 @@
  ],
  "inactive": [
   {
-   "name": "MiniXS",
-   "repo": "Androtim/MiniXS",
-   "pushedAt": "2026-12-09T12:25:56Z",
-   "why": "No update in 48 hours",
-   "passed": 3
-  },
-  {
-   "name": "bandaid",
-   "repo": "dasidk/bandaid",
-   "pushedAt": "2026-12-09T12:02:21Z",
-   "why": "No update in 48 hours",
-   "passed": 0
-  },
-  {
    "name": "DelusionFix",
    "repo": "DelusionalWizard/DelusionFix",
-   "pushedAt": "2026-12-09T10:28:49Z",
+   "pushedAt": "2026-12-09T10:28:52Z",
    "why": "No update in 48 hours",
    "passed": 0
-  },
-  {
-   "name": "ReVIctory",
-   "repo": "ReTerryDavis/ReVIctory",
-   "pushedAt": "2026-12-09T06:23:42Z",
-   "why": "No update in 48 hours",
-   "passed": 2
   },
   {
    "name": "K0rruptt",
    "repo": "Korruptt-cd/K0rruptt",
-   "pushedAt": "2026-12-09T05:16:36Z",
+   "pushedAt": "2026-12-09T07:22:20Z",
    "why": "No update in 48 hours",
    "passed": 2
   },
   {
-   "name": "LimberDev",
-   "repo": "rxmanocontact-del/LimberDev-main",
-   "pushedAt": "2026-12-09T03:25:34Z",
+   "name": "ReVIctory",
+   "repo": "ReTerryDavis/ReVIctory",
+   "pushedAt": "2026-12-09T06:29:53Z",
    "why": "No update in 48 hours",
-   "passed": 0
+   "passed": 2
   },
   {
    "name": "SlaktarnVI",
    "repo": "Slaktarn700/SlaktarnVI",
-   "pushedAt": "2026-12-08T20:15:42Z",
+   "pushedAt": "2026-12-08T20:16:00Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "SHADDER",
    "repo": "shadder6/SHADDER",
-   "pushedAt": "2026-12-08T17:23:43Z",
+   "pushedAt": "2026-12-08T17:23:48Z",
+   "why": "No update in 48 hours",
+   "passed": 0
+  },
+  {
+   "name": "Scarlight",
+   "repo": "pablogonz12/Scarlight",
+   "pushedAt": "2026-12-08T16:45:00Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "Smoothlarp",
    "repo": "a76374915-coder/smoothlarp",
-   "pushedAt": "2026-12-08T16:13:17Z",
+   "pushedAt": "2026-12-08T16:14:53Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "Port.live",
    "repo": "t11248729-crypto/Port.live",
-   "pushedAt": "2026-12-08T10:52:39Z",
+   "pushedAt": "2026-12-08T11:10:17Z",
+   "why": "No update in 48 hours",
+   "passed": 0
+  },
+  {
+   "name": "ctavi",
+   "repo": "hacktymusprime/ctavi",
+   "pushedAt": "2026-12-08T10:51:47Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "larp-amd",
    "repo": "iceboerg00/larp-amd",
-   "pushedAt": "2026-12-08T09:21:28Z",
+   "pushedAt": "2026-12-08T09:21:49Z",
    "why": "No update in 48 hours",
    "passed": 2
   },
   {
    "name": "ProjectMattia",
    "repo": "wehatemattia/ProjectMattia",
-   "pushedAt": "2026-12-07T23:29:15Z",
+   "pushedAt": "2026-12-07T23:30:07Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "VIctory-Hydra",
    "repo": "ToLIManl/VIctory-Hydra",
-   "pushedAt": "2026-12-07T20:48:37Z",
-   "why": "No update in 48 hours",
-   "passed": 0
-  },
-  {
-   "name": "LINUX-NVIDIA-VI",
-   "repo": "kc01-8/LINUX-NVIDIA-VI",
-   "pushedAt": "2026-12-07T17:23:09Z",
+   "pushedAt": "2026-12-07T20:50:11Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "JustCity",
    "repo": "JustNowaa/JustCity",
-   "pushedAt": "2026-12-07T17:18:40Z",
+   "pushedAt": "2026-12-07T17:23:29Z",
    "why": "No update in 48 hours",
    "passed": 1
   },
   {
-   "name": "ctavi",
-   "repo": "hacktymusprime/ctavi",
-   "pushedAt": "2026-12-07T05:20:50Z",
+   "name": "LINUX-NVIDIA-VI",
+   "repo": "kc01-8/LINUX-NVIDIA-VI",
+   "pushedAt": "2026-12-07T17:23:11Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "ReVictory-RT",
    "repo": "Nesyth/ReVictory-RT",
-   "pushedAt": "2026-12-07T02:11:58Z",
+   "pushedAt": "2026-12-07T02:15:35Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "sixmoon",
    "repo": "srmooon/sixmoon",
-   "pushedAt": "2026-12-06T23:07:33Z",
+   "pushedAt": "2026-12-06T23:07:43Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
-   "name": "Arbor-mix",
-   "repo": "0Arbor0/Arbor-mix",
-   "pushedAt": "2026-12-05T23:42:50Z",
-   "why": "No update in 48 hours",
-   "passed": 0
-  },
-  {
-   "name": "Orla",
-   "repo": "patife99/Orla",
-   "pushedAt": "2026-12-05T23:31:50Z",
-   "why": "No update in 48 hours",
-   "passed": 0
-  },
-  {
-   "name": "Valhalla-xmem",
-   "repo": "Skrills68/Valhalla-xmem",
-   "pushedAt": "2026-12-05T21:22:50Z",
-   "why": "No update in 48 hours",
-   "passed": 0
-  },
-  {
-   "name": "fatality",
-   "repo": "MiguelSilva34/fatality",
-   "pushedAt": "2026-12-05T13:55:41Z",
+   "name": "Northstar",
+   "repo": "Zetsukae/Northstar",
+   "pushedAt": "2026-12-06T12:46:20Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "longroad",
    "repo": "Lesloo/longroad",
-   "pushedAt": "2026-12-05T11:33:31Z",
+   "pushedAt": "2026-12-06T05:19:13Z",
+   "why": "No update in 48 hours",
+   "passed": 0
+  },
+  {
+   "name": "Arbor-mix",
+   "repo": "0Arbor0/Arbor-mix",
+   "pushedAt": "2026-12-05T23:42:53Z",
+   "why": "No update in 48 hours",
+   "passed": 0
+  },
+  {
+   "name": "Orla",
+   "repo": "patife99/Orla",
+   "pushedAt": "2026-12-05T23:32:05Z",
+   "why": "No update in 48 hours",
+   "passed": 0
+  },
+  {
+   "name": "Valhalla-xmem",
+   "repo": "Skrills68/Valhalla-xmem",
+   "pushedAt": "2026-12-05T23:04:57Z",
+   "why": "No update in 48 hours",
+   "passed": 0
+  },
+  {
+   "name": "fatality",
+   "repo": "MiguelSilva34/fatality",
+   "pushedAt": "2026-12-05T14:13:12Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "vesper",
    "repo": "monte-alt/vesper",
-   "pushedAt": "2026-12-05T07:54:20Z",
-   "why": "No update in 48 hours",
-   "passed": 0
-  },
-  {
-   "name": "victory-lowmem",
-   "repo": "lmaoroflexe/victory-lowmem",
-   "pushedAt": "2026-12-04T20:35:48Z",
-   "why": "No update in 48 hours",
-   "passed": 3
-  },
-  {
-   "name": "Scarlight",
-   "repo": "pablogonz12/Scarlight",
-   "pushedAt": "2026-12-04T00:18:18Z",
-   "why": "No update in 48 hours",
-   "passed": 0
-  },
-  {
-   "name": "victory-sauque1",
-   "repo": "xavisauque1/victory-sauque1",
-   "pushedAt": "2026-12-03T22:07:38Z",
-   "why": "No update in 48 hours",
-   "passed": 0
-  },
-  {
-   "name": "IVlime-1.0",
-   "repo": "spwebfamily-crypto/IVlime-1.0",
-   "pushedAt": "2026-12-03T21:45:25Z",
-   "why": "No update in 48 hours",
-   "passed": 0
-  },
-  {
-   "name": "VIctory-RTX3050-4gb",
-   "repo": "ImTaneax/VIctory-RTX3050-4gb",
-   "pushedAt": "2026-12-03T16:48:42Z",
-   "why": "No update in 48 hours",
-   "passed": 1
-  },
-  {
-   "name": "victory-amd-xen",
-   "repo": "GeoKuz/victory-amd-xen",
-   "pushedAt": "2026-12-03T14:54:01Z",
+   "pushedAt": "2026-12-05T07:54:26Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "foxhound",
    "repo": "readmet3xt-lab/foxhound",
-   "pushedAt": "2026-12-03T14:22:47Z",
+   "pushedAt": "2026-12-04T23:29:00Z",
+   "why": "No update in 48 hours",
+   "passed": 0
+  },
+  {
+   "name": "victory-lowmem",
+   "repo": "lmaoroflexe/victory-lowmem",
+   "pushedAt": "2026-12-04T20:36:09Z",
+   "why": "No update in 48 hours",
+   "passed": 3
+  },
+  {
+   "name": "victory-sauque1",
+   "repo": "xavisauque1/victory-sauque1",
+   "pushedAt": "2026-12-03T22:08:17Z",
+   "why": "No update in 48 hours",
+   "passed": 0
+  },
+  {
+   "name": "IVlime-1.0",
+   "repo": "spwebfamily-crypto/IVlime-1.0",
+   "pushedAt": "2026-12-03T21:54:26Z",
+   "why": "No update in 48 hours",
+   "passed": 0
+  },
+  {
+   "name": "VIctory-RTX3050-4gb",
+   "repo": "ImTaneax/VIctory-RTX3050-4gb",
+   "pushedAt": "2026-12-03T16:48:45Z",
+   "why": "No update in 48 hours",
+   "passed": 1
+  },
+  {
+   "name": "victory-amd-xen",
+   "repo": "GeoKuz/victory-amd-xen",
+   "pushedAt": "2026-12-03T14:58:10Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
@@ -3069,147 +3211,140 @@
   {
    "name": "VIctory-INTEL",
    "repo": "djesseazy/VIctory-INTEL",
-   "pushedAt": "2026-12-03T09:39:29Z",
+   "pushedAt": "2026-12-03T09:39:28Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "kilo-nvidia",
    "repo": "Kiloutre/kilo-nvidia",
-   "pushedAt": "2026-12-03T07:02:17Z",
+   "pushedAt": "2026-12-03T07:07:35Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "HITMAN-V7",
    "repo": "composerdemon-design/HITMAN-V7",
-   "pushedAt": "2026-12-03T02:55:27Z",
+   "pushedAt": "2026-12-03T02:55:29Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "VIctory-Nvidia-Fire",
    "repo": "HmzMoha/VIctory-Nvidia-Fire",
-   "pushedAt": "2026-12-02T23:50:31Z",
+   "pushedAt": "2026-12-02T23:54:26Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "NVIctory",
    "repo": "n-romanovich/NVIctory",
-   "pushedAt": "2026-12-02T23:23:50Z",
+   "pushedAt": "2026-12-02T23:23:57Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "Project Echidna",
    "repo": "fauxn9/project-echidna",
-   "pushedAt": "2026-12-02T14:29:38Z",
+   "pushedAt": "2026-12-02T20:06:04Z",
    "why": "No update in 48 hours",
    "passed": 3
   },
   {
    "name": "VIcious Cycle",
    "repo": "BvtterFvcker/VIcious-Cycle",
-   "pushedAt": "2026-12-02T03:04:56Z",
-   "why": "No update in 48 hours",
-   "passed": 0
-  },
-  {
-   "name": "Northstar",
-   "repo": "Zetsukae/Northstar",
-   "pushedAt": "2026-12-01T21:25:30Z",
+   "pushedAt": "2026-12-02T03:05:20Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "VIctory-xmem-cadyx",
    "repo": "Xayia/VIctory-xmem-cadyx",
-   "pushedAt": "2026-12-01T12:18:34Z",
+   "pushedAt": "2026-12-01T12:18:35Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "VIctory-LITE",
    "repo": "vix0e0e/VIctory-LITE",
-   "pushedAt": "2026-12-01T06:14:35Z",
+   "pushedAt": "2026-12-01T06:14:43Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "keylime",
    "repo": "ethan00013/keylime",
-   "pushedAt": "2026-11-30T03:01:44Z",
+   "pushedAt": "2026-11-30T03:06:17Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "PercyScarlett",
    "repo": "rpatty-dev/PercyScarlett",
-   "pushedAt": "2026-11-29T15:28:50Z",
+   "pushedAt": "2026-11-29T15:28:54Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "palmetto",
    "repo": "luizwidmer/palmetto",
-   "pushedAt": "2026-11-28T17:49:04Z",
+   "pushedAt": "2026-11-28T17:49:11Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "Holy-Interoperability",
    "repo": "mewiof/Holy-Interoperability",
-   "pushedAt": "2026-11-28T08:51:05Z",
+   "pushedAt": "2026-11-28T08:51:06Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "victory-unified",
    "repo": "Itsbatt/victory-unified",
-   "pushedAt": "2026-11-26T22:44:58Z",
+   "pushedAt": "2026-11-26T22:45:01Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "mavis-9070xt",
    "repo": "mavis140/mavis-9070xt",
-   "pushedAt": "2026-11-26T19:29:15Z",
+   "pushedAt": "2026-11-26T19:29:36Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "BRVIctory-ka1qux",
    "repo": "ka1qux/BRVIctory-ka1qux",
-   "pushedAt": "2026-11-26T15:17:11Z",
+   "pushedAt": "2026-11-26T15:17:36Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "g6shim",
    "repo": "gookie-dev/g6shim",
-   "pushedAt": "2026-11-26T00:09:30Z",
+   "pushedAt": "2026-11-26T00:43:02Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "xbox-emulator",
    "repo": "omonkeyz/xbox-emulator",
-   "pushedAt": "2026-11-25T13:19:29Z",
+   "pushedAt": "2026-11-25T13:47:56Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "OpenScarlett (Community Edition)",
    "repo": "OpenCommunityEdition/OpenScarlett",
-   "pushedAt": "2026-11-25T09:45:17Z",
+   "pushedAt": "2026-11-25T09:45:19Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
   {
    "name": "GTA6-BootTest",
    "repo": "OnlyMoisties/GTA6-BootTest",
-   "pushedAt": "2026-11-24T01:09:50Z",
+   "pushedAt": "2026-11-24T01:09:59Z",
    "why": "No update in 48 hours",
    "passed": 0
   },
@@ -3261,6 +3396,13 @@
    "pushedAt": null,
    "why": "Repo not found (deleted, renamed or private)",
    "passed": 0
+  },
+  {
+   "name": "VIctory-NVIDIA",
+   "repo": "https://anonymous.4open.science/r/nvidia-dc11",
+   "pushedAt": null,
+   "why": "Repo not found (deleted, renamed or private)",
+   "passed": 1
   },
   {
    "name": "VIctory-Belobug-AMD",
@@ -3429,6 +3571,13 @@
    "pushedAt": null,
    "why": "Repo not found (deleted, renamed or private)",
    "passed": 0
+  },
+  {
+   "name": "asda-nvidia",
+   "repo": "https://anonymous.4open.science/r/asda-7e23",
+   "pushedAt": null,
+   "why": "Repo not found (deleted, renamed or private)",
+   "passed": 1
   }
  ],
  "tooSlow": [
@@ -3438,7 +3587,7 @@
    "medianFps": 18.3,
    "passed": 1,
    "takenDown": false,
-   "pushedAt": "2026-12-11T03:15:32Z"
+   "pushedAt": "2026-12-11T13:21:57Z"
   },
   {
    "name": "Darner",
@@ -3446,7 +3595,7 @@
    "medianFps": 16.8,
    "passed": 2,
    "takenDown": false,
-   "pushedAt": "2026-12-11T00:00:10Z"
+   "pushedAt": "2026-12-11T02:20:12Z"
   },
   {
    "name": "victory-fork",
@@ -3489,6 +3638,14 @@
    "fpsRt": null,
    "source": "vuyp",
    "takenDown": true
+  },
+  {
+   "name": "LimberDev",
+   "repo": "rxmanocontact-del/LimberDev-main",
+   "medianFps": 26.0,
+   "fpsRt": "off",
+   "source": "manual",
+   "takenDown": false
   },
   {
    "name": "VIctorious",
@@ -3539,14 +3696,6 @@
    "takenDown": false
   },
   {
-   "name": "VIctory-NVIDIA",
-   "repo": "https://anonymous.4open.science/r/nvidia-dc11",
-   "medianFps": 20.0,
-   "fpsRt": null,
-   "source": "buildwatch",
-   "takenDown": false
-  },
-  {
    "name": "LinkoArts-build",
    "repo": "linkoovosh/LinkoArts-build",
    "medianFps": 19.2,
@@ -3560,14 +3709,6 @@
    "medianFps": 18.0,
    "fpsRt": null,
    "source": "manual",
-   "takenDown": false
-  },
-  {
-   "name": "asda-nvidia",
-   "repo": "https://anonymous.4open.science/r/asda-7e23",
-   "medianFps": 15.5,
-   "fpsRt": "off",
-   "source": "buildwatch",
    "takenDown": false
   },
   {
@@ -3923,7 +4064,7 @@
      "note": "Its README's own figure (v0.4.0, a 120-second open-world run on the Series S preset, 1080p from a 720p render, no frame generation; 1% lows 23.4 fps), unverified. A tester on the same card reports 18-26 fps on the heavier Series X preset with the RT state not stated.",
      "source": "project"
     },
-    "reports": 125,
+    "reports": 134,
     "items": [
      {
       "date": "2026-12-10",
@@ -4174,6 +4315,20 @@
       "reports": 58,
       "out": 39,
       "median": 7
+     },
+     {
+      "project": "MiniXS",
+      "rt": "on",
+      "reports": 8,
+      "out": 6,
+      "median": 6.9
+     },
+     {
+      "project": "MiniXS",
+      "rt": "off",
+      "reports": 13,
+      "out": 6,
+      "median": 7.3
      },
      {
       "project": "ReVictory-RDNA3",
@@ -4570,6 +4725,13 @@
       "median": null
      },
      {
+      "project": "MiniXS",
+      "rt": "off",
+      "reports": 3,
+      "out": 1,
+      "median": null
+     },
+     {
       "project": "ReVictory-RDNA3",
       "rt": "off",
       "reports": 2,
@@ -4963,7 +5125,7 @@
      },
      {
       "metric": "rt",
-      "best": 0.81,
+      "best": 0.84,
       "target": 0.8,
       "op": ">="
      },
@@ -5046,7 +5208,7 @@
      },
      {
       "metric": "rt",
-      "best": 0.81,
+      "best": 0.84,
       "target": 0.8,
       "op": ">="
      },
@@ -5159,7 +5321,7 @@
    "fps": 25.9,
    "render": 0.88,
    "lighting": 0.91,
-   "rt": 0.81,
+   "rt": 0.84,
    "crash": 0.03
   },
   "rates": {
@@ -5176,7 +5338,7 @@
     "basis": "trend"
    },
    "rt": {
-    "value": 0.0025,
+    "value": 0.003839408446698572,
     "basis": "trend"
    },
    "crash": {
