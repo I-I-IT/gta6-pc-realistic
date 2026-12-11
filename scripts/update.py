@@ -24,6 +24,7 @@ import fluxer
 import gitsrc
 import dmca
 import hwtracks
+import activity
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -48,6 +49,9 @@ SLOW_FPS = 20                     # site owner (3 Dec; raised from 10 on 7 Dec, 
 ACTIVE_HOURS = 48                 # site owner (1 Dec): a project whose repo had no push in 48 h is excluded
 RT_FEATURE_MIN = 0.8              # crowd rating of RT + lighting needed to call it console-quality
 RENDER_MIN = 0.9                  # crowd render rating needed for "no immersion-breaking artefacts"
+# Site owner (11 Dec): the picture figure is a weighted average of PortWatch's RT-on picture rating, BuildWatch's
+# graphics rating and actiVIty's fidelity, over the sources that have one.
+PICTURE_WEIGHTS = {"portwatch": 0.5, "buildwatch": 0.25, "activity": 0.25}
 FEATURE_FLOOR = 0.7               # any single feature rated below this counts as an immersion-breaking artefact
 
 
@@ -71,7 +75,36 @@ def save(path, obj):
     os.replace(tmp, path)
 
 
+# Site owner (11 Dec): the data sources are looked up with public DNS, not the machine's own resolver, which may
+# block them (e.g. a VPN's blocklist). DNS-over-HTTPS: Cloudflare, then Google, then Quad9.
+DOH_HOSTS = {"buildwatch.online", "portwatch-vi.xyz", "activity.wtf"}
+DOH = ["https://cloudflare-dns.com/dns-query?name={}&type=A", "https://dns.google/resolve?name={}&type=A",
+       "https://dns.quad9.net:5053/dns-query?name={}&type=A"]
+_doh_cache = {}
+
+
+def doh_ip(host):
+    if host not in _doh_cache:
+        _doh_cache[host] = None
+        for u in DOH:
+            try:
+                out = subprocess.run(["curl", "-sS", "-f", "-m", "15", "-H", "accept: application/dns-json", u.format(host)],
+                                     capture_output=True, timeout=25)
+                ips = [a["data"] for a in json.loads(out.stdout).get("Answer", []) if a.get("type") == 1]
+                if ips:
+                    _doh_cache[host] = ips[0]
+                    break
+            except Exception:
+                continue
+    return _doh_cache[host]
+
+
 def curl(url, extra=()):
+    host = urllib.parse.urlsplit(url).hostname
+    if host in DOH_HOSTS and "--resolve" not in extra:
+        ip = doh_ip(host)
+        if ip:
+            extra = [*extra, "--resolve", f"{host}:443:{ip}"]
     out = subprocess.run(["curl", "-sS", "-f", "-L", "-m", "40", *extra, url],
                          capture_output=True, timeout=60)
     if out.returncode != 0:
@@ -212,7 +245,8 @@ def bw_frametime(p):
 
 def fetch_buildwatch():
     """builds.js is a JS file holding one object literal. It is parsed as JSON, never run."""
-    text = curl(BUILDWATCH_URL, ["-A", "Mozilla/5.0 (compatible; gta6-pc-realistic tracker)"]).decode("utf-8")
+    raw = curl(BUILDWATCH_URL, ["-A", "Mozilla/5.0 (compatible; gta6-pc-realistic tracker)"])
+    text = raw.decode("utf-8")
     start = text.index("{", text.index("BUILDWATCH_DATA"))
     data, _ = json.JSONDecoder().raw_decode(text[start:])
     keep = ("name", "url", "updated", "verified", "vendor", "desc", "details", "metrics", "pros", "cons")
@@ -498,13 +532,77 @@ def grade_manual(e, bw=False):
     return m, checks
 
 
+def grade_activity(a):
+    """actiVIty's fair test (site owner, 11 Dec): fidelity for the picture rule, frame pacing and the longest frame
+    for the frame-spike rule. Its frame rates are from single cards (its own RTX 5050 Laptop and testers' PCs), so
+    they are shown, never graded."""
+    runs = a.get("runs") or []
+    ours = [r for r in runs if r["ours"]]
+    m = {"route": "actiVIty fair test (Series S settings, ray tracing at its lowest)", "fpsRt": "on",
+         "fidelity": a.get("fidelity"), "shortcuts": a.get("shortcuts") or [], "runs": runs,
+         "improbable": a.get("improbable") or [], "verified": a.get("verified"),
+         "sourceUrl": activity.SITE + "builds/" + a["id"]}
+    checks = {}
+    spikes = [r for r in runs if r.get("longestMs") is not None]
+    worst = max(spikes, key=lambda r: r["longestMs"]) if spikes else None
+    fps_txt = "; ".join(f"{r['medianFps']:g} fps median on {r['gpu']}" + (" (actiVIty's)" if r["ours"] else " (a tester's)")
+                        for r in runs if r.get("medianFps") is not None)
+    if worst and worst["longestMs"] > SPIKE_MAX_MS:
+        m["maxFrameMs"] = worst["longestMs"]
+        checks["fps"] = chk("fail", f"Frame spike of {worst['longestMs']:g} ms in a fair-test run on {worst['gpu']} "
+                                    f"(every frame logged, open world), over {SPIKE_MAX_MS:g} ms")
+    elif runs:
+        checks["fps"] = chk("unknown", "Not graded from actiVIty (single cards): " + fps_txt)
+    else:
+        checks["fps"] = chk("unknown", "No fair-test run yet")
+    checks["rt"] = chk("unknown", "Ray tracing on at its lowest in the Series S profile; its quality is not rated")
+    fid = a.get("fidelity")
+    if fid is None:
+        checks["image"] = chk("unknown", "No fidelity rating (actiVIty has not run the fair test itself)")
+    else:
+        checks["image"] = chk("pass" if fid / 100 >= RENDER_MIN else "fail",
+                              f"Fidelity {fid:g} of 100" + (f"; needs {RENDER_MIN * 100:g}" if fid / 100 < RENDER_MIN else ""))
+    vr = [r["peakVramGb"] for r in ours if r.get("peakVramGb") is not None]
+    ra = [r["peakRamGb"] for r in ours if r.get("peakRamGb") is not None]
+    for key, vals, lim, label in (("vram", vr, VRAM_MAX, "VRAM"), ("ram", ra, RAM_MAX, "RAM")):
+        if not vals:
+            checks[key] = chk("unknown", f"{label} not measured")
+        else:
+            v = max(vals)
+            checks[key] = chk("pass", f"{v:g} GB {label} at peak in the fair test") if v <= lim else \
+                chk("fail", f"{v:g} GB {label} at peak in the fair test, limit {lim:g}")
+    checks["stability"] = chk("unknown", "actiVIty rates stability; it does not count crashes per hour")
+    return m, checks
+
+
+def picture_blend(p, bw_graphics):
+    """Site owner (11 Dec): picture = weighted average of PortWatch's RT-on picture rating (0.5, from 15+ RT-on
+    reports), BuildWatch's graphics rating (0.25) and actiVIty's fidelity (0.25), over the sources that have one.
+    PortWatch's weak-feature floor still applies. Returns (value, parts, weak) or None when only PortWatch rates it."""
+    parts = {}
+    weak = []
+    for ev in p["evaluations"]:
+        m = ev["metrics"]
+        if ev["source"] == "portwatch" and m.get("render") is not None and (m.get("reportsRtOn") or 0) >= WATCH_MIN:
+            parts.setdefault("portwatch", m["render"])
+            weak = [c["why"] for c in [ev["checks"]["image"]] if c["state"] == "fail" and "weak:" in c["why"]]
+        if ev["source"] == "activity" and m.get("fidelity") is not None:
+            parts.setdefault("activity", m["fidelity"] / 100)
+    if bw_graphics is not None:
+        parts["buildwatch"] = bw_graphics
+    if set(parts) <= {"portwatch"}:
+        return None
+    w = sum(PICTURE_WEIGHTS[k] for k in parts)
+    return round(sum(PICTURE_WEIGHTS[k] * v for k, v in parts.items()) / w, 3), parts, weak
+
+
 def summarise(checks, source=None):
     passed = sum(1 for c in checks.values() if c["state"] == "pass")
     failed = sum(1 for c in checks.values() if c["state"] == "fail")
     if passed == len(RULES):
         # A project's own README is read with skepticism: it can claim the bar, never prove it.
         # A BuildWatch test is one tester, so it can only claim the bar too, until 25 community reports confirm it.
-        status = "claimed" if source in ("manual", "buildwatch") else "playable"
+        status = "claimed" if source in ("manual", "buildwatch", "activity") else "playable"
     elif failed:
         status = "not-playable"
     else:
@@ -541,6 +639,16 @@ def main():
         bw_raw = load(os.path.join(DATA, "sources", "buildwatch-last.json"), None)
         bw_via = "cached copy" if bw_raw else None
     bwg = load(os.path.join(DATA, "buildwatch.json"), {"entries": []})
+
+    aw, aw_via = None, None
+    try:
+        aw, aw_via = activity.fetch(curl), "direct"
+        aw["fetched"] = now_iso()
+        save(os.path.join(DATA, "sources", "activity-last.json"), aw)
+    except Exception as e:
+        errors.append(f"actiVIty: {str(e)[:200]}")
+        aw = load(os.path.join(DATA, "sources", "activity-last.json"), None)
+        aw_via = "cached copy" if aw else None
 
     vuyp = load(os.path.join(DATA, "sources", "vuyp-final.json"), {"projects": [], "watching": []})
     manual = load(os.path.join(DATA, "manual.json"), {"entries": [], "watchlist": []})
@@ -598,6 +706,28 @@ def main():
         add(e["name"], e.get("repo"), "buildwatch", m, c, {"asOf": e.get("bwUpdated"), "checkedAt": e.get("checkedAt")},
             e.get("platforms"))
 
+    # actiVIty: match its builds to ours by repo (also a hand-checked entry's git homes), else they enter by their own.
+    git_home = {}
+    for e in manual.get("entries", []) + bwg.get("entries", []):
+        for u in e.get("gitUrls") or []:
+            git_home[activity._repo_key(u)] = key_of(e["name"], e.get("repo"))
+    for a in (aw or {}).get("builds") or []:
+        if not a.get("runs") and a.get("fidelity") is None:
+            continue
+        rk = a.get("repoKey")
+        k = git_home.get(rk) or key_of(a["name"], rk)
+        if k not in projects and key_of(a["name"], None) in projects:
+            k = key_of(a["name"], None)
+        m, c = grade_activity(a)
+        dates = [r["date"] for r in a.get("runs") or [] if r.get("date")]
+        disp = re.sub(r"^https?://(github\.com/)?", "", (a.get("repoUrl") or "").rstrip("/")) or None
+        name, repo = (projects[k]["name"], projects[k].get("repo")) if k in projects else (a["name"], disp)
+        add(name, repo, "activity", m, c, {"asOf": (aw or {}).get("fetched"), "runDates": [min(dates), max(dates)] if dates else None},
+            {"gpu": [{"nvidia": "NVIDIA", "amd": "AMD"}.get(v, v) for v in a.get("vendors") or []]})
+        p = projects[key_of(name, repo)]
+        if rk and rk.count("/") == 2 and not p.get("gitUrls"):
+            p["gitUrls"] = [a["repoUrl"].rstrip("/")]   # hosted outside GitHub (e.g. OceanDrive): read activity there
+
     # BuildWatch tests that are new or changed since they were last hand-graded: the scheduled check grades these.
     graded = {(e.get("repo") or "").lower(): e.get("bwUpdated") or "" for e in bwg.get("entries", [])}
     skipped = {x.get("bwName") for x in bwg.get("skipped", [])}
@@ -609,7 +739,17 @@ def main():
         if r not in graded or (bp.get("updated") or "") > graded[r]:
             bw_pending.append({"name": bp.get("name"), "repo": r or None, "updated": bp.get("updated")})
 
-    order = {"portwatch": 0, "buildwatch": 1, "manual": 3, "vuyp": 4}
+    # BuildWatch's graphics rating per project (for the picture average), matched like its hand-graded entries.
+    bw_graphics = {}
+    bw_by_name = {(bp.get("name") or "").lower(): bp for bp in (bw_raw or {}).get("projects", [])}
+    for e in bwg.get("entries", []):
+        bp = bw_by_name.get((e.get("bwName") or e.get("name") or "").lower())
+        g = str(((bp or {}).get("metrics") or {}).get("graphics") or "").rstrip("%")
+        try:
+            bw_graphics[key_of(e["name"], e.get("repo"))] = float(g) / 100
+        except ValueError:
+            pass
+    order = {"portwatch": 0, "buildwatch": 1, "activity": 1.5, "manual": 3, "vuyp": 4}
 
     def n_on(ev):
         return (ev["metrics"].get("reportsRtOn") or 0) if ev["source"] == "portwatch" else None
@@ -724,6 +864,24 @@ def main():
                 p["pushedAt"] = None    # the last date before the takedown is not "updated"
         if best["source"] == "buildwatch":
             cross_check(p, best)
+        # Frame-spike rule: a longest frame over the limit in actiVIty's per-frame logs fails the frame rate rule.
+        for ev in p["evaluations"]:
+            mx = ev["metrics"].get("maxFrameMs") if ev["source"] == "activity" else None
+            if ev is not best and mx and mx > SPIKE_MAX_MS and best["checks"]["fps"]["state"] != "fail":
+                best["checks"]["fps"] = chk("fail", best["checks"]["fps"]["why"] + "; actiVIty: " + ev["checks"]["fps"]["why"])
+        # Picture rule from the weighted average of PortWatch, BuildWatch and actiVIty (site owner, 11 Dec).
+        blend = picture_blend(p, bw_graphics.get(key_of(p["name"], p.get("repo"))))
+        if blend:
+            val, parts, weak = blend
+            names = {"portwatch": "PortWatch", "buildwatch": "BuildWatch", "activity": "actiVIty fidelity"}
+            how = ", ".join(f"{names[k]} {v:.2f}" + (f" x{PICTURE_WEIGHTS[k]:g}" if len(parts) > 1 else "") for k, v in parts.items())
+            best["metrics"]["picture"] = {"value": val, "parts": parts}
+            if val >= RENDER_MIN and not weak:
+                best["checks"]["image"] = chk("pass", f"Picture {val:.2f} ({how})")
+            else:
+                best["checks"]["image"] = chk("fail", f"Picture {val:.2f} ({how})" + (f"; needs {RENDER_MIN:g}" if val < RENDER_MIN else "")
+                                              + ("; " + weak[0].split("; ", 1)[1] if weak and "; " in weak[0] else ""))
+        best["passed"], best["failed"], best["status"] = summarise(best["checks"], best["source"])
         if best["source"] == "portwatch" and n_on(best) < WATCH_MIN:
             # Fewer than 15 RT-on reports and nothing else to go on: listed, not graded.
             too_few.append({"name": p["name"], "repo": p.get("repo"), "reportsRtOn": n_on(best),
@@ -814,7 +972,7 @@ def main():
         "thresholds": {"medianFps": MEDIAN_MIN, "low1Fps": LOW_MIN, "spikeMs": SPIKE_MAX_MS, "vramGb": VRAM_MAX, "ramGb": RAM_MAX,
                        "crashesPerHour": CRASH_MAX_PER_HOUR, "minReports": MIN_REPORTS, "slowFps": SLOW_FPS, "watchMinReports": WATCH_MIN,
                        "activeHours": ACTIVE_HOURS,
-                       "rtRating": RT_FEATURE_MIN, "renderRating": RENDER_MIN, "featureFloor": FEATURE_FLOOR},
+                       "rtRating": RT_FEATURE_MIN, "renderRating": RENDER_MIN, "pictureWeights": PICTURE_WEIGHTS, "featureFloor": FEATURE_FLOOR},
         "verdict": {"playable": bool(playable), "playableCount": len(playable),
                     "leader": out[0]["name"] if out else None, "leaderPassed": out[0]["passed"] if out else 0},
         "sources": {
@@ -824,6 +982,8 @@ def main():
             "buildwatch": {"url": "https://buildwatch.online/", "updated": (bw_raw or {}).get("updated"), "via": bw_via,
                            "graded": len(bwg.get("entries", [])), "gradedAt": bwg.get("checkedAt"), "pending": bw_pending},
             "manual": {"entries": len(manual.get("entries", [])), "lastCheck": manual.get("lastCheck")},
+            "activity": {"url": activity.SITE, "via": aw_via, "fetched": (aw or {}).get("fetched"),
+                         "builds": len([a for a in (aw or {}).get("builds") or [] if a.get("runs") or a.get("fidelity") is not None])},
         },
         "errors": errors,
         "notes": manual.get("notes") or [],

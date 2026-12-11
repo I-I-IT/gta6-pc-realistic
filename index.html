@@ -199,7 +199,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     {key:'stability', name:'Stability', rules:['stability']}
   ];
   var RULE_NAME={fps:'Frame rate',rt:'Ray-traced lighting',image:'Clean image',vram:'VRAM',ram:'RAM',stability:'Crashes'};
-  var SRC={portwatch:'PortWatch reports',buildwatch:'BuildWatch test, cross-checked',vuyp:'vuyp, frozen 28 Nov',manual:'Own README, unverified'};
+  var SRC={portwatch:'PortWatch reports',buildwatch:'BuildWatch test, cross-checked',vuyp:'vuyp, frozen 28 Nov',manual:'Own README, unverified',activity:'actiVIty fair test'};
   var STATE={pass:'Pass',fail:'Fail',unknown:'No proof'};
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -207,7 +207,8 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
   function day(iso){if(!iso)return '—';var d=new Date(iso);return d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});}
   function ago(iso){var d=new Date(iso);if(isNaN(d))return '';var h=(Date.now()-d)/36e5;return h<1?Math.max(1,Math.round(h*60))+' min ago':h<48?Math.round(h)+' h ago':Math.round(h/24)+' days ago';}
   function links(p){return (p.links||[]).filter(function(l){return /^https:\/\/[\w.-]+\.[a-z]{2,}\/[\w.-]+\/[\w.-]+\/?$/.test(l.url);}).map(function(l){return '<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>';}).join(' · ');}
-  function repo(r){return r&&/^[\w.-]+\/[\w.-]+$/.test(r)?'<a href="https://github.com/'+esc(r)+'" target="_blank" rel="noopener">'+esc(r)+'</a>':'no public repo';}
+  function repo(r){if(r&&/^[\w-]+(\.[\w-]+)*\.[a-z]{2,}\/[\w.-]+\/[\w.-]+$/.test(r))return '<a href="https://'+esc(r)+'" target="_blank" rel="noopener">'+esc(r)+'</a>';
+    return r&&/^[\w.-]+\/[\w.-]+$/.test(r)?'<a href="https://github.com/'+esc(r)+'" target="_blank" rel="noopener">'+esc(r)+'</a>':'no public repo';}
   function sq(state,title){return '<span class="sq '+state+'" title="'+esc(title||'')+'"></span>';}
   function plat(p){var o=(p.platforms||{}).os||[],g=(p.platforms||{}).gpu||[];
     if(!o.length&&!g.length)return 'Platforms not reported';
@@ -261,11 +262,24 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     var l=ev.lanes;
     if(l){var lp=[];if(l.speed!=null)lp.push('speed '+l.speed+'/6');if(l.picture!=null)lp.push('picture '+l.picture+'/5');if(l.stability!=null)lp.push('stability '+l.stability+'/3');
       if(lp.length)facts.push('<span title="Lane steps from issue #8 on vuyp/gta6-pc-race">Lanes: '+lp.join(', ')+'</span>');}
+    if(m.fidelity!=null)facts.push('<span title="actiVIty: 100 less points for every shortcut against the console settings">Fidelity '+m.fidelity+' of 100</span>');
+    if(m.picture&&m.picture.value!=null)facts.push('<span title="Weighted: PortWatch 0.5, BuildWatch 0.25, actiVIty 0.25, over the sources that rate it">Picture '+m.picture.value.toFixed(2)+'</span>');
     if(m.sourceUrl&&/^https:\/\//.test(m.sourceUrl))facts.push('<a href="'+esc(m.sourceUrl)+'" target="_blank" rel="noopener">Source</a>');
     return '<div class="facts">'+facts.join('')+'</div><div class="reasons">'+GROUPS.map(function(g){
       return '<div class="reason"><span class="label">'+g.name+'</span>'+g.rules.map(function(r){var c=ev.checks[r];return '<p>'+sq(c.state)+'<span><b>'+RULE_NAME[r]+'</b>: '+esc(c.why)+'</span></p>';}).join('')+'</div>';
     }).join('')+'</div>'+(m.crossCheck?'<p class="muted"><b>Cross-check:</b> '+esc(m.crossCheck)+'</p>':'')+(m.note?'<p class="muted">'+esc(m.note)+'</p>':'')+
-      (m.skeptic?'<p class="muted"><b>Read with skepticism:</b> '+esc(m.skeptic)+'</p>':'');
+      (m.skeptic?'<p class="muted"><b>Read with skepticism:</b> '+esc(m.skeptic)+'</p>':'')+awRuns(m);
+  }
+
+  function awRuns(m){
+    if(!m.runs)return '';
+    var h='';
+    if(m.runs.length)h+='<table class="wtable"><thead><tr><th>Fair-test run</th><th>Card</th><th>Median</th><th>1% lows</th><th title="Share of frames under 50 ms">Frame pacing</th><th>Longest frame</th></tr></thead><tbody>'+
+      m.runs.map(function(r){return '<tr><td>'+esc(r.date||'')+' · '+(r.ours?'actiVIty':'a tester')+(r.profile?' · '+esc(r.profile.replace('Xbox ','')):'')+'</td><td>'+esc(r.gpu||'')+'</td><td>'+(r.medianFps!=null?r.medianFps+' fps':'–')+'</td><td>'+(r.low1Fps!=null?r.low1Fps+' fps':'–')+'</td><td>'+(r.pacing!=null?r.pacing+'%':'–')+'</td><td>'+(r.longestMs!=null?r.longestMs+' ms':(r.frameLog==='per-second'?'<span class="muted" title="Frame times estimated from per-second samples cannot show single spikes">not logged</span>':'–'))+'</td></tr>';}).join('')+'</tbody></table>'+
+      '<p class="muted">Ray tracing on at its lowest, Series S settings, frame generation off. Frame rates are from single cards, so they are shown, not graded.</p>';
+    if(m.shortcuts&&m.shortcuts.length)h+='<p class="muted"><b>Fidelity points lost:</b> '+m.shortcuts.map(esc).join('; ')+'</p>';
+    if(m.improbable&&m.improbable.length)h+='<p class="muted">Left out as improbable: '+m.improbable.map(function(r){return r.medianFps+' fps on '+esc(r.gpu)+' ('+esc(r.date||'')+')';}).join('; ')+', far below the same build on a card that is no faster.</p>';
+    return h;
   }
 
   function ownerTestsHtml(d){
@@ -492,7 +506,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
 
   function render(){
     var d=D,thr=d.thresholds;
-    var html='<header class="mast"><img src="assets/logo.svg" alt=""><div><h1>GTA VI PC <span>Realistic</span></h1><p class="sub">Every community PC port, held to one strict bar. Baseline: Xbox Series S.</p><p class="shoulders">This site stands on the shoulders of <a href="https://buildwatch.online/" target="_blank" rel="noopener">BuildWatch</a> and <a href="https://portwatch-vi.xyz/lab/" target="_blank" rel="noopener">PortWatch</a>, whose testing makes it possible.</p></div></header>'+
+    var html='<header class="mast"><img src="assets/logo.svg" alt=""><div><h1>GTA VI PC <span>Realistic</span></h1><p class="sub">Every community PC port, held to one strict bar. Baseline: Xbox Series S.</p><p class="shoulders">This site stands on the shoulders of <a href="https://buildwatch.online/" target="_blank" rel="noopener">BuildWatch</a>, <a href="https://portwatch-vi.xyz/lab/" target="_blank" rel="noopener">PortWatch</a> and <a href="https://activity.wtf/" target="_blank" rel="noopener">actiVIty</a>, whose testing makes it possible.</p></div></header>'+
       '<nav class="tabs" aria-label="Sections"><a href="#tracker"'+(tab==='tracker'?' aria-current="page"':'')+'>Tracker</a><a href="#watch"'+(tab==='watch'?' aria-current="page"':'')+'>To watch'+((d.toWatch||[]).length?' ('+d.toWatch.length+')':'')+'</a><a href="#hardware"'+(tab==='hardware'?' aria-current="page"':'')+'>Hardware</a></nav>'+
       (tab==='hardware'?hardwareHtml(d):tab==='watch'?watchHtml(d,thr):trackerBody(d,thr));
     html=html; renderOut(html);
@@ -535,7 +549,8 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
         '<li>PortWatch does not publish 1% lows. A build with a median of 35 fps or more passes the frame rate rule only once BuildWatch&#39;s 99th-percentile frame time (in ms) confirms 1% lows of at least 25 fps (1000 divided by that time). Until then the page says the data is waiting for BuildWatch.</li>'+
         '<li>No frame spike over '+(thr.spikeMs||150)+' ms outside loading menus. A worst frame over the limit fails the frame rate rule, and so does a 99th-percentile frame time over it. Neither PortWatch nor BuildWatch publishes the worst frame, so a build that otherwise passes the frame rate rule stays "unknown" until a source states it (a project\'s own report counts, with the usual skepticism).</li>'+
         '<li>Why 25 fps for the 1% lows: in <a href="https://youtu.be/qsBU0bcpONA?t=2920" target="_blank" rel="noopener">this video (48:40)</a> the PS5 Pro drops to 24 fps while vehicles explode, the lowest edge case on console. 24 fps is the minimum playable, so 25 fps is the bar for the 1% lows.</li>'+
-        '<li>Picture: RT and lighting rated at least '+thr.rtRating+' of 1; clean image needs a picture rating of '+thr.renderRating+' and no feature below '+thr.featureFloor+'.</li>'+
+        '<li>Picture: RT and lighting rated at least '+thr.rtRating+' of 1; clean image needs a picture rating of '+thr.renderRating+' and no feature below '+thr.featureFloor+'. The picture rating is a weighted average over the sources that rate it: PortWatch&#39;s RT-on picture rating (half), BuildWatch&#39;s graphics rating (a quarter) and actiVIty&#39;s fidelity (a quarter).</li>'+
+        '<li>actiVIty&#39;s fair test runs every build with the Series S settings, ray tracing at its lowest and shortcuts switched off. Its fidelity counts only where actiVIty ran the test itself (never its estimates). Testers&#39; fair-test runs are used like PortWatch reports unless they look improbable. Their frame rates come from single cards, so they are shown, not graded; a longest frame over '+(thr.spikeMs||150)+' ms in a per-frame log fails the frame rate rule.</li>'+
         '<li>Stability: at most '+thr.crashesPerHour+' crashes per hour. </li>'+
         '<li>The standings rely only on builds with at least '+thr.minReports+' RT-on reports. Builds with '+(thr.watchMinReports||15)+' to '+(thr.minReports-1)+' are on the To watch tab; fewer than that are listed there but not graded.</li>'+
         '<li>Builds with fewer than '+thr.minReports+' PortWatch reports are graded from BuildWatch\'s own test instead, cross-checked against PortWatch\'s few reports and the project\'s README, issues and pull requests. The worst figure wins, and an fps measured with RT off can fail the frame-rate rule but never pass it. One test is one tester, so it can never make a build playable on its own. BuildWatch\'s scores and labels are not used.</li>'+

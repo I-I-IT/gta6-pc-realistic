@@ -73,6 +73,10 @@ def head_date(repo):
     d = _bare()
     try:
         via = fetch_repo(d, repo, ["--depth=1"])
+        if via == "error" and repo.startswith("https://"):
+            # Some Forgejo/Gitea hosts refuse git over HTTP to scripts (e.g. OceanDrive's): ask their API instead.
+            iso = _forgejo_head(repo)
+            return (iso, "api") if iso else (None, via)
         if via not in ("github", "mirror"):
             return None, via
         iso = subprocess.run(["git", "-C", d, "log", "-1", "--format=%cI", "FETCH_HEAD"],
@@ -81,6 +85,21 @@ def head_date(repo):
         return t.replace(microsecond=0).isoformat().replace("+00:00", "Z"), via
     finally:
         subprocess.run(["rm", "-rf", d])
+
+
+def _forgejo_head(url):
+    m = re.match(r"(https://[^/]+)/([^/]+/[^/]+?)/?$", url)
+    if not m:
+        return None
+    out = subprocess.run(["curl", "-sS", "-f", "-L", "-m", "30", "-H", "Accept: application/json",
+                          f"{m.group(1)}/api/v1/repos/{m.group(2)}/commits?limit=1&stat=false&verification=false&files=false"],
+                         capture_output=True, timeout=45)
+    try:
+        c = json.loads(out.stdout)[0]
+        t = datetime.datetime.fromisoformat(c["commit"]["committer"]["date"]).astimezone(datetime.timezone.utc)
+        return t.replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    except Exception:
+        return None
 
 
 PR_RE = re.compile(r"(?:Merge pull request #(\d+)|\(#(\d+)\)\s*$|Merge PR #(\d+))")
