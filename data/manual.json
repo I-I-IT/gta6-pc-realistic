@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-11T00:10:00Z",
+  "lastCheck": "2026-12-11T03:30:00Z",
   "notes": [
+    {
+      "t": "2026-12-11T03:30:00Z",
+      "text": "vodka (skuza-oss/vodka, 57 RT-on PortWatch reports) now leads, at 3 of the 6 rules: its median with RT on rose to 25.0 fps, just ahead of MiniXS (24.4 fps, also 3 of 6). Gimmzy reaches 3 of 6 as its RT-on ray tracing rating reaches 0.80, the console-quality mark. Flint-VI (VexFlint/Flint-VI) now states a frame rate for its Series X ray tracing mode again: about 43 to 46 fps with 33 fps 1% lows on the maintainer's RX 9070 XT under Linux, frame generation off; the developer's own figure, unverified, and it stays at 1 of 6."
+    },
     {
       "t": "2026-12-10T21:08:00Z",
       "text": "MiniXS (Androtim/MiniXS, 95 RT-on PortWatch reports) leads again, at 3 of the 6 rules: victory-bogdy's crash rate with RT on rose to 0.21 per hour, just over the limit, so the four leading builds (MiniXS, LarpCity, victory-bogdy, vodka) all pass 3 of 6 and MiniXS is ahead on frame rate (24.6 fps median with RT on). BuildWatch re-tested vodka (skuza-oss/vodka) on v0.5.1 with RT on: 29.9 fps median and 21.1 fps 1% lows at a 720p render, and a 4.5-second stall inside gameplay, far over the 150 ms limit. ReVIctory is back in the standings at 20.1 fps median with RT on. New on PortWatch, with no reports yet: Boxon (CaullenOmdahl/Boxon), its own Linux runtime for AMD cards, enters the standings at 1 of 6 from its README (21.6 fps median and 12.3 fps 1% lows with RT on on an RX 6800, unverified; its own issues report 306 to 329 ms frames in cutscenes). SlaktarnVI leaves the standings after 48 hours without a push; Kestrel (AGVibecoder/Kestrel) is active again but states no frame rates."
@@ -118,10 +122,6 @@
     {
       "t": "2026-12-07T12:40:00Z",
       "text": "Site owner raised the inclusion threshold from 10 to 15 fps (RT-on median): ReVIctory, Whiplash-NVIDIA, mandy and MiniVI move from the standings to the under-15-fps list. Leader unchanged."
-    },
-    {
-      "t": "2026-12-06T15:09:00Z",
-      "text": "larp: v1.1.9 (NVIDIA + Linux/Proton) and v1.1.8-AMD released; no new measurements, standings unchanged."
     }
   ],
   "entries": [
@@ -233,7 +233,7 @@
     {
       "name": "VIvidia",
       "repo": "RedLightDOWN/VIvidia",
-      "checkedAt": "2026-12-10T06:16:00Z",
+      "checkedAt": "2026-12-11T03:30:00Z",
       "sourceUrl": "https://github.com/RedLightDOWN/VIvidia/blob/main/docs/findings.md",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
@@ -262,19 +262,19 @@
     {
       "name": "Flint-VI",
       "repo": "VexFlint/Flint-VI",
-      "checkedAt": "2026-12-10T03:12:00Z",
+      "checkedAt": "2026-12-11T03:30:00Z",
       "sourceUrl": "https://github.com/VexFlint/Flint-VI#readme",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
-      "medianFps": 31,
-      "low1": null,
+      "medianFps": 43,
+      "low1": 33,
       "vram": 11.2,
       "ram": null,
       "rt": "partial",
       "artefacts": null,
       "artefactNote": "Not reported",
       "stability": null,
-      "stabilityNote": "An earlier README said 0 crashes in its test run but did not say how long the run was; the current README says the same of its daily-play mode",
+      "stabilityNote": "The README says 0 crashes in its RT-on test mode but does not say how long the run was",
       "platforms": {
         "os": [
           "Linux"
@@ -283,8 +283,8 @@
           "AMD"
         ]
       },
-      "skeptic": "Kept the lowest end of the ~31-32 fps open-world range that an earlier README gave for the maintainer's mode with Series X ray tracing on and frame generation off (rendered 1440p, FSR Quality, 4K output), with 11.2 GB VRAM from the same mode. The v0.2.0 README (re-read 10 Dec, now based on LarpCity v1.3.1-linux-rc.3) no longer gives a figure for that RT-on mode; its new daily-play figure (~37-45 fps at 1440p, ~9.4 GB VRAM, frame generation off) does not state the RT state and is higher, so it is not used. RT is counted as partial because the README names the Series X RT preset but does not say the lighting matches the console. 64 GB is installed RAM, not usage, so RAM is left empty.",
-      "note": "Self-reported by the maintainer on one RX 9070 XT with a Ryzen 7 5700X3D under CachyOS Linux and Proton, RT on, in an earlier version of the README. Only 2 PortWatch RT-on reports, none with a frame rate; unverified.",
+      "skeptic": "Took the low end of the ~43-46 fps open-world range and the stated 1% low of 33 fps that the current README (re-read 11 Dec, LarpCity v1.3.1-linux-rc.3 base) gives for its 4K supersampling mode with Series X ray tracing on and frame generation off (rendered at 1440p with FSR 4.1.2 Quality, at 97-100% GPU load). It supersedes the ~31-32 fps of an earlier version's README. Measured on the maintainer's one fast card, not a play session over time, and no worst frame time is stated. VRAM 11.2 GB is kept from the earlier README's RT-on mode at the same 1440p render, since the current one states no memory use. RT is counted as partial because the README names the Series X RT preset but does not say the lighting matches the console. 64 GB is installed RAM, not usage, so RAM is left empty. A README cannot make a build playable.",
+      "note": "Self-reported by the maintainer on one RX 9070 XT with a Ryzen 7 5700X3D under CachyOS Linux and Proton, Series X ray tracing on, frame generation off, 1440p render (FSR 4.1.2 Quality to 4K, shown at 1080p), open world. Only 4 PortWatch RT-on reports; unverified.",
       "fpsRt": "on"
     },
     {
@@ -318,7 +318,7 @@
     {
       "name": "ReVIve (VictoryX)",
       "repo": "VictoryX-dev/VictoryX",
-      "checkedAt": "2026-12-08T16:08:00Z",
+      "checkedAt": "2026-12-11T03:30:00Z",
       "sourceUrl": "https://github.com/VictoryX-dev/VictoryX#performance",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
