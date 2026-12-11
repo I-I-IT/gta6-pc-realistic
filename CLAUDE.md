@@ -87,8 +87,10 @@ When a BuildWatch test states it, put it in that entry's `p99Ms` in `data/buildw
    github.com/4lwayz/portwatch-vi; the newest wins), grades it, and writes the data files.
    If it prints a WARNING, carry on; the page shows the error and uses the last good copy.
 2. Hand-check projects (budget: about 15 repo reads per run, biggest movers first):
-   - Projects in `data/manual.json` → `watchlist` without a repo (e.g. Hyphenn): search GitHub
-     (`https://api.github.com/search/repositories?q=<name>`) and add the repo once found with confidence.
+   - Projects in `data/manual.json` → `watchlist` without a repo: search GitHub
+     (`https://api.github.com/search/repositories?q=<name>`) and add the repo once found with confidence. Do not mention
+     these searches in commit messages or notes unless one is found (site owner, 11 Dec 2026). Hyphenn is no longer
+     searched for (site owner); never bring it up.
    - New builds that appeared in PortWatch since the last run, and the top projects in the standings:
      read their README / test pages for **self-reported measurements** made with RT on.
    - When a project publishes numbers PortWatch lacks (1% lows especially), add or update an entry in
