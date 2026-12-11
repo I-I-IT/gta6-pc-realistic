@@ -927,6 +927,7 @@ def main():
         if tier == "standings" and fps is not None and fps < SLOW_FPS:
             # Still listed, but in a fold of its own instead of the standings.
             too_slow.append({"name": p["name"], "repo": p.get("repo"), "medianFps": fps, "passed": p["passed"],
+                             "fpsSource": p.get("fpsRtOnSource"),
                              "takenDown": bool(p.get("takenDown")), "pushedAt": p.get("pushedAt")})
             continue
         (to_watch if tier == "watch" else out).append(p)
@@ -961,6 +962,7 @@ def main():
         label, x = where.get(ALIASES.get(k.lower(), k.lower()), (None, {}))
         honours.append({"name": info.get("name") or x.get("name") or k, "repo": x.get("repo") or k, "since": h.get("since"),
                         "text": h.get("text"), "where": label, "fpsRtOn": x.get("fpsRtOn", x.get("medianFps")),
+                        "fpsSource": x.get("fpsRtOnSource", x.get("fpsSource", x.get("source"))),
                         "badges": info.get("badges") or []})
 
     best_fps = max((p["evaluations"][0]["metrics"].get("medianFps") or 0 for p in out
