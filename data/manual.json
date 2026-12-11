@@ -1,5 +1,5 @@
 {
-  "lastCheck": "2026-12-11T18:35:00Z",
+  "lastCheck": "2026-12-11T21:18:00Z",
   "notes": [
     {
       "t": "2026-12-11T14:05:21Z",
@@ -688,6 +688,65 @@
       "skeptic": "Took 21.0 fps, the slowest RT-on median in its README table as of 11 Dec 2026 (Max preset, 3840x2160 output at full render scale), below its Series X preset's 21.1 and Series S preset's 27.2; the 31.9 fps Bare preset has ray tracing off and is not used. This replaces the 21.6 fps of the earlier table. 1% lows: kept at 12.3 fps, the Series S figure the README stated earlier with a run-to-run spread of 12 to 22 fps; the new table's worst RT-on 1% low is 17.0 fps (Max preset), but the worst stated figure is kept. The worst frame is from the project's own issue #236: spike frames of 306 to 329 ms in the ~21-second cutscene that opens each bench save (Series X preset, RT on), not a loading screen, so over 150 ms; its in-world frames peak at about 145 to 155 ms in the first seconds (issue #235). VRAM is the most it states in use, 12.9 GB of a 15.2 GB budget (issue #236; the new table peaks at 12.0 GB); 62 GiB is the PC's installed RAM, not usage, so RAM is unknown. No frame generation; rendered fps, uncapped, warm shader cache. RT counted as partial: it does not say the lighting matches the console.",
       "note": "Self-reported by the developer on one PC: Radeon RX 6800 16 GB, Ryzen 9 5900X, CachyOS Linux with its own Wine and Mesa RADV builds, its own runtime (not a larp or VIctory fork; newest release tag v0.8.0, the table names no version), presets with RT on and rendered frames only. 1 RT-on PortWatch report; unverified.",
       "fpsRt": "on"
+    },
+    {
+      "name": "larp-amd-rx6000-21x9-custom",
+      "repo": "Jarvis-69/larp-amd-rx6000-21x9-custom",
+      "checkedAt": "2026-12-11T21:18:00Z",
+      "sourceUrl": "https://github.com/Jarvis-69/larp-amd-rx6000-21x9-custom#what-it-gives",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 29.7,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "rt": "partial",
+      "rtNote": "Its measured sessions since test 6 run with ray-traced shadows on, as on the console; it does not say the ray-traced lighting matches the console, and its own settings lower volumetric, water and day-night lighting",
+      "artefacts": null,
+      "artefactNote": "No artefacts described; it lowers several picture settings below larp-amd's for frame rate (volumetrics, mirrors, water, grass distance) and lists fixes for flickering windows, dropped water reflection tiles and rectangles in the sky",
+      "stability": null,
+      "stabilityNote": "No crash rate stated: its last sessions (17 to 44 minutes) logged no errors; changing the upscaler mode during a session gave memory errors and 1 to 3 second freezes, and FSR frame generation through AMD's swap chain (not its default) crashed the card twice",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "AMD"
+        ]
+      },
+      "skeptic": "Took 29.7 fps, the slowest RT-on session median the README states: test 14, 18 minutes in denser places (9,000 objects drawn per frame) on its stable 4 code, rendered frames before XeSS 2x frame generation, 3440x1440 output at the console's 0.67 render scale, ray-traced shadows on and most effects low. The current stable 6 states 33.4 fps over 17 minutes in lighter scenes (6,700 objects per frame); a lighter scene is not used. The 'equal load' figures are normalised, not measured, and the 59 to 67 fps 'shown' are frame-generated. The README also says a very dense city (11,000 to 12,600 objects per frame) drops the card to about 20 to 22 fps, but that line belongs to its first versions' table and does not state the RT state, so it is not counted (noted as the likely floor). No 1% low, worst frame or memory use is stated (16 GB and 32 GB are the installed sizes); the 1 to 3 second freezes follow a settings change in the F10 menu, so they are not taken as the worst frame. One PC only. RT counted as partial: ray-traced shadows on as on the console, but it does not say the lighting matches the console.",
+      "note": "Self-reported by the fork's author on one PC (Radeon RX 6900 XT 16 GB, Ryzen 9 5900X, 32 GB, Windows with AMD's Adrenalin driver): a larp-amd 4.6.1 fork with unmerged pull requests, measured from its own play logs with ray-traced shadows on, rendered frames before frame generation. 1 RT-on PortWatch report; unverified.",
+      "fpsRt": "on"
+    },
+    {
+      "name": "clancy-larp",
+      "repo": "ka1qux/clancy-larp",
+      "checkedAt": "2026-12-11T21:18:00Z",
+      "sourceUrl": "https://github.com/ka1qux/clancy-larp/blob/main/PERF_PLAN.md",
+      "route": "Project's own README and performance notes (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 17.1,
+      "low1": null,
+      "vram": 11.5,
+      "ram": 13.1,
+      "rt": null,
+      "rtNote": "Its docs say host ray tracing runs on any card with DXR 1.1 and the layer refuses to start without ray tracing unless forced, but none of its measurements states the RT state",
+      "artefacts": null,
+      "artefactNote": "Its rule is no loss of picture against the console; no artefacts described in the README",
+      "stability": null,
+      "stabilityNote": "No crash rate stated; NVIDIA cards need a driver shader-heap change or the game closes with 'Device Lost' after a while, and a developer test run of a change it later reverted ended in a crash 30 seconds into the world",
+      "platforms": {
+        "os": [
+          "Windows",
+          "Linux"
+        ],
+        "gpu": [
+          "AMD"
+        ]
+      },
+      "skeptic": "Took 17.1 fps, the worst median stated: a tester's RX 7600 8 GB (16 GB RAM, Ryzen 5 5500, FSR Quality) on version 1.5.1, the game's own frames in the world before frame generation, from the tester's logs as read by the developer (1.5.6 gave 17.7 on the same PC). The README's own table (RX 7800 XT 16 GB, i5-13600KF, first two minutes in the world) gives a 33.8 to 34.2 ms median frame at 2560x1440 (about 29 fps), a short bench on a faster card. No measurement states whether ray tracing was on, so the frame rate is counted with the RT state not stated and the project stays out of the standings until an RT-on figure appears. VRAM is the developer's ~11.5 GB in use idle on a 16 GB card, RAM the 13.1 GB working set of an 18-minute played session (the README's 24 to 30 GB is committed memory, not use). 1% lows and the worst frame are left out: its P99 figures (36 to 145 ms) mix versions, scenes and memory-capped test runs. Version 1.7.5 at the time of reading.",
+      "note": "Self-reported: a larp-amd-based layer (Windows, with Linux notes), developed on a Radeon RX 7800 XT 16 GB with an i5-13600KF; its worst stated median is a tester's 17.1 fps on an RX 7600 8 GB. The RT state of its measurements is not stated. 1 RT-on PortWatch report; unverified.",
+      "fpsRt": null
     }
   ],
   "watchlist": [],
