@@ -1,6 +1,6 @@
 {
   "about": "Hardware support tracks (site owner, 8 Dec 2026), kept by hand by the scheduled check from tracked projects' issues and pull requests (scripts/hw_watch.py finds leads). Plain-language summaries, repo links only, figures are the authors' or testers' own with their RT state. Never graded. See CLAUDE.md.",
-  "checkedAt": "2026-12-10T00:20:00Z",
+  "checkedAt": "2026-12-11T00:20:00Z",
   "reddit": {
     "reachable": false,
     "note": "Reddit is not read yet: the cloud check cannot reach it."
@@ -103,6 +103,15 @@
           "number": 4650,
           "state": "fixed",
           "text": "Fixes frame-rate collapses on cards under 10 GB, now on by default in the v1.3.1 test build (RC2): a shared pool of drawing memory keeps a high priority, so Windows no longer moves it off the card when video memory runs short. On an RTX 3070 Ti 8 GB a drive that fell to 7.7 fps without it held 18-20 fps with it (RT state not stated). A release candidate; v1.3.0 stays the stable build."
+        },
+        {
+          "date": "2026-12-09",
+          "project": "MiniXS",
+          "repo": "Androtim/MiniXS",
+          "kind": "pr",
+          "number": 539,
+          "state": "merged",
+          "text": "On 8 GB cards with ray tracing on, MiniXS gives textures more of the card's memory again (about 2.7 GB instead of 2.05 GB at 1080p), aimed at missing floors, barriers and house fronts and very blocky cars, and textures are no longer cut to low detail while the card still has room."
         },
         {
           "date": "2026-12-08",
@@ -217,15 +226,33 @@
     {
       "id": "vramUnder8",
       "furthest": {
-        "stage": 3,
-        "project": "JustCity",
-        "repo": "JustNowaa/JustCity",
-        "card": "RTX 4050 Laptop 6 GB",
-        "fps": 18,
-        "rt": null,
-        "note": "Its README's own measurement in a busy part of the city, upscaled from 1280x720; unverified."
+        "stage": 4,
+        "project": "MiniXS",
+        "repo": "Androtim/MiniXS",
+        "card": "RTX 3060 Laptop 6 GB",
+        "fps": 27.0,
+        "rt": "off",
+        "note": "A tester's report in its issues (v2.1.1, Series S profile at 900p with DLSS Balanced, no frame generation): 27.0 fps median in the world, slowest stretch 21.3, over only about a minute, with many textures not loaded and a crash; unverified."
       },
       "items": [
+        {
+          "date": "2026-12-10",
+          "project": "MiniXS",
+          "repo": "Androtim/MiniXS",
+          "kind": "pr",
+          "number": 587,
+          "state": "merged",
+          "text": "On 6 GB cards, MiniXS keeps a larger share of the card's memory for textures and thins distant ones first, so nearby roads, faces and buildings keep their detail; it answers 6 GB testers' reports of many textures not loading."
+        },
+        {
+          "date": "2026-12-10",
+          "project": "MiniXS",
+          "repo": "Androtim/MiniXS",
+          "kind": "issue",
+          "number": 584,
+          "state": "open",
+          "text": "A tester on an RTX 3060 Laptop 6 GB measures a 27.0 fps median in the world (slowest stretch 21.3) on v2.1.1 with ray tracing off, the Series S profile at 900p with DLSS Balanced and no frame generation, but over only about a minute, with many textures not loaded and a crash while standing in a road."
+        },
         {
           "date": "2026-12-09",
           "project": "LarpCity",
@@ -331,14 +358,23 @@
       "id": "gtx10",
       "furthest": {
         "stage": 3,
-        "project": "victory-rx580",
-        "repo": "bymsec/victory-rx580",
-        "card": "GTX 1060 5 GB",
-        "fps": 2,
-        "rt": null,
-        "note": "A tester's report in its issues: it reaches the world with mesh shaders emulated, at 2-5 fps, with faces missing."
+        "project": "pascal-gtx10",
+        "repo": "cicicitroen/pascal-gtx10",
+        "card": "GTX 1080 Ti 11 GB",
+        "fps": 14,
+        "rt": "off",
+        "note": "Testers' reports in its issues, worst taken: 14-15 fps at native resolution with FSR 4 while driving in the streets; others measure 23-26 fps on average (1% lows 19) or 15-30 fps at a lower render size, without frame generation. These cards cannot run ray tracing; the pack replaces it with stand-in lighting. The author states 15-22 fps on a GTX 1080 at a 768x432 render; unverified."
       },
       "items": [
+        {
+          "date": "2026-12-09",
+          "project": "pascal-gtx10",
+          "repo": "cicicitroen/pascal-gtx10",
+          "kind": "issue",
+          "number": 21,
+          "state": "open",
+          "text": "A GTX 1060 6 GB reaches the world with the pascal-gtx10 pack: a tester measures a 15.3 fps median, about 13 in busy scenes, with the card's memory at its limit."
+        },
         {
           "date": "2026-12-08",
           "project": "victory-rx580",
@@ -347,6 +383,15 @@
           "number": 79,
           "state": "open",
           "text": "A GTX 1080 8 GB owner tried victory-rx580 and reports it runs but lags badly; no frame rate given."
+        },
+        {
+          "date": "2026-12-08",
+          "project": "pascal-gtx10",
+          "repo": "cicicitroen/pascal-gtx10",
+          "kind": "issue",
+          "number": 12,
+          "state": "open",
+          "text": "pascal-gtx10, a pack for larp that emulates the mesh shaders GTX 10 cards lack and replaces ray tracing (which they cannot run) with stand-in lighting: a tester on a GTX 1080 Ti measures 23-26 fps on average without frame generation (1% lows 19 fps), with a crash in one session and strong artefacts in rain."
         },
         {
           "date": "2026-12-07",
