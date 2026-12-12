@@ -1,6 +1,47 @@
 {
   "days": [
     {
+      "date": "2026-12-12",
+      "coveredUntil": "2026-12-12T00:10:48Z",
+      "intro": "victory-bogdy makes V2.1.0 its recommended release, with the author reporting smoother play on an AMD card; LarpCity merged a large batch of fixes (black in-game phone photos on AMD, fullscreen on Linux desktops, controllers, help with graphics-driver timeouts); and vodka's v0.5.4 keeps frame generation working on 8 GB cards and stops shader preparation from exhausting memory on 32 GB PCs. vodka also pushed v0.5.5 and v0.6.0 straight to its main branch rather than through pull requests, so they are not listed here; testers report v0.5.5 slower than v0.5.4 on some 8 GB laptops. On the tracker, MiniXS leads again at 4 of 6 as its crash rate with RT on reaches the limit.",
+      "projects": [
+        {
+          "name": "victory-bogdy",
+          "repo": "ByBogdy/victory-bogdy",
+          "improved": [
+            "V2.1.0 is now the recommended release (V2.0 and earlier become test releases). It moves more of the game's processor work onto separate threads, adds AMD-only shader speed-ups, HDR10 and FSR 4.1 with frame generation, and checks its downloaded files before play. The author reports, on one PC (Ryzen 5 3600X with an RX 9060 XT at 1440p, FSR 4.1), busy streets going from about 19.5-20.8 to 25.2 rendered fps and the busiest scenes from about 17 to 19.6, far fewer frames over 50 ms (about 170 against 875-1,355), and the card's memory peaking at 65% instead of 95%, with the RT state not stated; unverified. The first start prepares shaders for about 40 minutes, distant trees are still blurred, and the NVIDIA path is still untested."
+          ]
+        },
+        {
+          "name": "LarpCity",
+          "repo": "larpcity/larp",
+          "improved": [
+            "On AMD cards, photos taken with the in-game phone no longer come out black.",
+            "On Linux (Wine or Proton) under Wayland desktops such as KDE or Hyprland, borderless fullscreen now really covers the screen, and Alt+Enter no longer makes the window vanish; Wine is also detected more reliably, so Linux-specific fixes switch on when they should.",
+            "Fewer dead ends after a crash or stall: a new command shows and raises Windows' graphics-driver timeout, and after a 'device removed' crash the game explains how, since a heavy frame or a long first shader build can pass the 2-second default and end the run. A failed texture load no longer leaves the game waiting forever, a driver refusing one of the project's hand-tuned shaders now falls back to the standard translation, and a very long install path no longer crashes the mod loader at start.",
+            "Controls: the pause menu now opens LarpCity's own settings with a gamepad, Switch Pro and Joy-Con controllers get their own button labels, diagonal mouse movement is no longer split in two when it drives the right stick, the map cursor stays with the controller until the mouse is really moved, and the F10 menu names keys as non-US keyboard layouts print them.",
+            "Changes how some pixel shaders are translated on RX 5000-series (RDNA 1) cards under Windows, for a fault reported there, and a series of shader translation fixes (arithmetic flags, 16-bit constants, image sampling, group barriers) that bring translated shaders closer to the console's; these may fix rendering faults or hangs, though none is tied to a named visible fault.",
+            "Texture decompression gets a faster path on processors with AVX2 and a fallback for older ones without it, and shader optimisation, GPU synchronisation and pipeline waits are reworked; these may reduce hitches, with no measured gain stated. NVIDIA's shader cache can now be kept in its own folder with a size cap instead of being switched off, which would bring compile waits back during play.",
+            "Tests, tooling, translations (Persian, German, Italian, Russian) and documentation, including a starting profile for PCs with 16 GB of RAM and an 8 GB card; none affects play."
+          ]
+        },
+        {
+          "name": "vodka",
+          "repo": "skuza-oss/vodka",
+          "improved": [
+            "v0.5.4: on 8 GB cards, DLSS frame generation no longer switches itself off once about 7 GB of the card's memory is in use (generated frames are not counted in frame rates here). On PCs with 32 GB of RAM, shader preparation at the first start now slows down before memory runs out instead of making Windows swap heavily, and the PC Setup page no longer warns about pagefile space when the pagefile is on a drive other than C:."
+          ]
+        }
+      ],
+      "todo": [
+        "vodka: on v0.5.5, testers report less even frame times and lower frame rates than on v0.5.2 or v0.5.4 on 8 GB laptop cards (one measures about 11 fps at 2560x1600), the graphics card being reset every 20-40 minutes on a 6 GB card, crashes after a few minutes or while preparing shaders, flickering objects on the ground and blocky patches in window reflections.",
+        "LarpCity: on the v1.3.1 test builds, a gradual fps drop over long sessions on an RX 6600 8 GB, an external RX 9060 XT falling from about 17 to 8.7 fps on the Linux test build, people vanishing with a bright halo in rooms every 15 seconds, random hangs on NVIDIA under Linux (a fix is ready on a branch, not merged), and a clean install of the newest test build that does not start.",
+        "JAXE: crashes on RX 9070, RX 7900 GRE and other cards since its 10 Dec build, a graphics-card reset followed by a Windows blue screen on an RX 6750 XT (the previous build was stable), shadows that still flicker, and areas in shadow turning black since the 9 Dec build.",
+        "victory-bogdy: distant trees blurred on V2.1 (a known issue), interface flicker with frame generation on V2.0, and random crashes and graphics-card stalls on an RX 9070 XT.",
+        "Port Gellhorn and funk-larp: fps drops after cutscenes and while driving on an RX 7600 (Port Gellhorn 0.12.2); poor performance on funk-larp 1.4.0 and severe visual faults with DLSS Ultra Quality or native."
+      ]
+    },
+    {
       "date": "2026-12-11",
       "coveredUntil": "2026-12-11T00:10:01Z",
       "intro": "A quiet day for merged changes. victory-bogdy now points players to its V2.0, which adds an experimental NVIDIA path beside its AMD one, and vodka fixed its automatic resolution on Windows displays scaled above 100%. Most of the rest was documentation and tooling. Testers' newest reports across several builds are about long sessions: frame rates that sink, or stutter that grows, the longer the game runs.",

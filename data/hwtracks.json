@@ -1,6 +1,6 @@
 {
   "about": "Hardware support tracks (site owner, 8 Dec 2026), kept by hand by the scheduled check from tracked projects' issues and pull requests (scripts/hw_watch.py finds leads). Plain-language summaries, repo links only, figures are the authors' or testers' own with their RT state. Never graded. See CLAUDE.md.",
-  "checkedAt": "2026-12-11T00:20:00Z",
+  "checkedAt": "2026-12-12T00:22:00Z",
   "reddit": {
     "reachable": false,
     "note": "Reddit is not read yet: the cloud check cannot reach it."
@@ -50,6 +50,33 @@
         "note": "Its README's own figure (v0.4.0, a 120-second open-world run on the Series S preset, 1080p from a 720p render, no frame generation; 1% lows 23.4 fps), unverified. A tester on the same card reports 18-26 fps on the heavier Series X preset with the RT state not stated."
       },
       "items": [
+        {
+          "date": "2026-12-11",
+          "project": "LarpCity",
+          "repo": "larpcity/larp",
+          "kind": "pr",
+          "number": 1208,
+          "state": "merged",
+          "text": "Adds a documented starting profile for PCs with 16 GB of RAM and an 8 GB card (RTX 5060 Ti 8 GB class): Series S settings, a 30 fps cap, DLSS Performance, textures two levels down, frame generation off and ray tracing at its lowest settings. The contributor says it keeps streamed textures within the card's memory on that hardware; no frame rate stated."
+        },
+        {
+          "date": "2026-12-11",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "pr",
+          "number": 236,
+          "state": "merged",
+          "text": "v0.5.4: on 8 GB cards, DLSS frame generation no longer switches itself off once about 7 GB of the card's memory is in use. Frame generation adds shown frames, not rendered ones, so it does not change the frame rates tracked here."
+        },
+        {
+          "date": "2026-12-11",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 338,
+          "state": "open",
+          "text": "A tester on an RTX 3070 8 GB played about 56 minutes of v0.5.4 with no crash: 32.2 rendered fps median (generated frames left out), with 5% of samples at or under 24.5 fps, against 23.0 fps on LarpCity's v1.3.1 test build on the same PC and save. The longest frame was about 1.6 seconds, at world entry. The RT state is not stated; unverified."
+        },
         {
           "date": "2026-12-10",
           "project": "victory-bogdy",
@@ -236,6 +263,15 @@
       },
       "items": [
         {
+          "date": "2026-12-11",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 355,
+          "state": "open",
+          "text": "A tester on an RTX 3050 Ti Laptop 4 GB played about 16 minutes of v0.5.4 with no crash, past the boat sequence where LarpCity v1.3.0 crashed on the same PC: 11.3 rendered fps median (5% of samples at or under 9.1), at 1080p from a 960x544 render with every quality setting at low or off, against 3.9 fps on LarpCity v1.3.0. The RT state is not stated; unverified."
+        },
+        {
           "date": "2026-12-10",
           "project": "MiniXS",
           "repo": "Androtim/MiniXS",
@@ -366,6 +402,15 @@
         "note": "Testers' reports in its issues, worst taken: 14-15 fps at native resolution with FSR 4 while driving in the streets; others measure 23-26 fps on average (1% lows 19) or 15-30 fps at a lower render size, without frame generation. These cards cannot run ray tracing; the pack replaces it with stand-in lighting. The author states 15-22 fps on a GTX 1080 at a 768x432 render; unverified."
       },
       "items": [
+        {
+          "date": "2026-12-11",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "pr",
+          "number": 381,
+          "state": "open",
+          "text": "Proposes bringing the pascal-gtx10 pack into vodka: GTX 10 cards would draw the world with emulated mesh shaders and a stand-in for the ray-traced lighting they cannot run, with nothing changed for newer cards. A proposal, not merged yet; no frame rate stated."
+        },
         {
           "date": "2026-12-09",
           "project": "pascal-gtx10",
