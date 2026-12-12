@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T01:25:00Z",
+ "updated": "2026-12-12T09:48:05Z",
  "projects": [
   {
    "name": "kelvaroq (private)",
@@ -10,8 +10,8 @@
     "nvidia",
     "amd"
    ],
-   "desc": "#1 overall at 96% (Coming Soon · Private): Fixed Unified Memory Architecture (UMA), 1:1 Xbox Series X visual parity with every shader translated, and custom performance algorithms.",
-   "details": "kelvaroq (private) (https://kelvaroq.eu/) is #1 at 96% (93% stability, 97% graphics), with fixed Unified Memory Architecture (UMA), 1:1 Xbox Series X shader parity, and transparent user-tuned performance. VIrage cold benchmark (v0.3.1-test.37, RTX 5060 Ti, DLSS Quality, FG Off): 27.3 Avg FPS, 12.7 FPS 1% low, 47.4 ms p95, 7 spikes >100 ms.",
+   "desc": "MIGHT BE the #1 overall at 96% (Coming Soon · Private): Fixed Unified Memory Architecture (UMA), 1:1 Xbox Series X visual parity with every shader translated, and custom performance algorithms.",
+   "details": "kelvaroq (private) (https://kelvaroq.eu/) MIGHT BE the #1 overall at 96% (93% stability, 97% graphics), with fixed Unified Memory Architecture (UMA), 1:1 Xbox Series X shader parity, and transparent user-tuned performance. VIrage cold benchmark (v0.3.1-test.37, RTX 5060 Ti, DLSS Quality, FG Off): 27.3 Avg FPS, 12.7 FPS 1% low, 47.4 ms p95, 7 spikes >100 ms.",
    "metrics": {
     "story": "100%",
     "stability": "93%",
@@ -39,35 +39,35 @@
    "specRayTracing": "Default"
   },
   {
-   "name": "vodka 0.5",
+   "name": "vodka 0.6.3",
    "url": "https://github.com/skuza-oss/vodka",
-   "updated": "2026-12-10T17:52:00Z",
+   "updated": "2026-12-12T09:48:05Z",
    "verified": true,
    "vendor": "nvidia",
-   "desc": "#1 overall at 94%: high-performance Windows D3D12 Xbox Series compatibility layer by skuza — almost running 30 FPS stable, the best build yet with very minimal shader bugs.",
-   "details": "vodka (by skuza-oss) is a high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher, and the #1 verified NVIDIA/Windows build at 94% overall (94% stability, 87% graphics). Updated on Dec 10 (build 3fa1cddc992a-20261210023543) with libdeflate 1.27, 8-shard fed graphics heap, 256 MB arena page retention, libopus 1.5.2, and 12 GB driver shader cache views. Tested at 2560 × 1440 output (NVIDIA DLSS Performance 1280×720→1440p + AMD RCAS 0.2 sharpening, Frame Gen Off, RT On). At the 30 FPS cap across 215 active gameplay windows (31,510 frames, ~17.9m), it averaged 28.6 FPS (29.9 Median, 31.2 Max, 3.2 Min during pipeline stalls) with a 33.4 ms median frame time (39.9 ms p95, 47.3 ms p99, 4,471.0 ms longest — less than half of Dec 9's 9,561.7 ms spike). With frame_rate=60 unlocked (3,884 frames), gameplay averaged 32.2 FPS (30.9 Median, 40.9 Max, 21.8 Min).",
+   "desc": "#1 verified build at 94%: high-performance Windows D3D12 Xbox Series compatibility layer by skuza — 0.6.3 cuts max stall spikes by 87% (577.8 ms) with a 23.0 FPS minimum floor.",
+   "details": "vodka (by skuza-oss) is a high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher, and the #1 verified NVIDIA/Windows build at 94% overall (94% stability, 90% graphics). Updated on Dec 12 to 0.6.3 (build b41937665944-20261212082020) with true async compute (LARP_ASYNC_COMPUTE=1), 6-thread deferred command lists (LARP_DEFER_LISTS=1), shadow slab pooling, pooled mip read buffers, shared texture upload arenas, and 24 GB trimmed DriverCache views. Tested at 2560 × 1440 output (NVIDIA DLSS Performance 1280×720→1440p + AMD RCAS 1.0, Frame Gen Off, RT On). Excluding menus and AFK time, across 161 active gameplay windows (23,085 frames, ~13m 41s) at the 30 FPS cap, it averaged 28.1 FPS (28.7 Median, 30.4 Max, 23.0 Min) with a 35.1 ms median frame time (39.8 ms p95, 42.6 ms p99, 577.8 ms longest spike — down 87% from 0.5's 4,471.0 ms) and 5.5 ms avg CPU preparing.",
    "metrics": {
     "story": "N/A",
     "stability": "94%",
-    "graphics": "87%",
-    "fps": "29"
+    "graphics": "90%",
+    "fps": "28.1"
    },
    "pros": [
-    "No shader issues/bugs.",
-    "Best build yet with very minimal shader bugs — shaders are perfect (107 usable shader replacements, 64 with structure views, 0 refused).",
-    "Almost running 30 FPS stable in gameplay: 28.8 Avg FPS and 30.0 Median FPS with a 33.3 ms median frame time across 38,338 frames.",
-    "99.3% of gameplay frames stay under 50 ms (35.9 ms p95, 40.0 ms p99) with Streamline/Reflex and DLSS Performance + AMD RCAS.",
-    "25,753 shaders prepared cleanly with Streamline and ray-tracing structure hooks active.",
+    "No shader issues/bugs — 94 usable shader replacements (64 with structure views, 0 refused).",
+    "0.6.3 eliminates multi-second pipeline stalls: longest spike dropped 87% from 4,471.0 ms (0.5) to 577.8 ms, with a 23.0 FPS minimum floor.",
+    "Consistent 28.1 Avg / 28.7 Median FPS across 23,085 active gameplay frames (excluding menus & AFK time) at 2560 × 1440 DLSS Performance.",
+    "CPU preparing time dropped 33% (8.2 ms → 5.5 ms avg) via 6-thread deferred lists, async compute, and shadow slab pooling.",
+    "24 GB trimmed DriverCache views, libdeflate 1.27, 8-shard fed graphics heap, and 256 MB arena page retention.",
     "this guy is really on vodka"
    ],
    "cons": [
-    "Occasional frame-time spikes during heavy pipeline creation or area streaming (longest 9,561.7 ms)."
+    "Minor 577.8 ms initial streaming spike when loading into open-world gameplay."
    ],
    "frameTime": {
-    "totalFrames": 31510,
-    "medianMs": 33.4,
-    "p95Ms": 39.9,
-    "p99Ms": 47.3
+    "totalFrames": 23085,
+    "medianMs": 35.1,
+    "p95Ms": 39.8,
+    "p99Ms": 42.6
    },
    "specRayTracing": "On"
   },
@@ -81,11 +81,11 @@
     "amd"
    ],
    "desc": "#2 overall at 93% (CNF fork): v1.3.4 RC benchmarked at 25.2 Avg FPS at native 2560 × 1440 (RT On, Frame Gen Off; DLSS/FSR folders missing from update package).",
-   "details": "larpcity (v1.3.4 RC by gamingwithhomie) is a CNF fork and the #2 verified NVIDIA/Windows build at 93% overall (85% stability, 89% graphics). Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at native 2560 × 1440 (RT On, Frame Gen Off — DLSS/FSR/DittoSR were inactive because the update package lacked the bin/dlss and bin/fsr folders). Excluding 60 FPS menu/loading screens, 54 active gameplay windows (6,933 frames over ~4m 36s) averaged 25.2 FPS (24.6 Median, 46.5 Max, 13.1 Min) with a 39.9 ms median frame time (49.5 ms p95, 60.0 ms p99, 981.2 ms longest in-world spike) and VRAM climbing cleanly from 7.32 GB to 8.66 GB.",
+   "details": "larpcity (v1.3.4 RC by gamingwithhomie) is a CNF fork and the #2 verified NVIDIA/Windows build at 93% overall (85% stability, 93% graphics). Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at native 2560 × 1440 (RT On, Frame Gen Off — DLSS/FSR/DittoSR were inactive because the update package lacked the bin/dlss and bin/fsr folders). Excluding 60 FPS menu/loading screens, 54 active gameplay windows (6,933 frames over ~4m 36s) averaged 25.2 FPS (24.6 Median, 46.5 Max, 13.1 Min) with a 39.9 ms median frame time (49.5 ms p95, 60.0 ms p99, 981.2 ms longest in-world spike) and VRAM climbing cleanly from 7.32 GB to 8.66 GB.",
    "metrics": {
     "story": "N/A",
     "stability": "85%",
-    "graphics": "89%",
+    "graphics": "93%",
     "fps": "25.2"
    },
    "pros": [
