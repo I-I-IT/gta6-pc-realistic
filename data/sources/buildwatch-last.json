@@ -1,6 +1,43 @@
 {
- "updated": "2026-12-10T17:52:00Z",
+ "updated": "2026-12-12T01:25:00Z",
  "projects": [
+  {
+   "name": "kelvaroq (private)",
+   "url": "https://kelvaroq.eu/",
+   "updated": "2026-12-12T01:25:00Z",
+   "verified": true,
+   "vendor": [
+    "nvidia",
+    "amd"
+   ],
+   "desc": "#1 overall at 96% (Coming Soon · Private): Fixed Unified Memory Architecture (UMA), 1:1 Xbox Series X visual parity with every shader translated, and custom performance algorithms.",
+   "details": "kelvaroq (private) (https://kelvaroq.eu/) is #1 at 96% (93% stability, 97% graphics), with fixed Unified Memory Architecture (UMA), 1:1 Xbox Series X shader parity, and transparent user-tuned performance. VIrage cold benchmark (v0.3.1-test.37, RTX 5060 Ti, DLSS Quality, FG Off): 27.3 Avg FPS, 12.7 FPS 1% low, 47.4 ms p95, 7 spikes >100 ms.",
+   "metrics": {
+    "story": "100%",
+    "stability": "93%",
+    "graphics": "97%",
+    "fps": "27.3"
+   },
+   "pros": [
+    "100% story completion — the full story is playable end to end.",
+    "Fixed Unified Memory Architecture (UMA) — unified CPU/GPU memory pool matching Xbox architecture.",
+    "1:1 Xbox Series X visual parity with every single shader translated 1:1.",
+    "Transparent user control: full graphical settings with zero hidden downgrades behind the scenes.",
+    "Custom performance algorithms & mechanics: 27.3 Avg FPS (30.9 Port road, 30.3 House) cold VIrage run with only 7 frames >100 ms (longest 244 ms)."
+   ],
+   "cons": [
+    "Private build — Coming Soon at kelvaroq.eu.",
+    "Benchmark values are extracted directly from Kelvaroq as of 2026-12-12, the date they were sent to Traizer.",
+    "Higher FPS above Xbox 1:1 baseline requires manually tuning graphical settings."
+   ],
+   "frameTime": {
+    "totalFrames": 16653,
+    "medianMs": 36.6,
+    "p95Ms": 47.4,
+    "p99Ms": 62.5
+   },
+   "specRayTracing": "Default"
+  },
   {
    "name": "vodka 0.5",
    "url": "https://github.com/skuza-oss/vodka",
@@ -37,34 +74,35 @@
   {
    "name": "larpcity",
    "url": "https://git.larpcity.xyz/",
-   "updated": "2026-12-07T18:53:00Z",
+   "updated": "2026-12-11T18:37:21Z",
    "verified": true,
    "vendor": [
     "nvidia",
     "amd"
    ],
-   "desc": "#2 overall at 93% (CNF fork): v1.2.6 fixed a lot of shader issues and bugs, and improved performance, though there is some stuttering.",
-   "details": "larpcity (v1.2.6 by gamingwithhomie) is a CNF fork and the #2 verified NVIDIA/Windows build at 93% overall (85% stability, 89% graphics). The 1.2.6 update fixed a lot of shader issues and bugs and noticeably improved KB+M support (1:1 Raw Input mouse camera, keyboard vehicle driving, and map mouse controls). Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440 output (1280 × 720 render via NVIDIA DLSS Preset M, Frame Gen Off, RT On). Excluding 60 FPS menu/map screens, 94 active gameplay windows (13,499 frames over ~8m 06s) averaged 28.0 FPS (26.9 Median, 53.6 Max, 11.9 Min) with a 34.8 ms median frame time (43.6 ms p95, 62.9 ms p99) and VRAM climbing cleanly from 7.37 GB to 9.43 GB.",
+   "desc": "#2 overall at 93% (CNF fork): v1.3.4 RC benchmarked at 25.2 Avg FPS at native 2560 × 1440 (RT On, Frame Gen Off; DLSS/FSR folders missing from update package).",
+   "details": "larpcity (v1.3.4 RC by gamingwithhomie) is a CNF fork and the #2 verified NVIDIA/Windows build at 93% overall (85% stability, 89% graphics). Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at native 2560 × 1440 (RT On, Frame Gen Off — DLSS/FSR/DittoSR were inactive because the update package lacked the bin/dlss and bin/fsr folders). Excluding 60 FPS menu/loading screens, 54 active gameplay windows (6,933 frames over ~4m 36s) averaged 25.2 FPS (24.6 Median, 46.5 Max, 13.1 Min) with a 39.9 ms median frame time (49.5 ms p95, 60.0 ms p99, 981.2 ms longest in-world spike) and VRAM climbing cleanly from 7.32 GB to 8.66 GB.",
    "metrics": {
     "story": "N/A",
     "stability": "85%",
     "graphics": "89%",
-    "fps": "28"
+    "fps": "25.2"
    },
    "pros": [
-    "v1.2.6 fixed a lot of shader issues and bugs (86 usable shader replacements, 0 refused, 0 frames dropped without a host pipeline).",
-    "KB+M support is now better (direct 1:1 mouse camera, Raw Input, keyboard driving, and full map mouse navigation).",
-    "Hits 28.0 Avg FPS (26.9 Median, 53.6 Max) with 34.8 ms median frame time across 13,499 gameplay frames.",
-    "Low VRAM footprint (7.37 → 9.43 GB of 14.9 GB budget) at 2560 × 1440 DLSS with RT On."
+    "v1.3.4 RC ran 85 usable shader replacements (0 refused) with 0 frames dropped without a host pipeline across 6,933 gameplay frames.",
+    "Holds 25.2 Avg FPS (24.6 Median, 46.5 Max) at native 2560 × 1440 with RT On and no upscaling or Frame Gen active.",
+    "Low VRAM footprint (7.32 → 8.66 GB of 14.9 GB budget) at native 1440p with RT On.",
+    "KB+M support with direct 1:1 mouse camera, Raw Input, keyboard driving, and full map mouse navigation."
    ],
    "cons": [
-    "Occasional presentation spikes (longest 2,425.2 ms) during heavy pipeline compilation."
+    "95–99% GPU-bound at native 1440p because DLSS/FSR folders were missing from the update-only package (Frame Gen also remained off).",
+    "DirectStorage cache disabled when drive has <10 GB free, plus a 981.2 ms in-world spike on initial load."
    ],
    "frameTime": {
-    "totalFrames": 13499,
-    "medianMs": 34.8,
-    "p95Ms": 43.6,
-    "p99Ms": 62.9
+    "totalFrames": 6933,
+    "medianMs": 39.9,
+    "p95Ms": 49.5,
+    "p99Ms": 60.0
    },
    "specRayTracing": "On"
   },
