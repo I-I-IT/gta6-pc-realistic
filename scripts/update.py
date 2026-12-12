@@ -487,6 +487,9 @@ def grade_manual(e, bw=False):
     or (bw=True) from BuildWatch's test cross-checked with PortWatch and the repo."""
     med, low, vram, ram = (num(e.get(k)) for k in ("medianFps", "low1", "vram", "ram"))
     p99 = num(e.get("p99Ms"))   # BuildWatch's 99th-percentile frame time in ms: 1% lows = 1000 / p99
+    dropped = e.get("fpsDropped")   # site owner set this measurement aside (e.g. measured only on one easy stretch)
+    if dropped:
+        med = low = p99 = None
     if p99:
         derived = round(1000.0 / p99, 1)
         low = derived if low is None else min(low, derived)   # worst figure wins
@@ -498,7 +501,7 @@ def grade_manual(e, bw=False):
     checks = {}
     rt_tag = {"on": " with RT on", "off": " with RT off"}.get(e.get("fpsRt"), ", RT state not stated")
     if med is None:
-        checks["fps"] = chk("unknown", "No frame rate reported")
+        checks["fps"] = chk("unknown", f"Frame rate set aside: {dropped}" if dropped else "No frame rate reported")
     elif med < MEDIAN_MIN or (low is not None and low < LOW_MIN):
         checks["fps"] = chk("fail", f"Median {med:g} fps{rt_tag}" + (f", 1% lows {low:g}" if low is not None else "") + f"; needs {MEDIAN_MIN:g}/{LOW_MIN:g} with RT on")
     elif low is None:
@@ -658,7 +661,7 @@ def main():
 
     bw_p99 = {(bp.get("name") or "").lower(): num((bp.get("frameTime") or {}).get("p99Ms")) for bp in (bw_raw or {}).get("projects", [])}
     for e in bwg.get("entries", []):
-        if num(e.get("p99Ms")) is None:
+        if num(e.get("p99Ms")) is None and not e.get("fpsDropped"):
             e["p99Ms"] = bw_p99.get((e.get("bwName") or e.get("name") or "").lower())
 
     projects = {}
@@ -685,7 +688,7 @@ def main():
     if pw:
         for bid, b in (pw.get("builds") or {}).items():
             _bw = next((x for x in bwg.get("entries", []) if (x.get("repo") or "").lower() == (b.get("repo") or "").lower() and b.get("repo")), None)
-            m, c = grade_portwatch(b, num((_bw or {}).get("p99Ms")), rt_stats.get(bid), num((_bw or {}).get("maxFrameMs")))
+            m, c = grade_portwatch(b, None if (_bw or {}).get("fpsDropped") else num((_bw or {}).get("p99Ms")), rt_stats.get(bid), num((_bw or {}).get("maxFrameMs")))
             vend = [v for v, x in (b.get("byVendor") or {}).items() if (x or {}).get("reports", 0) >= 1]
             add(b.get("name") or bid, b.get("repo"), "portwatch", m, c, {"asOf": pw.get("updated")},
                 {"gpu": vend})
@@ -816,15 +819,22 @@ def main():
                     p["platforms"]["os"].append(v)
     act = repo_activity([p["repo"] for p in projects.values() if p.get("repo") and "/" in p["repo"]], errors)
     for p in projects.values():
+        reached = False
         for u in p.get("gitUrls") or []:
             try:
                 iso, via = gitsrc.head_date(u)
             except Exception:
-                iso = None
+                iso, via = None, "error"
+            reached = reached or via != "error"
             k = (p.get("repo") or u).lower()
             cur = act.get(k) or {}
             if iso and (not cur.get("found") or not cur.get("pushedAt") or iso > cur["pushedAt"] or cur.get("unverified")):
                 act[k] = {"pushedAt": iso, "found": True, "via": u}
+        if p.get("gitUrls") and not reached:
+            # Its official home could not be reached from this machine (host down or blocked): never exclude on that.
+            k = (p.get("repo") or p["gitUrls"][0]).lower()
+            if not (act.get(k) or {}).get("found"):
+                act[k] = dict(act.get(k) or {}, unverified=True)
     cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=ACTIVE_HOURS)
     for p in projects.values():
         # Primary evaluation: community testing first; a project's README only when there is none; vuyp last.

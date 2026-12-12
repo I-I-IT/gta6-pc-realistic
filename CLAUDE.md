@@ -77,6 +77,16 @@ tracking only: never graded, never in the standings, the verdict, the timeline, 
   Same writing rules as the daily summary: say what it means for a player, never copy the title, an open PR is a
   proposal, no usernames, no download links. Drop items older than 30 days unless they are still the latest on a track.
 
+**Display (site owner, 12 Dec 2026):** the standings show builds at 2 of 6 or more; builds at 1 of 6 are hidden behind a
+toggle; builds at 0 of 6 leave the standings for the "Watchlist: 0 of 6" fold and return on their own once they pass a rule.
+Every figure not verified by PortWatch's testers carries `*`; a figure checked only by BuildWatch carries `**` (`star()` in
+`index.html`).
+
+**Set-aside measurements (site owner, 12 Dec 2026):** an entry in `manual.json` or `buildwatch.json` with `"fpsDropped": "<reason>"`
+keeps its figures on record but they are not used: its median, 1% lows and 99th percentile are ignored (a stated worst
+frame from other sources still counts). JAXE's BuildWatch test of 10 Dec is set aside: it was measured only while driving
+on a road. Only the site owner sets or clears `fpsDropped`; a new BuildWatch test of that build does not clear it.
+
 Grading lives in `scripts/update.py`. Do not edit thresholds or grading logic unless the site owner asks.
 
 **actiVIty (site owner, 11 Dec 2026):** https://activity.wtf/ (repo exiledddev/activityweb) rebuilt BuildWatch's data and
