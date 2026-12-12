@@ -1,5 +1,5 @@
 {
-  "lastCheck": "2026-12-12T18:13:29Z",
+  "lastCheck": "2026-12-12T21:14:47Z",
   "notes": [
     {
       "t": "2026-12-12T15:15:59Z",
@@ -262,8 +262,8 @@
     {
       "name": "Flint-VI",
       "repo": "VexFlint/Flint-VI",
-      "checkedAt": "2026-12-11T03:30:00Z",
-      "sourceUrl": "https://github.com/VexFlint/Flint-VI#readme",
+      "checkedAt": "2026-12-12T21:14:47Z",
+      "sourceUrl": "https://github.com/VexFlint/Flint-VI/blob/16ea3bcb3d5f5488f3df740c3ec3be6ff3960ccb/README.md",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
       "medianFps": 43,
@@ -283,8 +283,8 @@
           "AMD"
         ]
       },
-      "skeptic": "Took the low end of the ~43-46 fps open-world range and the stated 1% low of 33 fps that the current README (re-read 11 Dec, LarpCity v1.3.1-linux-rc.3 base) gives for its 4K supersampling mode with Series X ray tracing on and frame generation off (rendered at 1440p with FSR 4.1.2 Quality, at 97-100% GPU load). It supersedes the ~31-32 fps of an earlier version's README. Measured on the maintainer's one fast card, not a play session over time, and no worst frame time is stated. VRAM 11.2 GB is kept from the earlier README's RT-on mode at the same 1440p render, since the current one states no memory use. RT is counted as partial because the README names the Series X RT preset but does not say the lighting matches the console. 64 GB is installed RAM, not usage, so RAM is left empty. A README cannot make a build playable.",
-      "note": "Self-reported by the maintainer on one RX 9070 XT with a Ryzen 7 5700X3D under CachyOS Linux and Proton, Series X ray tracing on, frame generation off, 1440p render (FSR 4.1.2 Quality to 4K, shown at 1080p), open world. Only 4 PortWatch RT-on reports; unverified.",
+      "skeptic": "Took the low end of the ~43-46 fps open-world range and the stated 1% low of 33 fps that the README of 10 Dec (LarpCity v1.3.1-linux-rc.3 base; linked at that version) gives for its 4K supersampling mode with Series X ray tracing on and frame generation off (rendered at 1440p with FSR 4.1.2 Quality, at 97-100% GPU load). Its current README (re-read 12 Dec, after it moved to LarpCity's 11 Dec main as its new base) states no frame rate, so the figure is for the previous base and may not match today's build; it is kept as the last figure the project stated. It supersedes the ~31-32 fps of an earlier version's README. Measured on the maintainer's one fast card, not a play session over time, and no worst frame time is stated. VRAM 11.2 GB is kept from the earlier README's RT-on mode at the same 1440p render, since later ones state no memory use. RT is counted as partial because the README named the Series X RT preset but did not say the lighting matches the console. 64 GB is installed RAM, not usage, so RAM is left empty. A README cannot make a build playable.",
+      "note": "Self-reported by the maintainer on one RX 9070 XT with a Ryzen 7 5700X3D under CachyOS Linux and Proton, Series X ray tracing on, frame generation off, 1440p render (FSR 4.1.2 Quality to 4K, shown at 1080p), open world, on its previous base (README of 10 Dec; the current one states no figures). Only a few PortWatch RT-on reports; unverified.",
       "fpsRt": "on"
     },
     {
@@ -808,6 +808,36 @@
       },
       "skeptic": "Took the worst of its three 120-second RT-on rounds (41.1 fps average, rounds 1 and 2) as the frame rate, the worst 1% low stated (36.3 fps, round 2) and the longest frame stated (29.8 ms, round 2, every frame logged). All three rounds are in the opening scene with the camera turning, on one RX 7900 XTX with a Ryzen 7 9800X3D, at 1920x1080 with no upscaler and a 60 fps cap, measured on 11 Dec; no open-world run or play session is given, so the city could only be slower and spikier. The README states an average, not a median. The NVIDIA tables in the README are VODKA's own figures for VODKA, not this fork, and are not used. 32 GB is the test PC's installed RAM, not usage, so VRAM and RAM are left empty. RT counted as partial: it does not say the lighting matches the console. Artefacts counted as breaking from testers' open issues on the current versions (missing sunlight, black textures, broken RT on single cards each).",
       "note": "Self-reported by the developer on one Radeon RX 7900 XTX with a Ryzen 7 9800X3D and 32 GB under Windows, Series X profile, RT on, frame generation off, three 2-minute rounds in the opening scene. An AMD fork of VODKA, new on PortWatch with 1 RT-on report and no frame rate there; unverified.",
+      "fpsRt": "on"
+    },
+    {
+      "name": "Palmline",
+      "repo": "DismalWraps/Palmline",
+      "checkedAt": "2026-12-12T21:14:47Z",
+      "sourceUrl": "https://github.com/DismalWraps/Palmline#where-it-is-strong",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 28.9,
+      "low1": null,
+      "maxFrameMs": 2528,
+      "vram": 21.7,
+      "ram": 10.5,
+      "rt": "partial",
+      "rtNote": "Hardware ray tracing is on by default (running without it needs an opt-in switch on cards without ray queries) and the README's measurements are given for its Series X picture target, \"ray tracing included\"; its findings page states RT on for each of its house runs. It does not say the lighting matches the console, and weak mirror reflections are on its list of work",
+      "artefacts": "minor",
+      "artefactNote": "Its own findings page notes staircase-like blocks on a window sill and a railing with ray tracing on, and its README lists weak mirror reflections as work in progress; no testers' issues yet",
+      "stability": null,
+      "stabilityNote": "No crash rate stated; the README puts crashes testers still report first on its list of work",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "NVIDIA"
+        ]
+      },
+      "skeptic": "Took 28.9 fps, the slower of the two runs in its README (a recorded 600-second drive through the city; the 200-second house run gives 29.6), both on one RTX 5090 at 3840x2160 with the game's own upscaler, no frame generation and the default 30 fps cap, so the frame rate cannot go above about 30. The README states means, not medians, and no 1% lows (only that 9 of 106 five-second windows of the drive were under 26 fps), so 1% lows are left empty. The worst frame is the longest stated on its findings page (docs/findings-palmline.md): 2,528 ms early in the world in an uncapped RT-on house run of 8 Dec (other RT-on runs: 1,378 ms, 1,086 ms at the world's start, 874 ms), not a menu or loading screen, so far over 150 ms; the README's 46 ms is for the house run after loading. VRAM is the most it states in use: 21.7 GB on the 32 GB card after 9 minutes of driving, as a texture cache grows to the card's budget (10.4 GB in the house after 2 minutes; held at 10.4 to 10.7 GB when that cache was bounded), so it may stay lower on a 16 GB card, but the worst stated figure is taken. RAM is the 10.5 GB resident in the drive; the 32 GB of committed memory it also gives is mostly not resident and is not usage, and 96 GB is the PC's installed RAM. RT counted as partial: it does not say the lighting matches the console. A README cannot make a build playable.",
+      "note": "Self-reported by the developer on one PC (RTX 5090 32 GB, Ryzen 7 9800X3D, Windows), 3840x2160 with the game's own upscaler, RT on, default 30 fps cap, rendered frames only. A fork of LarpCity, new on PortWatch with 1 RT-on report; unverified.",
       "fpsRt": "on"
     }
   ],
