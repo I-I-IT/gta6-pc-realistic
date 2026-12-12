@@ -43,7 +43,8 @@ RULES = {
 MEDIAN_MIN, LOW_MIN, VRAM_MAX, RAM_MAX = 35.0, 25.0, 16.0, 32.0   # RAM: site owner lowered 40 -> 32 GB on 7 Dec 2026
 SPIKE_MAX_MS = 150.0              # site owner (10 Dec): no frame spike over 150 ms outside loading menus
 CRASH_MAX_PER_HOUR = 0.25         # "very rare" = at most one crash per 4 hours (site owner raised it from 0.2 on 12 Dec 2026)
-STABILITY_RUNS = 3                # site owner (12 Dec 2026): the crash rule uses the average of the last 3 runs
+STABILITY_RUNS = 3                # site owner (12 Dec 2026): the crash rule uses the average of the last 3 runs of this site's
+RUN_SLOT_HOURS = 3                # check (one every 3 hours, so about 9 hours); runs within one 3-hour slot count once
 MIN_REPORTS = 25                  # site owner (1 Dec): standings rely only on builds with 25+ RT-on reports
 WATCH_MIN = 15                    # 15-24 RT-on reports: shown on the To Watch tab, never in the standings
 SLOW_FPS = 20                     # site owner (3 Dec; raised from 10 on 7 Dec, to 20 on 8 Dec): builds under 20 fps median leave the main list
@@ -441,12 +442,15 @@ def grade_portwatch(b, p99_ms=None, rt_stats=None, max_ms=None, cph_prev=None):
     else:
         # Average the crash rate over this run and the previous ones (up to STABILITY_RUNS), so one run's swing
         # does not flip the rule back and forth.
+        # Testers come and go, so PortWatch's rate swings: wait for 3 runs of this site's check (about 9 hours)
+        # and judge their average.
         runs = [v for v in (cph_prev or [])][-(STABILITY_RUNS - 1):] + [cph]
         avg = round(sum(runs) / len(runs), 3)
         m["crashesPerHourAvg"], m["crashRuns"] = avg, len(runs)
-        how = (f"{avg:g} crashes per hour on average over the last {len(runs)} runs (latest {cph:g})" if len(runs) > 1
-               else f"{cph:g} crashes per hour (first run; averaged over {STABILITY_RUNS} once there are more)")
-        if avg <= CRASH_MAX_PER_HOUR:
+        how = f"{avg:g} crashes per hour on average over the last {len(runs)} checks, about {len(runs) * RUN_SLOT_HOURS} hours (latest {cph:g})"
+        if len(runs) < STABILITY_RUNS:
+            checks["stability"] = chk("unknown", f"{how}; waiting for {STABILITY_RUNS} checks before judging, limit {CRASH_MAX_PER_HOUR:g}")
+        elif avg <= CRASH_MAX_PER_HOUR:
             checks["stability"] = gate("pass", how)
         else:
             checks["stability"] = chk("fail", f"{how}, limit {CRASH_MAX_PER_HOUR:g}")
@@ -695,16 +699,19 @@ def main():
 
     rt_stats = fetch_portwatch_rt_stats(pw, errors) if pw else {}
     stab_path = os.path.join(DATA, "sources", "stability-runs.json")
-    stab = load(stab_path, {"about": "PortWatch RT-on crash rate per build, one value per PortWatch update, newest last. "
-                                     "The crash rule averages the last 3 (site owner, 12 Dec 2026).", "builds": {}})
+    stab = load(stab_path, {"builds": {}})
+    stab["about"] = ("PortWatch RT-on crash rate per build, one value per 3-hour run of this site's check (t = slot start), "
+                     "newest last. The crash rule averages the last 3, about 9 hours (site owner, 12 Dec 2026).")
+    _now = datetime.datetime.now(datetime.timezone.utc)
+    slot = _now.replace(hour=_now.hour - _now.hour % RUN_SLOT_HOURS, minute=0, second=0, microsecond=0).isoformat().replace("+00:00", "Z")
     if pw:
         for bid, b in (pw.get("builds") or {}).items():
-            hist_runs = [r for r in stab["builds"].get(bid, []) if r.get("t") != pw.get("updated")]
+            hist_runs = [r for r in stab["builds"].get(bid, []) if r.get("t") != slot]
             _bw = next((x for x in bwg.get("entries", []) if (x.get("repo") or "").lower() == (b.get("repo") or "").lower() and b.get("repo")), None)
             m, c = grade_portwatch(b, None if (_bw or {}).get("fpsDropped") else num((_bw or {}).get("p99Ms")), rt_stats.get(bid), num((_bw or {}).get("maxFrameMs")),
                                    [r["cph"] for r in hist_runs])
             if m.get("crashesPerHour") is not None:
-                stab["builds"][bid] = (hist_runs + [{"t": pw.get("updated"), "cph": m["crashesPerHour"]}])[-STABILITY_RUNS:]
+                stab["builds"][bid] = (hist_runs + [{"t": slot, "cph": m["crashesPerHour"]}])[-STABILITY_RUNS:]
             vend = [v for v, x in (b.get("byVendor") or {}).items() if (x or {}).get("reports", 0) >= 1]
             add(b.get("name") or bid, b.get("repo"), "portwatch", m, c, {"asOf": pw.get("updated")},
                 {"gpu": vend})
