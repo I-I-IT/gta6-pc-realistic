@@ -13,7 +13,9 @@ A project is playable only when ONE evaluation passes all six:
 3. No immersion-breaking artefacts
 4. ≤ 16 GB VRAM
 5. ≤ 32 GB system RAM (site owner lowered it from 40 GB on 7 Dec 2026)
-6. No crashes, or very rare ones (≤ 1 per 5 hours)
+6. No crashes, or very rare ones (≤ 0.25 per hour, i.e. 1 per 4 hours; site owner raised it from 0.2 on 12 Dec 2026).
+   PortWatch's crash rate is averaged over the last 3 runs (one value per PortWatch update, kept in
+   `data/sources/stability-runs.json`) before the rule changes state, so one run's swing does not flip it.
 
 **Minimum testing (site owner, 1 Dec 2026):** the standings, verdict, leader, timeline and hardware estimates rely only
 on builds with **at least 25 RT-on PortWatch reports**. Builds with 15 to 24 go on the To watch tab (provisional);
