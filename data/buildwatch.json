@@ -1,6 +1,6 @@
 {
  "about": "Hand-graded from BuildWatch's own tests (buildwatch.online, builds.js), cross-checked with PortWatch's few RT-on reports and the repo's README, issues and pull requests. Worst figure wins. BuildWatch's scores and 'Playable' labels are never used. See CLAUDE.md.",
- "checkedAt": "2026-12-12T03:14:00Z",
+ "checkedAt": "2026-12-12T09:15:00Z",
  "entries": [
   {
    "name": "VIvidia",
@@ -588,18 +588,18 @@
    ],
    "bwName": "JAXE",
    "bwUpdated": "2026-12-10T13:47:00Z",
-   "checkedAt": "2026-12-10T16:50:00Z",
+   "checkedAt": "2026-12-12T09:15:00Z",
    "medianFps": 51.0,
    "low1": null,
    "p99Ms": 23.3,
    "vram": 8.18,
-   "ram": null,
+   "ram": 19.8,
    "rt": "partial",
    "rtNote": "BuildWatch re-tested it with RT on (Xbox Series X profile, 1920x1080 output with FSR 4.1.2 at native resolution, frame generation off). Neither BuildWatch nor the README says the RT lighting matches the console, and testers' settings show reduced RT shadow options (RT directional shadows low, RT dynamic shadows off), so partial",
    "artefacts": "breaking",
    "artefactNote": "BuildWatch's RX 9070 XT test lists no artefacts, but open issues on the current version (v2026.12.09.3) from several RX 6000 owners report lighting and reflections flickering black, black and blocky water reflections, pitch-black shadowed ground in daylight and flickering shadows; one tester says most of these do not show on the Series S profile",
-   "stability": null,
-   "stabilityNote": "No crash in BuildWatch's ~9-minute session (no frame over 50 ms; longest spike 34.4 ms). Open issues on the 9 Dec versions: crash logs from two testers (RX 9070 XT, RX 7900 XT) with no rate stated, an instant crash at start on 12.09.2 (RX 6700 XT), and one tester's frame rate falling to about 8 fps after 15-20 minutes until a restart; the freezes on 12.09.1 were fixed. One session cannot show at most one crash per 5 hours",
+   "stability": "occasional",
+   "stabilityNote": "testers' issues on the 10 Dec versions (newer than BuildWatch's test): one RX 9070 XT owner crashed after about 2 hours even with lower settings, an RX 6750 XT owner had the graphics card drop out or the PC crash in 7 of 8 sessions on 12.10.2 (none in 5 h 20 min on 12.09.3), and several others report crashing often; no crash rate is stated for the 11 and 12 Dec versions, which list no crash fix. BuildWatch's own ~9-minute session had no crash",
    "platforms": {
     "os": [
      "Windows"
@@ -608,10 +608,10 @@
      "AMD"
     ]
    },
-   "crossCheck": "BuildWatch's new test (10 Dec) on an RX 9070 XT 16 GB, Series X profile, 1080p native (FSR 4.1.2 Native), RT on, frame generation off: 51.5 fps average, 51.0 median, 41.0 minimum, 60 maximum, 19.4 ms median and 23.3 ms 99th-percentile frame time (42.9 fps 1% low), VRAM 5.82 to 8.18 GB over about 9 minutes; it now lists the build as AMD-only and notes the story has not been played through. Its earlier test (7 Dec, RT off, older version) gave 13 fps overall. README on GTA HUB (MrEikka/jaxe, last push 9 Dec, v2026.12.09.3): AMD Radeon RX 6000 and newer, High end or Low end profiles, no measurements. Issues: lighting and reflection glitches and crash logs on the current version (see artefacts and stability); one RX 6700 XT tester reports about 40-50 fps with frame generation on (RT state not stated), which does not count. Pull requests: launcher changes only (open: French interface, HDR fix). No PortWatch reports under this name. Re-read 10 Dec 16:50 UTC for the frame-spike rule: no new issues since 07:46 UTC; BuildWatch states a 34.4 ms longest spike in its test.",
-   "skeptic": "Took BuildWatch's 51.0 fps median rather than the 51.5 average or 60 peak, and its 23.3 ms 99th percentile as stated (no separate 1% low given); rendered fps at native 1080p with frame generation off on a high-end RX 9070 XT, so weaker cards will be slower. VRAM is the peak observed (8.18 GB); RAM has no figure (BuildWatch only says it is low). Artefacts set to breaking from testers' issues on RX 6000 cards (worst report wins) although BuildWatch's own test on a newer card shows none. RT marked partial because nobody says it matches the console, so the frame rate cannot pass the rule yet. Worst frame: BuildWatch's stated 34.4 ms longest spike over its ~9-minute session (105 active gameplay windows, 60 fps menus excluded; no frame over 50 ms), on the current version. The multi-second freezes in testers' issues were on 12.09.1 and reported fixed; the 5 fps one tester reports in one mission's transition (RX 6600, an older 12.08 version) and the 8 fps after 15-20 minutes another reports with frame generation on are not frame times measured on the current version, so they are not taken; a spike over 150 ms stated for the current version would fail the rule.",
+   "crossCheck": "BuildWatch's new test (10 Dec) on an RX 9070 XT 16 GB, Series X profile, 1080p native (FSR 4.1.2 Native), RT on, frame generation off: 51.5 fps average, 51.0 median, 41.0 minimum, 60 maximum, 19.4 ms median and 23.3 ms 99th-percentile frame time (42.9 fps 1% low), VRAM 5.82 to 8.18 GB over about 9 minutes; it now lists the build as AMD-only and notes the story has not been played through. Its earlier test (7 Dec, RT off, older version) gave 13 fps overall. README on GTA HUB (MrEikka/jaxe, last push 9 Dec, v2026.12.09.3): AMD Radeon RX 6000 and newer, High end or Low end profiles, no measurements. Issues: lighting and reflection glitches and crash logs on the current version (see artefacts and stability); one RX 6700 XT tester reports about 40-50 fps with frame generation on (RT state not stated), which does not count. Pull requests: launcher changes only (open: French interface, HDR fix). No PortWatch reports under this name. Re-read 10 Dec 16:50 UTC for the frame-spike rule: no new issues since 07:46 UTC; BuildWatch states a 34.4 ms longest spike in its test. Re-read 12 Dec 09:15 UTC (GTA HUB, v2026.12.12.2; README has no measurements and no changelog): new issues since 10 Dec report crashes on 12.10.2 (see stability), weather that never changes, a DOF switch with no effect and a launcher that will not update itself. One RX 6700 XT tester logged a run on 12.10.2 (Series S low-end profile, then textures raised to ultra and the upscaler to native in the game's menu, RT state not stated): process memory peaked at 19.8 GB committed and 10.6 GB resident, and single frames of 1,648 and 1,741 ms came during normal play with nothing being changed or loaded, besides 1.5-1.8 s frames right after the settings changes; the page file was in use. Merged PRs: launcher fixes only.",
+   "skeptic": "Took BuildWatch's 51.0 fps median rather than the 51.5 average or 60 peak, and its 23.3 ms 99th percentile as stated (no separate 1% low given); rendered fps at native 1080p with frame generation off on a high-end RX 9070 XT, so weaker cards will be slower. VRAM is the peak observed (8.18 GB). RAM is the 19.8 GB peak process commit a tester logged on 12.10.2 (resident memory peaked at 10.6 GB), the worst usage stated; BuildWatch gives no figure. Artefacts set to breaking from testers' issues on RX 6000 cards (worst report wins) although BuildWatch's own test on a newer card shows none. RT marked partial because nobody says it matches the console, so the frame rate cannot pass the rule anyway. Worst frame: 1,740.9 ms, the longest single frame the same tester logged during normal play on 12.10.2 (a newer version than BuildWatch's test, which gave a 34.4 ms longest spike), taken because worst figure wins and no later version claims a fix; that run had ultra textures on a 12 GB card with the page file in use and its RT state is not stated, and the 1.5-1.8 s frames right after the settings changes are not counted on their own. Stability set to occasional from the crash after about 2 hours (a rate of roughly one per 2 hours) and the repeated crashes others report on 12.10.2; no worse rate is stated in hours.",
    "fpsRt": "on",
-   "maxFrameMs": 34.4
+   "maxFrameMs": 1740.9
   },
   {
    "name": "CNF",
