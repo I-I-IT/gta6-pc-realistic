@@ -1,5 +1,5 @@
 {
-  "lastCheck": "2026-12-12T03:14:00Z",
+  "lastCheck": "2026-12-12T06:16:00Z",
   "notes": [
     {
       "t": "2026-12-12T00:22:00Z",
@@ -746,6 +746,38 @@
       },
       "skeptic": "Took 17.1 fps, the worst median stated: a tester's RX 7600 8 GB (16 GB RAM, Ryzen 5 5500, FSR Quality) on version 1.5.1, the game's own frames in the world before frame generation, from the tester's logs as read by the developer (1.5.6 gave 17.7 on the same PC). The README's own table (RX 7800 XT 16 GB, i5-13600KF, first two minutes in the world) gives a 33.8 to 34.2 ms median frame at 2560x1440 (about 29 fps), a short bench on a faster card. No measurement states whether ray tracing was on, so the frame rate is counted with the RT state not stated and the project stays out of the standings until an RT-on figure appears. VRAM is the developer's ~11.5 GB in use idle on a 16 GB card, RAM the 13.1 GB working set of an 18-minute played session (the README's 24 to 30 GB is committed memory, not use). 1% lows and the worst frame are left out: its P99 figures (36 to 145 ms) mix versions, scenes and memory-capped test runs. Version 1.7.5 at the time of reading.",
       "note": "Self-reported: a larp-amd-based layer (Windows, with Linux notes), developed on a Radeon RX 7800 XT 16 GB with an i5-13600KF; its worst stated median is a tester's 17.1 fps on an RX 7600 8 GB. The RT state of its measurements is not stated. 1 RT-on PortWatch report; unverified.",
+      "fpsRt": null
+    },
+    {
+      "name": "Dragon (nocx)",
+      "repo": "wtalal7025/nocx",
+      "aliases": [
+        "wtalal7025/dragon"
+      ],
+      "checkedAt": "2026-12-12T06:16:00Z",
+      "sourceUrl": "https://github.com/wtalal7025/nocx#what-you-get",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 38,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "rt": null,
+      "rtNote": "Its setup replaces Wine's old shader compiler, which otherwise leaves ray tracing off without saying so, and v0.0.5 fixed a ray-tracing fault, but its measurement does not say whether ray tracing was on",
+      "artefacts": null,
+      "artefactNote": "Not rated; no artefacts described in the README",
+      "stability": null,
+      "stabilityNote": "No crash rate stated; v0.0.5 closed a path where a missing buffer could reset the graphics card, and the README lists AMD driver timeouts that can freeze the screen or restart the desktop mid-game",
+      "platforms": {
+        "os": [
+          "Linux"
+        ],
+        "gpu": [
+          "AMD"
+        ]
+      },
+      "skeptic": "Took 38 fps, the floor it states for its one measured PC (RX 9070 XT 16 GB, 1440p output, FSR drawing at 0.667 size, frame generation off), below the 40 to 46 fps it calls typical and the 50 fps peak; no median is stated. The frame-generated runs (floor 25, typical 29 to 30 at 1440p; floor 24 at 4K) are not counted. The README does not say whether ray tracing was on for this measurement, so the figure is counted with the RT state not stated and the project stays out of the standings until an RT-on figure appears. 16 GB of video memory and 16 GB of RAM are the test PC's installed sizes, not usage; its 8 GB and 10-12 GB presets are estimates, not measurements. No 1% low or worst frame is stated. Version 0.0.6 at the time of reading (the game itself is unchanged from 0.0.5).",
+      "note": "Self-reported by the developer on one Radeon RX 9070 XT 16 GB with 16 GB of RAM under Linux (Proton), version 0.0.6, rendered frames only; RT state not stated. Renamed Dragon (formerly nocx), built on CNF, Larp and Jaxe work for AMD RDNA 2 to 4. 0 RT-on PortWatch reports; unverified.",
       "fpsRt": null
     }
   ],
