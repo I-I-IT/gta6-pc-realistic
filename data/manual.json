@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-12T12:13:00Z",
+  "lastCheck": "2026-12-12T15:15:59Z",
   "notes": [
+    {
+      "t": "2026-12-12T15:15:59Z",
+      "text": "VIctory-xmem (lobomfz/VIctory-xmem, 117 RT-on PortWatch reports) passes the crash rule for the first time: under the site owner's new limit of one crash per 4 hours, averaged over the last three checks, its 0.24 crashes per hour with RT on is within it, so it moves to 2 of 6 (20.1 fps median with RT on). New on PortWatch: vodka-rdna (VGLALALA/vodka-rdna), a fork of vodka for AMD cards, enters at 1 of 6 from its README (41.1 fps average and 36.3 fps 1% lows with RT on, in three 2-minute rounds of the opening scene on one RX 7900 XTX, unverified); testers' open issues on its current versions report missing sunlight, black textures and ray tracing not working on single cards each. MiniXS still leads at 4 of 6."
+    },
     {
       "t": "2026-12-12T00:22:00Z",
       "text": "MiniXS (Androtim/MiniXS, 118 RT-on PortWatch reports) leads again, at 4 of the 6 rules: its crash rate with RT on falls to 0.20 per hour, right at the limit of one crash per 5 hours, so the crash rule passes. Its median with RT on is 24.5 fps, still well short of 35. vodka, a little faster at 26.7 fps, stays at 3 of 6 with LarpCity, victory-bogdy and Gimmzy."
@@ -118,10 +122,6 @@
     {
       "t": "2026-12-08T00:45:00Z",
       "text": "BuildWatch tested a new CNF-based fork, larp-dilih (RicerBoy/DropItLikeItsHot), with RT on at 4K output: 19.7 fps median, 1% lows 16.2. It joins the standings at 1/6. BuildWatch's re-test of Darner was with RT off (18.1 fps median), so it gives no RT-on figure."
-    },
-    {
-      "t": "2026-12-07T21:20:00Z",
-      "text": "GIMZZY (no public repo) reached 30 RT-on PortWatch reports and joins the standings: 2/6, 23.1 fps median with RT on. BuildWatch re-tested larp v1.2.4 with RT on: 26.9 fps median, 1% lows 15.9; still fails the fps rule."
     }
   ],
   "entries": [
@@ -662,7 +662,7 @@
     {
       "name": "Boxon",
       "repo": "CaullenOmdahl/Boxon",
-      "checkedAt": "2026-12-12T00:22:00Z",
+      "checkedAt": "2026-12-12T15:15:59Z",
       "sourceUrl": "https://github.com/CaullenOmdahl/Boxon#benchmarks",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
@@ -685,8 +685,8 @@
           "AMD"
         ]
       },
-      "skeptic": "Took 22.9 fps, the slowest RT-on median in its README's v0.9.0 table (12 Dec 2026: Max preset, 3840x2160 output at full render scale), below its Series X preset's 23.3 and Series S preset's 29.8; the 32.9 fps Bare preset has ray tracing off and is not used. This replaces the 21.0 fps of the 11 Dec table, which the README no longer states, as v0.9.0 is a new release (its ray tracing now runs in software by default). 1% lows: kept at 12.3 fps, the Series S figure the README stated earlier with a run-to-run spread of 12 to 22 fps; the new table's worst RT-on 1% low is 18.3 fps (Max preset), but the worst stated figure is kept. The worst frame is from the project's own issue #236: spike frames of 306 to 329 ms in the ~21-second cutscene that opens each bench save (Series X preset, RT on), not a loading screen, so over 150 ms; its in-world frames peak at about 145 to 155 ms in the first seconds (issue #235). VRAM is the most it states in use, 12.9 GB of a 15.2 GB budget (issue #236; the new table peaks at 12.1 GB); 62 GiB is the PC's installed RAM, not usage, so RAM is unknown. No frame generation; rendered fps, uncapped, warm shader cache. RT counted as partial: it does not say the lighting matches the console.",
-      "note": "Self-reported by the developer on one PC: Radeon RX 6800 16 GB, Ryzen 9 5900X, CachyOS Linux with its own Wine and Mesa RADV builds, its own runtime (not a larp or VIctory fork; v0.9.0 table), presets with RT on and rendered frames only. 1 RT-on PortWatch report; unverified.",
+      "skeptic": "Took 22.9 fps, the slowest RT-on median in its README's table (re-measured 12 Dec 2026 for v0.11.0: Max preset, 3840x2160 output at full render scale), below its Series X preset's 23.1 and Series S preset's 30.1; the 31.8 fps Bare preset has ray tracing off and is not used. This replaces the 21.0 fps of the 11 Dec table, which the README no longer states, as v0.9.0 is a new release (its ray tracing now runs in software by default). 1% lows: kept at 12.3 fps, the Series S figure the README stated earlier with a run-to-run spread of 12 to 22 fps; the current table's worst RT-on 1% low is 15.5 fps (Max preset), but the worst stated figure is kept. The worst frame is from the project's own issue #236: spike frames of 306 to 329 ms in the ~21-second cutscene that opens each bench save (Series X preset, RT on), not a loading screen, so over 150 ms; its in-world frames peak at about 145 to 155 ms in the first seconds (issue #235). VRAM is the most it states in use, 12.9 GB of a 15.2 GB budget (issue #236; the current table peaks at 11.0 GB); 62 GiB is the PC's installed RAM, not usage, so RAM is unknown. No frame generation; rendered fps, uncapped, warm shader cache. RT counted as partial: it does not say the lighting matches the console.",
+      "note": "Self-reported by the developer on one PC: Radeon RX 6800 16 GB, Ryzen 9 5900X, CachyOS Linux with its own Wine and Mesa RADV builds, its own runtime (not a larp or VIctory fork; v0.11.0 table), presets with RT on and rendered frames only. 1 RT-on PortWatch report; unverified.",
       "fpsRt": "on"
     },
     {
@@ -779,6 +779,36 @@
       "skeptic": "Took 38 fps, the floor it states for its one measured PC (RX 9070 XT 16 GB, 1440p output, FSR drawing at 0.667 size, frame generation off), below the 40 to 46 fps it calls typical and the 50 fps peak; no median is stated. The frame-generated runs (floor 25, typical 29 to 30 at 1440p; floor 24 at 4K) are not counted. The README does not say whether ray tracing was on for this measurement, so the figure is counted with the RT state not stated and the project stays out of the standings until an RT-on figure appears. 16 GB of video memory and 16 GB of RAM are the test PC's installed sizes, not usage; its 8 GB and 10-12 GB presets are estimates, not measurements. No 1% low or worst frame is stated. Version 0.0.6 at the time of reading (the game itself is unchanged from 0.0.5).",
       "note": "Self-reported by the developer on one Radeon RX 9070 XT 16 GB with 16 GB of RAM under Linux (Proton), version 0.0.6, rendered frames only; RT state not stated. Renamed Dragon (formerly nocx), built on CNF, Larp and Jaxe work for AMD RDNA 2 to 4. 0 RT-on PortWatch reports; unverified.",
       "fpsRt": null
+    },
+    {
+      "name": "vodka-rdna",
+      "repo": "VGLALALA/vodka-rdna",
+      "checkedAt": "2026-12-12T15:15:59Z",
+      "sourceUrl": "https://github.com/VGLALALA/vodka-rdna#performance-on-amd",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 41.1,
+      "low1": 36.3,
+      "maxFrameMs": 29.8,
+      "vram": null,
+      "ram": null,
+      "rt": "partial",
+      "rtNote": "Its AMD benchmark runs with ray tracing on (Series X profile, frame generation off); it does not say the lighting matches the console, and one tester on an RX 7900 XT reports ray tracing not working on v1.2.0",
+      "artefacts": "breaking",
+      "artefactNote": "Open issues from several RDNA 3 owners on v1.2.0 to v1.2.2 (12 Dec): no sunlight when on foot (RX 7800 XT, v1.2.2), ray tracing not working with black textures (RX 7900 XT, v1.2.0), blocky sun reflections on water and car glass and solid black shadows under bird flocks (RX 7900 XTX, v1.2.0 and v1.2.1), flickering white and black textures (RX 7600 XT, v1.2.1). The maintainer says v1.2.2 restores the glass pass on RX 6000 and RX 7000 cards; the other faults are open",
+      "stability": null,
+      "stabilityNote": "No crash rate stated. The README says its first start once ended with the driver resetting the card and later starts ran clean for seven minutes; open issues on v1.2.x report driver crashes while playing (RX 9070 XT, v1.2.2) and repeated device-removed crashes, without play times",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "AMD"
+        ]
+      },
+      "skeptic": "Took the worst of its three 120-second RT-on rounds (41.1 fps average, rounds 1 and 2) as the frame rate, the worst 1% low stated (36.3 fps, round 2) and the longest frame stated (29.8 ms, round 2, every frame logged). All three rounds are in the opening scene with the camera turning, on one RX 7900 XTX with a Ryzen 7 9800X3D, at 1920x1080 with no upscaler and a 60 fps cap, measured on 11 Dec; no open-world run or play session is given, so the city could only be slower and spikier. The README states an average, not a median. The NVIDIA tables in the README are VODKA's own figures for VODKA, not this fork, and are not used. 32 GB is the test PC's installed RAM, not usage, so VRAM and RAM are left empty. RT counted as partial: it does not say the lighting matches the console. Artefacts counted as breaking from testers' open issues on the current versions (missing sunlight, black textures, broken RT on single cards each).",
+      "note": "Self-reported by the developer on one Radeon RX 7900 XTX with a Ryzen 7 9800X3D and 32 GB under Windows, Series X profile, RT on, frame generation off, three 2-minute rounds in the opening scene. An AMD fork of VODKA, new on PortWatch with 1 RT-on report and no frame rate there; unverified.",
+      "fpsRt": "on"
     }
   ],
   "watchlist": [],
