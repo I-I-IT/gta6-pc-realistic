@@ -118,6 +118,10 @@ When a BuildWatch test states it, put it in that entry's `p99Ms` in `data/buildw
 1. `python3 scripts/update.py`. It fetches PortWatch Lab (the site, which may return 403 from cloud machines, and the copy PortWatch commits to
    github.com/4lwayz/portwatch-vi; the newest wins), grades it, and writes the data files.
    If it prints a WARNING, carry on; the page shows the error and uses the last good copy.
+   **Unreachable hosts (site owner, 13 Dec 2026):** before saying a site is not accessible, try another DNS
+   (DNS-over-HTTPS, e.g. Cloudflare's, then `curl --resolve`, as `update.py` does for PortWatch). Only a proxy refusal
+   ("CONNECT tunnel failed, response 403", "network settings don't allow this host") means the session itself blocks it;
+   say that plainly, and that the site owner may have it allowed elsewhere.
 2. Hand-check projects (budget: about 15 repo reads per run, biggest movers first):
    - Projects in `data/manual.json` → `watchlist` without a repo: search GitHub
      (`https://api.github.com/search/repositories?q=<name>`) and add the repo once found with confidence. Do not mention
