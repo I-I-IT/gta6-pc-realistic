@@ -6,9 +6,12 @@
    "repoUrl": "https://github.com/ka1qux/clancy-larp",
    "repoKey": "ka1qux/clancy-larp",
    "verified": true,
-   "fidelity": 92.0,
+   "fidelity": 89.0,
    "shortcuts": [
-    "Fair run: -2 replacement shaders on (87 of the game's shaders, compiled from its own source)"
+    "Fair run: -2 87 replacement shaders",
+    "Default config: -3 FSR/DLSS in place of the game's own upscaler",
+    "Default config: -3 87 replacement shaders by default",
+    "Default config: -3 lets draws go ahead without their pipeline"
    ],
    "renderRes": null,
    "vendors": [
@@ -57,13 +60,12 @@
    "repoUrl": "https://github.com/skuza-oss/vodka",
    "repoKey": "skuza-oss/vodka",
    "verified": true,
-   "fidelity": 70.0,
+   "fidelity": 83.0,
    "shortcuts": [
-    "Fair run: -1 dropped draws (0.42 a frame at most)",
-    "Fair run: -2 94 replacement shaders",
+    "Fair run: -2 108 replacement shaders",
     "Default config: -10 renders 540p by default (the console renders 720p)",
     "Default config: -3 adds RCAS sharpening",
-    "Default config: -3 94 replacement shaders by default",
+    "Default config: -3 108 replacement shaders by default",
     "Default config: -3 lets draws go ahead without their pipeline"
    ],
    "renderRes": "540p",
@@ -72,8 +74,24 @@
    ],
    "runs": [
     {
-     "date": "2026-12-11",
+     "date": "2026-12-13",
      "ours": true,
+     "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 24.0,
+     "avgFps": 24.3,
+     "low1Fps": 19.0,
+     "p99Ms": null,
+     "longestMs": null,
+     "pacing": null,
+     "frameLog": "per-second",
+     "peakVramGb": 6.5,
+     "peakRamGb": 11.1,
+     "frameGen": "Off"
+    },
+    {
+     "date": "2026-12-11",
+     "ours": false,
      "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
      "profile": "Xbox Series S",
      "medianFps": 27.0,
@@ -89,7 +107,7 @@
     },
     {
      "date": "2026-12-11",
-     "ours": true,
+     "ours": false,
      "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
      "profile": "Xbox Series S",
      "medianFps": 21.0,
@@ -133,6 +151,38 @@
      "frameLog": "per-second",
      "peakVramGb": 8.4,
      "peakRamGb": 10.2,
+     "frameGen": "Off"
+    },
+    {
+     "date": "2026-12-12",
+     "ours": false,
+     "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 56.0,
+     "avgFps": 54.7,
+     "low1Fps": 49.0,
+     "p99Ms": 20.9,
+     "longestMs": 38.9,
+     "pacing": 100.0,
+     "frameLog": "per-frame",
+     "peakVramGb": 7.7,
+     "peakRamGb": 16.5,
+     "frameGen": "Off"
+    },
+    {
+     "date": "2026-12-12",
+     "ours": false,
+     "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 22.0,
+     "avgFps": 22.6,
+     "low1Fps": 18.0,
+     "p99Ms": null,
+     "longestMs": null,
+     "pacing": null,
+     "frameLog": "per-second",
+     "peakVramGb": 6.5,
+     "peakRamGb": 15.8,
      "frameGen": "Off"
     }
    ],
@@ -494,6 +544,54 @@
     "nvidia"
    ],
    "runs": [],
+   "improbable": []
+  },
+  {
+   "id": "larp-rtx",
+   "name": "LarpRTX",
+   "repoUrl": "https://github.com/cixxwastaken/larp-rtx",
+   "repoKey": "cixxwastaken/larp-rtx",
+   "verified": false,
+   "fidelity": null,
+   "shortcuts": [],
+   "renderRes": null,
+   "vendors": [
+    "nvidia"
+   ],
+   "runs": [
+    {
+     "date": "2026-12-12",
+     "ours": false,
+     "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 45.0,
+     "avgFps": 45.8,
+     "low1Fps": 38.7,
+     "p99Ms": null,
+     "longestMs": null,
+     "pacing": 100.0,
+     "frameLog": "per-second",
+     "peakVramGb": 10.4,
+     "peakRamGb": 10.2,
+     "frameGen": "Off"
+    },
+    {
+     "date": "2026-12-12",
+     "ours": false,
+     "gpu": "NVIDIA RTX 5070 12 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 39.0,
+     "avgFps": 39.3,
+     "low1Fps": 30.0,
+     "p99Ms": 33,
+     "longestMs": 100.5,
+     "pacing": 100.0,
+     "frameLog": "per-frame",
+     "peakVramGb": 7.2,
+     "peakRamGb": 11.1,
+     "frameGen": "Off"
+    }
+   ],
    "improbable": []
   },
   {
@@ -1071,5 +1169,5 @@
    "improbable": []
   }
  ],
- "fetched": "2026-12-12T21:16:06Z"
+ "fetched": "2026-12-13T00:18:59Z"
 }

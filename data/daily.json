@@ -1,6 +1,33 @@
 {
   "days": [
     {
+      "date": "2026-12-13",
+      "coveredUntil": "2026-12-13T00:10:45Z",
+      "intro": "LarpCity merged another large batch of fixes: sunlight showing only in flickering squares on NVIDIA cards under Linux, coloured blocks over the picture and fringes on water on smaller cards, about 2.5 GB less video memory at native 4K on 12 GB NVIDIA cards, and less GPU work each frame for ray-traced scenes. vodka released v0.7.0, which adds Radeon support, and larp-amd its 4.7 versions, both pushed straight to their main branches rather than through pull requests, so they are not listed here; testers of both report new crashes on some Radeon cards. On the tracker, vodka takes the lead at 4 of 6 as its ray tracing rating with RT on reaches 0.80.",
+      "projects": [
+        {
+          "name": "LarpCity",
+          "repo": "larpcity/larp",
+          "improved": [
+            "On NVIDIA cards under Linux (Proton), the sun no longer lights only a few flickering 16x16 squares of the picture: the shader that sorts shadow tiles is replaced with one that counts them correctly.",
+            "With the Series S profile on cards under 10 GB, green and yellow blocks over the top of the picture and fringes on water should be gone: textures the game discards before reading are now cleared, as on the console.",
+            "On larger NVIDIA cards, a shared texture pool is now sized by need instead of up front; the authors report about 2.5 GB less video memory at native 4K on a 12 GB card.",
+            "Less work per frame: updates of the ray-tracing structures no longer decode their geometry again (the authors count 97 to 150 small GPU jobs a frame saved in the world), video memory is released without holding up other threads, and shader and pipeline bookkeeping is cheaper. These may raise frame rates or reduce hitches; no measured gain in play is stated. The F10 settings menu also draws about 3.5 times faster at 4K, where each key press in it took about 50 ms.",
+            "Fewer crashes from internal faults: shader preparation recovers from an internal error instead of failing, draws with a missing resource now read blank data instead of stale memory, a memory request is retried after memory pressure, oversized textures are refused cleanly, and a PC with no usable DirectX 12 device now stops with a clear message instead of crashing later at an unrelated address. Shader translation fixes bring some compute shaders closer to the console's; these may fix rendering faults, though none is tied to a named visible one.",
+            "Controls and settings: optional gradual keyboard steering for vehicles, the weapon wheel follows where the mouse points, the render scale now works with the upscaler off, switches such as HDR accept on/off in any case, GE-Proton versions are recognised on Linux, and on PCs whose graphics share system memory the texture streaming budget is no longer cut by that shared reservation.",
+            "Tests, CI, measurement tools, translations of the F10 controls page, documentation and safer loading of system libraries; none affects play."
+          ]
+        }
+      ],
+      "todo": [
+        "vodka: testers of v0.7.0 report a crash at startup on Radeon cards (RX 7600, RX 9060 XT) and a GPU hang about a second after entering the world on Linux with an NVIDIA card; other new issues report broken shadows and water reflections on the AMD build, a crash when loading a save from the menu, controls that stop responding after switching to 60 fps, and an RX 6600M 8 GB at about 21 fps median with video memory over budget and frequent hitches.",
+        "larp-amd: on 4.7.x, testers report the graphics card being reset during a gas-station robbery mission on an RX 9070 XT and seconds after entering the world on an RX 6800 XT, missing or slow-loading textures while driving, uneven frame pacing despite higher frame rates, and a softer picture than LarpCity 1.3.0's AMD build at the same settings.",
+        "victory-bogdy: crashes in a mission and on entering a bunker, random GPU crashes and driver timeouts, and on an RX 9070 XT faces, the phone, map and pause menu loading late on V2.1.0.",
+        "JAXE: a reproducible freeze then crash in a chapter 5 helicopter scene on an RX 7900 XT, a frame-rate collapse when entering a safe code, and under 30 fps on an RX 9060 XT that a tester traces to memory copies on the processor.",
+        "LarpCity: on the v1.3.1 test builds, random GPU hangs on NVIDIA under Linux (a tester says a fix is ready on a branch), people vanishing with a bright halo in rooms every 15 seconds, letterboxed pictures drawn at half width so they look softer, and blurry visuals with rainbow smudges on an Intel Arc B570."
+      ]
+    },
+    {
       "date": "2026-12-12",
       "coveredUntil": "2026-12-12T00:10:48Z",
       "intro": "victory-bogdy makes V2.1.0 its recommended release, with the author reporting smoother play on an AMD card; LarpCity merged a large batch of fixes (black in-game phone photos on AMD, fullscreen on Linux desktops, controllers, help with graphics-driver timeouts); and vodka's v0.5.4 keeps frame generation working on 8 GB cards and stops shader preparation from exhausting memory on 32 GB PCs. vodka also pushed v0.5.5 and v0.6.0 straight to its main branch rather than through pull requests, so they are not listed here; testers report v0.5.5 slower than v0.5.4 on some 8 GB laptops. On the tracker, MiniXS leads again at 4 of 6 as its crash rate with RT on reaches the limit.",

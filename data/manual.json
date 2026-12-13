@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-12T21:14:47Z",
+  "lastCheck": "2026-12-13T00:13:00Z",
   "notes": [
+    {
+      "t": "2026-12-13T00:13:00Z",
+      "text": "vodka (skuza-oss/vodka, 258 RT-on PortWatch reports) takes the lead at 4 of the 6 rules: its ray tracing rating from RT-on reports reaches 0.80, the mark for console quality, so the RT rule passes. It ties MiniXS at 4 of 6 and is ahead on frame rate (27.1 fps median with RT on against 24.5), both still well short of 35. New on the watchlist at 0 of 6: LarpRTX (cixxwastaken/larp-rtx), a LarpCity fork for NVIDIA RTX cards; its own figure, a 32.4 fps median with RT on from one RTX 4070 (unverified), is under 35, and it does not say its lighting matches the console."
+    },
     {
       "t": "2026-12-12T15:15:59Z",
       "text": "VIctory-xmem (lobomfz/VIctory-xmem, 117 RT-on PortWatch reports) passes the crash rule for the first time: under the site owner's new limit of one crash per 4 hours, averaged over the last three checks, its 0.24 crashes per hour with RT on is within it, so it moves to 2 of 6 (20.1 fps median with RT on). New on PortWatch: vodka-rdna (VGLALALA/vodka-rdna), a fork of vodka for AMD cards, enters at 1 of 6 from its README (41.1 fps average and 36.3 fps 1% lows with RT on, in three 2-minute rounds of the opening scene on one RX 7900 XTX, unverified); testers' open issues on its current versions report missing sunlight, black textures and ray tracing not working on single cards each. MiniXS still leads at 4 of 6."
@@ -118,10 +122,6 @@
     {
       "t": "2026-12-08T12:20:00Z",
       "text": "New larp fork K0rruptt (Korruptt-cd/K0rruptt, tuned for 16 GB RAM and 8 GB cards) added from its README: claimed 26 fps rendered with RT on and 1% lows about 20 on an RTX 4060 Laptop. Unverified, no PortWatch reports yet."
-    },
-    {
-      "t": "2026-12-08T00:45:00Z",
-      "text": "BuildWatch tested a new CNF-based fork, larp-dilih (RicerBoy/DropItLikeItsHot), with RT on at 4K output: 19.7 fps median, 1% lows 16.2. It joins the standings at 1/6. BuildWatch's re-test of Darner was with RT off (18.1 fps median), so it gives no RT-on figure."
     }
   ],
   "entries": [
@@ -838,6 +838,36 @@
       },
       "skeptic": "Took 28.9 fps, the slower of the two runs in its README (a recorded 600-second drive through the city; the 200-second house run gives 29.6), both on one RTX 5090 at 3840x2160 with the game's own upscaler, no frame generation and the default 30 fps cap, so the frame rate cannot go above about 30. The README states means, not medians, and no 1% lows (only that 9 of 106 five-second windows of the drive were under 26 fps), so 1% lows are left empty. The worst frame is the longest stated on its findings page (docs/findings-palmline.md): 2,528 ms early in the world in an uncapped RT-on house run of 8 Dec (other RT-on runs: 1,378 ms, 1,086 ms at the world's start, 874 ms), not a menu or loading screen, so far over 150 ms; the README's 46 ms is for the house run after loading. VRAM is the most it states in use: 21.7 GB on the 32 GB card after 9 minutes of driving, as a texture cache grows to the card's budget (10.4 GB in the house after 2 minutes; held at 10.4 to 10.7 GB when that cache was bounded), so it may stay lower on a 16 GB card, but the worst stated figure is taken. RAM is the 10.5 GB resident in the drive; the 32 GB of committed memory it also gives is mostly not resident and is not usage, and 96 GB is the PC's installed RAM. RT counted as partial: it does not say the lighting matches the console. A README cannot make a build playable.",
       "note": "Self-reported by the developer on one PC (RTX 5090 32 GB, Ryzen 7 9800X3D, Windows), 3840x2160 with the game's own upscaler, RT on, default 30 fps cap, rendered frames only. A fork of LarpCity, new on PortWatch with 1 RT-on report; unverified.",
+      "fpsRt": "on"
+    },
+    {
+      "name": "LarpRTX",
+      "repo": "cixxwastaken/larp-rtx",
+      "checkedAt": "2026-12-13T00:13:00Z",
+      "sourceUrl": "https://github.com/cixxwastaken/larp-rtx/blob/main/FORK.md#status",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 32.4,
+      "low1": null,
+      "maxFrameMs": null,
+      "vram": null,
+      "ram": null,
+      "rt": "partial",
+      "rtNote": "A LarpCity fork tuned for NVIDIA RTX cards with ray tracing on; every figure it states is with ray tracing on. It does not say the lighting matches the console",
+      "artefacts": null,
+      "artefactNote": "Not described in the README or its notes; no testers' issues filed yet",
+      "stability": null,
+      "stabilityNote": "No crash rate stated. Its notes say the crash its memory-window fix targets has not come back over several hours of one person's play, while a rarer case of the related memory errors still shows up now and then",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "NVIDIA"
+        ]
+      },
+      "skeptic": "Took 32.4 fps, the lowest RT-on median the project states: v0.2.0's 40-minute drive on its older LarpCity v1.3.0 base. v0.3.0 (now on LarpCity main) is stated at 33 to 35 fps median over four sessions on the same route (33.1 fps over 17 minutes with its fast-trace switch on), which it calls the same frame rate; the worst figure is kept. All on one RTX 4070 12 GB with a Ryzen 7 7800X3D at 1920x1080 with DLSS Ultra Quality, rendered frames (the fork has no frame generation). The 28.2 fps it gives is a 95th percentile, not a 1% low, so 1% lows are left empty; no longest frame, video memory or RAM use is stated (12 GB is the card's size). actiVIty's two testers' fair-test runs (45 and 39 fps median on an RTX 5070 Ti and an RTX 5070, longest logged frame 100.5 ms) come from single cards and are shown, not graded. RT counted as partial: it does not say the lighting matches the console. A README cannot make a build playable.",
+      "note": "Self-reported by the developer on one PC (RTX 4070 12 GB, Ryzen 7 7800X3D, Windows), 1920x1080 with DLSS Ultra Quality, RT on, rendered frames only, play sessions on one driving route. A fork of LarpCity, not on PortWatch; unverified.",
       "fpsRt": "on"
     }
   ],

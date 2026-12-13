@@ -1,6 +1,6 @@
 {
   "about": "Hardware support tracks (site owner, 8 Dec 2026), kept by hand by the scheduled check from tracked projects' issues and pull requests (scripts/hw_watch.py finds leads). Plain-language summaries, repo links only, figures are the authors' or testers' own with their RT state. Never graded. See CLAUDE.md.",
-  "checkedAt": "2026-12-12T00:22:00Z",
+  "checkedAt": "2026-12-13T00:16:38Z",
   "reddit": {
     "reachable": false,
     "note": "Reddit is not read yet: the cloud check cannot reach it."
@@ -50,6 +50,33 @@
         "note": "Its README's own figure (v0.4.0, a 120-second open-world run on the Series S preset, 1080p from a 720p render, no frame generation; 1% lows 23.4 fps), unverified. A tester on the same card reports 18-26 fps on the heavier Series X preset with the RT state not stated."
       },
       "items": [
+        {
+          "date": "2026-12-12",
+          "project": "MiniXS",
+          "repo": "Androtim/MiniXS",
+          "kind": "pr",
+          "number": 637,
+          "state": "merged",
+          "text": "On 8 GB cards at 4K with ray tracing on, MiniXS no longer reserves more texture memory than the card can hold, which had pushed about 300 MB into slower system RAM; other resolutions and card sizes are unchanged."
+        },
+        {
+          "date": "2026-12-12",
+          "project": "LarpCity",
+          "repo": "larpcity/larp",
+          "kind": "pr",
+          "number": 6271,
+          "state": "merged",
+          "text": "On cards under 10 GB with the Series S profile, green and yellow blocks over the top of the picture and coloured fringes on water should be gone: textures that share memory on these cards are now cleared before the game reads them, as on the console."
+        },
+        {
+          "date": "2026-12-12",
+          "project": "MiniXS",
+          "repo": "Androtim/MiniXS",
+          "kind": "issue",
+          "number": 649,
+          "state": "open",
+          "text": "Testers' logs from MiniXS v2.1.2 on 8 GB Radeon cards at 1080p (Series S profile, no frame generation): an RX 6600 with ray tracing off reaches the world at a 17.7 fps median over 36 seconds, with video memory just over budget and rainbow-coloured textures; another RX 6600 run, about 20% over budget, falls to 2.2 fps; an RX 7600 with ray tracing on has its graphics card reset before reaching the world."
+        },
         {
           "date": "2026-12-11",
           "project": "LarpCity",
@@ -262,6 +289,15 @@
         "note": "A tester's report in its issues (v2.1.1, Series S profile at 900p with DLSS Balanced, no frame generation): 27.0 fps median in the world, slowest stretch 21.3, over only about a minute, with many textures not loaded and a crash; unverified."
       },
       "items": [
+        {
+          "date": "2026-12-11",
+          "project": "LarpCity",
+          "repo": "larpcity/larp",
+          "kind": "issue",
+          "number": 5887,
+          "state": "closed",
+          "text": "A tester tuning an RTX 3050 Laptop 4 GB at 720p (DLSS, no frame generation, on a locally patched build) measures frames of about 82-85 ms at one busy spot, about 12 fps, and finds the texture streaming budget works best at exactly 2,400 MB: a little more or less memory is 4 to 29% slower. The RT state is not stated."
+        },
         {
           "date": "2026-12-11",
           "project": "vodka",
