@@ -306,8 +306,8 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
 
   // Notes the site owner pins (manual.json notes with "pinned": true) show first on the Tracker tab.
   function pinnedHtml(d){
-    return (d.notes||[]).filter(function(n){return n&&n.pinned;}).map(function(n){
-      return '<section><div class="pin" role="note"><span class="label">Note · '+esc(day(n.t))+'</span>'+(n.title?'<h3>'+esc(n.title)+'</h3>':'')+'<p class="lede">'+esc(n.text)+'</p></div></section>';
+    return (d.notes||[]).filter(function(n){return n&&n.pinned;}).sort(function(a,b){return (b.t||'').localeCompare(a.t||'');}).map(function(n){
+      return '<section><div class="pin" role="note"><span class="label">Note · '+esc(day(n.t))+'</span>'+(n.title?'<h3>'+esc(n.title)+'</h3>':'')+'<p class="lede">'+esc(n.text).split(/\n\s*\n/).join('</p><p class="lede">')+'</p></div></section>';
     }).join('');
   }
 
