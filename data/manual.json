@@ -1,5 +1,5 @@
 {
-  "lastCheck": "2026-12-13T03:30:00Z",
+  "lastCheck": "2026-12-13T06:13:17Z",
   "notes": [
     {
       "t": "2026-12-13T00:13:00Z",
@@ -783,7 +783,7 @@
     {
       "name": "vodka-rdna",
       "repo": "VGLALALA/vodka-rdna",
-      "checkedAt": "2026-12-12T15:15:59Z",
+      "checkedAt": "2026-12-13T06:13:17Z",
       "sourceUrl": "https://github.com/VGLALALA/vodka-rdna#performance-on-amd",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
@@ -795,9 +795,9 @@
       "rt": "partial",
       "rtNote": "Its AMD benchmark runs with ray tracing on (Series X profile, frame generation off); it does not say the lighting matches the console, and one tester on an RX 7900 XT reports ray tracing not working on v1.2.0",
       "artefacts": "breaking",
-      "artefactNote": "Open issues from several RDNA 3 owners on v1.2.0 to v1.2.2 (12 Dec): no sunlight when on foot (RX 7800 XT, v1.2.2), ray tracing not working with black textures (RX 7900 XT, v1.2.0), blocky sun reflections on water and car glass and solid black shadows under bird flocks (RX 7900 XTX, v1.2.0 and v1.2.1), flickering white and black textures (RX 7600 XT, v1.2.1). The maintainer says v1.2.2 restores the glass pass on RX 6000 and RX 7000 cards; the other faults are open",
+      "artefactNote": "Open issues from several AMD owners on v1.2.0 to v1.3.0 (12 Dec): no sunlight when on foot (RX 7800 XT) or missing direct sunlight (RX 6800 XT, v1.2.3), ray tracing not working (RX 7900 XT with black textures, RX 6700 XT on v1.2.3), blocky sun reflections on water and car glass and solid black shadows under bird flocks (RX 7900 XTX), flickering white and black textures (RX 7600 XT), and dark square blocks on object edges against the sky that v1.2.3 did not have (RX 9060 XT, v1.3.0). v1.3.2 ports VODKA v0.7.0's ray-traced shadow and lighting fixes; these issues are still open",
       "stability": null,
-      "stabilityNote": "No crash rate stated. The README says its first start once ended with the driver resetting the card and later starts ran clean for seven minutes; open issues on v1.2.x report driver crashes while playing (RX 9070 XT, v1.2.2) and repeated device-removed crashes, without play times",
+      "stabilityNote": "No crash rate stated. The README says its first start once ended with the driver resetting the card and later starts ran clean for seven minutes. Since v1.3.0 (12-13 Dec) testers have opened many crash issues: crashes on loading into the world or a save (several, including an RX 9070 XT on v1.3.3), an RX 9070 XT hanging on the first in-world frame on every start since v1.3.0 (v1.3.3 says it fixes these hangs), and device-removed and driver crashes while playing, without play times. An RX 6600 owner reports drops to about 6 fps with multi-second hitches",
       "platforms": {
         "os": [
           "Windows"
@@ -868,6 +868,36 @@
       },
       "skeptic": "Took 32.4 fps, the lowest RT-on median the project states: v0.2.0's 40-minute drive on its older LarpCity v1.3.0 base. v0.3.0 (now on LarpCity main) is stated at 33 to 35 fps median over four sessions on the same route (33.1 fps over 17 minutes with its fast-trace switch on), which it calls the same frame rate; the worst figure is kept. All on one RTX 4070 12 GB with a Ryzen 7 7800X3D at 1920x1080 with DLSS Ultra Quality, rendered frames (the fork has no frame generation). The 28.2 fps it gives is a 95th percentile, not a 1% low, so 1% lows are left empty; no longest frame, video memory or RAM use is stated (12 GB is the card's size). actiVIty's two testers' fair-test runs (45 and 39 fps median on an RTX 5070 Ti and an RTX 5070, longest logged frame 100.5 ms) come from single cards and are shown, not graded. RT counted as partial: it does not say the lighting matches the console. A README cannot make a build playable.",
       "note": "Self-reported by the developer on one PC (RTX 4070 12 GB, Ryzen 7 7800X3D, Windows), 1920x1080 with DLSS Ultra Quality, RT on, rendered frames only, play sessions on one driving route. A fork of LarpCity, not on PortWatch; unverified.",
+      "fpsRt": "on"
+    },
+    {
+      "name": "vcrr",
+      "repo": "sh4rron/vcrr",
+      "checkedAt": "2026-12-13T06:13:17Z",
+      "sourceUrl": "https://github.com/sh4rron/vcrr#where-it-stands",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 28.5,
+      "low1": null,
+      "maxFrameMs": null,
+      "vram": null,
+      "ram": null,
+      "rt": "partial",
+      "rtNote": "Its FAQ says hardware ray tracing is on automatically in both its Series S and Series X profiles on cards with DXR tier 1.1, and its README's runs use the Series S profile on an RTX 4060 Laptop; it does not say the lighting matches the console",
+      "artefacts": null,
+      "artefactNote": "Not described in the README; its one open issue is about low frame rates, not the picture",
+      "stability": null,
+      "stabilityNote": "No crash rate stated; its troubleshooting table lists a device-removed crash a few minutes in on NVIDIA cards until the driver's shader heap is raised, which its launcher now sets on first start",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "NVIDIA"
+        ]
+      },
+      "skeptic": "Took 28.5 fps, the low end of the 28.5 to 29.0 fps average its README states for v0.2.0 over a scripted 10-minute city drive (rows with DLSS Quality give 28.7 and 29.3); the headline's 32.9 fps is its best minute and is not used, nor are the older builds' rows (21.4 to 26.2 fps) that v0.2.0 replaced. These are averages, not medians, and count rendered frames only (some rows ran with 2x frame generation, whose generated frames are not counted). The README gives no 1% low: its 26.6 fps is the slowest 10% of 5-second windows and its 42 to 43 ms a 99th-percentile frame time, so 1% lows are left empty; no longest frame is stated. No video memory or RAM use is stated for the run (8 GB is the card's size; the FAQ's \"about 10 GB\" of RAM is a general claim, not a measurement), so both are left empty. One tester's open issue reports about 15 fps with stutter on an RTX 5060 with the Series S profile and 2x frame generation, without saying whether that counts generated frames; it is noted, not graded. RT counted as partial: it does not say the lighting matches the console. A README cannot make a build playable.",
+      "note": "Self-reported by the maintainer on one RTX 4060 Laptop (8 GB) with a Ryzen 7 8845HS under Windows, Series S profile at 1920x1080 with ray tracing on, a scripted 10-minute city drive, rendered frames only. A LarpCity fork, new on PortWatch with no reports yet; unverified.",
       "fpsRt": "on"
     }
   ],
