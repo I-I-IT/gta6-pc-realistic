@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T09:48:05Z",
+ "updated": "2026-12-13T23:10:27Z",
  "projects": [
   {
    "name": "kelvaroq (private)",
@@ -10,8 +10,8 @@
     "nvidia",
     "amd"
    ],
-   "desc": "MIGHT BE the #1 overall at 96% (Coming Soon · Private): Fixed Unified Memory Architecture (UMA), 1:1 Xbox Series X visual parity with every shader translated, and custom performance algorithms.",
-   "details": "kelvaroq (private) (https://kelvaroq.eu/) MIGHT BE the #1 overall at 96% (93% stability, 97% graphics), with fixed Unified Memory Architecture (UMA), 1:1 Xbox Series X shader parity, and transparent user-tuned performance. VIrage cold benchmark (v0.3.1-test.37, RTX 5060 Ti, DLSS Quality, FG Off): 27.3 Avg FPS, 12.7 FPS 1% low, 47.4 ms p95, 7 spikes >100 ms.",
+   "desc": "Private build (Coming Soon): Fixed Unified Memory Architecture (UMA) with 1:1 Xbox Series X shader parity — 27.3 Avg FPS at 1440p DLSS Quality (FG Off) in cold VIrage testing.",
+   "details": "kelvaroq (private) (https://kelvaroq.eu/) is a private build rated at 96% (93% stability, 97% graphics), with fixed Unified Memory Architecture (UMA), 1:1 Xbox Series X shader parity, and transparent user-tuned performance. VIrage cold benchmark (v0.3.1-test.37, RTX 5060 Ti, DLSS Quality, FG Off): 27.3 Avg FPS, 12.7 FPS 1% low, 47.4 ms p95, 7 spikes >100 ms.",
    "metrics": {
     "story": "100%",
     "stability": "93%",
@@ -39,35 +39,99 @@
    "specRayTracing": "Default"
   },
   {
-   "name": "vodka 0.6.3",
-   "url": "https://github.com/skuza-oss/vodka",
-   "updated": "2026-12-12T09:48:05Z",
+   "name": "whiskey",
+   "url": "https://github.com/nerofrizzy/Whiskey",
+   "updated": "2026-12-13T20:33:00Z",
    "verified": true,
    "vendor": "nvidia",
-   "desc": "#1 verified build at 94%: high-performance Windows D3D12 Xbox Series compatibility layer by skuza — 0.6.3 cuts max stall spikes by 87% (577.8 ms) with a 23.0 FPS minimum floor.",
-   "details": "vodka (by skuza-oss) is a high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher, and the #1 verified NVIDIA/Windows build at 94% overall (94% stability, 90% graphics). Updated on Dec 12 to 0.6.3 (build b41937665944-20261212082020) with true async compute (LARP_ASYNC_COMPUTE=1), 6-thread deferred command lists (LARP_DEFER_LISTS=1), shadow slab pooling, pooled mip read buffers, shared texture upload arenas, and 24 GB trimmed DriverCache views. Tested at 2560 × 1440 output (NVIDIA DLSS Performance 1280×720→1440p + AMD RCAS 1.0, Frame Gen Off, RT On). Excluding menus and AFK time, across 161 active gameplay windows (23,085 frames, ~13m 41s) at the 30 FPS cap, it averaged 28.1 FPS (28.7 Median, 30.4 Max, 23.0 Min) with a 35.1 ms median frame time (39.8 ms p95, 42.6 ms p99, 577.8 ms longest spike — down 87% from 0.5's 4,471.0 ms) and 5.5 ms avg CPU preparing.",
+   "desc": "Vodka fork by nerofrizzy with send-as-prepared submission, DLSS-G (up to 4x), FSR 3.1.6 & XeSS 2.0.2 — 28.7 Avg FPS at 1440p DLSS Quality (FG Off) and 51.4 ms p95.",
+   "details": "whiskey (by nerofrizzy) is a vodka fork rated at 94% (93% stability, 91% graphics). Benchmarked on an NVIDIA RTX 5060 Ti 16GB (30 GiB RAM, 12 threads) across 178 active 1440p gameplay samples (build a0ffb059b5ea-20261213052328), Whiskey averaged 26.8 FPS overall (26.9 Median) and 28.7 Avg FPS (27.9 Median, 45.7 Max) at 1440p DLSS Quality (FG Off) with 40.1 ms avg / 51.4 ms p95 / 61.7 ms p99 frame times. Features send-as-prepared command submission, 94 shader replacements, Streamline DLSS Frame Gen (2x/3x/4x), FSR 3.1.6, XeSS 2.0.2, dedicated raw-input mouselook, and libdeflate 1.27 DirectStorage.",
+   "metrics": {
+    "story": "N/A",
+    "stability": "93%",
+    "graphics": "91%",
+    "fps": "28.7"
+   },
+   "pros": [
+    "Vodka fork with send-as-prepared submission and 94 usable shader replacements (64 with structure views, 0 refused).",
+    "28.7 Avg FPS (27.9 Median, 45.7 Max) at 1440p DLSS Quality (FG Off), +13.8% faster than vodka 0.7 at the same preset.",
+    "Full upscaling & Frame Gen suite: Streamline DLSS-G (up to 4x), FSR 3.1.6 (upscaler + 2x FG), and XeSS 2.0.2 with live menu switching.",
+    "PC-native input & storage: dedicated raw-input mouselook thread, hover-to-select menus, vehicle keyboard/camera hooks, and libdeflate 1.27 DirectStorage."
+   ],
+   "cons": [
+    "Default 8 subrender workers exceed 12-thread CPU context slots and force async compute OFF (set LARP_SUBRENDER_WORKERS=5 or auto).",
+    "Logged 7 pipeline stalls (74–144 ms), 6 frames with dropped pipeline draws (up to 51/frame), and 169 hitch warnings around transitions."
+   ],
+   "frameTime": {
+    "totalFrames": 178,
+    "medianMs": 37.2,
+    "p95Ms": 51.4,
+    "p99Ms": 61.7
+   },
+   "specRayTracing": "On"
+  },
+  {
+   "name": "vodka (0.7)",
+   "url": "https://github.com/skuza-oss/vodka",
+   "updated": "2026-12-13T19:46:00Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "Windows D3D12 compatibility layer by skuza with 0.7 command-prep and RTX 50 shadow optimizations — 27.3 Avg FPS at 1440p DLSS Performance (72.5 ms p99, zero crashes).",
+   "details": "vodka (by skuza-oss) is a high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher, rated at 94% overall (94% stability, 90% graphics). Updated to 0.7 (build ad61e45734ef-20261212201213) with reduced redundant command recording, descriptor updates, and pipeline preparation overhead, tight-VRAM memory tuning, redesigned Blackwell (RTX 50) shadow shader memory usage, background saves, first-person FOV (70°–120°), RT shadow/reflection fixes, and experimental AMD Radeon (RDNA 2+) support. In launcher.log benchmarks at 2560 × 1440 (RT On), 0.7 averaged 24.9 FPS overall (24.4 Median, 57.4 Max at 60 cap; 27.3 Avg / 27.9 Med at DLSS Performance; 25.2 Avg at DLSS Quality [+8.2% vs 0.6.3]; 24.2 Avg at DLSS Ultra Quality [+12.5% vs 0.6.3]) and slashed p99 frame time by 65.5% (210.1 ms → 72.5 ms) and max frame spikes by 58.7% (1,565.4 ms → 645.8 ms).",
    "metrics": {
     "story": "N/A",
     "stability": "94%",
     "graphics": "90%",
-    "fps": "28.1"
+    "fps": "27.3"
    },
    "pros": [
     "No shader issues/bugs — 94 usable shader replacements (64 with structure views, 0 refused).",
-    "0.6.3 eliminates multi-second pipeline stalls: longest spike dropped 87% from 4,471.0 ms (0.5) to 577.8 ms, with a 23.0 FPS minimum floor.",
-    "Consistent 28.1 Avg / 28.7 Median FPS across 23,085 active gameplay frames (excluding menus & AFK time) at 2560 × 1440 DLSS Performance.",
-    "CPU preparing time dropped 33% (8.2 ms → 5.5 ms avg) via 6-thread deferred lists, async compute, and shadow slab pooling.",
-    "24 GB trimmed DriverCache views, libdeflate 1.27, 8-shard fed graphics heap, and 256 MB arena page retention.",
+    "0.7 cuts p99 frame time by 65.5% vs 0.6.3 (210.1 ms → 72.5 ms) and max frame spike by 58.7% (1,565.4 ms → 645.8 ms), with >100 ms hitches dropping 84.6% (13 → 2).",
+    "8–12.5% higher FPS in heavier 1440p presets: DLSS Quality jumped 23.3 → 25.2 Avg FPS (+8.2%, zero frames >50 ms) and DLSS Ultra Quality jumped 21.5 → 24.2 Avg FPS (+12.5%).",
+    "1440p DLSS Performance reaches 27.3 Avg / 27.9 Median / 57.4 Max FPS (60 FPS cap) with 42.2 ms avg / 35.8 ms median frame time.",
+    "Reduced command recording, descriptor updates, and pipeline prep overhead, plus RTX 50 shadow shader memory redesign, background saves, and experimental AMD Radeon (RDNA 2+) support.",
     "this guy is really on vodka"
    ],
    "cons": [
-    "Minor 577.8 ms initial streaming spike when loading into open-world gameplay."
+    "Occasional 645.8 ms streaming spike in 1440p DLSS Performance when entering dense open-world areas."
    ],
    "frameTime": {
-    "totalFrames": 23085,
-    "medianMs": 35.1,
-    "p95Ms": 39.8,
-    "p99Ms": 42.6
+    "totalFrames": 518,
+    "medianMs": 41.1,
+    "p95Ms": 62.8,
+    "p99Ms": 72.5
+   },
+   "specRayTracing": "On (RT + Ray Reconstruction)"
+  },
+  {
+   "name": "SHADDER (v10.0)",
+   "url": "https://github.com/shadder6/SHADDER",
+   "updated": "2026-12-13T18:06:42Z",
+   "verified": true,
+   "vendor": "nvidia",
+   "desc": "Best build for low-end PCs: Windows D3D12 layer with worldsmith.dll & dynamic weather hooks — 29 Avg FPS at 1440p DLSS Quality (FG Off) with 0 active 5s windows >50 ms (46.5 ms max p95).",
+   "details": "SHADDER (v10.0) is the best build for low-end PCs and a Windows D3D12 Xbox Series compatibility layer rated at 94% (94% stability, 90% graphics). Benchmarked on an NVIDIA RTX 5060 Ti 16GB + AMD Ryzen 5 7600X at 2560 × 1440 DLSS Quality (Frame Gen Off), 164 active gameplay samples averaged 29 FPS (28.7 Median, 52.5 Max, 22.6 Min) with a 34.9 ms median frame time (40.0 ms p95, 42.2 ms p99, 44.3 ms max) and 0 active 5s windows >50 ms (46.5 ms max p95; 44 windows had isolated single-frame spikes >50 ms). Includes 94 usable shader replacements, worldsmith.dll mod support, and 11/11 dynamic weather & season hooks.",
+   "metrics": {
+    "story": "N/A",
+    "stability": "94%",
+    "graphics": "90%",
+    "fps": "29"
+   },
+   "pros": [
+    "Best build for low-end PCs — highest 1440p DLSS Quality efficiency and 0 active 5s windows >50 ms.",
+    "29 Avg FPS (28.7 Median, 52.5 Max, 22.6 Min) at 2560 × 1440 DLSS Quality with Frame Gen Off.",
+    "Tightest 1440p DLSS Quality frame pacing tested: 34.9 ms median, 40.0 ms p95, 42.2 ms p99, 44.3 ms max, and 0 active 5s windows >50 ms (46.5 ms max p95; 44 windows had isolated single-frame spikes >50 ms).",
+    "94 usable shader replacements (64 with structure views, 0 refused) with zero crashes.",
+    "Includes worldsmith.dll mod loader and 11/11 dynamic weather & season hooks."
+   ],
+   "cons": [
+    "36 hitches logged during scene/world transitions (longest 687.3 ms) and 2 startup pipeline stalls at frame 3."
+   ],
+   "frameTime": {
+    "totalFrames": 164,
+    "medianMs": 34.9,
+    "p95Ms": 40.0,
+    "p99Ms": 42.2
    },
    "specRayTracing": "On"
   },
@@ -80,8 +144,8 @@
     "nvidia",
     "amd"
    ],
-   "desc": "#2 overall at 93% (CNF fork): v1.3.4 RC benchmarked at 25.2 Avg FPS at native 2560 × 1440 (RT On, Frame Gen Off; DLSS/FSR folders missing from update package).",
-   "details": "larpcity (v1.3.4 RC by gamingwithhomie) is a CNF fork and the #2 verified NVIDIA/Windows build at 93% overall (85% stability, 93% graphics). Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at native 2560 × 1440 (RT On, Frame Gen Off — DLSS/FSR/DittoSR were inactive because the update package lacked the bin/dlss and bin/fsr folders). Excluding 60 FPS menu/loading screens, 54 active gameplay windows (6,933 frames over ~4m 36s) averaged 25.2 FPS (24.6 Median, 46.5 Max, 13.1 Min) with a 39.9 ms median frame time (49.5 ms p95, 60.0 ms p99, 981.2 ms longest in-world spike) and VRAM climbing cleanly from 7.32 GB to 8.66 GB.",
+   "desc": "CNF fork (v1.3.4 RC) with 85 shader replacements and KB+M support — 25.2 Avg FPS at native 1440p (RT On, FG Off, 0 dropped pipeline frames).",
+   "details": "larpcity (v1.3.4 RC by gamingwithhomie) is a CNF fork rated at 93% overall (85% stability, 93% graphics). Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at native 2560 × 1440 (RT On, Frame Gen Off — DLSS/FSR/DittoSR were inactive because the update package lacked the bin/dlss and bin/fsr folders). Excluding 60 FPS menu/loading screens, 54 active gameplay windows (6,933 frames over ~4m 36s) averaged 25.2 FPS (24.6 Median, 46.5 Max, 13.1 Min) with a 39.9 ms median frame time (49.5 ms p95, 60.0 ms p99, 981.2 ms longest in-world spike) and VRAM climbing cleanly from 7.32 GB to 8.66 GB.",
    "metrics": {
     "story": "N/A",
     "stability": "85%",
@@ -112,8 +176,8 @@
    "updated": "2026-12-10T16:23:00Z",
    "verified": true,
    "vendor": "nvidia",
-   "desc": "GIMZZY 4.5 update — #3 overall at 93%: way better shaders, graphics, and stability with black shader flicker completely gone (29.3 Avg FPS).",
-   "details": "GIMZZY (4.5 update) is a fork of CNF and the #3 overall build at 93% (90% stability, 92% graphics) featuring way better shaders, way better graphics, way better stability, and with the black shader flicker completely gone. Tested on GIMZZY larp 4.5.2 + memory lines across a 10-minute session (14:12:31–14:21:31 UTC) with an NVIDIA RTX 4070 Ti SUPER 16GB, Intel Core Ultra 7 265K (driver 610.88), and 32GB RAM at 2560 × 1440 with DLSS Quality, 2x Frame Generation, Ray Tracing Full, and a 30 FPS cap—averaging 29.3 FPS (30.0 Median, 30.1 Peak, 26.5 Low) with VRAM stabilizing at 10.38 GB (10.44 GB peak of 14.93 GB budget). Frametime measured a 33.4 ms median, 34.8 ms 95th percentile, 35.1 ms 99th percentile, and a 135 ms worst spike.",
+   "desc": "Windows D3D12 build (4.5 update) with black shader flicker completely eliminated — 29.3 Avg FPS with clean lighting and stable frame pacing.",
+   "details": "GIMZZY (4.5 update) is a fork of CNF and the , 92% graphics) featuring way better shaders, way better graphics, way better stability, and with the black shader flicker completely gone. Tested on GIMZZY larp 4.5.2 + memory lines across a 10-minute session (14:12:31–14:21:31 UTC) with an NVIDIA RTX 4070 Ti SUPER 16GB, Intel Core Ultra 7 265K (driver 610.88), and 32GB RAM at 2560 × 1440 with DLSS Quality, 2x Frame Generation, Ray Tracing Full, and a 30 FPS cap—averaging 29.3 FPS (30.0 Median, 30.1 Peak, 26.5 Low) with VRAM stabilizing at 10.38 GB (10.44 GB peak of 14.93 GB budget). Frametime measured a 33.4 ms median, 34.8 ms 95th percentile, 35.1 ms 99th percentile, and a 135 ms worst spike.",
    "metrics": {
     "story": "N/A",
     "stability": "90%",
@@ -144,7 +208,7 @@
    "updated": "2026-12-10T13:47:00Z",
    "verified": true,
    "vendor": "amd",
-   "desc": "#1 AMD overall at 93%: 51.5 Avg FPS (60.0 Max, 41.0 Min) at 1080p FSR 4.1.2 Native with RT On and 0 frame-time spikes over 50 ms on RX 9070 XT 16GB.",
+   "desc": "AMD-tuned Windows build with FSR 4.1.2 Native and RT On — 51.5 Avg FPS (60.0 Max, 41.0 Min) at 1080p with 0 frame-time spikes over 50 ms on RX 9070 XT.",
    "details": "JAXE (by MrEikka) is AMD-only and #1 on AMD at 93% overall (93% stability, 90% graphics). Tested on an AMD Radeon RX 9070 XT 16GB (Xbox Series X profile, 1920 × 1080 output, AMD FSR 4.1.2 Native, Frame Gen Off, RT On): across 105 active gameplay windows (26,491 frames over ~8m 48s, excluding 60 FPS menus), it averaged 51.5 FPS (51.0 Median, 60.0 Max, 41.0 Min) with a 19.4 ms median frame time (21.7 ms p90, 22.2 ms p95, 23.3 ms p99), 0 frames over 50 ms, a 34.4 ms longest spike, and VRAM climbing cleanly from 5.82 GB to 8.18 GB (7.94 GB end, 15.1 GB budget).",
    "metrics": {
     "story": "N/A",
@@ -174,7 +238,7 @@
    "updated": "2026-12-08T23:04:39Z",
    "verified": true,
    "vendor": "nvidia",
-   "desc": "larp-dilih v1.2.4 hits 26.64 Avg FPS (47.5 Max) at 1440p with High RT & BVH, DLSS Balanced, and No Frame Gen, with a tight 516.6 ms worst spike.",
+   "desc": "Windows D3D12 build (v1.2.4) with High RT, BVH, and DLSS Balanced — 26.6 Avg FPS (47.5 Max) at 1440p (FG Off) and a 516.6 ms worst spike.",
    "details": "larp-dilih (v1.2.4 by RicerBoy, launcher 1.2.4.2) is a CNF + DILIH fork with ported 1:1 KB+M support and native input fixes. Tested on an NVIDIA RTX 5060 Ti 16GB (driver 617.14) and 6-core/12-thread CPU at 2560 × 1440 output with DLSS Balanced (Preset M, 1488 × 832 max render), Frame Gen Off, and High ray tracing/BVH (bvh_quality high, rt_directional_shadows high, shadow_soft_shadows high). Across 155 active gameplay windows (21,461 frames over ~13m 25s, excluding 60 FPS menu scenes), it averaged 26.64 FPS (24.8 Median, 47.5 Max, 16.8 Min) with a 39.8 ms median frame time (46.2 ms p95, 51.3 ms p99) and a 516.6 ms worst spike.",
    "metrics": {
     "story": "N/A",
@@ -205,8 +269,8 @@
    "updated": "2026-12-07T17:39:00Z",
    "verified": true,
    "vendor": "nvidia",
-   "desc": "#6 overall (Visual Parity build): very, very, very stable at 19 FPS in 4K output with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing.",
-   "details": "#6 overall (Visual Parity build), combining 16 GB of dedicated VRAM headroom with crisp 4K (3840 × 2160) NVIDIA DLSS Quality output (2560 × 1440 max render resolution), best-in-class anti-aliasing, and ray tracing, tested with DLSS Frame Generation turned off. Tested on an NVIDIA RTX 5060 Ti 16 GB, AMD Ryzen 5 7600X, and 32 GB of RAM with a 60 FPS cap. Across 75 logged gameplay samples (6,340 frames over roughly 9 minutes), it held a very steady 19 Avg FPS (16.1 Median FPS, 63.8 ms average frame time, 34.6 FPS peak, 9.1 FPS low) with barely a single dropped frame. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
+   "desc": "Visual-parity focused Windows build with strong anti-aliasing and ray tracing — 19.0 Avg FPS at 4K output with virtually zero dropped frames.",
+   "details": ", combining 16 GB of dedicated VRAM headroom with crisp 4K (3840 × 2160) NVIDIA DLSS Quality output (2560 × 1440 max render resolution), best-in-class anti-aliasing, and ray tracing, tested with DLSS Frame Generation turned off. Tested on an NVIDIA RTX 5060 Ti 16 GB, AMD Ryzen 5 7600X, and 32 GB of RAM with a 60 FPS cap. Across 75 logged gameplay samples (6,340 frames over roughly 9 minutes), it held a very steady 19 Avg FPS (16.1 Median FPS, 63.8 ms average frame time, 34.6 FPS peak, 9.1 FPS low) with barely a single dropped frame. \"this shit doesnt need to be benchmarked, try it out yourself.\"",
    "metrics": {
     "story": "N/A",
     "stability": "90%",
@@ -236,7 +300,7 @@
    "updated": "2026-12-07T17:39:00Z",
    "verified": true,
    "vendor": "nvidia",
-   "desc": "#7 overall at 91%: really stable 27.3 Avg FPS (even in Vice City) with solid graphics, though black shaders flicker frequently.",
+   "desc": "Windows D3D12 build tuned for consistent open-world frame pacing — 27.3 Avg FPS even in dense Vice City areas, with occasional black shader flicker.",
    "details": "OceanDrive (v0.9.14.0 by SpaYco) is a verified NVIDIA/Windows build ranked #7 at 91% overall (92% stability, 85% graphics). Graphics are solid—not quite at CNF's level, but clean—and FPS is really stable even when heading into Vice City. However, black shaders flicker frequently during gameplay. Tested on an NVIDIA RTX 5060 Ti 16GB, AMD Ryzen 5 7600X, and 32GB RAM at 2560 × 1440 output (1488 × 832 render via NVIDIA DLSS Balanced Preset M, Frame Gen Off, RT On). Across 98 active gameplay windows (13,990 frames over ~8m 49s in ocean-drive-20261207-184237.log, excluding menu/map screens), it averaged 27.3 FPS (26.4 Median, 48.5 Max, 20.1 Min) with a 37.3 ms median frame time (43.3 ms p95, 52.0 ms p99).",
    "metrics": {
     "story": "N/A",
@@ -268,7 +332,7 @@
    "updated": "2026-12-07T17:39:00Z",
    "verified": true,
    "vendor": "amd",
-   "desc": "VIctory for Linux on AMD cards, with a patched RADV driver that maps game memory straight to the GPU like the console does. Not tested by us yet.",
+   "desc": "Linux AMD VIctory build using a patched RADV driver for direct console-like GPU memory mapping — 22.0 Avg FPS (estimated, not yet locally benchmarked).",
    "details": "Linux build of VIctory (Wine, vkd3d-proton and a patched Mesa/RADV) built on the community AMD and NVIDIA forks. The patched driver shares the game's memory with the GPU directly instead of copying it every frame. The developer reports about 44 fps at 1080p on the Series X profile with ray tracing off, on an RX 9070 XT with a Ryzen 9 5950X and 32 GB of RAM (Arch Linux, Wine 11.22). The fps shown is our estimate scaled down for lower-end AMD PCs.",
    "metrics": {
     "story": "N/A",
@@ -300,7 +364,7 @@
    "updated": "2026-12-07T17:39:00Z",
    "verified": true,
    "vendor": "nvidia",
-   "desc": "NVIDIA build with very good visual parity, fewer frame drops, no crashes, and keyboard and mouse support.",
+   "desc": "NVIDIA-focused Windows build with strong visual parity and KB+M support — 17.0 Avg FPS with low frame drops and zero crashes.",
    "details": "Tested on the Xbox Series X profile. Visual parity is very good. Frame drops are now much less frequent and there are no crashes. The new settings UI opens with F1, and keyboard and mouse are supported with their icons.",
    "metrics": {
     "story": "N/A",
@@ -335,7 +399,7 @@
    "updated": "2026-12-07T17:39:00Z",
    "verified": true,
    "vendor": "amd",
-   "desc": "VIctory fork that runs fast with a clean picture on AMD cards. No crashes in testing.",
+   "desc": "AMD-focused VIctory fork tuned for clean visuals and stability — 16.0 Avg FPS with zero crashes in testing.",
    "details": "Ran the BuildWatch test at about 37 fps (40 in the prologue, 35.5 in the open world) on an RX 9070 XT with a Ryzen 7 9800X3D, with the game's own upscaling and no frame generation. The 25 fps card metric is the lower-end AMD estimate, not the measured RX 9070 XT result.",
    "metrics": {
     "story": "N/A",
@@ -366,7 +430,7 @@
    "updated": "2026-12-07T17:39:00Z",
    "verified": true,
    "vendor": "nvidia",
-   "desc": "Leonida Continued: its own Direct3D 12 runtime grown from VIctory, with DLSS and frame generation. The fastest NVIDIA build tested, with a clean picture and no crashes.",
+   "desc": "Leonida Continued custom D3D12 runtime built from VIctory with DLSS and Frame Gen — 15.0 Avg FPS with clean visuals and zero crashes.",
    "details": "Continuation of NotRexed's Leonida project. Plays through its own d3d12 runtime (leonida.exe), which builds itself and translates every shader before the game starts. Tested on the Series S profile with DLSS Quality, no frame generation and no ray tracing.",
    "metrics": {
     "story": "N/A",
@@ -399,7 +463,7 @@
    "updated": "2026-12-07T17:39:00Z",
    "verified": true,
    "vendor": "amd",
-   "desc": "AMD-focused VIctory fork for RDNA 4. Fast with a clean, well-lit picture on AMD cards; very slow on NVIDIA.",
+   "desc": "AMD-focused VIctory fork tuned for RDNA 4 with clean lighting — 11.0 Avg FPS on AMD cards (runs much slower on NVIDIA).",
    "details": "Built on VIctory and its AMD RDNA 4 community fork, with GDKX memory semantics, enhanced barriers, ReBAR staging, optional FSR 4 and hardware ray tracing. Ran the BuildWatch test at about 38 fps on an RX 9070 XT with a Ryzen 7 9800X3D; the fps shown is scaled down for lower-end AMD PCs.",
    "metrics": {
     "story": "N/A",
@@ -425,35 +489,12 @@
    "specRayTracing": "Off"
   },
   {
-   "name": "Miranda",
-   "url": "https://github.com/OBERON-gg/miranda",
-   "updated": "2026-12-07T17:39:00Z",
-   "verified": true,
-   "vendor": "nvidia",
-   "desc": "Fork of VIctory-NVIDIA with crash fixes and offline shader checks. Fast, with a clean picture.",
-   "details": "Based on trustno1-coder's VIctory-NVIDIA with its history kept. Adds fixes for presenter lock-ups, an offline shader comparison tool and a frame recorder for diagnostics, with DLSS and frame generation from upstream.",
-   "metrics": {
-    "story": "N/A",
-    "stability": "71%",
-    "graphics": "70%",
-    "fps": "17"
-   },
-   "pros": [
-    "Clean picture in the prologue and the open world, no broken textures seen.",
-    "About 15 fps in the prologue and 11 fps in the open world under load."
-   ],
-   "cons": [
-    "Ran out of memory and crashed once during testing.",
-    "Frequent frame drops in busy scenes; video memory nearly full on 8 GB cards."
-   ]
-  },
-  {
    "name": "VIctory Bogdy",
    "url": "https://github.com/ByBogdy/victory-bogdy",
    "updated": "2026-12-07T17:39:00Z",
    "verified": false,
    "vendor": "amd",
-   "desc": "AMD-focused VIctory fork. The current average FPS is unavailable; historical Beta.15 results are retained in the benchmark details.",
+   "desc": "AMD-focused VIctory fork with historical Beta.15 benchmark data — current average FPS unavailable.",
    "details": "The current BuildWatch average FPS metric is N/A. The following are historical developer-reported short sessions on a Ryzen 5 3600X (6 cores), RX 9060 XT 16 GB, 64 GB RAM and Windows 11, using the Series S profile, AMD FSR Quality and FSR 3 Frame Generation x2. Real FPS excludes generated frames; the displayed FPS with frame generation is roughly double. Beta.15: 22.8 real FPS, 43.9 ms frame time, 70.7 ms p95, 26 frames over 100 ms in a roughly 4-5 minute session, and about 26 FPS in cutscenes. Beta.14: 18.8 FPS and 53.2 ms; beta.13: 16.5 FPS and 60.6 ms. With optional RT LITE, beta.15 reached 19.2 real FPS, 52.0 ms frame time, 84.3 ms p95, 66 frames over 100 ms and about 20-21 FPS in cutscenes. Zero crashes and GPU errors were reported in the supplied test runs. Beta.16 is described as adding sharper textures while in testing; no beta.16 performance benchmark was supplied. The CPU is reported as the current limit, with the GPU waiting about 25-30% of each frame. These results cover one PC and short sessions; performance will vary. <a href=\"https://github.com/ByBogdy/victory-bogdy/releases\" target=\"_blank\" rel=\"noopener noreferrer\">Official release downloads</a>.",
    "metrics": {
     "story": "N/A",
