@@ -1,6 +1,6 @@
 {
  "about": "Hand-graded from BuildWatch's own tests (buildwatch.online, builds.js), cross-checked with PortWatch's few RT-on reports and the repo's README, issues and pull requests. Worst figure wins. BuildWatch's scores and 'Playable' labels are never used. See CLAUDE.md.",
- "checkedAt": "2026-12-13T23:40:00Z",
+ "checkedAt": "2026-12-14T00:05:00Z",
  "entries": [
   {
    "name": "VIvidia",
@@ -714,12 +714,12 @@
    ],
    "bwName": "SHADDER (v10.0)",
    "bwUpdated": "2026-12-13T18:06:42Z",
-   "checkedAt": "2026-12-13T23:40:00Z",
+   "checkedAt": "2026-12-14T00:05:00Z",
    "medianFps": 28.7,
    "low1": null,
    "p99Ms": 42.2,
-   "vram": null,
-   "ram": null,
+   "vram": 10.7,
+   "ram": 10.7,
    "rt": "partial",
    "rtNote": "BuildWatch's 13 Dec test of v10.0 ran with ray tracing on (Xbox Series X profile, 2560x1440 output from a 1712x960 DLSS Quality render, frame generation off). Neither BuildWatch nor the README says the RT lighting matches the console, so partial",
    "artefacts": null,
@@ -734,8 +734,8 @@
      "NVIDIA"
     ]
    },
-   "crossCheck": "BuildWatch (updated 13 Dec 18:06, first test of SHADDER, v10.0): RTX 5060 Ti 16 GB, Ryzen 5 7600X, Xbox Series X profile, 2560x1440 output with DLSS Quality (1712x960 render), ray tracing on, frame generation off, 60 fps cap: 29 fps average, 28.7 median, 52.5 max, 22.6 min over 164 active gameplay samples; its frame-time figures (34.9 ms median, 40.0 ms 95th, 42.2 ms 99th percentile, 44.3 ms longest) are over those samples, not single frames, since it also says 44 of its windows had single-frame spikes over 50 ms. It logs 36 hitches at scene and world transitions (longest 687.3 ms) and 2 pipeline stalls at start-up. Memory use not stated. Site owner (13 Dec), from BuildWatch's test video: in the heaviest stress scene, blowing up cars with a bazooka, it dropped to 15 fps, where the console drops to about 24. README (v10.0, read 13 Dec): features and setup, no frame rates; it offers frame generation up to 4x, which never counts. Repo: no issues and no pull requests. Not on PortWatch. A post forwarded from BuildWatch's community (13 Dec) gives a 29.4 fps average over 40+ minutes (Series X profile) with no frame over 50 ms, and says the developer reports VRAM peaking at 7.2 GB on an RTX 3060 and 2 hours without a crash; neither the README nor BuildWatch's test states these, so they are leads only and not used. actiVIty: one tester's fair-test run (Series S profile, RTX 5070 Ti) at 45 fps median, shown only, never graded; a 9 fps run on an RTX 5090 left out as improbable.",
-   "skeptic": "Took the 28.7 fps median of BuildWatch's only run (not the 29 average or 52.5 peak); rendered fps, frame generation off, ray tracing on. 1% lows from BuildWatch's stated 42.2 ms 99th percentile (23.7 fps), as the site owner's rule says, with a caveat: it is over 164 gameplay samples rather than single frames (BuildWatch reports single-frame spikes over 50 ms that its longest sample of 44.3 ms does not show), so the real 1% lows are likely lower; the 15 fps bazooka drop the site owner saw in the video is a minimum, not a 1% low, so it is noted but not used. Worst frame left empty: BuildWatch puts its 687.3 ms hitches at scene and world transitions, outside its active gameplay windows, and does not say whether they are loading screens; the post's claim of no frame over 50 ms contradicts BuildWatch's own single-frame spikes, so it is not used. VRAM and RAM are not stated by BuildWatch or the README (the post's 7.2 GB is second-hand). Fails fps on the median either way.",
+   "crossCheck": "BuildWatch (updated 13 Dec 18:06, first test of SHADDER, v10.0): RTX 5060 Ti 16 GB, Ryzen 5 7600X, Xbox Series X profile, 2560x1440 output with DLSS Quality (1712x960 render), ray tracing on, frame generation off, 60 fps cap: 29 fps average, 28.7 median, 52.5 max, 22.6 min over 164 active gameplay samples; its frame-time figures (34.9 ms median, 40.0 ms 95th, 42.2 ms 99th percentile, 44.3 ms longest) are over those samples, not single frames, since it also says 44 of its windows had single-frame spikes over 50 ms. It logs 36 hitches at scene and world transitions (longest 687.3 ms) and 2 pipeline stalls at start-up. Memory use not stated in BuildWatch's text. Site owner (13 Dec), from BuildWatch's test video: in the heaviest stress scene, blowing up cars with a bazooka, it dropped to 15 fps, where the console drops to about 24. The site owner's screenshot of that scene in the video, shared for its memory use, shows the build's own overlay: 15 fps on screen, 1% low 12 fps (82.5 ms) and longest frame 106 ms over the overlay's recent window; GPU at 100%; RAM 10.7 GB; VRAM 10.7 GB in use of a 14.5 GB budget (1.4 GB of shared memory); 569 MB of ray tracing structures, so RT is on in that scene. README (v10.0, read 13 Dec): features and setup, no frame rates; it offers frame generation up to 4x, which never counts. Repo: no issues and no pull requests. Not on PortWatch. A post forwarded from BuildWatch's community (13 Dec) gives a 29.4 fps average over 40+ minutes (Series X profile) with no frame over 50 ms, and says the developer reports VRAM peaking at 7.2 GB on an RTX 3060 and 2 hours without a crash; neither the README nor BuildWatch's test states these, so they are leads only and not used. actiVIty: one tester's fair-test run (Series S profile, RTX 5070 Ti) at 45 fps median, shown only, never graded; a 9 fps run on an RTX 5090 left out as improbable.",
+   "skeptic": "Took the 28.7 fps median of BuildWatch's only run (not the 29 average or 52.5 peak); rendered fps, frame generation off, ray tracing on. 1% lows from BuildWatch's stated 42.2 ms 99th percentile (23.7 fps), with a caveat: it is over 164 gameplay samples rather than single frames, so it may flatter the 1% lows. The 15 fps on screen and the overlay's 12 fps 1% low in the bazooka stress scene are not used: the site owner says that scene is the worst possible and not representative of play, and shared the screenshot for its memory use. Worst frame left empty: the overlay's 106 ms longest frame covers only its recent window, and BuildWatch puts its 687.3 ms hitches at scene and world transitions, outside its active gameplay windows, without saying whether they are loading screens; the post's claim of no frame over 50 ms contradicts BuildWatch's own single-frame spikes, so it is not used. VRAM (10.7 GB) and RAM (10.7 GB) are the use the overlay shows in that heaviest scene, not the card's 16 GB or the PC's installed memory; they are one frame of the video, not a session peak (the post's second-hand 7.2 GB is not used). Fails fps on the median.",
    "fpsRt": "on",
    "maxFrameMs": null
   }

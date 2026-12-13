@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T23:41:19Z",
+ "generated": "2026-12-13T23:52:16Z",
  "rules": {
   "fps": "Median of at least 35 fps, with 1% lows of at least 25 fps and no frame spike over 150 ms outside loading menus",
   "rt": "Ray-traced lighting on, at Xbox Series S quality or better",
@@ -54,7 +54,7 @@
    "updated": "2026-12-13T23:10:27Z",
    "via": "direct",
    "graded": 23,
-   "gradedAt": "2026-12-13T23:40:00Z",
+   "gradedAt": "2026-12-14T00:05:00Z",
    "pending": [
     {
      "name": "whiskey",
@@ -100,12 +100,12 @@
   "activity": {
    "url": "https://activity.wtf/",
    "via": "direct",
-   "fetched": "2026-12-13T23:40:50Z",
+   "fetched": "2026-12-13T23:51:46Z",
    "builds": 18
   },
   "fluxer": {
    "connected": true,
-   "checked": "2026-12-13T23:41:21Z"
+   "checked": "2026-12-13T23:52:17Z"
   }
  },
  "errors": [
@@ -376,7 +376,7 @@
      "failed": 1,
      "status": "not-playable",
      "lanes": null,
-     "asOf": "2026-12-13T23:40:50Z",
+     "asOf": "2026-12-13T23:51:46Z",
      "runDates": [
       "2026-12-11",
       "2026-12-11"
@@ -486,7 +486,7 @@
      "failed": 0,
      "status": "unproven",
      "lanes": null,
-     "asOf": "2026-12-13T23:40:50Z",
+     "asOf": "2026-12-13T23:51:46Z",
      "runDates": [
       "2026-12-13",
       "2026-12-13"
@@ -505,6 +505,160 @@
    "failed": 0,
    "status": "unproven",
    "primary": "activity"
+  },
+  {
+   "id": "shadder6/shadder",
+   "name": "SHADDER",
+   "repo": "shadder6/SHADDER",
+   "evaluations": [
+    {
+     "source": "buildwatch",
+     "metrics": {
+      "route": "BuildWatch test, cross-checked",
+      "selfReported": false,
+      "fpsRt": "on",
+      "skeptic": "Took the 28.7 fps median of BuildWatch's only run (not the 29 average or 52.5 peak); rendered fps, frame generation off, ray tracing on. 1% lows from BuildWatch's stated 42.2 ms 99th percentile (23.7 fps), with a caveat: it is over 164 gameplay samples rather than single frames, so it may flatter the 1% lows. The 15 fps on screen and the overlay's 12 fps 1% low in the bazooka stress scene are not used: the site owner says that scene is the worst possible and not representative of play, and shared the screenshot for its memory use. Worst frame left empty: the overlay's 106 ms longest frame covers only its recent window, and BuildWatch puts its 687.3 ms hitches at scene and world transitions, outside its active gameplay windows, without saying whether they are loading screens; the post's claim of no frame over 50 ms contradicts BuildWatch's own single-frame spikes, so it is not used. VRAM (10.7 GB) and RAM (10.7 GB) are the use the overlay shows in that heaviest scene, not the card's 16 GB or the PC's installed memory; they are one frame of the video, not a session peak (the post's second-hand 7.2 GB is not used). Fails fps on the median.",
+      "medianFps": 28.7,
+      "low1": 23.7,
+      "vram": 10.7,
+      "ram": 10.7,
+      "note": null,
+      "crossCheck": "BuildWatch (updated 13 Dec 18:06, first test of SHADDER, v10.0): RTX 5060 Ti 16 GB, Ryzen 5 7600X, Xbox Series X profile, 2560x1440 output with DLSS Quality (1712x960 render), ray tracing on, frame generation off, 60 fps cap: 29 fps average, 28.7 median, 52.5 max, 22.6 min over 164 active gameplay samples; its frame-time figures (34.9 ms median, 40.0 ms 95th, 42.2 ms 99th percentile, 44.3 ms longest) are over those samples, not single frames, since it also says 44 of its windows had single-frame spikes over 50 ms. It logs 36 hitches at scene and world transitions (longest 687.3 ms) and 2 pipeline stalls at start-up. Memory use not stated in BuildWatch's text. Site owner (13 Dec), from BuildWatch's test video: in the heaviest stress scene, blowing up cars with a bazooka, it dropped to 15 fps, where the console drops to about 24. The site owner's screenshot of that scene in the video, shared for its memory use, shows the build's own overlay: 15 fps on screen, 1% low 12 fps (82.5 ms) and longest frame 106 ms over the overlay's recent window; GPU at 100%; RAM 10.7 GB; VRAM 10.7 GB in use of a 14.5 GB budget (1.4 GB of shared memory); 569 MB of ray tracing structures, so RT is on in that scene. README (v10.0, read 13 Dec): features and setup, no frame rates; it offers frame generation up to 4x, which never counts. Repo: no issues and no pull requests. Not on PortWatch. A post forwarded from BuildWatch's community (13 Dec) gives a 29.4 fps average over 40+ minutes (Series X profile) with no frame over 50 ms, and says the developer reports VRAM peaking at 7.2 GB on an RTX 3060 and 2 hours without a crash; neither the README nor BuildWatch's test states these, so they are leads only and not used. actiVIty: one tester's fair-test run (Series S profile, RTX 5070 Ti) at 45 fps median, shown only, never graded; a 9 fps run on an RTX 5090 left out as improbable.",
+      "sourceUrl": "https://buildwatch.online/",
+      "picture": {
+       "value": 0.9,
+       "parts": {
+        "buildwatch": 0.9
+       }
+      }
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Median 28.7 fps with RT on, 1% lows 23.7; needs 35/25 with RT on"
+      },
+      "rt": {
+       "state": "fail",
+       "why": "BuildWatch's 13 Dec test of v10.0 ran with ray tracing on (Xbox Series X profile, 2560x1440 output from a 1712x960 DLSS Quality render, frame generation off). Neither BuildWatch nor the README says the RT lighting matches the console, so partial"
+      },
+      "image": {
+       "state": "pass",
+       "why": "Picture 0.90 (BuildWatch 0.90)"
+      },
+      "vram": {
+       "state": "pass",
+       "why": "10.7 GB VRAM"
+      },
+      "ram": {
+       "state": "pass",
+       "why": "10.7 GB RAM"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "BuildWatch reports no crash in its session of 164 active gameplay samples. One session cannot show at most one crash per 4 hours; the repo has no issues and the build is not on PortWatch"
+      }
+     },
+     "passed": 3,
+     "failed": 2,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-12-13T18:06:42Z",
+     "checkedAt": "2026-12-14T00:05:00Z"
+    },
+    {
+     "source": "activity",
+     "metrics": {
+      "route": "actiVIty fair test (Series S settings, ray tracing at its lowest)",
+      "fpsRt": "on",
+      "fidelity": null,
+      "shortcuts": [],
+      "runs": [
+       {
+        "date": "2026-12-11",
+        "ours": false,
+        "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+        "profile": "Xbox Series S",
+        "medianFps": 45.0,
+        "avgFps": 45.8,
+        "low1Fps": 38.3,
+        "p99Ms": null,
+        "longestMs": null,
+        "pacing": 100.0,
+        "frameLog": "per-second",
+        "peakVramGb": 8.5,
+        "peakRamGb": 11.8,
+        "frameGen": "Off"
+       }
+      ],
+      "improbable": [
+       {
+        "gpu": "NVIDIA RTX 5090 32 GB",
+        "medianFps": 9.0,
+        "date": "2026-12-11"
+       }
+      ],
+      "verified": false,
+      "sourceUrl": "https://activity.wtf/builds/shadder"
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "Not graded from actiVIty (single cards): 45 fps median on NVIDIA RTX 5070 Ti 16 GB (a tester's)"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray tracing on at its lowest in the Series S profile; its quality is not rated"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "No fidelity rating (actiVIty has not run the fair test itself)"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not measured"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not measured"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "actiVIty rates stability; it does not count crashes per hour"
+      }
+     },
+     "passed": 0,
+     "failed": 0,
+     "status": "no-data",
+     "lanes": null,
+     "asOf": "2026-12-13T23:51:46Z",
+     "runDates": [
+      "2026-12-11",
+      "2026-12-11"
+     ]
+    }
+   ],
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA",
+     "AMD"
+    ]
+   },
+   "links": [
+    {
+     "label": "GitHub repo",
+     "url": "https://github.com/shadder6/SHADDER"
+    }
+   ],
+   "pushedAt": "2026-12-13T14:45:40Z",
+   "fpsRtOn": 28.7,
+   "fpsRtOnSource": "buildwatch",
+   "passed": 3,
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "buildwatch"
   },
   {
    "id": "skuza-oss/vodka",
@@ -789,7 +943,7 @@
      "failed": 2,
      "status": "not-playable",
      "lanes": null,
-     "asOf": "2026-12-13T23:40:50Z",
+     "asOf": "2026-12-13T23:51:46Z",
      "runDates": [
       "2026-12-11",
       "2026-12-13"
@@ -947,7 +1101,7 @@
      "AMD"
     ]
    },
-   "pushedAt": "2026-12-13T22:17:08Z",
+   "pushedAt": "2026-12-13T23:44:41Z",
    "fpsRtOn": 25.5,
    "fpsRtOnSource": "portwatch",
    "passed": 3,
@@ -1157,7 +1311,7 @@
      "failed": 2,
      "status": "not-playable",
      "lanes": null,
-     "asOf": "2026-12-13T23:40:50Z",
+     "asOf": "2026-12-13T23:51:46Z",
      "runDates": [
       "2026-12-11",
       "2026-12-11"
@@ -1201,7 +1355,7 @@
      "text": "I merged the Linux and AMD branches with Claude Code, with no issues. You need to build a few things, but it takes less than 10 minutes in total.\n\nThe first pipeline prep takes time (very slow after 50,000). The game launches, but the controls do not react while the pipelines are being prepared. It took about 10 minutes.\n\nAfter I launched the game from the home menu, it compiled pipelines (about 23,000) while the intro slides were playing. The compiling takes longer than the intro scene (a black screen just remains), but at least you still get the music in your ears for a while. An improvement could be to slow down the intro, but I guess this only matters on the first run. On the second pipeline prep, I counted 57 seconds per 1,000 pipelines compiled, but in total it is faster, because the first pipelines are faster. For example, going from 18,000 to 21,000 took less than 50 seconds. Pipeline 22,867 is taking a hell of a long time (30+ seconds). Edit: apparently the black screen was because of a disconnected controller.\n\nThe graphics are next level. It is fluid for the most part, but a few freezes make it a bit unpleasant. The only real graphical issue is the water in pools always flickering (appearing and disappearing), which is really unpleasant and takes you out of it. Compared to xmem, the lack of any artefacts except the water is impressive. I would say we are very close to console performance; in fact, we are probably around Xbox Series S level.\n\nThis is a personal review: every rating here stays based on PortWatch and BuildWatch."
     }
    ],
-   "pushedAt": "2026-12-13T23:37:59Z",
+   "pushedAt": "2026-12-13T23:47:16Z",
    "fpsRtOn": 24.1,
    "fpsRtOnSource": "portwatch",
    "passed": 3,
@@ -1348,7 +1502,7 @@
      "failed": 1,
      "status": "not-playable",
      "lanes": null,
-     "asOf": "2026-12-13T23:40:50Z",
+     "asOf": "2026-12-13T23:51:46Z",
      "runDates": [
       "2026-12-11",
       "2026-12-11"
@@ -1621,7 +1775,7 @@
      "failed": 0,
      "status": "no-data",
      "lanes": null,
-     "asOf": "2026-12-13T23:40:50Z",
+     "asOf": "2026-12-13T23:51:46Z",
      "runDates": [
       "2026-12-11",
       "2026-12-11"
@@ -1808,7 +1962,7 @@
      "failed": 1,
      "status": "not-playable",
      "lanes": null,
-     "asOf": "2026-12-13T23:40:50Z",
+     "asOf": "2026-12-13T23:51:46Z",
      "runDates": [
       "2026-12-10",
       "2026-12-12"
@@ -1901,7 +2055,7 @@
      "failed": 1,
      "status": "not-playable",
      "lanes": null,
-     "asOf": "2026-12-13T23:40:50Z",
+     "asOf": "2026-12-13T23:51:46Z",
      "runDates": [
       "2026-12-12",
       "2026-12-12"
@@ -2159,7 +2313,7 @@
      "failed": 2,
      "status": "not-playable",
      "lanes": null,
-     "asOf": "2026-12-13T23:40:50Z",
+     "asOf": "2026-12-13T23:51:46Z",
      "runDates": [
       "2026-12-11",
       "2026-12-11"
@@ -2813,160 +2967,6 @@
    "failed": 1,
    "status": "not-playable",
    "primary": "manual"
-  },
-  {
-   "id": "shadder6/shadder",
-   "name": "SHADDER",
-   "repo": "shadder6/SHADDER",
-   "evaluations": [
-    {
-     "source": "buildwatch",
-     "metrics": {
-      "route": "BuildWatch test, cross-checked",
-      "selfReported": false,
-      "fpsRt": "on",
-      "skeptic": "Took the 28.7 fps median of BuildWatch's only run (not the 29 average or 52.5 peak); rendered fps, frame generation off, ray tracing on. 1% lows from BuildWatch's stated 42.2 ms 99th percentile (23.7 fps), as the site owner's rule says, with a caveat: it is over 164 gameplay samples rather than single frames (BuildWatch reports single-frame spikes over 50 ms that its longest sample of 44.3 ms does not show), so the real 1% lows are likely lower; the 15 fps bazooka drop the site owner saw in the video is a minimum, not a 1% low, so it is noted but not used. Worst frame left empty: BuildWatch puts its 687.3 ms hitches at scene and world transitions, outside its active gameplay windows, and does not say whether they are loading screens; the post's claim of no frame over 50 ms contradicts BuildWatch's own single-frame spikes, so it is not used. VRAM and RAM are not stated by BuildWatch or the README (the post's 7.2 GB is second-hand). Fails fps on the median either way.",
-      "medianFps": 28.7,
-      "low1": 23.7,
-      "vram": null,
-      "ram": null,
-      "note": null,
-      "crossCheck": "BuildWatch (updated 13 Dec 18:06, first test of SHADDER, v10.0): RTX 5060 Ti 16 GB, Ryzen 5 7600X, Xbox Series X profile, 2560x1440 output with DLSS Quality (1712x960 render), ray tracing on, frame generation off, 60 fps cap: 29 fps average, 28.7 median, 52.5 max, 22.6 min over 164 active gameplay samples; its frame-time figures (34.9 ms median, 40.0 ms 95th, 42.2 ms 99th percentile, 44.3 ms longest) are over those samples, not single frames, since it also says 44 of its windows had single-frame spikes over 50 ms. It logs 36 hitches at scene and world transitions (longest 687.3 ms) and 2 pipeline stalls at start-up. Memory use not stated. Site owner (13 Dec), from BuildWatch's test video: in the heaviest stress scene, blowing up cars with a bazooka, it dropped to 15 fps, where the console drops to about 24. README (v10.0, read 13 Dec): features and setup, no frame rates; it offers frame generation up to 4x, which never counts. Repo: no issues and no pull requests. Not on PortWatch. A post forwarded from BuildWatch's community (13 Dec) gives a 29.4 fps average over 40+ minutes (Series X profile) with no frame over 50 ms, and says the developer reports VRAM peaking at 7.2 GB on an RTX 3060 and 2 hours without a crash; neither the README nor BuildWatch's test states these, so they are leads only and not used. actiVIty: one tester's fair-test run (Series S profile, RTX 5070 Ti) at 45 fps median, shown only, never graded; a 9 fps run on an RTX 5090 left out as improbable.",
-      "sourceUrl": "https://buildwatch.online/",
-      "picture": {
-       "value": 0.9,
-       "parts": {
-        "buildwatch": 0.9
-       }
-      }
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Median 28.7 fps with RT on, 1% lows 23.7; needs 35/25 with RT on"
-      },
-      "rt": {
-       "state": "fail",
-       "why": "BuildWatch's 13 Dec test of v10.0 ran with ray tracing on (Xbox Series X profile, 2560x1440 output from a 1712x960 DLSS Quality render, frame generation off). Neither BuildWatch nor the README says the RT lighting matches the console, so partial"
-      },
-      "image": {
-       "state": "pass",
-       "why": "Picture 0.90 (BuildWatch 0.90)"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "BuildWatch reports no crash in its session of 164 active gameplay samples. One session cannot show at most one crash per 4 hours; the repo has no issues and the build is not on PortWatch"
-      }
-     },
-     "passed": 1,
-     "failed": 2,
-     "status": "not-playable",
-     "lanes": null,
-     "asOf": "2026-12-13T18:06:42Z",
-     "checkedAt": "2026-12-13T23:40:00Z"
-    },
-    {
-     "source": "activity",
-     "metrics": {
-      "route": "actiVIty fair test (Series S settings, ray tracing at its lowest)",
-      "fpsRt": "on",
-      "fidelity": null,
-      "shortcuts": [],
-      "runs": [
-       {
-        "date": "2026-12-11",
-        "ours": false,
-        "gpu": "NVIDIA RTX 5070 Ti 16 GB",
-        "profile": "Xbox Series S",
-        "medianFps": 45.0,
-        "avgFps": 45.8,
-        "low1Fps": 38.3,
-        "p99Ms": null,
-        "longestMs": null,
-        "pacing": 100.0,
-        "frameLog": "per-second",
-        "peakVramGb": 8.5,
-        "peakRamGb": 11.8,
-        "frameGen": "Off"
-       }
-      ],
-      "improbable": [
-       {
-        "gpu": "NVIDIA RTX 5090 32 GB",
-        "medianFps": 9.0,
-        "date": "2026-12-11"
-       }
-      ],
-      "verified": false,
-      "sourceUrl": "https://activity.wtf/builds/shadder"
-     },
-     "checks": {
-      "fps": {
-       "state": "unknown",
-       "why": "Not graded from actiVIty (single cards): 45 fps median on NVIDIA RTX 5070 Ti 16 GB (a tester's)"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "Ray tracing on at its lowest in the Series S profile; its quality is not rated"
-      },
-      "image": {
-       "state": "unknown",
-       "why": "No fidelity rating (actiVIty has not run the fair test itself)"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not measured"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not measured"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "actiVIty rates stability; it does not count crashes per hour"
-      }
-     },
-     "passed": 0,
-     "failed": 0,
-     "status": "no-data",
-     "lanes": null,
-     "asOf": "2026-12-13T23:40:50Z",
-     "runDates": [
-      "2026-12-11",
-      "2026-12-11"
-     ]
-    }
-   ],
-   "platforms": {
-    "os": [
-     "Windows"
-    ],
-    "gpu": [
-     "NVIDIA",
-     "AMD"
-    ]
-   },
-   "links": [
-    {
-     "label": "GitHub repo",
-     "url": "https://github.com/shadder6/SHADDER"
-    }
-   ],
-   "pushedAt": "2026-12-13T14:45:40Z",
-   "fpsRtOn": 28.7,
-   "fpsRtOnSource": "buildwatch",
-   "passed": 1,
-   "failed": 2,
-   "status": "not-playable",
-   "primary": "buildwatch"
   },
   {
    "id": "caullenomdahl/boxon",
@@ -3875,7 +3875,7 @@
      "failed": 0,
      "status": "no-data",
      "lanes": null,
-     "asOf": "2026-12-13T23:40:50Z",
+     "asOf": "2026-12-13T23:51:46Z",
      "runDates": [
       "2026-12-12",
       "2026-12-12"
@@ -6988,7 +6988,7 @@
     "basis": "trend"
    },
    "rt": {
-    "value": 0.0037683839564542332,
+    "value": 0.0037611987079585953,
     "basis": "trend"
    },
    "crash": {
