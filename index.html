@@ -305,9 +305,11 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
   }
 
   // Notes the site owner pins (manual.json notes with "pinned": true) show first on the Tracker tab.
+  // A note may carry a video (site owner): only YouTube links are shown.
+  function noteVideo(n){return n&&n.video&&/^https:\/\/(www\.)?(youtube\.com\/watch\?v=[\w-]+|youtu\.be\/[\w-]+)/.test(n.video)?' <a href="'+esc(n.video)+'" target="_blank" rel="noopener">Video</a>':'';}
   function pinnedHtml(d){
     return (d.notes||[]).filter(function(n){return n&&n.pinned;}).sort(function(a,b){return (b.t||'').localeCompare(a.t||'');}).map(function(n){
-      return '<section><div class="pin" role="note"><span class="label">Note · '+esc(day(n.t))+'</span>'+(n.title?'<h3>'+esc(n.title)+'</h3>':'')+'<p class="lede">'+esc(n.text).split(/\n\s*\n/).join('</p><p class="lede">')+'</p></div></section>';
+      return '<section><div class="pin" role="note"><span class="label">Note · '+esc(day(n.t))+'</span>'+(n.title?'<h3>'+esc(n.title)+'</h3>':'')+'<p class="lede">'+esc(n.text).split(/\n\s*\n/).join('</p><p class="lede">')+noteVideo(n)+'</p></div></section>';
     }).join('');
   }
 
@@ -549,7 +551,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     return pinnedHtml(d)+ownerTestsHtml(d)+statsHtml(d)+
       ((d.errors&&d.errors.length)?'<div class="notice" role="status">The last check could not reach every source: '+esc(d.errors.join('; '))+'. Figures from that source come from its last good copy.</div>':'')+
       groupsHtml(d)+standingsHtml(d)+honoursHtml(d,thr)+timelineHtml(d)+chartHtml(H,thr)+
-      (notes.length?'<section><div class="head"><h2>Check notes</h2></div><ul class="lede">'+notes.map(function(n){return '<li><span class="mono">'+esc(when(n.t))+'</span> '+esc(n.text||n)+'</li>';}).join('')+'</ul></section>':'')+
+      (notes.length?'<section><div class="head"><h2>Check notes</h2></div><ul class="lede">'+notes.map(function(n){return '<li><span class="mono">'+esc(when(n.t))+'</span> '+esc(n.text||n)+noteVideo(n)+'</li>';}).join('')+'</ul></section>':'')+
       dailyHtml()+changelogHtml()+
       ((d.rtOffOnly&&d.rtOffOnly.length)?'<section><details class="fold"><summary>'+d.rtOffOnly.length+' projects excluded: no frame rate measured with RT on</summary><p class="muted">The frame rate that counts is with ray tracing on. These projects only report frame rates with RT off, or do not say, so they are left out until an RT-on figure appears. They are checked daily for one.</p><table class="wtable"><tbody>'+
         d.rtOffOnly.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+repo(x.repo)+'</td><td class="muted">'+esc(x.medianFps)+star(x.source)+' fps '+(x.fpsRt==='off'?'with RT off':'with RT state not stated')+' ('+esc(SRC[x.source]||x.source)+')'+(x.takenDown?', repo taken down':'')+'</td></tr>';}).join('')+'</tbody></table></details></section>':'')+
