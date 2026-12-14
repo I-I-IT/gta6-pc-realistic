@@ -1,6 +1,14 @@
 {
-  "lastCheck": "2026-12-14T12:15:00Z",
+  "lastCheck": "2026-12-14T15:30:00Z",
   "notes": [
+    {
+      "t": "2026-12-14T15:20:00Z",
+      "text": "mothercore (motherforge/mothercore), which is not on PortWatch, now gives figures with ray tracing on: its v0.3.0 test runs on one RTX 5080 (2560x1440, DLSS Quality, no frame generation) log hardware ray tracing on. The figure used is the worst stated, about 32.5 fps over the first minute in the world with its Series X profile (median 36.4 over a 55-second walk), under 35; 1% lows 25.7 fps. Unverified. Its main evaluation stays actiVIty's fair test, at 3 of 6 claimed."
+    },
+    {
+      "t": "2026-12-14T15:10:00Z",
+      "text": "Ray tracing is now judged on the figure PortWatch shows (site owner, 14 Dec): the share of testers with RT on who say the ray tracing works, which must reach 70%. Of the builds with 25 or more RT-on PortWatch reports, only ReVIve (VictoryX) passes, at 76%; vodka (62%), MiniXS (68%), larp-amd (63%) and LarpCity (64%) fail, so the best of them are now at 3 of 6: vodka (26.9 fps median with RT on), ReVIve (25.9), larp-amd (25.2) and MiniXS (24.8). larp-amd (iceboerg00/larp-amd, 391 RT-on reports) passes the crash rule for the first time: 0.24 crashes an hour with RT on, averaged over the last three checks, within the limit of 0.25."
+    },
     {
       "t": "2026-12-14T09:20:00Z",
       "text": "MiniXS (Androtim/MiniXS, 136 RT-on PortWatch reports) leads alone again at 4 of the 6 rules: vodka's ray tracing rating from RT-on reports slips back to 0.79, just under the 0.80 mark for console quality, so vodka drops to 3 of 6 (26.9 fps median with RT on at 391 RT-on reports). MiniXS's median with RT on is 24.8 fps, still well short of 35, and its picture rating of 0.86 is under 0.9."
@@ -111,14 +119,6 @@
     {
       "t": "2026-12-09T23:22:00Z",
       "text": "LarpCity (larpcity/larp): its maintainer's GitHub account (gamingwithhomie) has been suspended and no longer shows on GitHub. The project's repo carries on under the larpcity organisation on GitHub (updated tonight), and development now also takes place on GTA HUB (gamingwithhomie69/larpcity), which follows GitHub's main branch and takes its own pull requests. Standings unchanged."
-    },
-    {
-      "t": "2026-12-09T21:15:00Z",
-      "text": "vodka (skuza-oss/vodka), an NVIDIA-only fork of CNF's larp by way of LarpCity, was tested by BuildWatch with RT on: 30.0 fps median at 2560x1440 from a 720p render, no frame generation, the best frame rate BuildWatch has measured with RT on so far. Its 1% lows drop to 18 fps on the overlay of BuildWatch's video while driving (25.0 over the whole test); the same video shows 8.9 GB of VRAM and 28.5 GB of RAM in use on the whole PC, both within the limits. It joins the standings but still fails the frame-rate rule (35 median, 25 1% lows), and nothing shows its RT lighting matches the console. PortWatch listed it the same day, with no reports yet."
-    },
-    {
-      "t": "2026-12-09T21:15:00Z",
-      "text": "larp-xmem (DekompileDisDih/larp-xmem), the AMD and Linux larp fork whose README claimed 28.8 fps with RT on, is gone from GitHub (deleted or made private; no DMCA notice names it), so it leaves the standings. victory-bogdy is back to failing the crash rule (0.21 crashes per hour at 36 RT-on reports, limit 0.2)."
     },
     {
       "t": "2026-12-09T10:36:00Z",
@@ -1023,6 +1023,36 @@
       "fpsRt": "on",
       "skeptic": "Took 25.1 fps, the slowest RT-on figure it states for its default settings: the 14 Dec runs in the heaviest of the three load states of its test save (about 5,300 draws a frame), on one RX 6800 XT, 1440p render upscaled to 4K with FSR Quality, hardware ray tracing on, no frame generation. It is an average, not a median. Not its 35.4 fps static or 30.0 fps camera-spin averages, nor the 38.3 fps of its Wave 2 runs, which come from lighter scenes. 1% lows: 18.92 fps, the per-frame (MangoHud) evidence run of its current default build; its harness's 1% low 'proxies' are estimates from five-second windows and are not used (the lowest, 4.42 fps, is an older baseline build). Worst frame left empty: the 45 to 52 ms worst frames it states come from earlier spin runs, while its later per-frame run's 0.1% low of 7.12 fps shows slower frames, with no longest frame given. VRAM is the 13.35 GiB (14.33 GB) peak it states for the whole card in that run; the 32 GB of RAM is installed, not use, so RAM is unknown. Linux and AMD only. A README cannot make a build playable.",
       "note": "Self-reported by the developer on one PC (Radeon RX 6800 XT 16 GB, Ryzen 7 5700X, 32 GB RAM, Arch Linux with GE-Proton 11), 1440p render upscaled to 4K with FSR Quality, hardware RT on, no frame generation. A vodka fork for Linux on AMD cards, new on PortWatch with no RT-on report yet; unverified."
+    },
+    {
+      "name": "mothercore",
+      "repo": "motherforge/mothercore",
+      "checkedAt": "2026-12-14T15:30:00Z",
+      "sourceUrl": "https://github.com/motherforge/mothercore/blob/main/docs/pre-benchmark-verification.md",
+      "route": "Project's own report (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 32.5,
+      "low1": 25.66,
+      "maxFrameMs": 43.72,
+      "vram": 8.49,
+      "ram": null,
+      "rt": "partial",
+      "rtNote": "Its v0.3.0 verification runs log host ray tracing on (on the card's ray tracing hardware) and check that no ray tracing work is dropped, but it does not say the lighting matches the console",
+      "artefacts": null,
+      "artefactNote": "Not stated; its checks that no draws, ray tracing geometry or shader work are skipped say nothing about how the picture looks",
+      "stability": null,
+      "stabilityNote": "No crash rate stated; its figures come from two runs of under a minute each",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "NVIDIA"
+        ]
+      },
+      "fpsRt": "on",
+      "skeptic": "Took 32.5 fps, the worst RT-on figure in its own pages: the first minute in the world of the Series X profile run in its v0.3.0 verification (docs/pre-benchmark-verification.md, 14 Dec 2026), on one RTX 5080 16 GB with a Ryzen 7 5800X3D at 2560x1440, DLSS Quality, frame generation off; it is that minute's average, not a median. Not that run's 36.4 fps median (55 seconds after a 12-second settle) nor the Series S profile's 39.9 fps median: both are short city walks with a camera spin on a fast card. 1% lows: 25.66 fps, the Series X run's (Series S 28.86). Worst frame: 43.72 ms, the Series X run's longest, from only 55 seconds. VRAM: the 8,486 MB in use at peak in the Series X run. RAM is not stated. Its PERF_PLAN.md is clancy-larp's performance plan with the names changed, so its figures belong to another project and are not used. Its earlier benchmark (32.7 fps) did not state the RT state and is not used. A README cannot make a build playable.",
+      "note": "Self-reported by the project on one PC (GeForce RTX 5080 16 GB, Ryzen 7 5800X3D, Windows): two runs of under a minute (Series S and Series X profiles), a city walk with a camera spin at 2560x1440 with DLSS Quality, hardware ray tracing on, no frame generation. Not on PortWatch; unverified."
     }
   ],
   "watchlist": [],
