@@ -1,6 +1,51 @@
 {
   "days": [
     {
+      "date": "2026-12-14",
+      "coveredUntil": "2026-12-14T00:10:39Z",
+      "intro": "LarpCity merged about 60 more fixes, many for Linux (ray-tracing helper shaders now build with Wine's own shader compiler, a timing fault under Wine is closed, Proton versions that break shaders are skipped) and for hitches (texture work moved off the thread that sends frames, the world's pipelines kept in memory). ReVIve (VictoryX) brought over larp-amd's fixes for Radeon GPU crashes, added support for AMD processors with built-in graphics and ships a new launcher. On the tracker, MiniXS still leads at 4 of 6; BuildWatch re-tested vodka on v0.7 (24.4 fps median with RT on over several DLSS modes) and tested Whiskey, a new vodka fork (26.9 fps).",
+      "projects": [
+        {
+          "name": "LarpCity",
+          "repo": "larpcity/larp",
+          "improved": [
+            "Linux and Proton: the ray-tracing helper shaders now build with Wine's own shader compiler, a moment under Wine where the game could read empty memory or lose a write is closed (a possible cause of random faults), Proton versions whose shader translation breaks the game (exit code 3) are skipped and named, the NVIDIA driver is no longer mistaken for the open-source NVK driver, the screen no longer goes to sleep while playing with a controller, and frame generation pacing is on by default there.",
+            "Fewer hitches, possibly: building texture detail levels is moved off the thread that sends frames, reads that could block for tens of milliseconds are made faster, the world's load pipelines stay in memory by default as far as RAM allows, and recording threads no longer fight over one shared counter on every draw. No measured gain in play is stated.",
+            "On RTX 20 and 30 cards, DLSS now defaults to the lighter preset K, since the newer preset M costs much more on cards without FP8 support. A new setting scales draw distance in one place.",
+            "On Radeon cards under Windows, shadow query shaders that made AMD's driver remove the device (a GPU crash) are now compiled in a form it accepts. Other fixes close faults that could stall or crash the game: a lock-order problem when the game releases resources, a game request that could fail for good after a block of memory was reused, and bounds checks in texture streaming and copies.",
+            "Controls: the game's own controller-disconnected screen shows again when the pad in use drops out, the mouse cursor no longer pops up over the game after the map, the F10 menu or switching windows with a controller, the headlights button follows the chosen controller layout, and Space jumps again on boats.",
+            "Settings and housekeeping: the F10 menu shows the upscaler's real render size, caches default to the game's own drive on Windows, an automatic Safe Mode after a killed run can be refused, and some settings accept more spellings; tests, CI, diagnostics, documentation and translations do not affect play."
+          ]
+        },
+        {
+          "name": "ReVIve (VictoryX)",
+          "repo": "VictoryX-dev/VictoryX",
+          "improved": [
+            "On Radeon cards, brings over larp-amd's fixes aimed at GPU crashes on entering the world on RX 6000 cards and in combat on RX 7000 and 9000 cards, plus some of its processor and memory-copy savings.",
+            "AMD's Anti-Lag 2 is now left off in the Best and Recommended presets: on an RX 9070 XT it lowered the frame rate and made streaming hitches bigger.",
+            "On 12-16 GB NVIDIA cards under Windows, one memory pool is now shared as needed instead of reserved in full, to keep video memory from overflowing (from LarpCity); it also brings over fixes for flickering and shadows on NVIDIA cards.",
+            "On AMD processors with built-in graphics that share system memory (such as Strix Halo), the launcher recognises the shared memory and sizes its settings from it, and the build copies less data there.",
+            "Loading game data when entering new areas should be quicker, and on PCs with Resizable BAR graphics data is written straight to the card's memory. Shader compiler optimisations that keep results identical may cut GPU work; no measured gain is stated.",
+            "Ships a new launcher with a redesigned look, HUD and F10 menu, showing the game's own art from the player's game folder; build scripts and CI changes do not affect play."
+          ]
+        },
+        {
+          "name": "kestrel-next",
+          "repo": "niansi12580/kestrel-next",
+          "improved": [
+            "v0.20.1: on Windows, texture detail levels are now prepared on a background thread, falling back to the old way under memory pressure; this may reduce hitches as textures stream in (no measured gain stated), and it can be turned off per launch."
+          ]
+        }
+      ],
+      "todo": [
+        "vodka: on v0.7.0, testers report a crash in the same scene every time, a crash entering a paint shop, a GPU hang 47 minutes in after an explosion in a hospital mission (Linux, RTX 3060), no picture or no DLSS under Linux, flickering black squares and blocky black shadows on an RX 6900 XT, frame-rate drops with stuttering sound, and one late mission falling to about 3 fps on an 8 GB card.",
+        "mothercore: three new reports of the graphics card being removed (a GPU crash) during play.",
+        "victory-bogdy: crashes in the Cartel Heist mission and in a pay-and-spray, black shaders, glitching subtitles and minimap, FSR frame generation not working, and the AMD start script failing with an error code.",
+        "Whiskey: one tester reports low-detail textures, low-poly cars and people and traffic vanishing while driving; it will not start with one variant of the game's executable.",
+        "ReVIve: the game gets stuck on a grey screen when opening the map, and some images show broken."
+      ]
+    },
+    {
       "date": "2026-12-13",
       "coveredUntil": "2026-12-13T00:10:45Z",
       "intro": "LarpCity merged another large batch of fixes: sunlight showing only in flickering squares on NVIDIA cards under Linux, coloured blocks over the picture and fringes on water on smaller cards, about 2.5 GB less video memory at native 4K on 12 GB NVIDIA cards, and less GPU work each frame for ray-traced scenes. vodka released v0.7.0, which adds Radeon support, and larp-amd its 4.7 versions, both pushed straight to their main branches rather than through pull requests, so they are not listed here; testers of both report new crashes on some Radeon cards. On the tracker, vodka takes the lead at 4 of 6 as its ray tracing rating with RT on reaches 0.80.",

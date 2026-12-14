@@ -1,6 +1,6 @@
 {
   "about": "Hardware support tracks (site owner, 8 Dec 2026), kept by hand by the scheduled check from tracked projects' issues and pull requests (scripts/hw_watch.py finds leads). Plain-language summaries, repo links only, figures are the authors' or testers' own with their RT state. Never graded. See CLAUDE.md.",
-  "checkedAt": "2026-12-13T00:16:38Z",
+  "checkedAt": "2026-12-14T00:45:00Z",
   "reddit": {
     "reachable": false,
     "note": "Reddit is not read yet: the cloud check cannot reach it."
@@ -51,6 +51,24 @@
       },
       "items": [
         {
+          "date": "2026-12-13",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 1686,
+          "state": "open",
+          "text": "On an RTX 4060 Ti 8 GB with v0.7.0 (Series S profile, 1440p output from a DLSS Balanced render, ray tracing on), one late story mission needs more video memory than the card can give it: the graphics card takes 250-300 ms a frame, about 3 fps, and restarting the game does not help."
+        },
+        {
+          "date": "2026-12-13",
+          "project": "larp-amd",
+          "repo": "iceboerg00/larp-amd",
+          "kind": "issue",
+          "number": 1179,
+          "state": "open",
+          "text": "A tester on an RX 6650 XT 8 GB measures about 12-16 fps in typical play on larp-amd 4.7.3 (10.9 at worst; Series S target at 1080p, RT state not stated), with the graphics card busy all the time and texture streaming running out of room."
+        },
+        {
           "date": "2026-12-12",
           "project": "MiniXS",
           "repo": "Androtim/MiniXS",
@@ -76,6 +94,15 @@
           "number": 649,
           "state": "open",
           "text": "Testers' logs from MiniXS v2.1.2 on 8 GB Radeon cards at 1080p (Series S profile, no frame generation): an RX 6600 with ray tracing off reaches the world at a 17.7 fps median over 36 seconds, with video memory just over budget and rainbow-coloured textures; another RX 6600 run, about 20% over budget, falls to 2.2 fps; an RX 7600 with ray tracing on has its graphics card reset before reaching the world."
+        },
+        {
+          "date": "2026-12-12",
+          "project": "Boxon",
+          "repo": "CaullenOmdahl/Boxon",
+          "kind": "pr",
+          "number": 292,
+          "state": "fixed",
+          "text": "On cards under 12 GB, aimed at 4-8 GB ones, Boxon's automatic texture streaming budget is now set from the card's own memory: streamed textures keep a larger minimum pool (up to about 2 GB, never more than half the card), and where the driver cannot report memory use, textures that do not fit go to system memory instead of being dropped. Runs on real 4-8 GB cards are still pending."
         },
         {
           "date": "2026-12-11",
@@ -289,6 +316,33 @@
         "note": "A tester's report in its issues (v2.1.1, Series S profile at 900p with DLSS Balanced, no frame generation): 27.0 fps median in the world, slowest stretch 21.3, over only about a minute, with many textures not loaded and a crash; unverified."
       },
       "items": [
+        {
+          "date": "2026-12-13",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 1445,
+          "state": "open",
+          "text": "A tester on an RTX 4050 Laptop 6 GB with hardware ray tracing on (v0.7.0, Series S profile, 1080p from a DLSS Performance render) gets about 30 rendered fps for the first 10-15 minutes; then video memory creeps 1.5-2 GB over budget and the median falls to 16-21 fps until the game is restarted. No crash."
+        },
+        {
+          "date": "2026-12-13",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 1673,
+          "state": "open",
+          "text": "On an RTX 2050 Laptop 4 GB with 16 GB of RAM, v0.7.0 at its recommended settings (Series S profile, 1080p from DLSS Ultra Performance, no frame generation, RT state not stated) runs at 15-20 fps everywhere, unsteadily, with lagging sound."
+        },
+        {
+          "date": "2026-12-13",
+          "project": "larp-amd",
+          "repo": "iceboerg00/larp-amd",
+          "kind": "issue",
+          "number": 1219,
+          "state": "open",
+          "text": "An RX 550 4 GB, a 2017 Radeon card, reaches the world on larp-amd 4.7.3 at 720p and draws it for 20-90 seconds before the graphics card hangs; the card is not in the build's device list, so code meant for much newer Radeon cards runs on it."
+        },
         {
           "date": "2026-12-11",
           "project": "LarpCity",

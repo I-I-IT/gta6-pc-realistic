@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-13T21:13:11Z",
+  "lastCheck": "2026-12-14T01:00:00Z",
   "notes": [
+    {
+      "t": "2026-12-14T01:00:00Z",
+      "text": "Whiskey (nerofrizzy/Whiskey), a new fork of vodka, was tested by BuildWatch with ray tracing on: 26.9 fps median at 2560x1440 with frame generation off on an RTX 5060 Ti 16 GB, so it enters the standings at 1 of 6 (its picture passes; frame rate and ray tracing fail; memory use and crash rate are not known). BuildWatch also re-tested vodka on v0.7: 24.4 fps median with RT on over several DLSS modes and a 645.8 ms spike on entering busy parts of the open world; vodka stays at 3 of 6 on its PortWatch reports."
+    },
     {
       "t": "2026-12-13T16:00:00Z",
       "text": "SHADDER (shadder6/SHADDER), from the site owner: Build watch tested it and on the ultimate frame test stress: blowing cars with a bazooka, it only dropped to 15 FPS. For comparison, console drop to around 24 FPS.",
@@ -121,10 +125,6 @@
     {
       "t": "2026-12-09T06:20:00Z",
       "text": "MiniXS is back to 5 of the 6 rules: with 44 RT-on PortWatch reports its picture rating with RT on is 0.90, exactly at the bar, so it passes again. Frame rate is still the only rule it fails (23.3 fps median with RT on, needs 35). DelusionFix (DelusionalWizard/DelusionFix), a larp fix pack aimed at 8 GB cards, appeared on PortWatch with no RT-on reports yet; its README states no frame rates."
-    },
-    {
-      "t": "2026-12-09T00:15:00Z",
-      "text": "MiniXS stays the leader but is back to 4 of 6 rules: with 41 RT-on PortWatch reports its picture rating with RT on fell to 0.88, under the bar again (23.4 fps median with RT on, needs 35). BuildWatch re-tested larp-dilih (RicerBoy/DropItLikeItsHot) v1.2.4 with RT on at High: 24.8 fps median, 1% lows 19.5, so it moves up from the under-20 fps list into the standings (2/6; it also fails RAM on the 49.5 GB of memory committed). New AMD/Linux fork larp-xmem (DekompileDisDih/larp-xmem) added from its README: claimed 28.8 fps rendered with RT on in a heavy scene on an RX 9060 XT, 1% lows 22.6 (unverified, 2/6). LarpCity published v1.3.0 test builds for AMD, Linux and NVIDIA."
     }
   ],
   "entries": [
@@ -697,11 +697,11 @@
     {
       "name": "larp-amd-rx6000-21x9-custom",
       "repo": "Jarvis-69/larp-amd-rx6000-21x9-custom",
-      "checkedAt": "2026-12-11T21:18:00Z",
+      "checkedAt": "2026-12-14T00:55:00Z",
       "sourceUrl": "https://github.com/Jarvis-69/larp-amd-rx6000-21x9-custom#what-it-gives",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
-      "medianFps": 29.7,
+      "medianFps": 30.6,
       "low1": null,
       "vram": null,
       "ram": null,
@@ -710,7 +710,7 @@
       "artefacts": null,
       "artefactNote": "No artefacts described; it lowers several picture settings below larp-amd's for frame rate (volumetrics, mirrors, water, grass distance) and lists fixes for flickering windows, dropped water reflection tiles and rectangles in the sky",
       "stability": null,
-      "stabilityNote": "No crash rate stated: its last sessions (17 to 44 minutes) logged no errors; changing the upscaler mode during a session gave memory errors and 1 to 3 second freezes, and FSR frame generation through AMD's swap chain (not its default) crashed the card twice",
+      "stabilityNote": "No crash rate stated: test 26 was played for an hour without a crash and stable 8's 38-minute session logged no errors; earlier, changing the upscaler mode during a session gave memory errors and 1 to 3 second freezes, and FSR frame generation through AMD's swap chain (not its default) crashed the card twice",
       "platforms": {
         "os": [
           "Windows"
@@ -719,8 +719,8 @@
           "AMD"
         ]
       },
-      "skeptic": "Took 29.7 fps, the slowest RT-on session median the README states: test 14, 18 minutes in denser places (9,000 objects drawn per frame) on its stable 4 code, rendered frames before XeSS 2x frame generation, 3440x1440 output at the console's 0.67 render scale, ray-traced shadows on and most effects low. The current stable 6 states 33.4 fps over 17 minutes in lighter scenes (6,700 objects per frame); a lighter scene is not used. The 'equal load' figures are normalised, not measured, and the 59 to 67 fps 'shown' are frame-generated. The README also says a very dense city (11,000 to 12,600 objects per frame) drops the card to about 20 to 22 fps, but that line belongs to its first versions' table and does not state the RT state, so it is not counted (noted as the likely floor). No 1% low, worst frame or memory use is stated (16 GB and 32 GB are the installed sizes); the 1 to 3 second freezes follow a settings change in the F10 menu, so they are not taken as the worst frame. One PC only. RT counted as partial: ray-traced shadows on as on the console, but it does not say the lighting matches the console.",
-      "note": "Self-reported by the fork's author on one PC (Radeon RX 6900 XT 16 GB, Ryzen 9 5900X, 32 GB, Windows with AMD's Adrenalin driver): a larp-amd 4.6.1 fork with unmerged pull requests, measured from its own play logs with ray-traced shadows on, rendered frames before frame generation. 1 RT-on PortWatch report; unverified.",
+      "skeptic": "Took 30.6 fps, the dense-city figure its README (13 Dec) states for its current stable 8 (test 28): frames with 9,000 to 11,000 objects drawn, every frame counted, where the processor is the limit, rendered frames before XeSS 2x frame generation, 3440x1440 output at a 0.75 render scale, ray-traced shadows on and, since test 28, fog and light shafts at the console's values. Not used: stable 8's 33.4 fps median and 34.0 average over 38 minutes, in lighter places (5,600 objects per frame); older versions' rows (test 14's 29.7 fps median in denser places, used until now, and the dense-city table's 26.0 to 30.3 fps for tests 21 to 25), as for other projects' older builds; the 'equal load' figures, normalised rather than measured; and the 59 to 67 fps 'shown', which are frame-generated. Over 11,000 objects per frame stable 8 ran only a few seconds, so no figure is given there; the README's line that a very dense city (11,000 to 12,600 objects per frame) drops the card to about 20 to 22 fps belongs to its first versions' table and does not state the RT state, so it is not counted (noted as the likely floor). No 1% low, worst frame or memory use is stated (16 GB and 32 GB are the installed sizes). One PC only. RT counted as partial: ray-traced shadows on as on the console, but it does not say the lighting matches the console.",
+      "note": "Self-reported by the fork's author on one PC (Radeon RX 6900 XT 16 GB, Ryzen 9 5900X, 32 GB, Windows with AMD's Adrenalin driver): a larp-amd fork with unmerged pull requests and fixes ported from larp-amd 4.7, measured from its own play logs with ray-traced shadows on, rendered frames before frame generation. Unverified.",
       "fpsRt": "on"
     },
     {
