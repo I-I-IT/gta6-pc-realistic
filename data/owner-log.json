@@ -15,6 +15,18 @@
     {
       "t": "2026-12-14T11:30:00Z",
       "text": "GIMZZY (4.7 update) now shows its GTA HUB repo instead of actiVIty's download link, with its last push read there (13 Dec, 23:59 UTC). clancy-larp is out of the standings again: PortWatch no longer gives it a frame rate. larp-amd is back to 2 of 6."
+    },
+    {
+      "t": "2026-12-14T12:15:00Z",
+      "text": "vodka is back at 4 of 6, level with MiniXS, and leads on frame rate (26.8 against 24.7 fps median with RT on): its ray tracing rating from RT-on reports is at 0.80 again. The lead has flipped again, so no note was added. clancy-larp is back in the standings too, as PortWatch again gives it a frame rate with RT on (same 17 reports)."
+    },
+    {
+      "t": "2026-12-14T12:15:00Z",
+      "text": "RadeonVI, a vodka fork for Linux on AMD cards, is new on PortWatch (1 report, none with RT on yet). Graded from its own README: 25.1 fps with RT on in the heaviest scene of its test save on an RX 6800 XT, 18.9 fps 1% lows, 14.3 GB of video memory; it enters the standings at 1 of 6 (only VRAM passes)."
+    },
+    {
+      "t": "2026-12-14T12:15:00Z",
+      "text": "Looked into two of the open questions: the 5 BuildWatch tests are already graded at BuildWatch's current dates, and the 4 repos whose activity cannot be checked are all addresses outside GitHub (details under Needs your input)."
     }
   ],
   "decisions": [
@@ -29,14 +41,14 @@
     {
       "since": "2026-12-14",
       "status": "open",
-      "text": "The same 5 BuildWatch tests (larpcity, JAXE, larp-dilih, Darner, mandy) have been listed as waiting to be graded for 13 runs; no run grades or skips them.",
-      "recommend": "Grade or skip each one once, with a reason, so the list empties."
+      "text": "The same 5 BuildWatch tests (larpcity, JAXE, larp-dilih, Darner, mandy) have been listed as waiting to be graded for 14 runs. Checked on 14 Dec, 12:15 UTC: all 5 are already graded in buildwatch.json at BuildWatch's current test dates. update.py lists them because it matches a test to its grade by BuildWatch's link, and these 5 link to addresses outside GitHub or to a releases page, which never equal the repo in the grade. Grading them again would not empty the list.",
+      "recommend": "Let update.py also match a BuildWatch test to its grade by BuildWatch's name (bwName). It is a script change, so it needs your OK."
     },
     {
       "since": "2026-12-14",
       "status": "open",
-      "text": "The activity of 4 repos could not be checked in 17 runs in a row; they are kept in the standings by default.",
-      "recommend": "Let one run find out which repos they are and why."
+      "text": "The activity of 4 repos could not be checked in 18 runs in a row; they are kept in the standings by default. Checked on 14 Dec, 12:15 UTC: they are the 4 addresses outside GitHub that update.py still sends to GitHub's check: GIMZZY (4.7 update)'s GTA HUB repo (its last push is read from GTA HUB anyway, 13 Dec 23:59 UTC), OceanDrive's own site oceanport.site (this session's network refuses that host, so its activity is never seen), and the two anonymised repos of VIctory-NVIDIA and asda-nvidia (both left out as RT-off only). Only OceanDrive matters: it stays in the standings at 2 of 6 with no known push date.",
+      "recommend": "Let update.py skip addresses outside GitHub in its GitHub check (they are read from their own git homes), and decide whether OceanDrive stays in while no run can see its activity, or allow oceanport.site in this environment's network settings."
     },
     {
       "since": "2026-12-14",

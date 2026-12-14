@@ -1,5 +1,5 @@
 {
-  "lastCheck": "2026-12-14T09:15:00Z",
+  "lastCheck": "2026-12-14T12:15:00Z",
   "notes": [
     {
       "t": "2026-12-14T09:20:00Z",
@@ -993,6 +993,36 @@
       "fpsRt": "on",
       "skeptic": "Took the slowest stated average with RT on, 27 fps (walking around the house, the low end of 27-29), and the worst stated 1% low, 12 fps (the boat scene with cutscenes), from version 1.1.0's table: one Radeon RX 7600 8 GB with a Ryzen 7 5700X and 32 GB RAM, Series S profile, 1080p output with FSR Quality (about a 720p render), full ray tracing, frame generation off, runs of 4 to 13 minutes. These are averages, not medians, and the launcher's default 30 fps cap may hold them down or up. Its known-faults page says busy outdoor scenes run at about 23 to 27 fps on the same card, and its issue on version 1.0.0 measured the frame rate falling from about 28 to about 15 fps over a 42-minute session as video memory went over budget; neither states the RT state, so neither is used, but both point lower. VRAM is that issue's about 7 GB in use on the 8 GB card (version 1.0.0); the 32 GB of RAM is installed, not use. A README cannot make a build playable.",
       "note": "Self-reported by the developer on one Radeon RX 7600 8 GB under Windows (version 1.1.0, Series S profile, full ray tracing, no frame generation); NVIDIA and Intel cards are unverified. 5 RT-on PortWatch reports; unverified."
+    },
+    {
+      "name": "RadeonVI",
+      "repo": "Andbal23/RadeonVI",
+      "checkedAt": "2026-12-14T12:15:00Z",
+      "sourceUrl": "https://github.com/Andbal23/RadeonVI/blob/feat/linux-amd-perf/README-LINUX-AMD.md#verified-live-benchmarks-linux--amd",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 25.1,
+      "low1": 18.92,
+      "maxFrameMs": null,
+      "vram": 14.33,
+      "ram": null,
+      "rt": "partial",
+      "rtNote": "Its benchmarks run with hardware ray tracing on (the PortWatch preset it ships keeps it on), but it does not say the ray-traced lighting matches the console",
+      "artefacts": null,
+      "artefactNote": "Not stated; its runs log no untranslated shaders, which says nothing about how the picture looks",
+      "stability": null,
+      "stabilityNote": "No crash rate stated; its benchmark runs log zero critical errors, and it notes that Proton Experimental did not start the game",
+      "platforms": {
+        "os": [
+          "Linux"
+        ],
+        "gpu": [
+          "AMD"
+        ]
+      },
+      "fpsRt": "on",
+      "skeptic": "Took 25.1 fps, the slowest RT-on figure it states for its default settings: the 14 Dec runs in the heaviest of the three load states of its test save (about 5,300 draws a frame), on one RX 6800 XT, 1440p render upscaled to 4K with FSR Quality, hardware ray tracing on, no frame generation. It is an average, not a median. Not its 35.4 fps static or 30.0 fps camera-spin averages, nor the 38.3 fps of its Wave 2 runs, which come from lighter scenes. 1% lows: 18.92 fps, the per-frame (MangoHud) evidence run of its current default build; its harness's 1% low 'proxies' are estimates from five-second windows and are not used (the lowest, 4.42 fps, is an older baseline build). Worst frame left empty: the 45 to 52 ms worst frames it states come from earlier spin runs, while its later per-frame run's 0.1% low of 7.12 fps shows slower frames, with no longest frame given. VRAM is the 13.35 GiB (14.33 GB) peak it states for the whole card in that run; the 32 GB of RAM is installed, not use, so RAM is unknown. Linux and AMD only. A README cannot make a build playable.",
+      "note": "Self-reported by the developer on one PC (Radeon RX 6800 XT 16 GB, Ryzen 7 5700X, 32 GB RAM, Arch Linux with GE-Proton 11), 1440p render upscaled to 4K with FSR Quality, hardware RT on, no frame generation. A vodka fork for Linux on AMD cards, new on PortWatch with no RT-on report yet; unverified."
     }
   ],
   "watchlist": [],
