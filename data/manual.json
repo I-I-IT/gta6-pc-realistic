@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-14T03:14:00Z",
+  "lastCheck": "2026-12-14T06:12:00Z",
   "notes": [
+    {
+      "t": "2026-12-14T06:12:00Z",
+      "text": "vodka (skuza-oss/vodka, 384 RT-on PortWatch reports) is back at 4 of the 6 rules, level with MiniXS, and leads on frame rate: its ray tracing rating from RT-on reports is back at 0.80, the mark for console quality. Its median with RT on is 26.9 fps (MiniXS 25.1), both still well short of 35, and its picture rating of 0.87 is under 0.9."
+    },
     {
       "t": "2026-12-14T01:00:00Z",
       "text": "Whiskey (nerofrizzy/Whiskey), a new fork of vodka, was tested by BuildWatch with ray tracing on: 26.9 fps median at 2560x1440 with frame generation off on an RTX 5060 Ti 16 GB, so it enters the standings at 1 of 6 (its picture passes; frame rate and ray tracing fail; memory use and crash rate are not known). BuildWatch also re-tested vodka on v0.7: 24.4 fps median with RT on over several DLSS modes and a 645.8 ms spike on entering busy parts of the open world; vodka stays at 3 of 6 on its PortWatch reports."
@@ -121,10 +125,6 @@
       "pinned": true,
       "title": "CNF-based builds render at 540p by default",
       "text": "Render resolution checked in the code: CNF's original larp, LarpCity and the builds based on them (MiniXS, larp-amd, K0rruptt, Gimmzy and others) render by default at half the output size on each side and upscale with DLSS or FSR: 960x544 for a 1080p picture. The game's own Series S path, which VIctory-based builds keep, renders at two thirds (1280x720), so the default draws about 57% of the console's pixels. activity.wtf's own bench of CNF found the same 960x544. No project claimed native rendering, but CNF's README never mentioned it: only the in-game settings menu (F10) shows it. LarpCity's FAQ has mentioned 540p at Performance since 5 December, and its settings docs have named Performance as the default since 7 December. PortWatch reports do not record the render scale, so frame rates for these builds were probably mostly measured at 960x544 and are not like-for-like with VIctory-based builds or the Series S. Figures that state their scale (BuildWatch's larp-dilih test at DLSS Balanced, larp-xmem's README at FSR 4 Quality or Balanced) are not affected. The six rules are unchanged."
-    },
-    {
-      "t": "2026-12-09T06:20:00Z",
-      "text": "MiniXS is back to 5 of the 6 rules: with 44 RT-on PortWatch reports its picture rating with RT on is 0.90, exactly at the bar, so it passes again. Frame rate is still the only rule it fails (23.3 fps median with RT on, needs 35). DelusionFix (DelusionalWizard/DelusionFix), a larp fix pack aimed at 8 GB cards, appeared on PortWatch with no RT-on reports yet; its README states no frame rates."
     }
   ],
   "entries": [
@@ -934,6 +934,36 @@
       "skeptic": "Took 16.6 fps, the slowest median of the four v1.1.4 benchmark runs its README states (dynamic resolution aiming at 45 fps with DLAA, game on a hard disk), not the 17.1 of the plain 1080p Auto-Optimize runs; these count the game's own frames, and the 31 to 44 fps it shows with 2x DLSS frame generation is not used. All runs are on one PC (Ryzen 5 3600X, RTX 3080 10 GB, 16 GB RAM, 7200 rpm hard disk) at 1080p with DLSS Quality. The 10.5 and 13.8 fps it gives are 10th-percentile lows, not 1% lows, so 1% lows are left empty. It states frame hitches of up to 1846 ms with its texture cache fix (6427 ms with that cache switched off) without saying whether they came in the world or while loading, so no worst frame is recorded. 10 GB and 16 GB are the test PC's installed memory, not usage, so VRAM and RAM are left empty. The README does not say whether ray tracing was on (its own settings table leaves it off on a 10 GB card with 16 GB of RAM), so the figure counts as RT state not stated and the project stays out of the standings. Its \"26 to 30+ fps\" for the Playable tier is a general claim, not a measurement, and is not used.",
       "note": "Self-reported by the developer on one PC (Ryzen 5 3600X, RTX 3080 10 GB, 16 GB RAM, game on a hard disk) under Windows, v1.1.4 at 1080p with DLSS Quality, rendered frames only, RT state not stated. An Xbox Series compatibility layer built from VIctory with larp's fixes, new on PortWatch with no reports yet; unverified.",
       "fpsRt": null
+    },
+    {
+      "name": "Dagorhir",
+      "repo": "dagorhir-larpiest/dagorhir",
+      "checkedAt": "2026-12-14T06:12:00Z",
+      "sourceUrl": "https://github.com/dagorhir-larpiest/dagorhir#downtown-benchmarks",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 31.52,
+      "low1": null,
+      "maxFrameMs": null,
+      "vram": null,
+      "ram": null,
+      "rt": "partial",
+      "rtNote": "Its benchmark is run with ray tracing on (Series X profile, frame generation off); the README does not say the lighting matches the console, so partial",
+      "artefacts": null,
+      "artefactNote": "Not reported",
+      "stability": null,
+      "stabilityNote": "No crash rate stated",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "NVIDIA"
+        ]
+      },
+      "skeptic": "Took 31.52 fps, the slower of the two RT-on figures its README (v0.3, read 14 Dec) gives for its own build: the downtown explosions test (32 vehicles, eight of them aircraft, dropped while firing and turning the camera), not the 49.52 fps of regular downtown. Both are averages from one pass each, not medians, on one RTX 5090 with a Ryzen 7 9800X3D (its Zen 5 build, which runs only on Ryzen 9000-class processors) at 4K with DLSS Quality, the Series X profile, ray tracing on, frame generation off and a 60 fps cap; a scripted bench, not a play session, on the fastest card there is, so weaker cards could only be slower. The lows it states are 0.1% lows (21.23 fps in the explosions test), not 1% lows, so 1% lows are left empty; no longest frame is stated. Its VODKA v0.7.0 rows are another project's figures and are not used. No video memory or RAM use is stated. actiVIty's testers' fair-test runs on single cards are shown in its own row and are not used here. A README cannot make a build playable.",
+      "note": "Self-reported by the developer on one RTX 5090 with a Ryzen 7 9800X3D under Windows, v0.3 (Zen 5 build), 4K DLSS Quality, Series X profile, ray tracing on, frame generation off, 60 fps cap, one pass of a scripted downtown explosions test. A larp-based build focused on steady frame times; not on PortWatch; unverified.",
+      "fpsRt": "on"
     }
   ],
   "watchlist": [],
