@@ -732,6 +732,13 @@ def main():
         add(e["name"], e.get("repo"), "buildwatch", m, c, {"asOf": e.get("bwUpdated"), "checkedAt": e.get("checkedAt")},
             e.get("platforms"))
 
+    # Site owner's corrections of the repo link actiVIty gives a build, by actiVIty build id (14 Dec: GIMZZY's was a
+    # file-host download link, replaced by its GTA HUB repo). The raw copy in activity-last.json is left as fetched.
+    repo_fixes = manual.get("activityRepos") or {}
+    for a in (aw or {}).get("builds") or []:
+        fix = repo_fixes.get(a.get("id"))
+        if fix:
+            a["repoUrl"], a["repoKey"] = fix["url"], activity._repo_key(fix["url"])
     # actiVIty: match its builds to ours by repo (also a hand-checked entry's git homes), else they enter by their own.
     git_home = {}
     for e in manual.get("entries", []) + bwg.get("entries", []):
@@ -753,6 +760,9 @@ def main():
         p = projects[key_of(name, repo)]
         if rk and rk.count("/") == 2 and not p.get("gitUrls"):
             p["gitUrls"] = [a["repoUrl"].rstrip("/")]   # hosted outside GitHub (e.g. OceanDrive): read activity there
+        fix = repo_fixes.get(a.get("id"))
+        if fix and not p.get("links"):
+            p["links"] = [{"label": fix.get("label") or "Repo", "url": fix["url"]}]
 
     # BuildWatch tests that are new or changed since they were last hand-graded: the scheduled check grades these.
     graded = {(e.get("repo") or "").lower(): e.get("bwUpdated") or "" for e in bwg.get("entries", [])}

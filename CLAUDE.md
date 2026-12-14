@@ -109,6 +109,11 @@ since 11 Dec 2026 runs a "fair test": Series S settings, ray tracing at its lowe
 - Its frame rates come from single cards: shown, never graded, never used for the 20 fps threshold.
 - An actiVIty-only build can only be "claimed", never "playable". Builds hosted outside GitHub get their host as a git
   home (`gitUrls`); `gitsrc.head_date` falls back to the host's Forgejo API when git over HTTP is refused.
+- **Repo corrections (site owner, 14 Dec 2026):** `manual.json` → `activityRepos` maps an actiVIty build id to the repo
+  to use instead of the link actiVIty gives (`url`, `label`). First: GIMZZY (4.7 update), whose actiVIty link is a
+  file-host download; its repo is `git.gtahub.st/gimzzy/GimzzyLarp`. Only the site owner adds these. If actiVIty gives
+  another build a link that is not a repo, do not publish it: leave it out of `tracker.json` and add a decision to
+  `data/owner-log.json`.
 
 **1% lows (site owner, 6 Dec 2026):** 1% lows come from BuildWatch's "99th percentile" frame time in ms (1% low fps = 1000 / ms).
 When a BuildWatch test states it, put it in that entry's `p99Ms` in `data/buildwatch.json` (never estimate; skip if not stated).

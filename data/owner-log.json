@@ -11,14 +11,20 @@
     {
       "t": "2026-12-14T09:20:00Z",
       "text": "Whiskey is gone: its author's GitHub account no longer exists, with no DMCA notice. clancy-larp is back in the standings, Project-Kovak entered at 1 of 6, and VIvid-8GB, a build for 8 GB cards, was graded from its README at 1 of 6."
+    },
+    {
+      "t": "2026-12-14T11:30:00Z",
+      "text": "GIMZZY (4.7 update) now shows its GTA HUB repo instead of actiVIty's download link, with its last push read there (13 Dec, 23:59 UTC). clancy-larp is out of the standings again: PortWatch no longer gives it a frame rate. larp-amd is back to 2 of 6."
     }
   ],
   "decisions": [
     {
       "since": "2026-12-14",
-      "status": "open",
+      "status": "settled",
       "text": "update.py takes the file-host download link that actiVIty gives for GIMZZY (4.7 update) as its repo, and every run has had to remove it from tracker.json by hand (15 runs so far).",
-      "recommend": "Let update.py ignore links that are not repos. It is a script change, so it needs your OK."
+      "recommend": "Let update.py ignore links that are not repos. It is a script change, so it needs your OK.",
+      "settledAt": "2026-12-14T11:30:00Z",
+      "decided": "The site owner gave its GTA HUB repo (git.gtahub.st/gimzzy/GimzzyLarp); update.py now uses it through manual.json → activityRepos, so no run patches tracker.json by hand. A link from actiVIty that is not a repo, for any other build, still needs the general fix."
     },
     {
       "since": "2026-12-14",
@@ -37,6 +43,18 @@
       "status": "open",
       "text": "Proposals from 14 Dec on hold until you say: a log of which repo commits each run has already read (to stop re-reading unchanged repos), written precedents for judgment calls, shorter commit messages, and correcting CLAUDE.md's 'every 6 hours' (runs are every 3).",
       "recommend": "Start with the read log: it saves the most repeated work."
+    },
+    {
+      "since": "2026-12-14",
+      "status": "open",
+      "text": "Gimmzy on PortWatch (no public repo, 3 of 6) and GIMZZY (4.7 update) on actiVIty (now with its GTA HUB repo, 2 of 6) are probably the same build, shown as two rows. Neither source links the other, so it is not confirmed.",
+      "recommend": "If you confirm, merge them, so PortWatch's reports and actiVIty's test show in one row with the GTA HUB repo."
+    },
+    {
+      "since": "2026-12-14",
+      "status": "open",
+      "text": "Returns to the standings flip like the lead does: clancy-larp came back at 09:20 when PortWatch published a frame rate with RT on for it, and left again at 11:22 when PortWatch stopped (same 17 reports).",
+      "recommend": "Apply the two-run wait to notes about builds entering or returning to the standings too."
     }
   ]
 }
