@@ -151,6 +151,10 @@ When a BuildWatch test states it, put it in that entry's `p99Ms` in `data/buildw
      use rendered fps.
    - Add a short dated line to `notes` (`{"t": "<UTC ISO>", "text": "..."}`) only for real changes worth
      reading (a new leader, a rule passed for the first time, a project taken down). Keep the newest 30.
+     **Leader changes (site owner, 14 Dec 2026):** note a new leader only once it has led two runs in a row: this
+     run's `verdict.leader` in `tracker.json` equals the previous run's (`git show HEAD:data/tracker.json`), and the
+     newest note about the lead names a different project. A lead that flips back after one run gets no note (the
+     commit message still says it). Grading is unchanged.
      **Pinned notes (site owner, 9 Dec 2026):** a note with `"pinned": true` (and an optional `title`) is shown at the
      top of the Tracker tab instead of in the notes list. Only the site owner pins or unpins a note; never drop a pinned
      note when trimming to 30, and keep its text as written unless the site owner asks.
@@ -222,6 +226,29 @@ When a BuildWatch test states it, put it in that entry's `p99Ms` in `data/buildw
 3. If `manual.json` or `buildwatch.json` changed, run `python3 scripts/update.py` again.
 4. Commit and push to `main`: message `Check <UTC time>: <one-line summary>`. Only commit `data/` changes
    unless the site owner asked for something else.
+5. Update `data/owner-log.json`, and send the evening summary if it is due (below).
+
+## Notifications: one evening summary a day (site owner, 14 Dec 2026)
+The site owner gets **one notification a day**, the evening summary. No other run sends a notification, whatever it
+finds (errors, a source down, a step the permission mode stopped): it writes it to `data/owner-log.json` instead.
+This is not the site's daily summary in `data/daily.json`, which stays as it is.
+- **Every run** adds to `data/owner-log.json`, in plain language (no usernames, no Fluxer text, no download links):
+  - `observations`: 1 to 3 dated lines (`{"t", "text"}`) on what changed or what you noticed. Skip when nothing did.
+  - `decisions`: things only the site owner can settle (a script fix, an edge case of a rule, a hand fix that keeps
+    coming back, a source that keeps failing): `{"since", "text", "recommend", "status": "open"}`. Add one only when it
+    is new, never a duplicate of an open one. When the owner settles one (in a session or by changing CLAUDE.md), set
+    `"status": "settled"` with `settledAt` and what was decided; drop settled ones after 14 days.
+- **When it is due:** on the first run at or after 19:00 Paris time (`TZ=Europe/Paris date`) of a Paris date that has no
+  entry in `summaries`. With the routine firing at :08 every 3 hours UTC, that is the 18:08 UTC run (19:08 Paris in
+  winter, 20:08 in summer); the owner can shift the routine an hour later for 20:08 all year.
+- **What it says**, from `observations` and the commits since the previous summary (`git log`), short enough for a phone:
+  1. One first sentence (the phone banner): playable or not, the leader and its score, the day's biggest change.
+  2. What changed since the last summary, a few lines.
+  3. "Needs your input": every open decision, one line each with your recommendation.
+  4. Anything the runs could not do (a source down all day, a stopped step).
+- **How:** after this run's own check, put `{"date": "<Paris date>", "sentAt": "<UTC ISO>", "text": "..."}` at the front
+  of `summaries` (keep 14), empty `observations`, commit and push, then send the text with PushNotification inside
+  `<routine_summary>` tags.
 
 ## Timeline estimator
 `scripts/timeline.py` runs inside `update.py`. Milestones come from the site owner's vuyp issues #8 (lanes) and
