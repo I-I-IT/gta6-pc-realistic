@@ -1,6 +1,18 @@
 {
-  "lastCheck": "2026-12-14T06:12:00Z",
+  "lastCheck": "2026-12-14T09:15:00Z",
   "notes": [
+    {
+      "t": "2026-12-14T09:20:00Z",
+      "text": "MiniXS (Androtim/MiniXS, 136 RT-on PortWatch reports) leads alone again at 4 of the 6 rules: vodka's ray tracing rating from RT-on reports slips back to 0.79, just under the 0.80 mark for console quality, so vodka drops to 3 of 6 (26.9 fps median with RT on at 391 RT-on reports). MiniXS's median with RT on is 24.8 fps, still well short of 35, and its picture rating of 0.86 is under 0.9."
+    },
+    {
+      "t": "2026-12-14T09:15:00Z",
+      "text": "clancy-larp (ka1qux/clancy-larp) returns to the standings: PortWatch now gives it a median with RT on (23.1 fps from 17 RT-on reports, provisional), where before none of its frame rates stated the RT state. actiVIty's fair test is its main evaluation, at 3 of 6 claimed (picture, VRAM and RAM pass). Project-Kovak (wagnur/Project-Kovak) reaches 27 RT-on PortWatch reports and enters the standings at 1 of 6: its ray tracing rating of 0.98 passes, but about 0.53 crashes an hour with RT on fails, and PortWatch gives no frame rate with RT on for it yet."
+    },
+    {
+      "t": "2026-12-14T09:10:00Z",
+      "text": "Whiskey (nerofrizzy/Whiskey), the vodka fork BuildWatch tested on 13 Dec, is gone: its author's GitHub account no longer exists (no DMCA notice names it), so it leaves the standings, where it stood at 1 of 6. A different project with the same name is not it."
+    },
     {
       "t": "2026-12-14T06:12:00Z",
       "text": "vodka (skuza-oss/vodka, 384 RT-on PortWatch reports) is back at 4 of the 6 rules, level with MiniXS, and leads on frame rate: its ray tracing rating from RT-on reports is back at 0.80, the mark for console quality. Its median with RT on is 26.9 fps (MiniXS 25.1), both still well short of 35, and its picture rating of 0.87 is under 0.9."
@@ -107,18 +119,6 @@
     {
       "t": "2026-12-09T21:15:00Z",
       "text": "larp-xmem (DekompileDisDih/larp-xmem), the AMD and Linux larp fork whose README claimed 28.8 fps with RT on, is gone from GitHub (deleted or made private; no DMCA notice names it), so it leaves the standings. victory-bogdy is back to failing the crash rule (0.21 crashes per hour at 36 RT-on reports, limit 0.2)."
-    },
-    {
-      "t": "2026-12-09T18:20:00Z",
-      "text": "victory-bogdy (ByBogdy/victory-bogdy) passes the crash rule for the first time: its 33 RT-on PortWatch reports now average 0.2 crashes per hour, exactly at the limit (one per 5 hours), so it moves to 4 of the 6 rules. It still fails frame rate (25.6 fps median with RT on, needs 35) and the picture rule. MiniXS still leads at 5 of 6 (23.7 fps median with RT on, 51 reports). JustCity left the To watch tab after 48 hours with no update."
-    },
-    {
-      "t": "2026-12-09T15:20:00Z",
-      "text": "PortWatch moved its Lab off Cloudflare to its own server on 9 Dec, after its old host reportedly answered with error 451 (unavailable for legal reasons). It answers again; its newest figures are from 12:22 UTC. Standings unchanged: MiniXS still leads at 5 of 6 rules (23.7 fps median with RT on, 47 reports; only fps fails)."
-    },
-    {
-      "t": "2026-12-09T12:11:00Z",
-      "text": "kestrel-next (niansi12580/kestrel-next), a new AMD-first runtime for Windows, appeared on PortWatch with a single RT-on report that did not get past loading. Its README claims 29.6 fps median with RT on and 19.7 fps 1% lows on an RX 7900 XTX with a Ryzen 9 9900X (1440p upscaled to 4K, no frame generation), so it joins the standings as an unverified claim; it fails the fps rule either way. Its only figure on a weaker CPU is with RT off (18.3 fps median). MiniXS still leads at 5 of 6 rules (23.6 fps median with RT on at 47 reports)."
     },
     {
       "t": "2026-12-09T10:36:00Z",
@@ -964,6 +964,35 @@
       "skeptic": "Took 31.52 fps, the slower of the two RT-on figures its README (v0.3, read 14 Dec) gives for its own build: the downtown explosions test (32 vehicles, eight of them aircraft, dropped while firing and turning the camera), not the 49.52 fps of regular downtown. Both are averages from one pass each, not medians, on one RTX 5090 with a Ryzen 7 9800X3D (its Zen 5 build, which runs only on Ryzen 9000-class processors) at 4K with DLSS Quality, the Series X profile, ray tracing on, frame generation off and a 60 fps cap; a scripted bench, not a play session, on the fastest card there is, so weaker cards could only be slower. The lows it states are 0.1% lows (21.23 fps in the explosions test), not 1% lows, so 1% lows are left empty; no longest frame is stated. Its VODKA v0.7.0 rows are another project's figures and are not used. No video memory or RAM use is stated. actiVIty's testers' fair-test runs on single cards are shown in its own row and are not used here. A README cannot make a build playable.",
       "note": "Self-reported by the developer on one RTX 5090 with a Ryzen 7 9800X3D under Windows, v0.3 (Zen 5 build), 4K DLSS Quality, Series X profile, ray tracing on, frame generation off, 60 fps cap, one pass of a scripted downtown explosions test. A larp-based build focused on steady frame times; not on PortWatch; unverified.",
       "fpsRt": "on"
+    },
+    {
+      "name": "VIvid-8GB",
+      "repo": "Awakelol/VIvid-8GB",
+      "checkedAt": "2026-12-14T09:15:00Z",
+      "sourceUrl": "https://github.com/Awakelol/VIvid-8GB/blob/main/README.md#performance",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 27.0,
+      "low1": 12.0,
+      "vram": 7.0,
+      "ram": null,
+      "rt": "partial",
+      "rtNote": "The README says its measurements ran with full ray tracing on the Series S profile, and that keeping streamed objects gives indoor light closer to the console picture, but it does not say the RT lighting matches the console, so partial",
+      "artefacts": "breaking",
+      "artefactNote": "Its own open issues and known faults: faces occasionally drawn black, surfaces briefly pink or green or floors missing at speed late in a session, texture detail switching between sharp and smooth when video memory is nearly full, blue or purple outlines at water edges and against the night sky, flickering sun shafts and low-detail city for a second before it loads",
+      "stability": null,
+      "stabilityNote": "No crash rate stated; version 1.1.0 fixes a common crash on AMD cards while entering the world on the boat",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "AMD"
+        ]
+      },
+      "fpsRt": "on",
+      "skeptic": "Took the slowest stated average with RT on, 27 fps (walking around the house, the low end of 27-29), and the worst stated 1% low, 12 fps (the boat scene with cutscenes), from version 1.1.0's table: one Radeon RX 7600 8 GB with a Ryzen 7 5700X and 32 GB RAM, Series S profile, 1080p output with FSR Quality (about a 720p render), full ray tracing, frame generation off, runs of 4 to 13 minutes. These are averages, not medians, and the launcher's default 30 fps cap may hold them down or up. Its known-faults page says busy outdoor scenes run at about 23 to 27 fps on the same card, and its issue on version 1.0.0 measured the frame rate falling from about 28 to about 15 fps over a 42-minute session as video memory went over budget; neither states the RT state, so neither is used, but both point lower. VRAM is that issue's about 7 GB in use on the 8 GB card (version 1.0.0); the 32 GB of RAM is installed, not use. A README cannot make a build playable.",
+      "note": "Self-reported by the developer on one Radeon RX 7600 8 GB under Windows (version 1.1.0, Series S profile, full ray tracing, no frame generation); NVIDIA and Intel cards are unverified. 5 RT-on PortWatch reports; unverified."
     }
   ],
   "watchlist": [],
