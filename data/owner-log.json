@@ -2,45 +2,14 @@
   "about": "The site owner's evening summary (site owner, 14 Dec 2026): each run adds observations and decisions that need the owner; the first run at or after 19:00 Paris time sends one notification a day and records it in summaries. See CLAUDE.md.",
   "timezone": "Europe/Paris",
   "summaryFrom": "19:00",
-  "summaries": [],
-  "observations": [
+  "summaries": [
     {
-      "t": "2026-12-14T09:20:00Z",
-      "text": "MiniXS leads alone again at 4 of 6 (24.8 fps median with RT on): vodka's ray tracing rating from RT-on reports is 0.795, just under 0.80, so vodka is at 3 of 6. They have swapped the lead several times since 10 Dec on this one rating."
-    },
-    {
-      "t": "2026-12-14T09:20:00Z",
-      "text": "Whiskey is gone: its author's GitHub account no longer exists, with no DMCA notice. clancy-larp is back in the standings, Project-Kovak entered at 1 of 6, and VIvid-8GB, a build for 8 GB cards, was graded from its README at 1 of 6."
-    },
-    {
-      "t": "2026-12-14T11:30:00Z",
-      "text": "GIMZZY (4.7 update) now shows its GTA HUB repo instead of actiVIty's download link, with its last push read there (13 Dec, 23:59 UTC). clancy-larp is out of the standings again: PortWatch no longer gives it a frame rate. larp-amd is back to 2 of 6."
-    },
-    {
-      "t": "2026-12-14T12:15:00Z",
-      "text": "vodka is back at 4 of 6, level with MiniXS, and leads on frame rate (26.8 against 24.7 fps median with RT on): its ray tracing rating from RT-on reports is at 0.80 again. The lead has flipped again, so no note was added. clancy-larp is back in the standings too, as PortWatch again gives it a frame rate with RT on (same 17 reports)."
-    },
-    {
-      "t": "2026-12-14T12:15:00Z",
-      "text": "RadeonVI, a vodka fork for Linux on AMD cards, is new on PortWatch (1 report, none with RT on yet). Graded from its own README: 25.1 fps with RT on in the heaviest scene of its test save on an RX 6800 XT, 18.9 fps 1% lows, 14.3 GB of video memory; it enters the standings at 1 of 6 (only VRAM passes)."
-    },
-    {
-      "t": "2026-12-14T12:15:00Z",
-      "text": "Looked into two of the open questions: the 5 BuildWatch tests are already graded at BuildWatch's current dates, and the 4 repos whose activity cannot be checked are all addresses outside GitHub (details under Needs your input)."
-    },
-    {
-      "t": "2026-12-14T14:35:00Z",
-      "text": "You changed the RT rule: ray tracing is now judged on the figure PortWatch shows, the share of testers with RT on who answer Yes (Partly no longer counts as half), and needs 70%. No build at 25+ reports had passed RT on that figure: vodka 62%, MiniXS 68%, LarpCity 64%, larp-amd 63%. vodka and MiniXS fall to 3 of 6, LarpCity, kestrel-next and Gimmzy to 2 of 6; ReVIve (76%) passes and rises to 3 of 6."
-    },
-    {
-      "t": "2026-12-14T15:20:00Z",
-      "text": "First check under your new RT figure: no change to who passes RT. larp-amd passes the crash rule for the first time (0.24 an hour, limit 0.25) and is now at 3 of 6 with vodka, ReVIve and MiniXS. No new PortWatch builds, no BuildWatch or actiVIty changes, no Fluxer posts, no takedowns."
-    },
-    {
-      "t": "2026-12-14T15:20:00Z",
-      "text": "mothercore's new v0.3.0 test runs log ray tracing on, so its own figures now count as a README entry: about 32.5 fps over the first minute in the world on an RTX 5080 (1 of 6 on its own figures: frame rate and RT fail). That figure only breaks the tie at the top, so mothercore now heads the standings ahead of clancy-larp, both at 3 of 6 claimed on actiVIty's fair test with no known fail. This is the same issue as your open decision on clancy-larp's lead; no leader note was written."
+      "date": "2026-12-14",
+      "sentAt": "2026-12-14T18:22:00Z",
+      "text": "Nothing is playable yet: mothercore leads at 3 of 6, claimed on actiVIty's fair test alone; the day's biggest change was your new RT figure, which only ReVIve passes among builds with 25+ testers, so vodka and MiniXS fell from 4 to 3 of 6.\n\nToday:\n- Best builds graded by PortWatch's testers, all at 3 of 6: victory-bogdy (up from 1: PortWatch now gives its memory use; its V2.3 README says 22.3 fps with RT on in dense scenes), vodka (27.0 fps median with RT on), ReVIve, larp-amd (passed the crash rule for the first time) and MiniXS. None is near 35 fps.\n- mothercore has led two checks in a row, so a leader note was written; its own runs fail frame rate and RT.\n- vodka v0.7.2 drew black squares over the ground and shadows on RTX 40 cards; v0.7.3 fixes it (same day). BuildWatch's v0.7.2 test: 28.9 fps median, a 775 ms spike.\n- Whiskey is gone (account deleted). New: RadeonVI and VIvid-8GB (1 of 6), Dagorhir (0 of 6). tequila is new on PortWatch, left out: its README does not say RT was on.\n- Project-Kovak down to 0 of 6 (lighting rating 0.71). clancy-larp went in and out of the standings as PortWatch added and dropped its RT-on frame rate.\n- GIMZZY (4.7 update) now uses its GTA HUB repo (your fix).\n\nNeeds your input:\n- Claimed builds leading (clancy-larp, now mothercore): apply PortWatch's and README fails to actiVIty-graded builds. Recommend yes.\n- 5 BuildWatch tests always listed as pending: match them by BuildWatch's name. Recommend yes.\n- 4 addresses outside GitHub never pass the activity check: skip them there; keep or drop OceanDrive (its site is blocked here), or allow oceanport.site.\n- BuildWatch sometimes serves a check page: let update.py retry. Recommend yes.\n- Gimmzy and GIMZZY (4.7 update) look like one build: merge if you confirm.\n- Returns to the standings flip: use the two-run wait for those notes too.\n- Proposals on hold: start with a log of repos already read.\n\nCould not do: OceanDrive's site was refused by this session's network all day, so its activity is never seen; BuildWatch's data came from the cached copy on some runs until a retry got through."
     }
   ],
+  "observations": [],
   "decisions": [
     {
       "since": "2026-12-14",
@@ -83,8 +52,14 @@
     {
       "since": "2026-12-14",
       "status": "open",
-      "text": "After the RT change, the leader is clancy-larp at 3 of 6: it is graded on actiVIty's fair test (claimed), which does not rate ray tracing, so it has no known fail and ranks above vodka and MiniXS (3 passed, 3 failed). PortWatch's 17 RT-on reports put its ray tracing at 58%, a fail, but update.py applies PortWatch's fails only to BuildWatch-graded builds, not to actiVIty-graded ones.",
-      "recommend": "Apply PortWatch's fails to actiVIty-graded builds too, as for BuildWatch, so a claimed build cannot lead on rules nobody measured. It is a script change, so it needs your OK."
+      "text": "After the RT change, the leader is clancy-larp at 3 of 6: it is graded on actiVIty's fair test (claimed), which does not rate ray tracing, so it has no known fail and ranks above vodka and MiniXS (3 passed, 3 failed). PortWatch's 17 RT-on reports put its ray tracing at 58%, a fail, but update.py applies PortWatch's fails only to BuildWatch-graded builds, not to actiVIty-graded ones. Since 15:08 UTC on 14 Dec mothercore leads the same way: graded on actiVIty's fair test (claimed, no known fail), it is not on PortWatch at all, and its own README runs (about 32.5 fps with RT on) fail the frame rate and RT rules, but update.py does not apply a README's fails to actiVIty-graded builds either.",
+      "recommend": "Apply PortWatch's and the README entry's fails to actiVIty-graded builds too, as for BuildWatch, so a claimed build cannot lead on rules nobody measured. It is a script change, so it needs your OK."
+    },
+    {
+      "since": "2026-12-14",
+      "status": "open",
+      "text": "BuildWatch sometimes answers with a 'One moment, please...' check page instead of its data (2 of 3 tries at 18:10 UTC on 14 Dec), so update.py falls back to its cached copy and new BuildWatch tests wait for a later run. The 18:08 run got the live data on its third run of update.py.",
+      "recommend": "Let update.py retry BuildWatch two or three times when it gets a web page instead of builds.js. It is a script change, so it needs your OK."
     }
   ]
 }
