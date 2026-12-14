@@ -9,7 +9,8 @@ A project is playable only when ONE evaluation passes all six:
    10 Dec 2026). A known worst frame, or a 99th-percentile frame time, over 150 ms fails; a pass needs the worst
    frame time on record (`maxFrameMs` in a hand-checked entry, the largest non-menu frame a project reports; take
    the worst stated, and never count loading screens or menus). Without it the rule stays "unknown".
-2. Ray-traced lighting on, at Xbox Series S quality or better (RT off = fail: it breaks the lighting)
+2. Ray-traced lighting on, at Xbox Series S quality or better (RT off = fail: it breaks the lighting): at least 70%
+   of PortWatch's RT-on ratings of ray tracing say "Yes" (site owner, 14 Dec 2026), and lighting rated 0.8 or more
 3. No immersion-breaking artefacts
 4. ≤ 16 GB VRAM
 5. ≤ 32 GB system RAM (site owner lowered it from 40 GB on 7 Dec 2026)
@@ -57,6 +58,10 @@ tracing, textures...) from RT-on runs only. PortWatch's `community.json` publish
 mode (usually RT off), so for those builds `update.py` reads the RT-on counts from PortWatch's public stats endpoint
 (`/api/lab/stats/<build>`, what its RT toggle shows; cache in `data/sources/portwatch-rt-stats.json`), Yes 1 /
 Partly 0.5 / No 0, unweighted, a feature counted from 5 ratings. Never fall back to RT-off ratings.
+**Ray tracing figure (site owner, 14 Dec 2026):** the RT rule's ray tracing figure is the one PortWatch's site shows: the
+share of RT-on ratings answering "Yes" (Partly and No count 0), read from the stats endpoint for every build with 5+
+RT-on reports (also those published with RT on), as a whole percent. It needs 70%. Lighting and the other features keep
+Yes 1 / Partly 0.5 / No 0.
 
 **Inclusion threshold (site owner, raised to 15 fps on 7 Dec 2026, to 20 fps on 8 Dec 2026):** a standings build whose RT-on
 median is under 20 fps (`SLOW_FPS` in `update.py`) leaves the standings and is listed in the "under 20 fps" fold instead.

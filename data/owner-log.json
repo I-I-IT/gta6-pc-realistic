@@ -27,6 +27,10 @@
     {
       "t": "2026-12-14T12:15:00Z",
       "text": "Looked into two of the open questions: the 5 BuildWatch tests are already graded at BuildWatch's current dates, and the 4 repos whose activity cannot be checked are all addresses outside GitHub (details under Needs your input)."
+    },
+    {
+      "t": "2026-12-14T14:35:00Z",
+      "text": "You changed the RT rule: ray tracing is now judged on the figure PortWatch shows, the share of testers with RT on who answer Yes (Partly no longer counts as half), and needs 70%. No build at 25+ reports had passed RT on that figure: vodka 62%, MiniXS 68%, LarpCity 64%, larp-amd 63%. vodka and MiniXS fall to 3 of 6, LarpCity, kestrel-next and Gimmzy to 2 of 6; ReVIve (76%) passes and rises to 3 of 6."
     }
   ],
   "decisions": [
@@ -67,6 +71,12 @@
       "status": "open",
       "text": "Returns to the standings flip like the lead does: clancy-larp came back at 09:20 when PortWatch published a frame rate with RT on for it, and left again at 11:22 when PortWatch stopped (same 17 reports).",
       "recommend": "Apply the two-run wait to notes about builds entering or returning to the standings too."
+    },
+    {
+      "since": "2026-12-14",
+      "status": "open",
+      "text": "After the RT change, the leader is clancy-larp at 3 of 6: it is graded on actiVIty's fair test (claimed), which does not rate ray tracing, so it has no known fail and ranks above vodka and MiniXS (3 passed, 3 failed). PortWatch's 17 RT-on reports put its ray tracing at 58%, a fail, but update.py applies PortWatch's fails only to BuildWatch-graded builds, not to actiVIty-graded ones.",
+      "recommend": "Apply PortWatch's fails to actiVIty-graded builds too, as for BuildWatch, so a claimed build cannot lead on rules nobody measured. It is a script change, so it needs your OK."
     }
   ]
 }

@@ -49,7 +49,9 @@ MIN_REPORTS = 25                  # site owner (1 Dec): standings rely only on b
 WATCH_MIN = 15                    # 15-24 RT-on reports: shown on the To Watch tab, never in the standings
 SLOW_FPS = 20                     # site owner (3 Dec; raised from 10 on 7 Dec, to 20 on 8 Dec): builds under 20 fps median leave the main list
 ACTIVE_HOURS = 48                 # site owner (1 Dec): a project whose repo had no push in 48 h is excluded
-RT_FEATURE_MIN = 0.8              # crowd rating of RT + lighting needed to call it console-quality
+RT_FEATURE_MIN = 0.8              # crowd rating of lighting (Yes 1, Partly 0.5, No 0) needed to call it console-quality
+RT_YES_MIN = 0.7                  # site owner (14 Dec 2026): ray tracing is graded on the figure PortWatch's site shows,
+                                  # the share of RT-on ratings answering "Yes" (Partly and No count 0), and needs 0.7
 RENDER_MIN = 0.9                  # crowd render rating needed for "no immersion-breaking artefacts"
 # Site owner (11 Dec): the picture figure is a weighted average of PortWatch's RT-on picture rating, BuildWatch's
 # graphics rating and actiVIty's fidelity, over the sources that have one.
@@ -289,8 +291,10 @@ def fetch_portwatch_rt_stats(pw, errors):
     last good copy."""
     path = os.path.join(DATA, "sources", "portwatch-rt-stats.json")
     cache = load(path, {"builds": {}})
+    # Every build with enough RT-on reports to rate a feature, also those published with RT on: the RT rule uses the
+    # share of "Yes" answers that PortWatch's stats view shows (site owner, 14 Dec 2026), which community.json lacks.
     want = [bid for bid, b in ((pw or {}).get("builds") or {}).items()
-            if b.get("rt") != "on" and (((b.get("modes") or {}).get("on") or {}).get("reports") or 0) >= WATCH_MIN]
+            if (((b.get("modes") or {}).get("on") or {}).get("reports") or 0) >= STATS_MIN_RATINGS]
     if not want:
         return cache["builds"]
     pin, failed = [], []
@@ -331,6 +335,14 @@ def stats_feature_shares(st):
             if n >= STATS_MIN_RATINGS:
                 out[k] = round((c[0] + 0.5 * c[1]) / n, 2)
     return out
+
+
+def stats_yes_share(st, key):
+    """The share of ratings answering Yes, as PortWatch's stats view shows it (a whole percent, half rounded up)."""
+    c = ((st or {}).get("features") or {}).get(key)
+    if isinstance(c, list) and len(c) == 3 and all(isinstance(x, (int, float)) for x in c) and sum(c) >= STATS_MIN_RATINGS:
+        return int(c[0] * 100 / sum(c) + 0.5) / 100
+    return None
 
 
 def num(x):
@@ -377,7 +389,7 @@ def grade_portwatch(b, p99_ms=None, rt_stats=None, max_ms=None, cph_prev=None):
     cph, render = num(on.get("crashesPerHour")), num(on.get("render"))
     m.update(medianFps=med, fpsRt="on" if med is not None else None, low1=None, fpsRange=on.get("fpsRange"), vram=vram, ram=ram,
              crashesPerHour=cph, render=render,
-             rtRating=num(feats.get("raytracing")), lightingRating=num(feats.get("lighting")))
+             rtRating=stats_yes_share(rt_stats, "raytracing"), lightingRating=num(feats.get("lighting")))
     # Below WATCH_MIN the evaluation is never shown as primary; To Watch (15-24) shows its real pass/fail.
     thin = n_on < WATCH_MIN
     thin_note = f" (only {n_on} RT-on reports)" if thin else ""
@@ -411,10 +423,11 @@ def grade_portwatch(b, p99_ms=None, rt_stats=None, max_ms=None, cph_prev=None):
                            if b.get("rt") != "on" else "Runs with RT on exist, but RT quality is not rated")
     elif rt is None or li is None:
         checks["rt"] = chk("unknown", "Runs with RT on exist, but RT quality is not rated" + src_note)
-    elif rt >= RT_FEATURE_MIN and li >= RT_FEATURE_MIN:
-        checks["rt"] = gate("pass", f"RT rated {rt:.2f}, lighting {li:.2f}" + src_note)
+    elif rt >= RT_YES_MIN and li >= RT_FEATURE_MIN:
+        checks["rt"] = gate("pass", f"{rt:.0%} of RT-on testers say the ray tracing works (PortWatch), lighting rated {li:.2f}" + src_note)
     else:
-        checks["rt"] = chk("fail", f"RT on but rated {rt:.2f} (lighting {li:.2f}); needs {RT_FEATURE_MIN} for console quality" + src_note)
+        checks["rt"] = chk("fail", f"{rt:.0%} of RT-on testers say the ray tracing works (PortWatch; needs {RT_YES_MIN:.0%}), "
+                                   f"lighting rated {li:.2f} (needs {RT_FEATURE_MIN})" + src_note)
 
     low_feats = sorted((k, v) for k, v in feats.items() if v < FEATURE_FLOOR)
     if render is None:
@@ -1017,7 +1030,7 @@ def main():
         "thresholds": {"medianFps": MEDIAN_MIN, "low1Fps": LOW_MIN, "spikeMs": SPIKE_MAX_MS, "vramGb": VRAM_MAX, "ramGb": RAM_MAX,
                        "crashesPerHour": CRASH_MAX_PER_HOUR, "stabilityRuns": STABILITY_RUNS, "minReports": MIN_REPORTS, "slowFps": SLOW_FPS, "watchMinReports": WATCH_MIN,
                        "activeHours": ACTIVE_HOURS,
-                       "rtRating": RT_FEATURE_MIN, "renderRating": RENDER_MIN, "pictureWeights": PICTURE_WEIGHTS, "featureFloor": FEATURE_FLOOR},
+                       "rtRating": RT_YES_MIN, "lightingRating": RT_FEATURE_MIN, "renderRating": RENDER_MIN, "pictureWeights": PICTURE_WEIGHTS, "featureFloor": FEATURE_FLOOR},
         "verdict": {"playable": bool(playable), "playableCount": len(playable),
                     "leader": out[0]["name"] if out else None, "leaderPassed": out[0]["passed"] if out else 0},
         "sources": {
