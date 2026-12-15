@@ -1,5 +1,5 @@
 {
-  "lastCheck": "2026-12-15T18:40:00Z",
+  "lastCheck": "2026-12-15T21:30:00Z",
   "notes": [
     {
       "t": "2026-12-15T18:45:00Z",
@@ -1144,6 +1144,35 @@
       },
       "skeptic": "Took 18.5 fps, the newest RT-on median from a play session in its README's table (build V448, 8 Dec 2026, Series X profile, hardware RT, DLSS Quality with Ray Reconstruction, on the weaker of its two test PCs, an RTX 5060 Ti 16 GB, 1920x1080 output), the median of gameplay intervals in a play log with menus and loading left out, base frames before frame generation. Its performance report (docs/performance.md) adds on 15 Dec a scripted benchmark on the same PC with the build before its VODKA 0.7.3 rebase (Series X, hardware RT, Ray Reconstruction, frame generation off, a 240-second walk on a farm after a 60-second warm-up): 28.0 fps at native 1920x1080 and 19.1 fps at 3840x2160 output (2560x1440 render); both are above the play log's 18.5 and the walk leaves out the heaviest scenes, as the report itself says, so the median stays 18.5 (play session over bench). From that benchmark: 1% lows 18.3 fps (the worst stated, at 3840x2160 output; 26.3 at 1080p), VRAM 12.2 GB (the worst stated use; 9.9 GB at 1080p) and a worst frame of 77 ms (the one unmatched run on the 0.7.3 build, which reached the world only after the walk had started, so it may include its first moments in the world; the matched runs' worst was 57 ms). Not used: the RTX 5080's 'stable 30 FPS' (base or generated frames not stated, faster PC), the older RT-on rows (15.9 fps on V440, 3.2 fps on V444 from a cutscene bug fixed in V448), its 'slow 10 %' column (5.9 fps, the slowest tenth of logged intervals, not a 1% low) and the 0.7.3 run's 31.9 fps (one unmatched run). RAM: 38 GB, the game's working set in its own log of build V473 (11 Dec, RTX 5080, Series X, hardware RT). A README cannot make a build playable.",
       "note": "Self-reported by the developer on one RTX 5060 Ti 16 GB with a Ryzen 5 9600X and 32 GB: the median from its play log of build V448 (8 Dec 2026), the 1% lows, VRAM and worst frame from its scripted benchmark of 15 Dec (build before its VODKA 0.7.3 rebase); Series X profile with hardware ray tracing, rendered frames only. 1 RT-on PortWatch report; unverified."
+    },
+    {
+      "name": "JLVI",
+      "repo": "Alekesiii/JLVI",
+      "checkedAt": "2026-12-15T21:30:00Z",
+      "sourceUrl": "https://github.com/Alekesiii/JLVI/blob/5ecb0b6722bfddd7bedacdb52406393fd9acaed4/README.md#example-benchmark",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 11.2,
+      "low1": null,
+      "vram": 7.59,
+      "ram": null,
+      "rt": "partial",
+      "rtNote": "Its PortWatch-protocol session (JLVI 0.6.1) is stated with ray tracing on at Series X quality, and the README says ray tracing works and is on by default, but not that the lighting matches the console",
+      "artefacts": null,
+      "artefactNote": "Not stated",
+      "stability": null,
+      "stabilityNote": "No crash rate stated: one 5-minute session without a crash, and each release made 10 clean starts in a row without a device loss, which says nothing about crashes per hour",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "NVIDIA"
+        ]
+      },
+      "fpsRt": "on",
+      "skeptic": "Took 11.2 fps, the only figure its pages state with ray tracing on: the average of one session of PortWatch's protocol with JLVI 0.6.1 (about 5 minutes in the world, 8.2 to 19.6 fps), on an RTX 4060 Laptop 8 GB with a Core i5-12450H, 3840x2160 output rendered at 2560x1440 with DLSS Quality, Series X quality, frame generation off. It is an average, not a median, and the README notes the protocol asks for far more video memory than that card has. Not the 39.0 real fps of 0.6.3 on its benchmark scene (frame cap 60), which does not say whether ray tracing was on, nor the 0.5.2 A/B figures (RT state not stated). VRAM: the 7.59 GB in use at most in that session. RAM, 1% lows and worst frame are not stated. A README cannot make a build playable.",
+      "note": "Self-reported by the project on one laptop (RTX 4060 Laptop 8 GB, Core i5-12450H, Windows 11): one 5-minute session of PortWatch's protocol with JLVI 0.6.1, ray tracing on, no frame generation. JLVI 0.6.3 (15 Dec) has no RT-on figure; it is on PortWatch with no reports yet. Unverified."
     }
   ],
   "watchlist": [],
