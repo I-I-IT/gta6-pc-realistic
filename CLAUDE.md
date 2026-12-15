@@ -50,7 +50,10 @@ standings. Also watch BuildWatch re-tests and Fluxer posts of these projects for
 **Activity (site owner, 1 Dec 2026):** a project is excluded from everything when its GitHub repo has had no push in
 48 hours, or the repo is gone (taken down, renamed away or private). `update.py` checks this itself (gh GraphQL, else
 the REST API; cache in `data/sources/repo-activity.json`). Activity counts a push to **any branch**, not only the default one (site
-owner, 11 Dec 2026: e.g. MiniXS works on other branches); the git fallback reads the newest commit on all branches. Builds on PortWatch with no public repo are kept. Do not
+owner, 11 Dec 2026: e.g. MiniXS works on other branches); the git fallback reads the newest commit on all branches. Builds on PortWatch with no public repo are kept. **Private to avoid a takedown (site owner, 15 Dec 2026):**
+a repo its developers made private to avoid a DMCA takedown stays in while PortWatch lists the build, when the site
+owner has marked it in `manual.json` → `projectInfo[<repo>].private` (`since`, `text`; first: MiniXS). Only the site
+owner adds these; any other repo that goes private still counts as gone. Do not
 spend hand checks on excluded projects; if a taken-down project reappears under a new repo, add an alias.
 
 **RT-on picture ratings (site owner, 7 Dec 2026):** the RT and picture rules use feature ratings (lighting, ray
