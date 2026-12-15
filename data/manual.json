@@ -1,5 +1,5 @@
 {
-  "lastCheck": "2026-12-15T03:30:00Z",
+  "lastCheck": "2026-12-15T06:30:00Z",
   "notes": [
     {
       "t": "2026-12-15T03:30:00Z",
@@ -1113,6 +1113,36 @@
       "fpsRt": null,
       "skeptic": "Took 18.06 fps, the slowest figure it states for its own builds: its 4K output test (1440p render, FSR Quality, frame generation off, Series X mode) in its densest scenes, on one Radeon 8060S APU with v2.10.1; not the 27.22 fps (1440p output, v2.12.0) or 30.58 fps (1080p output, v2.11.3) of lighter outputs, nor the 57.5 fps with frame generation. Ray tracing is on by default in this larp-amd-based build (its FAQ), but the benchmark tables do not say it was on for those runs, so the figure is RT state not stated and the project stays out of the standings (as for vigilante). VRAM is the 12.13 GB median use of the GPU's memory pool in its 1440p session on a unified-memory APU (no peak given); RAM the 9.39 GB top of its 1080p range. A README cannot make a build playable.",
       "note": "Self-reported by the developer on one AMD Ryzen AI Max+ 392 with Radeon 8060S graphics (32 GB unified memory, Windows 11), Series X mode, frame generation off, RT state not stated; a larp-amd and LarpCity-based build for AMD APUs, handhelds and Radeon cards, new on PortWatch with no report yet; unverified."
+    },
+    {
+      "name": "Omega-VI",
+      "repo": "NitricAcidDev/Omega-VI",
+      "checkedAt": "2026-12-15T06:30:00Z",
+      "sourceUrl": "https://github.com/NitricAcidDev/Omega-VI#original-test-rig-rtx-5060-ti-fps-by-category",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 18.5,
+      "low1": null,
+      "maxFrameMs": null,
+      "vram": null,
+      "ram": 38,
+      "fpsRt": "on",
+      "rt": "partial",
+      "rtNote": "Its RT-on rows use the card's hardware ray tracing (DXR) with the Series X profile and Ray Reconstruction; it does not say the lighting matches the console",
+      "artefacts": null,
+      "artefactNote": "Not rated; the README says foliage that flickers for a frame and objects that briefly show the wrong colour are still being fixed",
+      "stability": null,
+      "stabilityNote": "No crash rate stated; its open issues are about keyboard controls that do not work in its current runner",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "NVIDIA"
+        ]
+      },
+      "skeptic": "Took 18.5 fps, the newest RT-on median in its README's table (build V448, 8 Dec 2026, Series X profile, hardware RT, DLSS Quality with Ray Reconstruction, on the weaker of its two test PCs, an RTX 5060 Ti 16 GB, 1920x1080 output), the median of gameplay intervals in a play log with menus and loading left out, base frames before frame generation. Not used: the RTX 5080's 'stable 30 FPS' (it does not say whether that is base or generated frames, and it is the faster PC), the older RT-on rows (15.9 fps on V440, 3.2 fps on V444 from a cutscene bug fixed in V448) and its 'slow 10 %' column (5.9 fps, the slowest tenth of logged intervals, not a 1% low). The README says these figures come from older builds and will be replaced: its default runner has since been rebased on VODKA 0.7.3 and has no new measurement, so the current build may differ. RAM: 38 GB, the game's working set in its own log of build V473 (11 Dec, RTX 5080, Series X, hardware RT); the card's 15.2 GB budget is not usage, so VRAM is unknown. No longest frame is stated (its interval averages cannot show single-frame spikes). A README cannot make a build playable.",
+      "note": "Self-reported by the developer from its own play log on one RTX 5060 Ti 16 GB with a Ryzen 5 9600X and 32 GB, build V448 (8 Dec 2026, before its runner was rebased on VODKA), Series X profile with hardware ray tracing, rendered frames only. 1 RT-on PortWatch report; unverified."
     }
   ],
   "watchlist": [],
