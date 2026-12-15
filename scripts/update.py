@@ -899,13 +899,7 @@ def main():
         elif a is None:
             why = "Last update not known yet"
         elif not a.get("found"):
-            # Site owner (15 Dec): a repo its developers made private to avoid a takedown (manual.json →
-            # projectInfo[repo].private) stays listed like a build with no public repo, as long as it is on PortWatch.
-            priv = ((manual.get("projectInfo") or {}).get((p.get("repo") or "").lower()) or {}).get("private")
-            if priv and any(ev["source"] == "portwatch" for ev in p["evaluations"]):
-                p["repoPrivate"] = priv
-            else:
-                why = "Repo not found (deleted, renamed or private)"
+            why = "Repo not found (deleted, renamed or private)"
         elif parse_t(a["pushedAt"]) < cutoff:
             why = "No update in 48 hours"
         # Site owner (1 Dec): builds taken down by DMCA notices stay listed, as they are expected back elsewhere.
