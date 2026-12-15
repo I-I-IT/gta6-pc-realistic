@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-15T15:12:00Z",
+  "lastCheck": "2026-12-15T18:40:00Z",
   "notes": [
+    {
+      "t": "2026-12-15T18:45:00Z",
+      "text": "victory-bogdy (ByBogdy/victory-bogdy, 55 RT-on PortWatch reports) is the first build whose testers' median with RT on reaches 30 fps: 30.2 fps, which meets the timeline's 'Console-like' speed step. It stays at 3 of 6: the bar needs 35 fps, 63% of its RT-on testers say the ray tracing works (70% needed) and its picture is rated 0.82 (0.9 needed); its memory use and crash rate pass."
+    },
     {
       "t": "2026-12-15T13:00:00Z",
       "text": "MiniXS (Androtim/MiniXS) leaves the standings: its developers made the repo private and stopped work on MiniXS v2 to build a new compatibility layer from scratch (see the pinned statement). It was at 3 of 6."
@@ -664,11 +668,11 @@
     {
       "name": "Boxon",
       "repo": "CaullenOmdahl/Boxon",
-      "checkedAt": "2026-12-13T15:25:00Z",
+      "checkedAt": "2026-12-15T18:40:00Z",
       "sourceUrl": "https://github.com/CaullenOmdahl/Boxon#benchmarks",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
-      "medianFps": 25.2,
+      "medianFps": 25.1,
       "low1": 12.3,
       "maxFrameMs": 329,
       "vram": 12.9,
@@ -687,8 +691,8 @@
           "AMD"
         ]
       },
-      "skeptic": "Took 25.2 fps, the slowest RT-on median in its README's current table (the v0.12.0 release benchmarks of 13 Dec 2026), given for its Max preset (3840x2160 output at full render scale), just below its Series X preset's 25.8 and well below its Series S preset's 32.6; the 32.2 fps Bare preset has ray tracing off and is not used. This replaces the 23.5 fps of the v0.11.0 table, which the README no longer states, as v0.12.0 is a new release, the same way earlier tables were replaced. 1% lows: kept at 12.3 fps, the Series S figure the README stated earlier with a run-to-run spread of 12 to 22 fps; the current table's worst RT-on 1% low is 19.0 fps (Max preset, 52.6 ms) and its worst 99th percentile 49.9 ms, but the worst stated figure is kept. The worst frame is from the project's own issue #236: spike frames of 306 to 329 ms in the ~21-second cutscene that opens each bench save (Series X preset, RT on), not a loading screen, so over 150 ms; its in-world frames peak at about 145 to 155 ms in the first seconds (issue #235). VRAM is the most it states in use, 12.9 GB of a 15.2 GB budget (issue #236; the current table peaks at 11.8 GB); 62 GiB is the PC's installed RAM, not usage, so RAM is unknown. No frame generation; rendered fps, uncapped, warm shader cache. RT counted as partial: it does not say the lighting matches the console.",
-      "note": "Self-reported by the developer on one PC: Radeon RX 6800 16 GB, Ryzen 9 5900X, CachyOS Linux with its own Wine and Mesa RADV builds, its own runtime (not a larp or VIctory fork; v0.12.0 table of 13 Dec), presets with RT on (traced in software by default) and rendered frames only. 1 RT-on PortWatch report; unverified.",
+      "skeptic": "Took 25.1 fps, the slowest RT-on median in its README's current table (the v0.16.0 release benchmarks, refreshed on 15 Dec 2026), given for its Series X preset (3840x2160 output at 0.67 render scale), just below its Max preset's 25.3 and well below its Series S preset's 32.3; the Bare (33.0) and Whiskey (32.6) presets have ray tracing off and are not used. This replaces the 25.2 fps of the v0.12.0 table, which the README no longer states, as v0.16.0 is a new release, the same way earlier tables were replaced. 1% lows: kept at 12.3 fps, the Series S figure the README stated earlier with a run-to-run spread of 12 to 22 fps; the current table's worst RT-on 1% low is 16.9 fps (Max preset, 59.2 ms) and its worst 99th percentile 55.2 ms, but the worst stated figure is kept. The worst frame is from the project's own issue #236: spike frames of 306 to 329 ms in the ~21-second cutscene that opens each bench save (Series X preset, RT on), not a loading screen, so over 150 ms; its in-world frames peak at about 145 to 155 ms in the first seconds (issue #235). VRAM is the most it states in use, 12.9 GB of a 15.2 GB budget (issue #236; the current table peaks at 11.1 GB); 62 GiB is the PC's installed RAM, not usage, so RAM is unknown. No frame generation; rendered fps, uncapped, warm shader cache. RT counted as partial: it does not say the lighting matches the console.",
+      "note": "Self-reported by the developer on one PC: Radeon RX 6800 16 GB, Ryzen 9 5900X, CachyOS Linux with its own Wine and Mesa RADV builds, its own runtime (not a larp or VIctory fork; v0.16.0 table of 15 Dec), presets with RT on (traced in software by default) and rendered frames only. 1 RT-on PortWatch report; unverified.",
       "fpsRt": "on"
     },
     {
@@ -1054,8 +1058,8 @@
     {
       "name": "victory-bogdy",
       "repo": "ByBogdy/victory-bogdy",
-      "checkedAt": "2026-12-14T18:17:00Z",
-      "sourceUrl": "https://github.com/ByBogdy/victory-bogdy#performance-on-the-test-pc",
+      "checkedAt": "2026-12-15T18:40:00Z",
+      "sourceUrl": "https://github.com/ByBogdy/victory-bogdy/blob/94493b12755d2942104df10bba57ef8d1156f040/README.md#performance-on-the-test-pc",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
       "medianFps": 22.3,
@@ -1078,7 +1082,7 @@
         ]
       },
       "fpsRt": "on",
-      "skeptic": "Took 22.3 fps, the slowest RT-on figure V2.3 states: its very dense zones (8,000+ draw calls a frame) on one RX 9060 XT 16 GB with a Ryzen 5 3600X, 1440p with FSR, real frames without frame generation; not the 37.9 fps of light zones or the 33.2 of medium ones (the dense zone's 25.4 rests on 2 samples). It is a figure per zone, not the median of a session, and the author calls the figures an indication from one PC and one tester, over routes that were not identical. VRAM and RAM not stated (the 16 GB card and 64 GB of RAM are installed sizes, not use). PortWatch's 48 RT-on reports grade the build but give it no RT-on frame rate, so this figure is shown beside them; a README cannot make a build playable.",
+      "skeptic": "Took 22.3 fps, the slowest RT-on figure V2.3 states: its very dense zones (8,000+ draw calls a frame) on one RX 9060 XT 16 GB with a Ryzen 5 3600X, 1440p with FSR, real frames without frame generation; not the 37.9 fps of light zones or the 33.2 of medium ones (the dense zone's 25.4 rests on 2 samples). It is a figure per zone, not the median of a session, and the author calls the figures an indication from one PC and one tester, over routes that were not identical. V2.4.0 (15 Dec) replaces that table with one short dense-city run per version measured with FSR 2X frame generation on and the RT state not stated (28.5 fps average, 21.4 fps in 8,000+ draw-call scenes); frame-generated figures do not count, so V2.3's figure, the last the project measured without frame generation, is kept and linked at that version. VRAM and RAM not stated (the 16 GB card and 64 GB of RAM are installed sizes, not use). PortWatch's RT-on reports grade the build, so this figure is only shown beside them; a README cannot make a build playable.",
       "note": "Self-reported by the developer on one PC (Radeon RX 9060 XT 16 GB, Ryzen 5 3600X, Windows 11), 1440p with FSR, ray tracing on, no frame generation, V2.3.0; unverified."
     },
     {
