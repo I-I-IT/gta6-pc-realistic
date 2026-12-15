@@ -1,6 +1,6 @@
 {
   "about": "Hardware support tracks (site owner, 8 Dec 2026), kept by hand by the scheduled check from tracked projects' issues and pull requests (scripts/hw_watch.py finds leads). Plain-language summaries, repo links only, figures are the authors' or testers' own with their RT state. Never graded. See CLAUDE.md.",
-  "checkedAt": "2026-12-14T09:15:00Z",
+  "checkedAt": "2026-12-15T00:40:00Z",
   "reddit": {
     "reachable": false,
     "note": "Reddit is not read yet: the cloud check cannot reach it."
@@ -35,6 +35,15 @@
           "number": 277,
           "state": "merged",
           "text": "Stops a run before the Deck's shared memory runs out. Until now the whole SteamOS desktop could freeze when the game took all the memory the graphics driver may hold."
+        },
+        {
+          "date": "2026-12-14",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 2180,
+          "state": "open",
+          "text": "A Steam Deck LCD under SteamOS reaches the first mission on vodka 0.7.1 (Series S profile, Proton Experimental), but at about 9 fps whatever the FSR render size: FSR upscaling and frame generation do not take effect there, and the game closed once. RT state not stated."
         }
       ]
     },
@@ -558,6 +567,24 @@
           "number": 36,
           "state": "open",
           "text": "A GTX 1050 2 GB with 8 GB of RAM reaches the menus, then fails on memory within about 15 minutes; offered as a test machine for low-memory work."
+        },
+        {
+          "date": "2026-12-14",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 2405,
+          "state": "open",
+          "text": "On an RTX 4050 Laptop 6 GB, v0.7.3 stutters heavily and many textures stay at low detail: 18-19 rendered fps (35-38 shown with frame generation), 1% lows down to 4 fps and a longest frame of 371 ms, with pacing much worse than on v0.7.0 (Series S profile, 1080p from a DLSS Balanced render; RT state not stated)."
+        },
+        {
+          "date": "2026-12-14",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 2359,
+          "state": "open",
+          "text": "On v0.7.3, an RTX 4050 Laptop 6 GB ran about 37 minutes of open world without a crash (hardware ray tracing with its options at low or off), but the card's memory still crept from about 5,900 MB to over 7,000 MB against a budget of about 4,960 MB: the creep reported on v0.7.0 is not fixed."
         }
       ]
     },

@@ -1,6 +1,49 @@
 {
   "days": [
     {
+      "date": "2026-12-15",
+      "coveredUntil": "2026-12-15T00:11:12Z",
+      "intro": "ReVIve (VictoryX) merged 16 changes, most of them fixes brought over from LarpCity's v1.4 test build, larp-amd and Ravana: diagonal black blocks over textures and wrong shader results on RX 9000 cards, hangs on NVIDIA cards under Linux, and updates that failed on a second drive. MiniXS made v2.2.0 its stable release and followed with v2.2.1, aimed at video memory that creeps up over long sessions. DarlingLucia's v2.4.9 and v2.4.10 cut waits between the game's threads. vodka released v0.7.2 and v0.7.3 straight to its main branch rather than through pull requests, so they are not listed here; testers of v0.7.3 report higher processor load and more hitches. On the tracker, mothercore still heads the standings at 3 of 6 (claimed, on actiVIty's fair test), and the best builds graded by PortWatch's testers stay at 3 of 6.",
+      "projects": [
+        {
+          "name": "ReVIve (VictoryX)",
+          "repo": "VictoryX-dev/VictoryX",
+          "improved": [
+            "On RX 9000 cards (RDNA 4), the diagonal black blocks that could appear over textures after an earlier change should be gone, and four errors in how the console's shaders run on these cards are fixed, which could give wrong results in some effects. The shader cache rebuilds once.",
+            "On NVIDIA cards under Linux (Proton), hangs caused by reading textures before they were ready are avoided (brought over from LarpCity); Windows and AMD cards are unchanged by default.",
+            "Picture and stability fixes from LarpCity's v1.4 test build and from Ravana: shadow and ray-tracing shader corrections, streamed textures no longer swapped for incomplete ones (fewer blurry or missing detail levels), tiled lighting that now covers super-ultrawide and 5K-8K screens, the lighter DLSS preset by default on RTX 20 and 30 cards, and guards against missing or out-of-range draw data that could crash the game.",
+            "Speed work: frames are handed to the card in smaller, earlier batches, mesh shaders produce only the geometry they need, some memory copies are faster, and the world's pipelines stay loaded to avoid stalls when entering it. The authors report no frame-rate loss on AMD or NVIDIA but state no gain in play. Pipeline pre-building is faster and leaves the PC responsive.",
+            "Updates now install on a second drive (such as D: or E:); they used to fail with a Windows Installer access error."
+          ]
+        },
+        {
+          "name": "MiniXS",
+          "repo": "Androtim/MiniXS",
+          "improved": [
+            "v2.2.0 is now the stable release that the launcher updates to, after a test round on several Radeon and GeForce cards; it includes a fix for shadows drawn as blocks on NVIDIA cards.",
+            "v2.2.1 aims to stop video memory creeping up over long sessions by clearing slots that still point at freed textures, and lets the game's own threads go first when texture streaming is busy on 6-core processors, which may reduce hitches there. No measured gain is stated.",
+            "Community files and a check for empty issue reports; they do not affect play."
+          ]
+        },
+        {
+          "name": "DarlingLucia",
+          "repo": "Praisser/DarlingLucia",
+          "improved": [
+            "v2.4.9 and v2.4.10 cut the time the game's threads spend waiting on each other when binding resources and recording ray-tracing work, keep the list of warm pipelines between runs for quicker later starts, and add a safeguard for a shadow shader on NVIDIA drivers 621 and newer. The author gives no figure for these two versions.",
+            "Per its v2.4.9 notes, the launcher's Auto profile now turns ray tracing on for every card, DLSS Ray Reconstruction is installed with DLSS, and DualShock 4 and DualSense pads work without extra setup."
+          ]
+        }
+      ],
+      "todo": [
+        "vodka: on v0.7.3, testers report much higher processor load with hitches of up to about 90 ms while frames are prepared, steady micro-stutter with DLSS and frame generation, rain drops missing in hurricanes since v0.7.2, and GPU crashes on an RX 9060 XT parked in the city and on an RX 9070 XT in a late-story cutscene.",
+        "larp-amd: on amd-4.7.3, GPU crashes on RX 6700 XT and RX 6800 cards minutes after entering the world or at a fixed spot in a mission, a crash after about an hour every time on an RX 7900 XT, and faces deforming again on an RX 9070 XT under Linux.",
+        "victory-bogdy: on V2.3.0, broken shadows and shadow-covered textures, frequent GPU crashes on an RTX 4060 8 GB, and crashes in a mission and in a pay-and-spray.",
+        "mothercore: more reports of the graphics card being removed (a GPU crash) during play, and a shader problem.",
+        "SHADDER: about 6 fps on an RX 6750 XT, and textures staying blurry while driving on an RTX 4060 8 GB.",
+        "ReVIve: the game still gets stuck on a grey screen when opening the map, and some images show broken."
+      ]
+    },
+    {
       "date": "2026-12-14",
       "coveredUntil": "2026-12-14T00:10:39Z",
       "intro": "LarpCity merged about 60 more fixes, many for Linux (ray-tracing helper shaders now build with Wine's own shader compiler, a timing fault under Wine is closed, Proton versions that break shaders are skipped) and for hitches (texture work moved off the thread that sends frames, the world's pipelines kept in memory). ReVIve (VictoryX) brought over larp-amd's fixes for Radeon GPU crashes, added support for AMD processors with built-in graphics and ships a new launcher. On the tracker, MiniXS still leads at 4 of 6; BuildWatch re-tested vodka on v0.7 (24.4 fps median with RT on over several DLSS modes) and tested Whiskey, a new vodka fork (26.9 fps).",

@@ -25,6 +25,18 @@
     {
       "t": "2026-12-14T23:45:00Z",
       "text": "At the site owner's request, Vodka Legacy (a vodka fork for older cards) was read: its testers' reports and screenshots were added to the Hardware tab only, not to the standings. GTX 10 cards reach the world at about 9-22 rendered fps (GTX 1080 Ti 16-22) but still crash on some laptops; an RX 580 8 GB reaches the world for the first time; a GTX 1660 Ti 6 GB played about 9 hours without a crash at a 30 fps median (capped), now the furthest on the under-8 GB track."
+    },
+    {
+      "t": "2026-12-15T00:40:00Z",
+      "text": "A quiet check at the top: mothercore still leads at 3 of 6 (claimed, actiVIty's fair test); vodka (26.9 fps median with RT on, 439 RT-on reports), MiniXS, larp-amd, ReVIve and DarlingLucia stay at 3 of 6. ReVIve passes the crash rule for the first time (0.24 an hour over 3 checks) but now fails ray tracing on PortWatch's lighting rating (0.71)."
+    },
+    {
+      "t": "2026-12-15T00:40:00Z",
+      "text": "Daily summary for 15 Dec written (ReVIve 16 merges, MiniXS v2.2.0 stable and v2.2.1, DarlingLucia v2.4.9-v2.4.10). Hardware tracks: a Steam Deck LCD reaches the first mission on vodka 0.7.1 at about 9 fps; two RTX 4050 6 GB reports on vodka v0.7.3 (heavy stutter at 18-19 fps; memory creep not fixed). No track went further."
+    },
+    {
+      "t": "2026-12-15T00:40:00Z",
+      "text": "BuildWatch broke the connection on the first run of update.py (HTTP/2 protocol error) and answered on the second: no new BuildWatch tests since 14 Dec, 16:17 UTC. No new PortWatch builds, no Fluxer posts, no takedowns."
     }
   ],
   "decisions": [
@@ -77,6 +89,12 @@
       "status": "open",
       "text": "BuildWatch sometimes answers with a 'One moment, please...' check page instead of its data (2 of 3 tries at 18:10 UTC on 14 Dec), so update.py falls back to its cached copy and new BuildWatch tests wait for a later run. The 18:08 run got the live data on its third run of update.py.",
       "recommend": "Let update.py retry BuildWatch two or three times when it gets a web page instead of builds.js. It is a script change, so it needs your OK."
+    },
+    {
+      "since": "2026-12-15",
+      "text": "For builds PortWatch publishes with RT on (ReVIve), update.py takes lighting and the other feature ratings from community.json's weighted figures, which swing widely: ReVIve's lighting fell from 0.81 to 0.71 with one new report, and that alone flips its RT rule. PortWatch's stats endpoint, read with RT on and unweighted (Yes 1 / Partly 0.5 / No 0), gives 0.88 for the same build (18 Yes, 6 Partly, 0 No).",
+      "recommend": "Read the feature ratings from the stats endpoint for every build with 5+ RT-on reports, as is already done for the ray tracing figure, so both sources follow the same rule. It is a script change, so it needs your OK.",
+      "status": "open"
     }
   ]
 }
