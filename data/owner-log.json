@@ -89,6 +89,18 @@
     {
       "t": "2026-12-15T12:25:00Z",
       "text": "SHADDER (3 of 6, graded on BuildWatch's test) and yotikz (To watch) have not pushed to any branch since 13 Dec (14:45 and 16:54 UTC): both leave for the inactive list at the next checks unless they push."
+    },
+    {
+      "t": "2026-12-15T15:16:00Z",
+      "text": "No change at the top: mothercore still leads at 3 of 6 (claimed, actiVIty's fair test); victory-bogdy (29.8 fps median with RT on, up from 28.2), vodka (27.2), larp-amd (25.8), DarlingLucia (24.3) and LarpCity (23.3) are at 3 of 6. larp-amd (398 RT-on PortWatch reports) is back in the standings after 12 hours on the inactive list: a new version (amd-4.7.4) reached its main branch between 12:20 and 15:10 UTC today. SHADDER (3 of 6, graded on BuildWatch's test) left for the inactive list as expected: no push since 13 Dec, 14:45 UTC."
+    },
+    {
+      "t": "2026-12-15T15:16:00Z",
+      "text": "PortWatch stopped publishing frame rates with RT on for kestrel-next (28 RT-on reports) and yotikz (22, To watch): kestrel-next stays at 2 of 6 on its own README figures (28.9 fps); yotikz's frame rate rule goes from fail (34.9 fps) back to unknown, so it is 5 of 6 with nothing failed (provisional). Palmline's ray tracing now fails on its 10 RT-on reports (lighting rated 0.71, was 0.89); still 2 of 6. DarlingLucia's crash rate rose to 2.4 an hour over 3 checks (latest 4.3)."
+    },
+    {
+      "t": "2026-12-15T15:16:00Z",
+      "text": "mothercore 0.3.2-rc.1, DarlingLucia v2.4.16, yotikz v2.8, kestrel-next v0.20.3 and Palmline pushed; none published a new frame rate with RT on. No new PortWatch builds, BuildWatch or actiVIty tests, relevant Fluxer posts or takedowns."
     }
   ],
   "decisions": [
@@ -152,6 +164,12 @@
       "since": "2026-12-15",
       "text": "Project-Kovak's repo (wagnur/Project-Kovak, 37 RT-on PortWatch reports, 1 of 6) disappeared between 06:15 and 09:10 UTC on 15 Dec, with no takedown notice. Diegodevcpp/Kovak, run by another developer, starts from its last commit and has released versions 1.0 to 1.2 since; PortWatch lists it as a separate build with no reports. CLAUDE.md says to alias a taken-down project that reappears under a new repo, but this is neither a known takedown nor the same developer, so no alias was added: Project-Kovak is listed as gone and Kovak waits for its own reports.",
       "recommend": "Keep them separate: the 37 reports tested the old developer's builds, and the new repo will be graded on its own testers. Alias them only if you know it is the same project moving.",
+      "status": "open"
+    },
+    {
+      "since": "2026-12-15",
+      "text": "Activity is read from commit dates over git (the GitHub API is closed to this session), not from push times. larp-amd's newest commit is dated 13 Dec, 22:05 UTC but was pushed today between 12:20 and 15:10 UTC (the 12:08 check still saw 13 Dec, 02:09 as its newest). So larp-amd, back at 3 of 6, will leave the standings again at about 22:05 UTC tonight unless it pushes again, although it was updated today; it was also kept out for 12 hours while that commit was unpushed.",
+      "recommend": "Let update.py remember when it first sees a new newest commit for a repo and use the later of that time and the commit date as the push time. Until then, the 00:08 check will drop larp-amd again.",
       "status": "open"
     }
   ]
