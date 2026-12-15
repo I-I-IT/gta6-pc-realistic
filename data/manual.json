@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-15T00:40:00Z",
+  "lastCheck": "2026-12-15T03:30:00Z",
   "notes": [
+    {
+      "t": "2026-12-15T03:30:00Z",
+      "text": "larp-amd (iceboerg00/larp-amd, 3 of 6, one of the most tested builds with RT on) leaves the standings: no push to any of its branches since 13 Dec, 02:09 UTC, over 48 hours. ReVIve (VictoryX) fails the crash rule again (0.28 crashes an hour averaged over the last 3 checks, latest 0.41; limit 0.25) and falls to 2 of 6, one check after passing it. LarpCity (823 RT-on PortWatch reports) passes it at the limit (0.25 an hour) and rises to 3 of 6; its ray tracing still fails (64% of RT-on testers say it works, needs 70%)."
+    },
     {
       "t": "2026-12-15T00:40:00Z",
       "text": "ReVIve (VictoryX, 34 RT-on PortWatch reports) passes the crash rule for the first time: 0.24 crashes an hour averaged over the last 3 checks (limit 0.25). Its ray tracing now fails instead, on PortWatch's lighting rating with RT on (0.71, needs 0.8; it was 0.81), so it stays at 3 of 6 (25.4 fps median with RT on)."
@@ -115,10 +119,6 @@
     {
       "t": "2026-12-10T06:16:00Z",
       "text": "MiniXS (Androtim/MiniXS) leads again at 4 of the 6 rules (24.0 fps median with RT on at 72 RT-on PortWatch reports): victory-bogdy's crash rate with RT on rose to 0.26 per hour at 41 reports, over the 0.2 limit, so it drops back to 3 of 6. vodka moves to 2 of 6: PortWatch's 12 RT-on reports rate its picture 0.85 (shadows weak), under the bar."
-    },
-    {
-      "t": "2026-12-10T03:12:00Z",
-      "text": "victory-bogdy (ByBogdy/victory-bogdy, 40 RT-on PortWatch reports) is the new leader at 4 of the 6 rules, level with MiniXS and ahead on frame rate: its crash rate with RT on fell to 0.14 per hour, under the limit again. It still fails frame rate (25.0 fps median with RT on, needs 35) and picture (rated 0.85). vodka now also fails the crash rule: PortWatch's 9 RT-on reports give 0.3 crashes per hour (still 3 of 6). Flint-VI is back in the standings after an update (1 of 6)."
     },
     {
       "t": "2026-12-09T10:36:00Z",
@@ -968,20 +968,20 @@
     {
       "name": "VIvid-8GB",
       "repo": "Awakelol/VIvid-8GB",
-      "checkedAt": "2026-12-14T09:15:00Z",
+      "checkedAt": "2026-12-15T03:30:00Z",
       "sourceUrl": "https://github.com/Awakelol/VIvid-8GB/blob/main/README.md#performance",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
-      "medianFps": 27.0,
-      "low1": 12.0,
+      "medianFps": 28.0,
+      "low1": 11.0,
       "vram": 7.0,
       "ram": null,
       "rt": "partial",
       "rtNote": "The README says its measurements ran with full ray tracing on the Series S profile, and that keeping streamed objects gives indoor light closer to the console picture, but it does not say the RT lighting matches the console, so partial",
       "artefacts": "breaking",
-      "artefactNote": "Its own open issues and known faults: faces occasionally drawn black, surfaces briefly pink or green or floors missing at speed late in a session, texture detail switching between sharp and smooth when video memory is nearly full, blue or purple outlines at water edges and against the night sky, flickering sun shafts and low-detail city for a second before it loads",
+      "artefactNote": "Its own open issues and known faults: faces occasionally drawn black, surfaces briefly pink or green or floors missing at speed late in a session, texture detail switching between sharp and smooth when video memory is nearly full, purple outlines against the night sky (the blue line along water edges is fixed in version 1.1.1; the developer asks whether night outlines remain), flickering sun shafts and low-detail city for a second before it loads",
       "stability": null,
-      "stabilityNote": "No crash rate stated; version 1.1.0 fixes a common crash on AMD cards while entering the world on the boat",
+      "stabilityNote": "No crash rate stated; version 1.1.0 fixes a common crash on AMD cards while entering the world on the boat, and 1.1.1 stops the game freezing while it compiles shaders when Windows is low on free memory",
       "platforms": {
         "os": [
           "Windows"
@@ -991,8 +991,8 @@
         ]
       },
       "fpsRt": "on",
-      "skeptic": "Took the slowest stated average with RT on, 27 fps (walking around the house, the low end of 27-29), and the worst stated 1% low, 12 fps (the boat scene with cutscenes), from version 1.1.0's table: one Radeon RX 7600 8 GB with a Ryzen 7 5700X and 32 GB RAM, Series S profile, 1080p output with FSR Quality (about a 720p render), full ray tracing, frame generation off, runs of 4 to 13 minutes. These are averages, not medians, and the launcher's default 30 fps cap may hold them down or up. Its known-faults page says busy outdoor scenes run at about 23 to 27 fps on the same card, and its issue on version 1.0.0 measured the frame rate falling from about 28 to about 15 fps over a 42-minute session as video memory went over budget; neither states the RT state, so neither is used, but both point lower. VRAM is that issue's about 7 GB in use on the 8 GB card (version 1.0.0); the 32 GB of RAM is installed, not use. A README cannot make a build playable.",
-      "note": "Self-reported by the developer on one Radeon RX 7600 8 GB under Windows (version 1.1.0, Series S profile, full ray tracing, no frame generation); NVIDIA and Intel cards are unverified. 5 RT-on PortWatch reports; unverified."
+      "skeptic": "Took the slowest stated average with RT on, 28 fps (walking around the house, the low end of 28-30), and the worst stated 1% low, 11 fps (the boat scene with cutscenes, the low end of 11-15), from version 1.1.1's table: one Radeon RX 7600 8 GB with a Ryzen 7 5700X and 32 GB RAM, Series S profile, 1080p output with FSR Quality (about a 720p render), full ray tracing, frame generation off, runs of 4 to 13 minutes. These are averages, not medians, and the launcher's default 30 fps cap may hold them down. Version 1.1.0's table gave 27 fps and 12 fps for the same scenes. Its known-faults page says busy outdoor scenes run at about 23 to 27 fps on the same card, and its issue on version 1.0.0 measured the frame rate falling from about 28 to about 15 fps over a 42-minute session as video memory went over budget; neither states the RT state, so neither is used, but both point lower. VRAM is that issue's about 7 GB in use on the 8 GB card (version 1.0.0); the 32 GB of RAM is installed, not use. A README cannot make a build playable.",
+      "note": "Self-reported by the developer on one Radeon RX 7600 8 GB under Windows (version 1.1.1, Series S profile, full ray tracing, no frame generation); NVIDIA and Intel cards are unverified. 5 RT-on PortWatch reports; unverified."
     },
     {
       "name": "RadeonVI",
