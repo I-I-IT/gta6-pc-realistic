@@ -1,5 +1,5 @@
 {
-  "lastCheck": "2026-12-16T03:15:00Z",
+  "lastCheck": "2026-12-16T06:17:00Z",
   "notes": [
     {
       "t": "2026-12-16T03:15:00Z",
@@ -460,7 +460,10 @@
       },
       "skeptic": "Took 28.8 fps, the heavy-scene (7.7k draws) low end of the stated 28.8-37.5 real rendered fps with RT on, and ignored the 58-75 fps shown with 2x frame generation. 1% low from the worst stated 99th-percentile frame time (44.2 ms, 22.6 fps). RAM and VRAM are the top of the stated ranges (7.0 GB process RAM, 10.0 GB VRAM). RT counted as partial: RT is on, but the README does not say the lighting matches the console.",
       "note": "Self-reported by the maintainer on one RX 9060 XT (16 GB) under Linux (Proton) at 3440x1440 ultrawide with FSR 4 Quality/Balanced, RT on, rendered frames before frame generation, against stock larp 1.2.3-linux. No PortWatch reports yet; unverified.",
-      "fpsRt": "on"
+      "fpsRt": "on",
+      "aliases": [
+        "larp-xmem"
+      ]
     },
     {
       "name": "kestrel-next",
@@ -1083,7 +1086,10 @@
       },
       "fpsRt": "on",
       "skeptic": "Took 22.3 fps, the slowest RT-on figure V2.3 states: its very dense zones (8,000+ draw calls a frame) on one RX 9060 XT 16 GB with a Ryzen 5 3600X, 1440p with FSR, real frames without frame generation; not the 37.9 fps of light zones or the 33.2 of medium ones (the dense zone's 25.4 rests on 2 samples). It is a figure per zone, not the median of a session, and the author calls the figures an indication from one PC and one tester, over routes that were not identical. V2.4.0 (15 Dec) replaces that table with one short dense-city run per version measured with FSR 2X frame generation on and the RT state not stated (28.5 fps average, 21.4 fps in 8,000+ draw-call scenes); frame-generated figures do not count, so V2.3's figure, the last the project measured without frame generation, is kept and linked at that version. VRAM and RAM not stated (the 16 GB card and 64 GB of RAM are installed sizes, not use). PortWatch's RT-on reports grade the build, so this figure is only shown beside them; a README cannot make a build playable.",
-      "note": "Self-reported by the developer on one PC (Radeon RX 9060 XT 16 GB, Ryzen 5 3600X, Windows 11), 1440p with FSR, ray tracing on, no frame generation, V2.3.0; unverified."
+      "note": "Self-reported by the developer on one PC (Radeon RX 9060 XT 16 GB, Ryzen 5 3600X, Windows 11), 1440p with FSR, ray tracing on, no frame generation, V2.3.0; unverified.",
+      "aliases": [
+        "victory-bogdy"
+      ]
     },
     {
       "name": "tequila",
@@ -1202,6 +1208,30 @@
       "fpsRt": "on",
       "skeptic": "Took 31.0 fps, the low end of the rendered frame rates logged in the busiest scene of the only run its pages state with ray tracing on (version 1.1, 'Busy City', an 8-minute driving session on one RX 7800 XT 16 GB with a Ryzen 7 7800X3D, ray tracing reduced): the changelog gives 34 fps there (68 with frame generation, not counted) and 31.0 to 37.2 fps logged. Not the 40 fps of the house and balcony scene. 1% lows: the 25 fps stated for that scene. VRAM: the 13.1 GB in use there (of a 13.2 GB budget). RAM and worst frame are not stated. The run is from version 1.1; the current 2.0.2 removed settings that let draws be skipped while pipelines compiled (2.0.1), which may have helped 1.1's frame rate, and states no new figure. An older pre-1.0 baseline (21.58 fps) does not say whether ray tracing was on and is not used. A changelog cannot make a build playable.",
       "note": "Self-reported by the project on one PC (RX 7800 XT 16 GB, Ryzen 7 7800X3D, Windows): an 8-minute driving session with version 1.1, ray tracing reduced, frame generation on (rendered frame rate used). Version 2.0.2 (14 Dec) has no figure of its own. Not on PortWatch; unverified."
+    },
+    {
+      "name": "larp-amd",
+      "repo": "iceboerg00/larp-amd",
+      "aliases": [
+        "larp-amd"
+      ],
+      "checkedAt": "2026-12-16T06:17:00Z",
+      "sourceUrl": null,
+      "route": "No figures (repo link only)",
+      "stage": null,
+      "medianFps": null,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "fpsRt": null,
+      "rt": null,
+      "artefacts": null,
+      "artefactNote": null,
+      "stability": null,
+      "stabilityNote": null,
+      "platforms": null,
+      "skeptic": "No figures taken: the repo could not be read (not found since 15 Dec).",
+      "note": "No figures: this entry only keeps PortWatch's larp-amd build tied to its repo, whose link PortWatch dropped on 16 Dec 2026 after the repo went (not found since the 15 Dec takedown wave)."
     }
   ],
   "watchlist": [],
