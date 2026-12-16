@@ -1,6 +1,90 @@
 {
   "days": [
     {
+      "date": "2026-12-16",
+      "coveredUntil": "2026-12-16T00:12:23Z",
+      "intro": "A new Take-Two DMCA notice, filed on 15 December against a fork network of about 1,600 repositories, took down the GitHub repos of victory-bogdy (whose testers had just reached 30 fps with RT on), VIctory-xmem, ReVIctory, ReVictory-RDNA3 and Darner's GitHub copy, along with forks such as larp-amd; LarpCity lives on at its own git home. Among the builds still up, vodka shipped v0.7.4 and v0.7.5 (falling rain restored, streaming and processor work), ReVIve (VictoryX) merged a large port of speed, ray-tracing memory and upscaler work, clancy-larp released 1.9.1 and 1.9.2 with many texture-streaming changes for cards short of memory, kestrel-next went from v0.20.2 to v0.20.5, and mothercore pushed v0.3.1 to v0.3.3. On the tracker, victory-bogdy heads the standings at 4 of 6 on its PortWatch testers' reports (its repo is down), and no build is playable.",
+      "projects": [
+        {
+          "name": "vodka",
+          "repo": "skuza-oss/vodka",
+          "improved": [
+            "v0.7.4: falling rain streaks that some shaders stopped drawing are back. An optional Rain Fix (off by default) makes the seasonal wet weather outside missions actually rain, leaving scripted mission weather alone.",
+            "v0.7.4 reworks how frames are recorded, how textures stream from disk while driving fast, how ray-tracing structures are kept and how audio is mixed, without rebuilding the shader cache; it is aimed at stutter and texture starvation while driving, with no in-game gain measured in its notes.",
+            "Controls and display: safe cracking and gym inputs no longer get mixed up, a controller can open the F10 menu (View + Menu), Alt+Enter fullscreen recovers on its own, and 5120x2160 screens get lighting split correctly. Reflex 2 Frame Warp (NVIDIA, experimental, off by default) predicts camera moves better and now works alongside DLSS frame generation; v0.7.5 adds a one-click install of the file it needs. A Japanese translation is added."
+          ]
+        },
+        {
+          "name": "ReVIve (VictoryX)",
+          "repo": "VictoryX-dev/VictoryX",
+          "improved": [
+            "A large port of work from LarpCity, vodka and vodka-rdna: faster texture decompression, streaming and audio paths, less video memory wasted on 8, 12 and 16 GB cards, and ray-tracing geometry packed tighter, which the authors measure at about a third less memory for it on an RX 9070 XT. The authors time these parts on their own; no in-game frame rate is stated.",
+            "Picture fixes: FSR 4 frame generation no longer clips HDR brightness, and a native 1080p output no longer loses 8 lines (it rendered 1920x1072).",
+            "New options in the launcher and settings: Intel XeSS upscaling and XeSS frame generation, DLSS Ray Reconstruction (opt-in), and a texture sharpness setting for upscaled play; a key bindings page lets keyboard and mouse controls be changed in the launcher. README and test changes do not affect play."
+          ]
+        },
+        {
+          "name": "clancy-larp",
+          "repo": "ka1qux/clancy-larp",
+          "improved": [
+            "1.9.2 changes how textures stream on cards short of video memory: the automatic budget on 8 GB cards can now grow when memory is free instead of refusing textures by the million, close-up textures are thinned less, and after two attempts at new pressure rules made the game drop and re-read textures (more frames over 50 ms in the authors' test on an RX 7800 XT held to a smaller budget), the earlier rules were restored.",
+            "On processors with 12 threads or fewer, fewer background workers compete with the game's own threads (more are kept with 24 GB of RAM or more), and saves are written on a separate thread; this may reduce hitches, with no figure stated.",
+            "Fixes in how the console's shaders and ray queries are translated (cube textures, integer and half-precision maths), glass on RX 6000 and 7000 cards, and pipeline creation that no longer gets stuck or retried after a GPU fault.",
+            "1.9.1: the launcher stays open while the game runs, with a button to end it, and lets players choose the saves folder; photo mode saves PNG pictures in the Pictures folder."
+          ]
+        },
+        {
+          "name": "funk-larp",
+          "repo": "funkyraptorzz/funk-larp",
+          "improved": [
+            "Two crashes are fixed: one in the AMD driver's shader compiler on an RX 6900 XT, and one caused by loading an old Windows SDK's shader library.",
+            "Aimed at the stutter and texture pop-in on 8 GB cards that appeared between v1.4 and v1.6; automatic texture thinning under memory pressure becomes opt-in. Reflex 2 can now be paired with DLSS frame generation.",
+            "The first start of v1.6.0 no longer prepares all of about 90,000 pipelines: it goes back to the selected set of about 5,500, so a fresh cache is ready in a minute or two. The mouse cursor lines up again on 3440x1440 ultrawide screens."
+          ]
+        },
+        {
+          "name": "kestrel-next",
+          "repo": "niansi12580/kestrel-next",
+          "improved": [
+            "v0.20.2: driving and FSR frame generation work on RX 7000 cards, and memory is given back when idle.",
+            "v0.20.3: players with a Chinese keyboard layout type English directly in the game window; v0.20.4: the on-foot Focus works while standing still and gets a T shortcut.",
+            "v0.20.5: a compact fps overlay on F9 and a redesigned F10 settings menu; shorter FAQs do not affect play."
+          ]
+        },
+        {
+          "name": "mothercore",
+          "repo": "motherforge/mothercore",
+          "improved": [
+            "v0.3.2 and v0.3.3: ray-tracing scene data is kept until its rebuild has run, transparent surfaces are passed to DLSS (which can reduce ghosting on glass and particles), indirect lighting is scaled to the render size when upscaling, more of the console's compute shaders are translated, and 16:10 and 4:3 screens get a correctly sized interface. Texture uploads wait less on each other; no gain is stated.",
+            "Launcher fixes: it no longer crashes on a crash report or setting written in non-Latin letters, writes settings.ini the way the game reads it, offers Italian and Russian, and reports its real version so updates install (v0.3.0 and v0.3.1 showed 0.2.3). Owned add-on content is recognised. Documentation changes do not affect play."
+          ]
+        },
+        {
+          "name": "JAXE",
+          "repo": "eikkapine/jaxe",
+          "improved": [
+            "Three AMD builds on 15 December (2026.12.15.1 to .3), with no release notes: the first adds Steam controller support and changes mouse input; the next two change video memory management, culling and DLSS and FSR frame generation. Their effect in play is not stated."
+          ]
+        },
+        {
+          "name": "GIMZZY (4.7 update)",
+          "repo": "git.gtahub.st/gimzzy/GimzzyLarp",
+          "improved": [
+            "Brings in a native DLSS Neural Rendering path (an experimental picture option for RTX cards) without the third-party download it relied on, and a reworked F9 performance panel. Its effect in play is not stated."
+          ]
+        }
+      ],
+      "todo": [
+        "victory-bogdy, VIctory-xmem and the other builds named in the 15 December notice: their GitHub repos are down, so their issues and fixes can no longer be followed there.",
+        "vodka: on v0.7.5, video memory stays 400 to 600 MB over budget on an 8 GB RTX 5060 Laptop, textures load slowly or not at all on a GTX 1060, sparkles, flicker and a 1.6 s hitch on an RX 6800 under Linux, a crash on RDNA 4 under Linux from a badly translated shader, and 22 to 26 fps held back by the processor on 6-core Zen 2 APUs.",
+        "clancy-larp: a stream of automatic crash reports since 1.9.2 (memory access errors and the graphics card being removed), and stutter with missing street textures on an RX 6700 XT.",
+        "mothercore: more reports of the graphics card being removed during play, heavy stutter, and foamy, staticky reflections.",
+        "JAXE: the graphics card is removed when firing a gun on an RX 6950 XT, crashes in the loading screen, fps drops, and glitches with FSR frame generation.",
+        "funk-larp: v1.6.0 crashes while preparing shaders on an RX 6750 XT, and trees still pop in while streaming.",
+        "kestrel-next: crashes when starting after idling at the main menu, and after switching quality presets a few times."
+      ]
+    },
+    {
       "date": "2026-12-15",
       "coveredUntil": "2026-12-15T00:11:12Z",
       "intro": "ReVIve (VictoryX) merged 16 changes, most of them fixes brought over from LarpCity's v1.4 test build, larp-amd and Ravana: diagonal black blocks over textures and wrong shader results on RX 9000 cards, hangs on NVIDIA cards under Linux, and updates that failed on a second drive. MiniXS made v2.2.0 its stable release and followed with v2.2.1, aimed at video memory that creeps up over long sessions. DarlingLucia's v2.4.9 and v2.4.10 cut waits between the game's threads. vodka pushed three releases (v0.7.1 to v0.7.3) straight to its main branch: smoke and other particles stop blinking, a faster shader path the authors measure at 8 to 15% more fps in the prologue (preliminary), and a fix in v0.7.3 for dark squares that v0.7.2 drew on RTX 40 cards; testers of v0.7.3 report higher processor load and more hitches. mothercore's v0.3.0, also pushed directly, aims at a GPU crash and at shader loops that could run away. On the tracker, mothercore still heads the standings at 3 of 6 (claimed, on actiVIty's fair test), and the best builds graded by PortWatch's testers stay at 3 of 6.",

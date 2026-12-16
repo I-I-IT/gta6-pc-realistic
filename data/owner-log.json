@@ -26,6 +26,18 @@
     {
       "t": "2026-12-15T21:35:00Z",
       "text": "mothercore released v0.3.2 and v0.3.3 (launcher and shader fixes) with no new figures. larp-amd is still in, but its newest commit date turns 48 hours old at about 22:05 UTC, so the 00:08 check will likely drop it (see the open decision on push times)."
+    },
+    {
+      "t": "2026-12-16T01:00:00Z",
+      "text": "A new Take-Two DMCA notice (filed 15 Dec, a fork network of about 1,600 repos) took down the GitHub repos of victory-bogdy, VIctory-xmem (Hall of fame), Darner's GitHub copy and LarpCity's GitHub repo (LarpCity carries on at its own git home), plus ReVIctory, ReVictory-RDNA3, DexNom and victory-unified, which were already inactive; forks such as larp-amd went with them. A note is on the site."
+    },
+    {
+      "t": "2026-12-16T01:00:00Z",
+      "text": "victory-bogdy now heads the standings at 4 of 6 although its repo is down: its picture passes (0.92) as PortWatch's RT-on picture rating reaches 1.00, at 29.5 fps median with RT on (69 reports, was 31.2). mothercore stays at 3 of 6 but now has a known fail: actiVIty testers' per-frame logs show frames of over a second (up to 1,429 ms). No leader note until victory-bogdy leads a second run."
+    },
+    {
+      "t": "2026-12-16T01:00:00Z",
+      "text": "New in the standings: Kaixabank (kaix777/kaixabank), at 0 of 6 on actiVIty testers' runs (a 3-second frame); a README entry was added from its changelog (31.0 fps with RT reduced, version 1.1, one RX 7800 XT). clancy-larp is back at 2 of 6 on actiVIty's fair test. Daily summary for 16 Dec written; 4 hardware-track items added from 120 leads."
     }
   ],
   "decisions": [
@@ -96,6 +108,12 @@
       "text": "Activity is read from commit dates over git (the GitHub API is closed to this session), not from push times. larp-amd's newest commit is dated 13 Dec, 22:05 UTC but was pushed today between 12:20 and 15:10 UTC (the 12:08 check still saw 13 Dec, 02:09 as its newest). So larp-amd, back at 3 of 6, will leave the standings again at about 22:05 UTC tonight unless it pushes again, although it was updated today; it was also kept out for 12 hours while that commit was unpushed.",
       "recommend": "Let update.py remember when it first sees a new newest commit for a repo and use the later of that time and the commit date as the push time. Until then, the 00:08 check will drop larp-amd again.",
       "status": "open"
+    },
+    {
+      "since": "2026-12-16",
+      "status": "open",
+      "text": "update.py keeps every build named in a DMCA notice listed (your rule of 1 Dec), including builds that were already inactive before the notice: ReVIctory, ReVictory-RDNA3, DexNom and victory-unified (no push since 26 Nov to 12 Dec) came back into the lists today. The standings are also now led by victory-bogdy, whose repo is down, so players cannot follow or get its fixes from GitHub.",
+      "recommend": "Keep a taken-down build listed only if it had a push in the 48 hours before the notice; and say whether a taken-down build may be named leader or should be shown below active ones. Both are script changes, so they need your OK."
     }
   ]
 }

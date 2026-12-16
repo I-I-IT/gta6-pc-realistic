@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-15T21:30:00Z",
+  "lastCheck": "2026-12-16T00:50:00Z",
   "notes": [
+    {
+      "t": "2026-12-16T00:45:00Z",
+      "text": "A new Take-Two DMCA notice, filed on 15 Dec against a fork network of about 1,600 repositories, has taken down the GitHub repos of victory-bogdy (ByBogdy/victory-bogdy, 69 RT-on PortWatch reports), VIctory-xmem (lobomfz/VIctory-xmem, in the Hall of fame), Darner's GitHub copy (tyr0nsur/Darner; its official home on GTA HUB is not named), and ReVIctory, ReVictory-RDNA3, DexNom and victory-unified, which were already inactive. LarpCity's GitHub repo is named too; the project continues at its own git home. Forks in the same network are gone as well, among them larp-amd, larp-amd-rx6000-21x9-custom, ReVictory-RT, foxhound and VIctory-xmem-cadyx. Builds named in a notice stay listed, marked as taken down."
+    },
     {
       "t": "2026-12-15T18:45:00Z",
       "text": "victory-bogdy (ByBogdy/victory-bogdy, 55 RT-on PortWatch reports) is the first build whose testers' median with RT on reaches 30 fps: 30.2 fps, which meets the timeline's 'Console-like' speed step. It stays at 3 of 6: the bar needs 35 fps, 63% of its RT-on testers say the ray tracing works (70% needed) and its picture is rated 0.82 (0.9 needed); its memory use and crash rate pass."
@@ -116,10 +120,6 @@
     {
       "t": "2026-12-10T16:50:00Z",
       "text": "First use of the new frame-spike rule (no frame over 150 ms outside loading menus): BuildWatch states the worst frame for two of its RT-on tests. JAXE's longest spike is 34.4 ms, within the limit, but its frame rate still cannot count until its ray tracing is shown to match the console (1/6). larp-dilih's worst spike is 516.6 ms, over the limit (it already failed on frame rate). ReVIctory leaves the standings again at 19.9 fps median with RT on, just under 20. New on PortWatch: sixmoon2 (srmooon/sixmoon2), the third generation of sixmoon, with no reports yet; its README states about 51 to 55 fps on an RTX 5090 with the RT state not stated, so it is listed with the RT-off builds."
-    },
-    {
-      "t": "2026-12-10T15:13:00Z",
-      "text": "JAXE (MrEikka/jaxe on GTA HUB) returns to the standings: BuildWatch's new test with RT on (RX 9070 XT, 1080p at native resolution, frame generation off) gives 51.0 fps median and 42.9 fps 1% lows, the first BuildWatch test to clear the frame-rate numbers with RT on. It still passes only 1 of 6 rules: nobody says its ray tracing matches the console, so that frame rate cannot count yet, and testers on RX 6000 cards report lighting and reflections flickering black on the current version. ReVIctory is back in the standings at 20.0 fps median with RT on (83 RT-on reports). LarpCity now develops on its own git server; PortWatch lists it there and the tracker keeps it as one row."
     },
     {
       "t": "2026-12-09T10:36:00Z",
@@ -1173,6 +1173,35 @@
       "fpsRt": "on",
       "skeptic": "Took 11.2 fps, the only figure its pages state with ray tracing on: the average of one session of PortWatch's protocol with JLVI 0.6.1 (about 5 minutes in the world, 8.2 to 19.6 fps), on an RTX 4060 Laptop 8 GB with a Core i5-12450H, 3840x2160 output rendered at 2560x1440 with DLSS Quality, Series X quality, frame generation off. It is an average, not a median, and the README notes the protocol asks for far more video memory than that card has. Not the 39.0 real fps of 0.6.3 on its benchmark scene (frame cap 60), which does not say whether ray tracing was on, nor the 0.5.2 A/B figures (RT state not stated). VRAM: the 7.59 GB in use at most in that session. RAM, 1% lows and worst frame are not stated. A README cannot make a build playable.",
       "note": "Self-reported by the project on one laptop (RTX 4060 Laptop 8 GB, Core i5-12450H, Windows 11): one 5-minute session of PortWatch's protocol with JLVI 0.6.1, ray tracing on, no frame generation. JLVI 0.6.3 (15 Dec) has no RT-on figure; it is on PortWatch with no reports yet. Unverified."
+    },
+    {
+      "name": "Kaixabank",
+      "repo": "kaix777/kaixabank",
+      "checkedAt": "2026-12-16T00:40:00Z",
+      "sourceUrl": "https://github.com/kaix777/kaixabank/blob/c62e6469307468a51319aacbb68199601c7d2322/CHANGELOG.md#v11-amd-edition--gimzzy-larp-200-port--stability-update",
+      "route": "Project's own changelog (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 31.0,
+      "low1": 25,
+      "vram": 13.1,
+      "ram": null,
+      "rt": "partial",
+      "rtNote": "Its verified run is stated with ray tracing at 'reduced', which keeps ray-traced global illumination but turns off the ray-traced shadow passes; it does not say the lighting matches the console",
+      "artefacts": null,
+      "artefactNote": "Not stated",
+      "stability": null,
+      "stabilityNote": "No crash rate stated: one 8-minute driving session without a crash, which says nothing about crashes per hour",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "AMD"
+        ]
+      },
+      "fpsRt": "on",
+      "skeptic": "Took 31.0 fps, the low end of the rendered frame rates logged in the busiest scene of the only run its pages state with ray tracing on (version 1.1, 'Busy City', an 8-minute driving session on one RX 7800 XT 16 GB with a Ryzen 7 7800X3D, ray tracing reduced): the changelog gives 34 fps there (68 with frame generation, not counted) and 31.0 to 37.2 fps logged. Not the 40 fps of the house and balcony scene. 1% lows: the 25 fps stated for that scene. VRAM: the 13.1 GB in use there (of a 13.2 GB budget). RAM and worst frame are not stated. The run is from version 1.1; the current 2.0.2 removed settings that let draws be skipped while pipelines compiled (2.0.1), which may have helped 1.1's frame rate, and states no new figure. An older pre-1.0 baseline (21.58 fps) does not say whether ray tracing was on and is not used. A changelog cannot make a build playable.",
+      "note": "Self-reported by the project on one PC (RX 7800 XT 16 GB, Ryzen 7 7800X3D, Windows): an 8-minute driving session with version 1.1, ray tracing reduced, frame generation on (rendered frame rate used). Version 2.0.2 (14 Dec) has no figure of its own. Not on PortWatch; unverified."
     }
   ],
   "watchlist": [],

@@ -1,6 +1,6 @@
 {
   "about": "Hardware support tracks (site owner, 8 Dec 2026), kept by hand by the scheduled check from tracked projects' issues and pull requests (scripts/hw_watch.py finds leads). Plain-language summaries, repo links only, figures are the authors' or testers' own with their RT state. Never graded. See CLAUDE.md.",
-  "checkedAt": "2026-12-15T00:40:00Z",
+  "checkedAt": "2026-12-16T00:55:00Z",
   "reddit": {
     "reachable": false,
     "note": "Reddit is not read yet: the cloud check cannot reach it."
@@ -59,6 +59,33 @@
         "note": "Its README's own figure (v0.4.0, a 120-second open-world run on the Series S preset, 1080p from a 720p render, no frame generation; 1% lows 23.4 fps), unverified. A tester on the same card reports 18-26 fps on the heavier Series X preset with the RT state not stated."
       },
       "items": [
+        {
+          "date": "2026-12-15",
+          "project": "Boxon",
+          "repo": "CaullenOmdahl/Boxon",
+          "kind": "pr",
+          "number": 509,
+          "state": "merged",
+          "text": "Adds low-video-memory settings to Boxon's launcher and picks them by itself on cards with 8 GB or less: ray tracing off, a lower render size, smaller shadows and capped texture sizes. It trades picture for smoothness and turns ray tracing off, so it cannot count toward our bar; no frame rate is stated."
+        },
+        {
+          "date": "2026-12-15",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 3157,
+          "state": "open",
+          "text": "On an RTX 5060 8 GB with ray tracing on (Series S profile, frame generation on), a tester measures about 1.2 GB more video memory in use on vodka v0.7.2 to v0.7.5 than on v0.7.0, the ray-tracing data alone twice as large: the card stays over its budget, with 882 hitches in 44 minutes and 1% lows down from 16 to 9 fps, even at lower settings."
+        },
+        {
+          "date": "2026-12-15",
+          "project": "vodka-rdna",
+          "repo": "VGLALALA/vodka-rdna",
+          "kind": "issue",
+          "number": 143,
+          "state": "open",
+          "text": "On an RX 7600 8 GB with ray tracing on (Series S profile, 720p render with FSR, no frame generation), vodka-rdna 1.4.1-pre.2 runs at 26-33 fps in the street early on but ends a 21-minute session at 18 fps, as video memory fills up and texture streaming stays at its highest pressure until a restart."
+        },
         {
           "date": "2026-12-14",
           "project": "Vodka Legacy",
@@ -389,6 +416,15 @@
       },
       "items": [
         {
+          "date": "2026-12-15",
+          "project": "clancy-larp",
+          "repo": "ka1qux/clancy-larp",
+          "kind": "issue",
+          "number": 914,
+          "state": "open",
+          "text": "On an RTX 4050 Laptop 6 GB under Linux with ray tracing on (1080p from a DLSS Performance render), a tester measures 17.0 rendered fps on average with clancy-larp 1.9.1 against 15.8 with 1.8.6, about 40 minutes each, and the stalls of about a second that 1.8.6 had mid-session are gone (longest frame 3.4 s instead of 9 s)."
+        },
+        {
           "date": "2026-12-14",
           "project": "Vodka Legacy",
           "repo": "cgz12345/vodka-legacy",
@@ -405,6 +441,24 @@
           "number": 125,
           "state": "open",
           "text": "A GTX 1660 Ti 6 GB played about 9 hours of Vodka Legacy v0.8.5 without a crash, at a 30 fps median (capped at 30; 1% lows 9.8; no frame generation; RT state not stated). With the card's memory about 96% full, textures take 20-40 seconds to sharpen after entering an area and flicker while they catch up, and opening the phone can hang the game."
+        },
+        {
+          "date": "2026-12-14",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 2405,
+          "state": "open",
+          "text": "On an RTX 4050 Laptop 6 GB, v0.7.3 stutters heavily and many textures stay at low detail: 18-19 rendered fps (35-38 shown with frame generation), 1% lows down to 4 fps and a longest frame of 371 ms, with pacing much worse than on v0.7.0 (Series S profile, 1080p from a DLSS Balanced render; RT state not stated)."
+        },
+        {
+          "date": "2026-12-14",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 2359,
+          "state": "open",
+          "text": "On v0.7.3, an RTX 4050 Laptop 6 GB ran about 37 minutes of open world without a crash (hardware ray tracing with its options at low or off), but the card's memory still crept from about 5,900 MB to over 7,000 MB against a budget of about 4,960 MB: the creep reported on v0.7.0 is not fixed."
         },
         {
           "date": "2026-12-13",
@@ -567,24 +621,6 @@
           "number": 36,
           "state": "open",
           "text": "A GTX 1050 2 GB with 8 GB of RAM reaches the menus, then fails on memory within about 15 minutes; offered as a test machine for low-memory work."
-        },
-        {
-          "date": "2026-12-14",
-          "project": "vodka",
-          "repo": "skuza-oss/vodka",
-          "kind": "issue",
-          "number": 2405,
-          "state": "open",
-          "text": "On an RTX 4050 Laptop 6 GB, v0.7.3 stutters heavily and many textures stay at low detail: 18-19 rendered fps (35-38 shown with frame generation), 1% lows down to 4 fps and a longest frame of 371 ms, with pacing much worse than on v0.7.0 (Series S profile, 1080p from a DLSS Balanced render; RT state not stated)."
-        },
-        {
-          "date": "2026-12-14",
-          "project": "vodka",
-          "repo": "skuza-oss/vodka",
-          "kind": "issue",
-          "number": 2359,
-          "state": "open",
-          "text": "On v0.7.3, an RTX 4050 Laptop 6 GB ran about 37 minutes of open world without a crash (hardware ray tracing with its options at low or off), but the card's memory still crept from about 5,900 MB to over 7,000 MB against a budget of about 4,960 MB: the creep reported on v0.7.0 is not fixed."
         }
       ]
     },
