@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-16T00:50:00Z",
+  "lastCheck": "2026-12-16T03:15:00Z",
   "notes": [
+    {
+      "t": "2026-12-16T03:15:00Z",
+      "text": "yotikz (Kosko4578/yotikz) reaches 25 RT-on PortWatch reports and enters the standings at 2 of 6: 80% of its RT-on testers say the ray tracing works (lighting rated 0.84) and its crash rate passes (0.02 an hour over the last 3 checks). PortWatch publishes no frame rate with RT on, memory use or picture rating for it yet, so those rules are not known; its own README gives no frame rate with RT on either."
+    },
     {
       "t": "2026-12-16T00:45:00Z",
       "text": "A new Take-Two DMCA notice, filed on 15 Dec against a fork network of about 1,600 repositories, has taken down the GitHub repos of victory-bogdy (ByBogdy/victory-bogdy, 69 RT-on PortWatch reports), VIctory-xmem (lobomfz/VIctory-xmem, in the Hall of fame), Darner's GitHub copy (tyr0nsur/Darner; its official home on GTA HUB is not named), and ReVIctory, ReVictory-RDNA3, DexNom and victory-unified, which were already inactive. LarpCity's GitHub repo is named too; the project continues at its own git home. Forks in the same network are gone as well, among them larp-amd, larp-amd-rx6000-21x9-custom, ReVictory-RT, foxhound and VIctory-xmem-cadyx. Builds named in a notice stay listed, marked as taken down."
@@ -116,10 +120,6 @@
     {
       "t": "2026-12-10T18:10:00Z",
       "text": "victory-bogdy (ByBogdy/victory-bogdy, 43 RT-on PortWatch reports) leads again at 4 of the 6 rules: its crash rate with RT on is 0.2 per hour, within the limit, while MiniXS's rose to 0.22 per hour at 89 reports, over it, so MiniXS drops to 3 of 6. vodka (skuza-oss/vodka) now has 29 RT-on PortWatch reports and is graded from them: 3 of 6 (23.6 fps median with RT on; its RT rated 0.73, under the 0.8 bar). New on PortWatch, with no reports yet: Port Gellhorn (luannzin/port-gellhorn), a larp-based build tuned for an RX 7600 8 GB that keeps ray tracing on in every profile, enters the standings at 2 of 6 from its own README (33 fps with RT on, the low end of what it states, and 18 fps 1% lows; unverified). LimberDev (rxmanocontact-del/LimberDev-main) states 26 to 30 fps with the game's ray tracing not working, so it is listed with the RT-off builds; bandaid (dasidk/bandaid) states no figures."
-    },
-    {
-      "t": "2026-12-10T16:50:00Z",
-      "text": "First use of the new frame-spike rule (no frame over 150 ms outside loading menus): BuildWatch states the worst frame for two of its RT-on tests. JAXE's longest spike is 34.4 ms, within the limit, but its frame rate still cannot count until its ray tracing is shown to match the console (1/6). larp-dilih's worst spike is 516.6 ms, over the limit (it already failed on frame rate). ReVIctory leaves the standings again at 19.9 fps median with RT on, just under 20. New on PortWatch: sixmoon2 (srmooon/sixmoon2), the third generation of sixmoon, with no reports yet; its README states about 51 to 55 fps on an RTX 5090 with the RT state not stated, so it is listed with the RT-off builds."
     },
     {
       "t": "2026-12-09T10:36:00Z",
@@ -668,11 +668,11 @@
     {
       "name": "Boxon",
       "repo": "CaullenOmdahl/Boxon",
-      "checkedAt": "2026-12-15T18:40:00Z",
+      "checkedAt": "2026-12-16T03:15:00Z",
       "sourceUrl": "https://github.com/CaullenOmdahl/Boxon#benchmarks",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
-      "medianFps": 25.1,
+      "medianFps": 24.6,
       "low1": 12.3,
       "maxFrameMs": 329,
       "vram": 12.9,
@@ -691,8 +691,8 @@
           "AMD"
         ]
       },
-      "skeptic": "Took 25.1 fps, the slowest RT-on median in its README's current table (the v0.16.0 release benchmarks, refreshed on 15 Dec 2026), given for its Series X preset (3840x2160 output at 0.67 render scale), just below its Max preset's 25.3 and well below its Series S preset's 32.3; the Bare (33.0) and Whiskey (32.6) presets have ray tracing off and are not used. This replaces the 25.2 fps of the v0.12.0 table, which the README no longer states, as v0.16.0 is a new release, the same way earlier tables were replaced. 1% lows: kept at 12.3 fps, the Series S figure the README stated earlier with a run-to-run spread of 12 to 22 fps; the current table's worst RT-on 1% low is 16.9 fps (Max preset, 59.2 ms) and its worst 99th percentile 55.2 ms, but the worst stated figure is kept. The worst frame is from the project's own issue #236: spike frames of 306 to 329 ms in the ~21-second cutscene that opens each bench save (Series X preset, RT on), not a loading screen, so over 150 ms; its in-world frames peak at about 145 to 155 ms in the first seconds (issue #235). VRAM is the most it states in use, 12.9 GB of a 15.2 GB budget (issue #236; the current table peaks at 11.1 GB); 62 GiB is the PC's installed RAM, not usage, so RAM is unknown. No frame generation; rendered fps, uncapped, warm shader cache. RT counted as partial: it does not say the lighting matches the console.",
-      "note": "Self-reported by the developer on one PC: Radeon RX 6800 16 GB, Ryzen 9 5900X, CachyOS Linux with its own Wine and Mesa RADV builds, its own runtime (not a larp or VIctory fork; v0.16.0 table of 15 Dec), presets with RT on (traced in software by default) and rendered frames only. 1 RT-on PortWatch report; unverified.",
+      "skeptic": "Took 24.6 fps, the slowest RT-on median in its README's current table (the v0.17.0 release benchmarks, refreshed on 15 Dec 2026), given for its Max preset (3840x2160 output at full render scale), just below its Series X preset's 24.8 and well below its Series S preset's 32.8; the Bare (30.7) and Whiskey (32.7) presets have ray tracing off and are not used. This replaces the 25.1 fps of the v0.16.0 table, which the README no longer states, as v0.17.0 is a new release, the same way earlier tables were replaced. 1% lows: kept at 12.3 fps, the Series S figure the README stated earlier with a run-to-run spread of 12 to 22 fps; the current table's worst RT-on 1% low is 13.8 fps (Max preset, 72.5 ms) and its worst 99th percentile 62.9 ms, but the worst stated figure is kept. The worst frame is from the project's own issue #236: spike frames of 306 to 329 ms in the ~21-second cutscene that opens each bench save (Series X preset, RT on), not a loading screen, so over 150 ms; its in-world frames peak at about 145 to 155 ms in the first seconds (issue #235). VRAM is the most it states in use, 12.9 GB of a 15.2 GB budget (issue #236; the current table peaks at 11.3 GB); 62 GiB is the PC's installed RAM, not usage, so RAM is unknown. No frame generation; rendered fps, uncapped, warm pipeline cache. RT counted as partial: it does not say the lighting matches the console.",
+      "note": "Self-reported by the developer on one PC: Radeon RX 6800 16 GB, Ryzen 9 5900X, CachyOS Linux with its own Wine and Mesa RADV builds, its own runtime (not a larp or VIctory fork; v0.17.0 table of 15 Dec), presets with RT on (traced in software by default) and rendered frames only. 1 RT-on PortWatch report; unverified.",
       "fpsRt": "on"
     },
     {
