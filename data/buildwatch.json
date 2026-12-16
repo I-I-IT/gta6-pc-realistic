@@ -1,6 +1,6 @@
 {
  "about": "Hand-graded from BuildWatch's own tests (buildwatch.online, builds.js), cross-checked with PortWatch's few RT-on reports and the repo's README, issues and pull requests. Worst figure wins. BuildWatch's scores and 'Playable' labels are never used. See CLAUDE.md.",
- "checkedAt": "2026-12-14T18:17:00Z",
+ "checkedAt": "2026-12-16T12:16:00Z",
  "entries": [
   {
    "name": "VIvidia",
@@ -33,30 +33,32 @@
   {
    "name": "vodka",
    "repo": "skuza-oss/vodka",
-   "bwName": "vodka 0.7.2",
-   "bwUpdated": "2026-12-14T16:17:14Z",
-   "checkedAt": "2026-12-14T18:17:00Z",
-   "medianFps": 28.9,
+   "bwName": "vodka",
+   "bwUpdated": "2026-12-16T09:18:47Z",
+   "checkedAt": "2026-12-16T12:16:00Z",
+   "medianFps": 24.8,
    "low1": null,
-   "p99Ms": 46.5,
+   "p99Ms": 48.2,
    "vram": 8.9,
    "ram": 28.45,
    "rt": "partial",
-   "rtNote": "BuildWatch's 14 Dec test of v0.7.2 ran with RT on and ray reconstruction (Xbox Series X profile, 2560x1440 output from a 1712x960 DLSS Quality render). Neither BuildWatch nor the README says the RT lighting matches the console, and v0.7.2 drew dark square tiles in the sun shadows on RTX 40 cards (fixed in v0.7.3, by its changelog), so partial",
-   "artefacts": "breaking",
-   "artefactNote": "v0.7.2, the version tested: on its first day many testers' issues report black or dark squares over the ground, foliage and shadows in daylight that were not there in v0.7.1, and floor reflections doubled or smeared when the camera moves; the changelog of v0.7.3, released the same day, fixes the dark 16x16 tiles on RTX 40 cards (not yet tested by any source we track). BuildWatch's own test: road surfaces and shaders can fail to render when driving fast, and 4 compute shaders fall back to translation. Breaking for v0.7.2; to look at again once v0.7.3 is tested",
+   "rtNote": "BuildWatch's 16 Dec test of v0.7.6 ran with RT on: Ultra RT local shadows, High RT directional shadows and ray reconstruction on (2560x1440 output from a 1712x960 DLSS Quality render, 125% draw scale, frame generation off, 60 fps cap). Neither BuildWatch nor the README says the RT lighting matches the console, and one tester reports RT reflections looking heavily colour-crushed since v0.7.5, so partial",
+   "artefacts": "minor",
+   "artefactNote": "BuildWatch lists no visual artefacts in its v0.7.6 run (95 shader replacements usable, none refused). First-day issues on v0.7.6 are single testers' reports, each on its own card: RT reflections colour-crushed so faces in them are hard to see (RTX 3080, since v0.7.5), blocky flashing tiles on car windscreens and glass (RX 9070 XT), a blue-purple flickering fringe along the shoreline (RTX 5090 Laptop) and a strange mirror reflection in a hotel bathroom. None is confirmed by several testers or by BuildWatch, so minor (v0.7.2's dark tiles, fixed in v0.7.3, are gone from the tested version)",
    "stability": null,
-   "stabilityNote": "BuildWatch states no crash in its v0.7.2 session (about 7 minutes of play); one session cannot show at most one crash per 4 hours. Issues opened on v0.7.2 report recurring GPU hangs on an RTX 5070 Ti, a GPU hang on the first frame on an RX 7900 XTX, and crashes in loading screens, without a crash rate; PortWatch's RT-on reports give the crash rate",
+   "stabilityNote": "BuildWatch states no crash in its v0.7.6 session (about 5.5 minutes of play); one session cannot show at most one crash per 4 hours. Issues opened on v0.7.6 report a crash on an illegal instruction, a driver crash with 4x frame generation on an RTX 4070, a crash at the same point of an early mission and GPU page faults on an RX 9070 XT, without a crash rate; PortWatch's RT-on reports give the crash rate",
    "platforms": {
     "os": [
-     "Windows"
+     "Windows",
+     "Linux"
     ],
     "gpu": [
-     "NVIDIA"
+     "NVIDIA",
+     "AMD"
     ]
    },
-   "crossCheck": "BuildWatch (updated 14 Dec 16:17, new test of v0.7.2, replacing its v0.7 test): Xbox Series X profile, 2560x1440 output from a 1712x960 DLSS Quality render, RT on with ray reconstruction, 60 fps cap; over 81 active gameplay windows (12,201 frames, about 7 minutes, menus excluded): 29.4 fps average, 28.9 median, 38.1 max, 23.3 min; frame times 34.4 ms median, 41.6 ms 95th and 46.5 ms 99th percentile (21.5 fps 1% low); 37 frames over 50 ms, 2 over 100 ms, longest 775.0 ms, which it calls a streaming spike on entering open-world play. Its spec line names DLSS frame generation with Reflex, while its text calls frame generation 'ready' (available), as in its earlier tests of the build on the same PC, which ran with it off (v0.6.3: 28.7 median). Test card (an NVIDIA RTX) and memory use not stated. Repo (read 14 Dec, v0.7.3 released the same day): the v0.7.3 changelog fixes the dark 16x16 tiles that v0.7.2's new shader bindings caused on RTX 40 cards; the README's benchmark is still the author's v0.4.0 run on an RTX 3070 8 GB (30.4 fps median, 23.4 fps 1% low, hardware RT on). Issues opened 14 Dec: black squares over ground, foliage and shadows, doubled or smeared floor reflections, a stutter regression and one report of about 29% lower frame rate on an RTX 5070 Ti Laptop with v0.7.2; GPU hangs on an RTX 5070 Ti and an RX 7900 XTX. PortWatch: its RT-on reports grade the build. BuildWatch's 9 Dec test video (v0.4.x, one frame): VRAM 8.9 GB used, 28,450 MB of RAM in use on the whole PC.",
-   "skeptic": "Took the 28.9 fps median of BuildWatch's v0.7.2 run (not the 29.4 average or the 38.1 peak); RT on. Frame generation: BuildWatch's spec line names DLSS frame generation, but its text calls it 'ready' and the figures match its earlier frame-generation-off tests of the build on the same PC, so they are taken as rendered frames; had it been on, the rendered rate would be lower and the fail would stand. 1% lows from the stated 46.5 ms 99th percentile (21.5 fps), over single frames. The worst frame is the 775.0 ms streaming spike on entering open-world play: inside BuildWatch's active gameplay windows (menus excluded), not a loading screen, so it fails the 150 ms rule. VRAM (8.9 GB) and RAM (28.45 GB for the whole PC) are still kept from the 9 Dec test video, since no newer test states memory use; both are use, not card or installed sizes. Artefacts breaking for v0.7.2 from the many first-day reports that its own v0.7.3 changelog confirms; v0.7.3 is not tested yet. Fails fps on every count.",
+   "crossCheck": "BuildWatch (updated 16 Dec 09:18, new test of v0.7.6, replacing its v0.7.2 test): 2560x1440 output from a 1712x960 DLSS Quality render with sharpening, 125% draw scale, Ultra RT local shadows, High RT directional shadows, ray reconstruction on, 60 fps cap, frame generation off; over 65 active gameplay windows (8,659 frames, about 5.5 minutes, menus excluded): 25.7 fps average, 24.8 median, 43.6 max, 20.0 min; frame times 40.3 ms median, 45.6 ms 95th and 48.2 ms 99th percentile (20.7 fps 1% low); 24 frame-interval hitches over 65 ms in dense scenes (up to 141.0 ms) and a 773.4 ms streaming spike on entering open-world play. Test card and memory use not stated (it calls vodka a top NVIDIA build on Windows). Its v0.7.2 test on 14 Dec gave 28.9 median with lighter draw scale. Repo (read 16 Dec, v0.7.6 released 16 Dec 00:50 UTC): the changelog targets freezes and late textures while driving fast, multi-second shader-cache freezes on NVIDIA, VRAM spill with ray reconstruction on 8 GB cards and striping over lit surfaces; the README's benchmark is still the author's v0.4.0 run on an RTX 3070 8 GB (30.4 fps median, 23.4 fps 1% low, hardware RT on). Issues opened on v0.7.6: VRAM use growing until heavy stutter on 8 GB and 10 GB cards (RTX 4060, RTX 3080), a lasting drop from 27 to 12 fps after a minute on an RTX 4060 Laptop, 350-530 ms freezes while driving on an i5-12400 with RT, a ~100-150 ms hitch on every first-person toggle, worse performance on 4-core CPUs, the artefacts and crashes above, and runs on Linux under Proton. PortWatch: its RT-on reports grade the build. BuildWatch's 9 Dec test video (v0.4.x, one frame): VRAM 8.9 GB used, 28,450 MB of RAM in use on the whole PC.",
+   "skeptic": "Took the 24.8 fps median of BuildWatch's v0.7.6 run (not the 25.7 average or the 43.6 peak); RT on, frame generation off, so rendered frames. 1% lows from the stated 48.2 ms 99th percentile (20.7 fps). The worst frame is the 773.4 ms streaming spike on entering open-world play: inside BuildWatch's active gameplay windows (menus excluded), not a loading screen, so it fails the 150 ms rule. VRAM (8.9 GB) and RAM (28.45 GB for the whole PC) are still kept from the 9 Dec test video, as no newer test states memory use; the v0.7.6 issues about VRAM growing give only the cards' sizes (8 and 10 GB), not a use figure, so they are noted but not used. Artefacts minor: single testers' reports on different cards, none seen by BuildWatch. Fails fps on every count.",
    "fpsRt": "on",
    "links": [
     {
@@ -68,8 +70,8 @@
      "url": "https://git.gtahub.st/skuza/vodka"
     }
    ],
-   "maxFrameMs": 775.0,
-   "note": "BuildWatch's own test of v0.7.2 at 1440p with RT on (DLSS Quality): 28.9 fps median, 46.5 ms 99th percentile frame time and a 775 ms spike entering the open world; test card not stated; one session, checked only by BuildWatch."
+   "maxFrameMs": 773.4,
+   "note": "BuildWatch's own test of v0.7.6 at 1440p with RT on (DLSS Quality, frame generation off): 24.8 fps median, 48.2 ms 99th percentile frame time and a 773 ms spike entering the open world; test card not stated; one session, checked only by BuildWatch."
   },
   {
    "name": "Whiskey",
@@ -777,6 +779,51 @@
    "skeptic": "Took the 28.7 fps median of BuildWatch's only run (not the 29 average or 52.5 peak); rendered fps, frame generation off, ray tracing on. 1% lows from BuildWatch's 41.5 ms 99th percentile (24.1 fps), which its revised write-up states over 24,678 single frames (the first write-up's 42.2 ms was over 164 samples). The worst frame is the 687.3 ms streaming spike, which the revised write-up places in heavy open-world traversal inside its active gameplay windows, not on a loading screen, so it fails the 150 ms rule. The 15 fps on screen and the overlay's 12 fps 1% low in the bazooka stress scene are not used: the site owner says that scene is the worst possible and not representative of play, and shared the screenshot for its memory use. VRAM (10.7 GB) and RAM (10.7 GB) are the use the overlay shows in that heaviest scene, not the card's 16 GB or the PC's installed memory; they are one frame of the video, not a session peak (the post's second-hand 7.2 GB is not used). Fails fps on the median and on the spike.",
    "fpsRt": "on",
    "maxFrameMs": 687.3
+  },
+  {
+   "name": "larp-more-better",
+   "repo": "larp-more-better/larp-more-better",
+   "links": [
+    {
+     "label": "GitHub repo",
+     "url": "https://github.com/larp-more-better/larp-more-better"
+    },
+    {
+     "label": "GTA HUB repo",
+     "url": "https://git.gtahub.st/larp-more-better/larp-more-better"
+    }
+   ],
+   "gitUrls": [
+    "https://git.gtahub.st/larp-more-better/larp-more-better"
+   ],
+   "bwName": "larp-more-better",
+   "bwUpdated": "2026-12-16T10:12:16Z",
+   "checkedAt": "2026-12-16T12:16:00Z",
+   "stage": "In-game",
+   "medianFps": 24.9,
+   "low1": null,
+   "p99Ms": 47.2,
+   "vram": null,
+   "ram": null,
+   "rt": "partial",
+   "rtNote": "BuildWatch's 16 Dec test of v0.6.0 states ray tracing on with ray reconstruction off (2560x1440 output from a 1712x960 DLSS Quality render, frame generation off, 12 of 130 options set). The project's README calls its ray tracing experimental and off by default, even in its top PC preset, because it can over-brighten some interior mirrors. Nothing says the RT lighting matches the console, so partial",
+   "artefacts": "minor",
+   "artefactNote": "BuildWatch lists minimal visual artefacts (native shader translation, no replacement shaders) and 2 frames dropped for lack of a pipeline in a dense scene; its graphics rating counts in the picture average. Open issues are single testers' reports: a glitched box on screen in v0.6.0 (RTX 4070 Super, the tester finds the previous version better), trees flickering and streetlights lighting up late at night on v0.5.3, intermittently missing sunlight and shadows on v0.5.0 (which v0.6.0's notes say is fixed). Minor",
+   "stability": null,
+   "stabilityNote": "BuildWatch states no crash in its v0.6.0 session (about 9.5 minutes, 14,420 frames); one session cannot show at most one crash per 4 hours. Open issues report a crash right after shader compilation on loading into the game on an RX 6650 XT, and occasional crashes when taking out the phone or entering cutscenes on v0.5.3, without a crash rate. Not on PortWatch",
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "crossCheck": "BuildWatch (updated 16 Dec 10:12, its first test of the build, v0.6.0 Universal package): NVIDIA GeForce RTX 5060 Ti 16 GB on Windows, 2560x1440 output from a 1712x960 DLSS Quality render (ray reconstruction off), uncapped, frame generation off (switched from 2x), Reflex Boost, 12 of 130 options set; over 111 active gameplay windows (14,420 frames, about 9.5 minutes, menus excluded): 25.4 fps average, 24.9 median, 40.8 max, 19.4 min; frame times 39.7 ms median, 44.8 ms 95th and 47.2 ms 99th percentile (21.2 fps 1% low); 45 windows with frames over 50 ms, 1 spike over 100 ms, the longest 407.4 ms mid-session. Memory use not stated. Repo (read 16 Dec; on GitHub and on its own GTA HUB home, where v0.6.1 followed on 16 Dec 12:00 UTC with the older shader pack turned back on, tree tessellation off by default and a HUD fix): README gives no frame rates; v0.6.0's notes describe native shader translation for every shader, about 1.2 GB less VRAM in the project's testing, higher streaming caps on 8 and 10 GB cards, fixes for black mirrors, flicker and missing sun shadows, and ray tracing kept opt-in. Issues since 14 Dec: the artefacts and crashes above, a 2560x1080 resolution no longer applied in v0.6.0, the quick menu opening the classic menu, stutter up from v0.4.1 to v0.5.0, frame rate dropping to about 5 fps on RT structure builds on an RTX 5070 (closed) and RT costing frame rate on an RTX 5070. No pull requests since 10 Dec. Not on PortWatch or actiVIty.",
+   "skeptic": "Took the 24.9 fps median of BuildWatch's only run (not the 25.4 average or the 40.8 peak); BuildWatch states ray tracing on and frame generation off, so rendered frames with RT on, though the project itself keeps its ray tracing opt-in. 1% lows from the stated 47.2 ms 99th percentile (21.2 fps). The worst frame is the 407.4 ms spike, which BuildWatch places mid-session inside its active gameplay windows (menus excluded), so it fails the 150 ms rule. The RTX 5060 Ti's 16 GB is the card's size, not use, so VRAM is left empty; RAM not stated. Fails fps on the median and on the spike.",
+   "fpsRt": "on",
+   "maxFrameMs": 407.4,
+   "note": "BuildWatch's own test of v0.6.0 at 1440p with RT on (DLSS Quality, frame generation off) on an RTX 5060 Ti 16 GB: 24.9 fps median, 47.2 ms 99th percentile frame time and a 407 ms spike mid-session; one session, checked only by BuildWatch."
   }
  ],
  "skipped": [
