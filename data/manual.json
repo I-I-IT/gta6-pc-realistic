@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-16T15:30:00Z",
+  "lastCheck": "2026-12-16T18:20:00Z",
   "notes": [
+    {
+      "t": "2026-12-16T18:20:00Z",
+      "text": "Kelvaroq, taken down on 3 Dec, is back at a new repo (fablinoo/kelvaroq), but only to leave its sources behind: its developers announced on 16 Dec that they are ending the project and published its final version (0.3.1-test.46) there. Its testers' published sessions give frame rates with ray tracing on, so it returns from the RT-off-only list, but the slowest averaged 17.49 fps (RTX 4070 Laptop), so it is listed under 20 fps; with no more work planned, it should go inactive in two days."
+    },
     {
       "t": "2026-12-16T03:15:00Z",
       "text": "yotikz (Kosko4578/yotikz) reaches 25 RT-on PortWatch reports and enters the standings at 2 of 6: 80% of its RT-on testers say the ray tracing works (lighting rated 0.84) and its crash rate passes (0.02 an hour over the last 3 checks). PortWatch publishes no frame rate with RT on, memory use or picture rating for it yet, so those rules are not known; its own README gives no frame rate with RT on either."
@@ -116,10 +120,6 @@
     {
       "t": "2026-12-10T21:08:00Z",
       "text": "MiniXS (Androtim/MiniXS, 95 RT-on PortWatch reports) leads again, at 3 of the 6 rules: victory-bogdy's crash rate with RT on rose to 0.21 per hour, just over the limit, so the four leading builds (MiniXS, LarpCity, victory-bogdy, vodka) all pass 3 of 6 and MiniXS is ahead on frame rate (24.6 fps median with RT on). BuildWatch re-tested vodka (skuza-oss/vodka) on v0.5.1 with RT on: 29.9 fps median and 21.1 fps 1% lows at a 720p render, and a 4.5-second stall inside gameplay, far over the 150 ms limit. ReVIctory is back in the standings at 20.1 fps median with RT on. New on PortWatch, with no reports yet: Boxon (CaullenOmdahl/Boxon), its own Linux runtime for AMD cards, enters the standings at 1 of 6 from its README (21.6 fps median and 12.3 fps 1% lows with RT on on an RX 6800, unverified; its own issues report 306 to 329 ms frames in cutscenes). SlaktarnVI leaves the standings after 48 hours without a push; Kestrel (AGVibecoder/Kestrel) is active again but states no frame rates."
-    },
-    {
-      "t": "2026-12-10T18:10:00Z",
-      "text": "victory-bogdy (ByBogdy/victory-bogdy, 43 RT-on PortWatch reports) leads again at 4 of the 6 rules: its crash rate with RT on is 0.2 per hour, within the limit, while MiniXS's rose to 0.22 per hour at 89 reports, over it, so MiniXS drops to 3 of 6. vodka (skuza-oss/vodka) now has 29 RT-on PortWatch reports and is graded from them: 3 of 6 (23.6 fps median with RT on; its RT rated 0.73, under the 0.8 bar). New on PortWatch, with no reports yet: Port Gellhorn (luannzin/port-gellhorn), a larp-based build tuned for an RX 7600 8 GB that keeps ray tracing on in every profile, enters the standings at 2 of 6 from its own README (33 fps with RT on, the low end of what it states, and 18 fps 1% lows; unverified). LimberDev (rxmanocontact-del/LimberDev-main) states 26 to 30 fps with the game's ray tracing not working, so it is listed with the RT-off builds; bandaid (dasidk/bandaid) states no figures."
     },
     {
       "t": "2026-12-09T10:36:00Z",
@@ -1232,6 +1232,41 @@
       "platforms": null,
       "skeptic": "No figures taken: the repo could not be read (not found since 15 Dec).",
       "note": "No figures: this entry only keeps PortWatch's larp-amd build tied to its repo, whose link PortWatch dropped on 16 Dec 2026 after the repo went (not found since the 15 Dec takedown wave)."
+    },
+    {
+      "name": "Kelvaroq",
+      "repo": "fablinoo/kelvaroq",
+      "aliases": [
+        "stellarr-studio/kelvaroq"
+      ],
+      "checkedAt": "2026-12-16T18:20:00Z",
+      "sourceUrl": "https://github.com/fablinoo/kelvaroq/blob/233b89f471d19053ba3a5dbb10b76ae06cf6e372/benchmarks/results-0.3.1-test.45.json",
+      "route": "Project's own published test results (testers' sessions, self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 17.49,
+      "low1": 1.07,
+      "maxFrameMs": null,
+      "vram": 17.3,
+      "ram": 14.0,
+      "fpsRt": "on",
+      "rt": "partial",
+      "rtNote": "Its testers' sessions are logged with the card's hardware ray tracing (DXR) on; the project does not say the lighting matches the console",
+      "artefacts": null,
+      "artefactNote": "Not rated: testers tick a closed list of problems, and 1 of the 36 RT-on sessions used ticked flicker",
+      "stability": null,
+      "stabilityNote": "No crash rate stated: 1 of the 36 RT-on sessions used ticked a crash",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "NVIDIA",
+          "AMD",
+          "Intel"
+        ]
+      },
+      "skeptic": "Took the worst figures of the measured play sessions (not benchmark runs) its testers sent for version 0.3.1-test.45, the newest release with results in the repo (benchmarks/results-0.3.1-test.45.json, read 16 Dec), with ray tracing on (DXR) and frame generation off: 36 sessions of 15 and 16 Dec on NVIDIA, AMD and Intel cards. Frame rate: 17.49 fps, the lowest session average (a 5-minute session on an RTX 4070 Laptop 8 GB, Series S profile, DLSS Quality, 2560x1440 output); the session averages are not medians, and they range up to about 52 fps on faster cards (a few sessions of 137 to 871 fps are left aside as implausible, which does not change the worst). 1% lows: 1.07 fps, the lowest stated (an RTX 4090 Laptop session); these lows cover whole sessions, whose per-minute lines show stalls of several seconds, so loading or pauses may be in them; they do not change the grade, as the frame rate already fails. No longest frame is stated (only 99th percentiles and counts of frames over 100 ms), so no worst frame is recorded; the highest session 99th percentile (152.5 ms) comes from a 1.5-minute session and is not used. VRAM: 17.3 GB (17,751 MB), the highest peak in use, on an RTX 5090 32 GB at 4K; cards of 16 GB peak at up to 13.6 GB. RAM: 14.0 GB (14,378 MB), the engine's highest peak working set; its committed memory (up to 33 GB) is not RAM in use. Sessions with frame generation on are not used. Kelvaroq was taken down on 3 Dec (stellarr-studio/kelvaroq); on 16 Dec its developers announced they are ending the project and published its final sources (0.3.1-test.46) in its developer's own repo, fablinoo/kelvaroq, so the old repo is an alias and no newer results are expected. A project's own results cannot make a build playable.",
+      "note": "Testers' measured play sessions published by the project for version 0.3.1-test.45 (15-16 Dec 2026, ray tracing on, frame generation off, 36 sessions on many cards): the worst session averaged 17.49 fps on an RTX 4070 Laptop. Its developers announced on 16 Dec that they are ending the project. 1 RT-on PortWatch report; unverified."
     }
   ],
   "watchlist": [],
