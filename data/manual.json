@@ -1,5 +1,5 @@
 {
-  "lastCheck": "2026-12-17T06:14:00Z",
+  "lastCheck": "2026-12-17T09:30:00Z",
   "notes": [
     {
       "t": "2026-12-17T03:15:00Z",
@@ -237,7 +237,7 @@
     {
       "name": "VIvidia",
       "repo": "RedLightDOWN/VIvidia",
-      "checkedAt": "2026-12-11T03:30:00Z",
+      "checkedAt": "2026-12-17T09:30:00Z",
       "sourceUrl": "https://github.com/RedLightDOWN/VIvidia/blob/main/docs/findings.md",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
@@ -259,8 +259,8 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took the slowest stated frame rate with RT on: 35.0 rendered fps in the heaviest city scenes (up to 11,955 draws per frame), rather than 37.0 or the 41-48 of standard scenes. Measured on one RTX 4090, the fastest consumer card, at 2560x1440 from a 1488x832 render (DLSS Balanced) with 2x frame generation on; the 70-74 fps output with generated frames is not used. Bench scenes from about 42 samples, not a play session. The same table gives frame times up to 28.7 ms, just under 35 fps, and the setup lists a 60 fps cap although the generated output is quoted above 60, so the figure is read with extra caution. No 1% low stated. 24 GB is the card's size, not usage, so VRAM is left empty. A README cannot make a build playable.",
-      "note": "Self-reported by the developer on one RTX 4090 under Windows, RT on, 2560x1440 with DLSS Balanced and 2x frame generation (rendered frames counted), builds of 8-10 Dec. Not on PortWatch; unverified.",
+      "skeptic": "Kept the slowest stated frame rate with RT on: 35.0 rendered fps in the heaviest city scenes (up to 11,955 draws per frame) from the 8-9 Dec benchmark that docs/findings.md still lists, rather than 37.0 or the 41-48 of standard scenes. That run was on one RTX 4090, the fastest consumer card, at 2560x1440 from a 1488x832 render (DLSS Balanced) with 2x frame generation on; the 70-74 fps output with generated frames is not used. The new benchmarks of 17 Dec (README and docs/findings.md, read 17 Dec) on the same RTX 4090 with an i9-13900K, RT on, rendered fps before frame generation, measure lighter scenes (about 6,800-7,500 draws per frame) in a 75-second automated circling run: 36.2 to 41.7 fps on average (worst run 36.21 average, 36.70 median, 30.8 fps at its 10th percentile); they do not cover the heaviest city scenes, so they do not replace the older, lower figure. Bench scenes, not a play session. No 1% low or worst frame time stated (a 13.5-minute city drive reports no hitches but gives no frame rates). 24 GB is the card's size, not usage, so VRAM is left empty; 32 GB of RAM is a stated requirement, not usage. A README cannot make a build playable.",
+      "note": "Self-reported by the developer on one RTX 4090 under Windows, RT on: 35.0 rendered fps in its heaviest city scenes on the 8-9 Dec builds (2560x1440 with DLSS Balanced and 2x frame generation, rendered frames counted); its 17 Dec benchmark of lighter scenes gives 36.2-41.7 fps. Not on PortWatch; unverified.",
       "fpsRt": "on"
     },
     {
