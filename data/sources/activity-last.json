@@ -6,34 +6,37 @@
    "repoUrl": "https://github.com/skuza-oss/vodka",
    "repoKey": "skuza-oss/vodka",
    "verified": true,
-   "fidelity": 83.0,
+   "fidelity": 79.0,
    "shortcuts": [
-    "Fair run: -2 108 replacement shaders",
-    "Default config: -10 renders 540p by default (the console renders 720p)",
+    "Fair run: -2 95 replacement shaders",
+    "Default config: -3 renders at half the output on Series X by default (Series S now renders at the console's 720p, so the -10 is gone)",
     "Default config: -3 adds RCAS sharpening",
-    "Default config: -3 108 replacement shaders by default",
-    "Integrity: -3 G1, geometry can be skipped while pipelines compile (replaces the older -3 for the same shortcut)"
+    "Default config: -3 95 replacement shaders by default",
+    "Integrity: -3 G1, geometry can be skipped while pipelines compile (replaces the older -3 for the same shortcut)",
+    "Integrity: -3 G2, ray-tracing geometry can be missed",
+    "Integrity: -2 G3, Present runs held work past unmet waits",
+    "Integrity: -2 G4, mesh dispatches cut short or loop caps"
    ],
-   "renderRes": "540p",
+   "renderRes": null,
    "vendors": [
     "nvidia",
     "amd"
    ],
    "runs": [
     {
-     "date": "2026-12-13",
+     "date": "2026-12-17",
      "ours": true,
      "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
      "profile": "Xbox Series S",
-     "medianFps": 24.0,
-     "avgFps": 24.3,
-     "low1Fps": 19.0,
+     "medianFps": 29.0,
+     "avgFps": 29.6,
+     "low1Fps": 23.7,
      "p99Ms": null,
      "longestMs": null,
      "pacing": null,
      "frameLog": "per-second",
-     "peakVramGb": 6.5,
-     "peakRamGb": 11.1,
+     "peakVramGb": 6.1,
+     "peakRamGb": 11.0,
      "frameGen": "Off"
     },
     {
@@ -135,6 +138,22 @@
     {
      "date": "2026-12-13",
      "ours": false,
+     "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 24.0,
+     "avgFps": 24.3,
+     "low1Fps": 19.0,
+     "p99Ms": null,
+     "longestMs": null,
+     "pacing": null,
+     "frameLog": "per-second",
+     "peakVramGb": 6.5,
+     "peakRamGb": 11.1,
+     "frameGen": "Off"
+    },
+    {
+     "date": "2026-12-13",
+     "ours": false,
      "gpu": "NVIDIA RTX 5070 Ti 16 GB",
      "profile": "Xbox Series S",
      "medianFps": 54.0,
@@ -152,17 +171,21 @@
    "improbable": []
   },
   {
-   "id": "clancy-larp",
-   "name": "clancy-larp",
-   "repoUrl": "https://github.com/ka1qux/clancy-larp",
-   "repoKey": "ka1qux/clancy-larp",
+   "id": "tequila",
+   "name": "tequila",
+   "repoUrl": "https://github.com/recompdev/tequila",
+   "repoKey": "recompdev/tequila",
    "verified": true,
-   "fidelity": 89.0,
+   "fidelity": 77.0,
    "shortcuts": [
-    "Fair run: -2 87 replacement shaders",
-    "Default config: -3 FSR/DLSS in place of the game's own upscaler",
-    "Default config: -3 87 replacement shaders by default",
-    "Integrity: -3 G1, geometry can be skipped while pipelines compile (replaces the older -3 for the same shortcut)"
+    "Fair run: -2 95 replacement shaders",
+    "Fair run: -5 grass distance not held at the console's value",
+    "Default config: -3 adds RCAS sharpening",
+    "Default config: -3 95 replacement shaders by default",
+    "Integrity: -3 G1, geometry can be skipped while pipelines compile",
+    "Integrity: -3 G2, ray-tracing geometry can be missed",
+    "Integrity: -2 G3, Present runs held work past unmet waits",
+    "Integrity: -2 G4, mesh dispatches cut short or loop caps"
    ],
    "renderRes": null,
    "vendors": [
@@ -171,72 +194,49 @@
    ],
    "runs": [
     {
-     "date": "2026-12-12",
+     "date": "2026-12-17",
      "ours": true,
      "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
      "profile": "Xbox Series S",
-     "medianFps": 20.0,
-     "avgFps": 20.9,
-     "low1Fps": 15.7,
+     "medianFps": 29.0,
+     "avgFps": 29.9,
+     "low1Fps": 21.7,
      "p99Ms": null,
      "longestMs": null,
      "pacing": null,
      "frameLog": "per-second",
-     "peakVramGb": 6.7,
-     "peakRamGb": 9.1,
+     "peakVramGb": 5.8,
+     "peakRamGb": 10.4,
      "frameGen": "Off"
     },
     {
-     "date": "2026-12-12",
+     "date": "2026-12-17",
      "ours": false,
-     "gpu": "NVIDIA RTX 5070 Ti 16 GB",
-     "profile": "Xbox Series S",
-     "medianFps": 53.0,
-     "avgFps": 52.1,
-     "low1Fps": 42.0,
+     "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+     "profile": "Xbox Series X",
+     "medianFps": 16.0,
+     "avgFps": 16.8,
+     "low1Fps": 14,
      "p99Ms": null,
      "longestMs": null,
-     "pacing": 100.0,
-     "frameLog": "per-second",
-     "peakVramGb": 10.3,
-     "peakRamGb": 9.2,
-     "frameGen": "Off"
-    },
-    {
-     "date": "2026-12-15",
-     "ours": false,
-     "gpu": "NVIDIA RTX 5090 32 GB",
-     "profile": "Xbox Series S",
-     "medianFps": 53.0,
-     "avgFps": 53.3,
-     "low1Fps": 15.7,
-     "p99Ms": 22.6,
-     "longestMs": 1309.3,
-     "pacing": 100.0,
-     "frameLog": "per-frame",
-     "peakVramGb": 9.2,
-     "peakRamGb": 9.8,
+     "pacing": null,
+     "frameLog": null,
+     "peakVramGb": 7.2,
+     "peakRamGb": 10.8,
      "frameGen": "Off"
     }
    ],
    "improbable": []
   },
   {
-   "id": "victory-bogdy",
-   "name": "VIctory Bogdy",
-   "repoUrl": "https://git.victorybogdy.com/victory-bogdy/victory-bogdy",
-   "repoKey": "git.victorybogdy.com/victory-bogdy/victory-bogdy",
+   "id": "mothercore",
+   "name": "mothercore",
+   "repoUrl": "https://github.com/motherforge/mothercore",
+   "repoKey": "motherforge/mothercore",
    "verified": true,
-   "fidelity": 77.0,
+   "fidelity": 97.0,
    "shortcuts": [
-    "Fair run: -2 60 replacement shaders",
-    "Default config: -3 FSR 4 in place of the game's own upscaler",
-    "Default config: -3 60 replacement shaders by default",
-    "Default config: -3 4x frame generation on",
-    "Default config: -3 lowers directional and local shadows",
-    "Default config: -3 lowers grass shadows",
-    "Default config: -3 lowers vehicle detail (bias 0.5)",
-    "Integrity: -3 G1, geometry can be skipped while pipelines compile"
+    "Default config: -3 FSR in place of the game's own upscaler"
    ],
    "renderRes": null,
    "vendors": [
@@ -250,54 +250,19 @@
      "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
      "profile": "Xbox Series S",
      "medianFps": 21.0,
-     "avgFps": 21.6,
-     "low1Fps": 18.0,
+     "avgFps": 21.0,
+     "low1Fps": 6.3,
      "p99Ms": null,
      "longestMs": null,
-     "pacing": 81.0,
+     "pacing": null,
      "frameLog": "per-second",
-     "peakVramGb": 6.7,
-     "peakRamGb": 11.1,
+     "peakVramGb": 6.6,
+     "peakRamGb": 11.9,
      "frameGen": "Off"
     },
     {
-     "date": "2026-12-11",
-     "ours": false,
-     "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
-     "profile": "Xbox Series S",
-     "medianFps": 22.0,
-     "avgFps": 21.4,
-     "low1Fps": 1.0,
-     "p99Ms": null,
-     "longestMs": null,
-     "pacing": 85.1,
-     "frameLog": "per-second",
-     "peakVramGb": 7.0,
-     "peakRamGb": 12.1,
-     "frameGen": "Off"
-    }
-   ],
-   "improbable": []
-  },
-  {
-   "id": "mothercore",
-   "name": "mothercore",
-   "repoUrl": "https://github.com/motherforge/mothercore",
-   "repoKey": "motherforge/mothercore",
-   "verified": true,
-   "fidelity": 93.0,
-   "shortcuts": [
-    "Fair run: -5 gamma not held at the console's value"
-   ],
-   "renderRes": null,
-   "vendors": [
-    "nvidia",
-    "amd"
-   ],
-   "runs": [
-    {
      "date": "2026-12-13",
-     "ours": true,
+     "ours": false,
      "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
      "profile": "Xbox Series S",
      "medianFps": 20.0,
@@ -438,6 +403,22 @@
      "peakVramGb": 7.6,
      "peakRamGb": 9.4,
      "frameGen": "Off"
+    },
+    {
+     "date": "2026-12-17",
+     "ours": false,
+     "gpu": "NVIDIA RTX 5070 12 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 41.0,
+     "avgFps": 41.5,
+     "low1Fps": 24,
+     "p99Ms": null,
+     "longestMs": null,
+     "pacing": 99.9,
+     "frameLog": "per-second",
+     "peakVramGb": 6.7,
+     "peakRamGb": 8.8,
+     "frameGen": "Off"
     }
    ],
    "improbable": [
@@ -449,18 +430,121 @@
    ]
   },
   {
+   "id": "dagorhir",
+   "name": "Dagorhir",
+   "repoUrl": "https://github.com/dagorhir-larpiest/dagorhir",
+   "repoKey": "dagorhir-larpiest/dagorhir",
+   "verified": true,
+   "fidelity": 92.0,
+   "shortcuts": [
+    "Fair run: -2 114 replacement shaders",
+    "Default config: -3 DLSS/FSR in place of the game's own upscaler",
+    "Default config: -3 114 replacement shaders by default"
+   ],
+   "renderRes": null,
+   "vendors": [
+    "nvidia",
+    "amd"
+   ],
+   "runs": [
+    {
+     "date": "2026-12-17",
+     "ours": true,
+     "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 20.0,
+     "avgFps": 20.8,
+     "low1Fps": 14.7,
+     "p99Ms": null,
+     "longestMs": null,
+     "pacing": null,
+     "frameLog": "per-second",
+     "peakVramGb": 6.4,
+     "peakRamGb": 14.3,
+     "frameGen": "Off"
+    },
+    {
+     "date": "2026-12-13",
+     "ours": false,
+     "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 44.0,
+     "avgFps": 44.5,
+     "low1Fps": 38.0,
+     "p99Ms": 26.7,
+     "longestMs": 78.6,
+     "pacing": 100.0,
+     "frameLog": "per-frame",
+     "peakVramGb": 12.1,
+     "peakRamGb": 14.5,
+     "frameGen": "Off"
+    },
+    {
+     "date": "2026-12-13",
+     "ours": false,
+     "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 44.0,
+     "avgFps": 44.4,
+     "low1Fps": 36.3,
+     "p99Ms": null,
+     "longestMs": null,
+     "pacing": 100.0,
+     "frameLog": "per-second",
+     "peakVramGb": 11.7,
+     "peakRamGb": 14.2,
+     "frameGen": "Off"
+    },
+    {
+     "date": "2026-12-13",
+     "ours": false,
+     "gpu": "NVIDIA RTX 5070 12 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 38.0,
+     "avgFps": 38.6,
+     "low1Fps": 32.0,
+     "p99Ms": 31.6,
+     "longestMs": 43.5,
+     "pacing": 100.0,
+     "frameLog": "per-frame",
+     "peakVramGb": 8.2,
+     "peakRamGb": 14.1,
+     "frameGen": "Off"
+    },
+    {
+     "date": "2026-12-16",
+     "ours": false,
+     "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 55.0,
+     "avgFps": 54.8,
+     "low1Fps": 39,
+     "p99Ms": null,
+     "longestMs": null,
+     "pacing": 100.0,
+     "frameLog": "per-second",
+     "peakVramGb": 12.3,
+     "peakRamGb": 16.0,
+     "frameGen": "Off"
+    }
+   ],
+   "improbable": []
+  },
+  {
    "id": "funk",
    "name": "funk-larp",
    "repoUrl": "https://github.com/funkyraptorzz/funk-larp",
    "repoKey": "funkyraptorzz/funk-larp",
    "verified": true,
-   "fidelity": 86.0,
+   "fidelity": 82.0,
    "shortcuts": [
     "Fair run: -2 86 replacement shaders",
     "Default config: -3 DLSS/FSR in place of the game's own upscaler",
     "Default config: -3 turns off the vignette and the aiming vignette",
     "Default config: -3 simplifies shader float math on NVIDIA",
-    "Default config: -3 86 replacement shaders by default"
+    "Default config: -3 86 replacement shaders by default",
+    "Integrity: -2 G3, Present runs held work past unmet waits",
+    "Integrity: -2 G4, mesh dispatches cut short or loop caps"
    ],
    "renderRes": null,
    "vendors": [
@@ -562,6 +646,79 @@
      "peakVramGb": 7.7,
      "peakRamGb": 23.4,
      "frameGen": "Off"
+    },
+    {
+     "date": "2026-12-16",
+     "ours": false,
+     "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 54.0,
+     "avgFps": 53.2,
+     "low1Fps": 7.7,
+     "p99Ms": null,
+     "longestMs": null,
+     "pacing": 99.8,
+     "frameLog": "per-second",
+     "peakVramGb": 10.8,
+     "peakRamGb": 9.8,
+     "frameGen": "Off"
+    }
+   ],
+   "improbable": []
+  },
+  {
+   "id": "larp-more-better",
+   "name": "larp-more-better",
+   "repoUrl": "https://git.gtahub.st/larp-more-better/larp-more-better",
+   "repoKey": "git.gtahub.st/larp-more-better/larp-more-better",
+   "verified": true,
+   "fidelity": 74.0,
+   "shortcuts": [
+    "Default config: -10 renders 540p by default (the console renders 720p)",
+    "Default config: -3 turns on 2x frame generation on cards with 8.5 GB or less (its first-start preset)",
+    "Default config: -3 adds sharpening on cards with 8.5 GB or less (its first-start preset)",
+    "Integrity: -3 G1, geometry can be skipped while pipelines compile",
+    "Integrity: -3 G2, ray-tracing geometry can be missed",
+    "Integrity: -2 G3, Present runs held work past unmet waits",
+    "Integrity: -2 G4, mesh dispatches cut short or loop caps"
+   ],
+   "renderRes": null,
+   "vendors": [
+    "nvidia",
+    "amd"
+   ],
+   "runs": [
+    {
+     "date": "2026-12-17",
+     "ours": true,
+     "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 25.0,
+     "avgFps": 26.2,
+     "low1Fps": 21.0,
+     "p99Ms": null,
+     "longestMs": null,
+     "pacing": null,
+     "frameLog": "per-second",
+     "peakVramGb": 5.3,
+     "peakRamGb": 9.1,
+     "frameGen": "Off"
+    },
+    {
+     "date": "2026-12-17",
+     "ours": false,
+     "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+     "profile": "Xbox Series X",
+     "medianFps": 14.0,
+     "avgFps": 14.5,
+     "low1Fps": 12,
+     "p99Ms": null,
+     "longestMs": null,
+     "pacing": null,
+     "frameLog": null,
+     "peakVramGb": 6.9,
+     "peakRamGb": 9.3,
+     "frameGen": "Off"
     }
    ],
    "improbable": []
@@ -620,13 +777,21 @@
    "improbable": []
   },
   {
-   "id": "dagorhir",
-   "name": "Dagorhir",
-   "repoUrl": "https://github.com/dagorhir-larpiest/dagorhir",
-   "repoKey": "dagorhir-larpiest/dagorhir",
-   "verified": false,
-   "fidelity": null,
-   "shortcuts": [],
+   "id": "clancy-larp",
+   "name": "clancy-larp",
+   "repoUrl": "https://github.com/ka1qux/clancy-larp",
+   "repoKey": "ka1qux/clancy-larp",
+   "verified": true,
+   "fidelity": 82.0,
+   "shortcuts": [
+    "Fair run: -2 87 replacement shaders",
+    "Default config: -3 FSR/DLSS in place of the game's own upscaler",
+    "Default config: -3 87 replacement shaders by default",
+    "Integrity: -3 G1, geometry can be skipped while pipelines compile (replaces the older -3 for the same shortcut)",
+    "Integrity: -3 G2, ray-tracing geometry can be missed",
+    "Integrity: -2 G3, Present runs held work past unmet waits",
+    "Integrity: -2 G4, mesh dispatches cut short or loop caps"
+   ],
    "renderRes": null,
    "vendors": [
     "nvidia",
@@ -634,51 +799,127 @@
    ],
    "runs": [
     {
-     "date": "2026-12-13",
-     "ours": false,
-     "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+     "date": "2026-12-16",
+     "ours": true,
+     "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
      "profile": "Xbox Series S",
-     "medianFps": 44.0,
-     "avgFps": 44.5,
-     "low1Fps": 38.0,
-     "p99Ms": 26.7,
-     "longestMs": 78.6,
-     "pacing": 100.0,
-     "frameLog": "per-frame",
-     "peakVramGb": 12.1,
-     "peakRamGb": 14.5,
+     "medianFps": 21.0,
+     "avgFps": 21.5,
+     "low1Fps": 17.0,
+     "p99Ms": null,
+     "longestMs": null,
+     "pacing": null,
+     "frameLog": "per-second",
+     "peakVramGb": 6.4,
+     "peakRamGb": 9.5,
      "frameGen": "Off"
     },
     {
-     "date": "2026-12-13",
+     "date": "2026-12-12",
+     "ours": false,
+     "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 20.0,
+     "avgFps": 20.9,
+     "low1Fps": 15.7,
+     "p99Ms": null,
+     "longestMs": null,
+     "pacing": null,
+     "frameLog": "per-second",
+     "peakVramGb": 6.7,
+     "peakRamGb": 9.1,
+     "frameGen": "Off"
+    },
+    {
+     "date": "2026-12-12",
      "ours": false,
      "gpu": "NVIDIA RTX 5070 Ti 16 GB",
      "profile": "Xbox Series S",
-     "medianFps": 44.0,
-     "avgFps": 44.4,
-     "low1Fps": 36.3,
+     "medianFps": 53.0,
+     "avgFps": 52.1,
+     "low1Fps": 42.0,
      "p99Ms": null,
      "longestMs": null,
      "pacing": 100.0,
      "frameLog": "per-second",
-     "peakVramGb": 11.7,
-     "peakRamGb": 14.2,
+     "peakVramGb": 10.3,
+     "peakRamGb": 9.2,
      "frameGen": "Off"
     },
     {
-     "date": "2026-12-13",
+     "date": "2026-12-15",
      "ours": false,
-     "gpu": "NVIDIA RTX 5070 12 GB",
+     "gpu": "NVIDIA RTX 5090 32 GB",
      "profile": "Xbox Series S",
-     "medianFps": 38.0,
-     "avgFps": 38.6,
-     "low1Fps": 32.0,
-     "p99Ms": 31.6,
-     "longestMs": 43.5,
+     "medianFps": 53.0,
+     "avgFps": 53.3,
+     "low1Fps": 15.7,
+     "p99Ms": 22.6,
+     "longestMs": 1309.3,
      "pacing": 100.0,
      "frameLog": "per-frame",
-     "peakVramGb": 8.2,
-     "peakRamGb": 14.1,
+     "peakVramGb": 9.2,
+     "peakRamGb": 9.8,
+     "frameGen": "Off"
+    }
+   ],
+   "improbable": []
+  },
+  {
+   "id": "victory-bogdy",
+   "name": "VIctory Bogdy",
+   "repoUrl": "https://git.victorybogdy.com/victory-bogdy/victory-bogdy",
+   "repoKey": "git.victorybogdy.com/victory-bogdy/victory-bogdy",
+   "verified": true,
+   "fidelity": 73.0,
+   "shortcuts": [
+    "Fair run: -2 60 replacement shaders",
+    "Default config: -3 FSR 4 in place of the game's own upscaler",
+    "Default config: -3 60 replacement shaders by default",
+    "Default config: -3 4x frame generation on",
+    "Default config: -3 lowers directional and local shadows",
+    "Default config: -3 lowers grass shadows",
+    "Default config: -3 lowers vehicle detail (bias 0.5)",
+    "Integrity: -3 G1, geometry can be skipped while pipelines compile",
+    "Integrity: -2 G3, Present runs held work past unmet waits",
+    "Integrity: -2 G4, mesh dispatches cut short or loop caps"
+   ],
+   "renderRes": null,
+   "vendors": [
+    "nvidia",
+    "amd"
+   ],
+   "runs": [
+    {
+     "date": "2026-12-16",
+     "ours": true,
+     "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 21.0,
+     "avgFps": 21.6,
+     "low1Fps": 18.0,
+     "p99Ms": null,
+     "longestMs": null,
+     "pacing": 81.0,
+     "frameLog": "per-second",
+     "peakVramGb": 6.7,
+     "peakRamGb": 11.1,
+     "frameGen": "Off"
+    },
+    {
+     "date": "2026-12-11",
+     "ours": false,
+     "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 22.0,
+     "avgFps": 21.4,
+     "low1Fps": 1.0,
+     "p99Ms": null,
+     "longestMs": null,
+     "pacing": 85.1,
+     "frameLog": "per-second",
+     "peakVramGb": 7.0,
+     "peakRamGb": 12.1,
      "frameGen": "Off"
     }
    ],
@@ -758,21 +999,6 @@
    "improbable": []
   },
   {
-   "id": "victory-xmem",
-   "name": "VIctory-xmem",
-   "repoUrl": "https://github.com/lobomfz/VIctory-xmem",
-   "repoKey": "lobomfz/victory-xmem",
-   "verified": false,
-   "fidelity": null,
-   "shortcuts": [],
-   "renderRes": null,
-   "vendors": [
-    "amd"
-   ],
-   "runs": [],
-   "improbable": []
-  },
-  {
    "id": "larp-rtx",
    "name": "LarpRTX",
    "repoUrl": "https://github.com/cixxwastaken/larp-rtx",
@@ -819,6 +1045,77 @@
     }
    ],
    "improbable": []
+  },
+  {
+   "id": "shadder",
+   "name": "SHADDER",
+   "repoUrl": "https://github.com/shadder6/SHADDER",
+   "repoKey": "shadder6/shadder",
+   "verified": false,
+   "fidelity": null,
+   "shortcuts": [],
+   "renderRes": "540p",
+   "vendors": [
+    "nvidia",
+    "amd"
+   ],
+   "runs": [
+    {
+     "date": "2026-12-11",
+     "ours": false,
+     "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 45.0,
+     "avgFps": 45.8,
+     "low1Fps": 38.3,
+     "p99Ms": null,
+     "longestMs": null,
+     "pacing": 100.0,
+     "frameLog": "per-second",
+     "peakVramGb": 8.5,
+     "peakRamGb": 11.8,
+     "frameGen": "Off"
+    },
+    {
+     "date": "2026-12-16",
+     "ours": false,
+     "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 54.0,
+     "avgFps": 54.5,
+     "low1Fps": 48.3,
+     "p99Ms": null,
+     "longestMs": null,
+     "pacing": 100.0,
+     "frameLog": "per-second",
+     "peakVramGb": 10.2,
+     "peakRamGb": 11.8,
+     "frameGen": "Off"
+    },
+    {
+     "date": "2026-12-16",
+     "ours": false,
+     "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+     "profile": "Xbox Series X",
+     "medianFps": 34.0,
+     "avgFps": 35.1,
+     "low1Fps": 31,
+     "p99Ms": null,
+     "longestMs": null,
+     "pacing": 100.0,
+     "frameLog": "per-second",
+     "peakVramGb": 13.7,
+     "peakRamGb": 11.0,
+     "frameGen": "Off"
+    }
+   ],
+   "improbable": [
+    {
+     "gpu": "NVIDIA RTX 5090 32 GB",
+     "medianFps": 9.0,
+     "date": "2026-12-11"
+    }
+   ]
   },
   {
    "id": "kaixabank",
@@ -886,6 +1183,21 @@
    "improbable": []
   },
   {
+   "id": "victory-xmem",
+   "name": "VIctory-xmem",
+   "repoUrl": "https://github.com/lobomfz/VIctory-xmem",
+   "repoKey": "lobomfz/victory-xmem",
+   "verified": false,
+   "fidelity": null,
+   "shortcuts": [],
+   "renderRes": null,
+   "vendors": [
+    "amd"
+   ],
+   "runs": [],
+   "improbable": []
+  },
+  {
    "id": "luna",
    "name": "Luna",
    "repoUrl": "https://github.com/ScikuVRC/project-luna",
@@ -913,86 +1225,6 @@
     "nvidia"
    ],
    "runs": [],
-   "improbable": []
-  },
-  {
-   "id": "victory-ma",
-   "name": "VIctory-MA",
-   "repoUrl": "https://github.com/MahanYTT/VIctory-MA",
-   "repoKey": "mahanytt/victory-ma",
-   "verified": false,
-   "fidelity": null,
-   "shortcuts": [],
-   "renderRes": null,
-   "vendors": [
-    "nvidia"
-   ],
-   "runs": [
-    {
-     "date": "2026-12-11",
-     "ours": false,
-     "gpu": "NVIDIA RTX 5090 32 GB",
-     "profile": "Xbox Series S",
-     "medianFps": 60.0,
-     "avgFps": 57.6,
-     "low1Fps": 46.7,
-     "p99Ms": 21.9,
-     "longestMs": 176.3,
-     "pacing": 100.0,
-     "frameLog": "per-frame",
-     "peakVramGb": 9.2,
-     "peakRamGb": 12.6,
-     "frameGen": "Off"
-    },
-    {
-     "date": "2026-12-13",
-     "ours": false,
-     "gpu": "NVIDIA RTX 5070 Ti 16 GB",
-     "profile": "Xbox Series S",
-     "medianFps": 53.0,
-     "avgFps": 53.2,
-     "low1Fps": 45.0,
-     "p99Ms": 22.7,
-     "longestMs": 41.2,
-     "pacing": 100.0,
-     "frameLog": "per-frame",
-     "peakVramGb": 7.2,
-     "peakRamGb": 11.9,
-     "frameGen": "Off"
-    }
-   ],
-   "improbable": []
-  },
-  {
-   "id": "vividia",
-   "name": "VIvidia",
-   "repoUrl": "https://github.com/RedLightDOWN/VIvidia",
-   "repoKey": "redlightdown/vividia",
-   "verified": false,
-   "fidelity": null,
-   "shortcuts": [],
-   "renderRes": null,
-   "vendors": [
-    "nvidia"
-   ],
-   "runs": [
-    {
-     "date": "2026-12-11",
-     "ours": false,
-     "gpu": "NVIDIA RTX 5090 32 GB",
-     "profile": "Xbox Series S",
-     "medianFps": 58.0,
-     "avgFps": 57.2,
-     "low1Fps": 49.3,
-     "p99Ms": 20.5,
-     "longestMs": 127.3,
-     "pacing": 100.0,
-     "frameLog": "per-frame",
-     "peakVramGb": 9.1,
-     "peakRamGb": 12.5,
-     "frameGen": "Off"
-    }
-   ],
    "improbable": []
   },
   {
@@ -1091,19 +1323,83 @@
    ]
   },
   {
-   "id": "dilih",
-   "name": "DropItLikeItsHot",
-   "repoUrl": "https://github.com/RicerBoy/DropItLikeItsHot",
-   "repoKey": "ricerboy/dropitlikeitshot",
+   "id": "victory-ma",
+   "name": "VIctory-MA",
+   "repoUrl": "https://github.com/MahanYTT/VIctory-MA",
+   "repoKey": "mahanytt/victory-ma",
    "verified": false,
    "fidelity": null,
    "shortcuts": [],
-   "renderRes": "540p",
+   "renderRes": null,
    "vendors": [
-    "nvidia",
-    "amd"
+    "nvidia"
    ],
-   "runs": [],
+   "runs": [
+    {
+     "date": "2026-12-11",
+     "ours": false,
+     "gpu": "NVIDIA RTX 5090 32 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 60.0,
+     "avgFps": 57.6,
+     "low1Fps": 46.7,
+     "p99Ms": 21.9,
+     "longestMs": 176.3,
+     "pacing": 100.0,
+     "frameLog": "per-frame",
+     "peakVramGb": 9.2,
+     "peakRamGb": 12.6,
+     "frameGen": "Off"
+    },
+    {
+     "date": "2026-12-13",
+     "ours": false,
+     "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 53.0,
+     "avgFps": 53.2,
+     "low1Fps": 45.0,
+     "p99Ms": 22.7,
+     "longestMs": 41.2,
+     "pacing": 100.0,
+     "frameLog": "per-frame",
+     "peakVramGb": 7.2,
+     "peakRamGb": 11.9,
+     "frameGen": "Off"
+    }
+   ],
+   "improbable": []
+  },
+  {
+   "id": "vividia",
+   "name": "VIvidia",
+   "repoUrl": "https://github.com/RedLightDOWN/VIvidia",
+   "repoKey": "redlightdown/vividia",
+   "verified": false,
+   "fidelity": null,
+   "shortcuts": [],
+   "renderRes": null,
+   "vendors": [
+    "nvidia"
+   ],
+   "runs": [
+    {
+     "date": "2026-12-11",
+     "ours": false,
+     "gpu": "NVIDIA RTX 5090 32 GB",
+     "profile": "Xbox Series S",
+     "medianFps": 58.0,
+     "avgFps": 57.2,
+     "low1Fps": 49.3,
+     "p99Ms": 20.5,
+     "longestMs": 127.3,
+     "pacing": 100.0,
+     "frameLog": "per-frame",
+     "peakVramGb": 9.1,
+     "peakRamGb": 12.5,
+     "frameGen": "Off"
+    }
+   ],
    "improbable": []
   },
   {
@@ -1137,21 +1433,6 @@
    "improbable": []
   },
   {
-   "id": "bandaid",
-   "name": "bandaid",
-   "repoUrl": "https://github.com/dasidk/bandaid",
-   "repoKey": "dasidk/bandaid",
-   "verified": false,
-   "fidelity": null,
-   "shortcuts": [],
-   "renderRes": "540p",
-   "vendors": [
-    "nvidia"
-   ],
-   "runs": [],
-   "improbable": []
-  },
-  {
    "id": "revictory",
    "name": "ReVIctory",
    "repoUrl": "https://github.com/ReTerryDavis/ReVIctory",
@@ -1162,6 +1443,67 @@
    "renderRes": null,
    "vendors": [
     "amd"
+   ],
+   "runs": [],
+   "improbable": []
+  },
+  {
+   "id": "dilih",
+   "name": "DropItLikeItsHot",
+   "repoUrl": "https://github.com/RicerBoy/DropItLikeItsHot",
+   "repoKey": "ricerboy/dropitlikeitshot",
+   "verified": false,
+   "fidelity": null,
+   "shortcuts": [],
+   "renderRes": "540p",
+   "vendors": [
+    "nvidia",
+    "amd"
+   ],
+   "runs": [],
+   "improbable": []
+  },
+  {
+   "id": "whiplash",
+   "name": "Whiplash",
+   "repoUrl": null,
+   "repoKey": null,
+   "verified": false,
+   "fidelity": null,
+   "shortcuts": [],
+   "renderRes": null,
+   "vendors": [
+    "nvidia"
+   ],
+   "runs": [],
+   "improbable": []
+  },
+  {
+   "id": "hyphen",
+   "name": "hyphen",
+   "repoUrl": "https://github.com/fxceless/victory-fork",
+   "repoKey": "fxceless/victory-fork",
+   "verified": false,
+   "fidelity": null,
+   "shortcuts": [],
+   "renderRes": null,
+   "vendors": [
+    "nvidia"
+   ],
+   "runs": [],
+   "improbable": []
+  },
+  {
+   "id": "bandaid",
+   "name": "bandaid",
+   "repoUrl": "https://github.com/dasidk/bandaid",
+   "repoKey": "dasidk/bandaid",
+   "verified": false,
+   "fidelity": null,
+   "shortcuts": [],
+   "renderRes": "540p",
+   "vendors": [
+    "nvidia"
    ],
    "runs": [],
    "improbable": []
@@ -1197,36 +1539,6 @@
      "frameGen": "Off"
     }
    ],
-   "improbable": []
-  },
-  {
-   "id": "whiplash",
-   "name": "Whiplash",
-   "repoUrl": null,
-   "repoKey": null,
-   "verified": false,
-   "fidelity": null,
-   "shortcuts": [],
-   "renderRes": null,
-   "vendors": [
-    "nvidia"
-   ],
-   "runs": [],
-   "improbable": []
-  },
-  {
-   "id": "hyphen",
-   "name": "hyphen",
-   "repoUrl": "https://github.com/fxceless/victory-fork",
-   "repoKey": "fxceless/victory-fork",
-   "verified": false,
-   "fidelity": null,
-   "shortcuts": [],
-   "renderRes": null,
-   "vendors": [
-    "nvidia"
-   ],
-   "runs": [],
    "improbable": []
   },
   {
@@ -1324,55 +1636,16 @@
    "improbable": []
   },
   {
-   "id": "shadder",
-   "name": "SHADDER",
-   "repoUrl": "https://github.com/shadder6/SHADDER",
-   "repoKey": "shadder6/shadder",
-   "verified": false,
-   "fidelity": null,
-   "shortcuts": [],
-   "renderRes": "540p",
-   "vendors": [
-    "nvidia",
-    "amd"
-   ],
-   "runs": [
-    {
-     "date": "2026-12-11",
-     "ours": false,
-     "gpu": "NVIDIA RTX 5070 Ti 16 GB",
-     "profile": "Xbox Series S",
-     "medianFps": 45.0,
-     "avgFps": 45.8,
-     "low1Fps": 38.3,
-     "p99Ms": null,
-     "longestMs": null,
-     "pacing": 100.0,
-     "frameLog": "per-second",
-     "peakVramGb": 8.5,
-     "peakRamGb": 11.8,
-     "frameGen": "Off"
-    }
-   ],
-   "improbable": [
-    {
-     "gpu": "NVIDIA RTX 5090 32 GB",
-     "medianFps": 9.0,
-     "date": "2026-12-11"
-    }
-   ]
-  },
-  {
-   "id": "revive",
-   "name": "ReVIve",
-   "repoUrl": "https://gitgud.io/Jrjy3/ReVIve",
-   "repoKey": "gitgud.io/jrjy3/revive",
+   "id": "leila",
+   "name": "Leila",
+   "repoUrl": "https://github.com/tshadofr/Leila",
+   "repoKey": "tshadofr/leila",
    "verified": false,
    "fidelity": null,
    "shortcuts": [],
    "renderRes": null,
    "vendors": [
-    "amd"
+    "nvidia"
    ],
    "runs": [],
    "improbable": []
@@ -1442,16 +1715,16 @@
    "improbable": []
   },
   {
-   "id": "leila",
-   "name": "Leila",
-   "repoUrl": "https://github.com/tshadofr/Leila",
-   "repoKey": "tshadofr/leila",
+   "id": "revive",
+   "name": "ReVIve",
+   "repoUrl": "https://gitgud.io/Jrjy3/ReVIve",
+   "repoKey": "gitgud.io/jrjy3/revive",
    "verified": false,
    "fidelity": null,
    "shortcuts": [],
    "renderRes": null,
    "vendors": [
-    "nvidia"
+    "amd"
    ],
    "runs": [],
    "improbable": []
@@ -1601,5 +1874,5 @@
    "improbable": []
   }
  ],
- "fetched": "2026-12-17T15:14:27Z"
+ "fetched": "2026-12-17T18:16:32Z"
 }
