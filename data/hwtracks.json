@@ -1,6 +1,6 @@
 {
   "about": "Hardware support tracks (site owner, 8 Dec 2026), kept by hand by the scheduled check from tracked projects' issues and pull requests (scripts/hw_watch.py finds leads). Plain-language summaries, repo links only, figures are the authors' or testers' own with their RT state. Never graded. See CLAUDE.md.",
-  "checkedAt": "2026-12-16T00:55:00Z",
+  "checkedAt": "2026-12-17T01:00:00Z",
   "reddit": {
     "reachable": false,
     "note": "Reddit is not read yet: the cloud check cannot reach it."
@@ -44,6 +44,24 @@
           "number": 2180,
           "state": "open",
           "text": "A Steam Deck LCD under SteamOS reaches the first mission on vodka 0.7.1 (Series S profile, Proton Experimental), but at about 9 fps whatever the FSR render size: FSR upscaling and frame generation do not take effect there, and the game closed once. RT state not stated."
+        },
+        {
+          "date": "2026-12-16",
+          "project": "vodka-rdna",
+          "repo": "VGLALALA/vodka-rdna",
+          "kind": "issue",
+          "number": 188,
+          "state": "open",
+          "text": "A Steam Deck LCD running Windows reaches the world on vodka-rdna V1.4.0, but at about 8 fps in the opening house (Series S profile, 1280x800 with FSR Balanced, no frame generation; RT state not stated)."
+        },
+        {
+          "date": "2026-12-16",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "pr",
+          "number": 3420,
+          "state": "open",
+          "text": "Proposes an option to start the game inside Gamescope, the window manager SteamOS uses in game mode, on Linux; not yet tried in play."
         }
       ]
     },
@@ -400,6 +418,24 @@
           "number": 41,
           "state": "open",
           "text": "Proposes a video-memory budget for 8 GB cards that moves textures out of VRAM when it is exceeded."
+        },
+        {
+          "date": "2026-12-16",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "pr",
+          "number": 3679,
+          "state": "open",
+          "text": "Proposes an experimental 8 GB mode, off by default, that holds back optional shader predictions and spare scratch memory as video memory fills up; it does not cap total use."
+        },
+        {
+          "date": "2026-12-16",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 3551,
+          "state": "open",
+          "text": "On an RTX 3070 Ti 8 GB, a tester counts about twice as many hitches on vodka v0.7.6 as on v0.7.5 over two-and-a-half-hour sessions, with the median falling from about 31 to 22-23 fps and a video-memory-full warning (Series S profile, 1440p from DLSS Performance, no frame generation; RT state not stated)."
         }
       ]
     },
@@ -621,6 +657,24 @@
           "number": 36,
           "state": "open",
           "text": "A GTX 1050 2 GB with 8 GB of RAM reaches the menus, then fails on memory within about 15 minutes; offered as a test machine for low-memory work."
+        },
+        {
+          "date": "2026-12-16",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 3642,
+          "state": "open",
+          "text": "A 4 GB RTX 3050 laptop under Linux reaches the world on vodka v0.7.6 at 7-10 fps, then crashes within 3 to 17 minutes as the card runs out of memory (Series S profile, 720p, no frame generation; RT state not stated)."
+        },
+        {
+          "date": "2026-12-16",
+          "project": "LinkoArts-build",
+          "repo": "linkoovosh/LinkoArts-build",
+          "kind": "issue",
+          "number": 139,
+          "state": "open",
+          "text": "On a 6 GB RTX 4050 laptop, LinkoArts-build 0.48.34 plays, but indoors the pause menu, map, phone and shop menus stay blank and a cutscene played sound only, as texture streaming stays at its lowest memory budget."
         }
       ]
     },

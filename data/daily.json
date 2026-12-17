@@ -1,6 +1,79 @@
 {
   "days": [
     {
+      "date": "2026-12-17",
+      "coveredUntil": "2026-12-17T00:12:23Z",
+      "intro": "vodka-rdna had the busiest day, with v1.4.1 and a v1.4.2 test release aimed at freezes and crashes on cards short of video memory; DarlingLucia went from v2.4.17 to v2.4.18, bringing over vodka's latest speed work; mothercore released v0.3.4 and v0.3.5 with crash fixes and a button to prepare shaders before playing; Kelvaroq's developers published its last version, which stops costing Radeon cards frames; and victory-bogdy, taken off GitHub on 15 December, released V2.5.0 at its new home with memory savings for 8 GB AMD cards. On the tracker, DarlingLucia now heads the standings at 4 of 6 on its PortWatch testers' reports, Kelvaroq enters at 3 of 6, and no build is playable.",
+      "projects": [
+        {
+          "name": "vodka-rdna",
+          "repo": "VGLALALA/vodka-rdna",
+          "improved": [
+            "Freezes on cards over their video-memory budget: when Windows has to move memory around, the game used to wait forever and the picture froze; those waits now end, and memory is freed outside them.",
+            "Second and later starts no longer slow down, or lose the graphics card, after a long first session: the number of shaders loaded ahead at start-up is now capped by the card's memory. On 8 to 12 GB AMD cards this was making FSR frame generation crash on those starts.",
+            "Menus answer the keyboard and controller while shaders are still being prepared at start-up. A build tuned for Ryzen 9000 (Zen 5) processors is included and picked automatically on CPUs that can run it. Frame generation on Auto no longer picks Intel XeSS when its files are missing.",
+            "Changes how streaming texture memory is tidied (sooner, and less often when idle), how small per-draw data is kept on the card, and how translated shaders are stored on disk; aimed at memory use over long sessions and loading, with no figure stated. Renaming, tests, mirroring and documentation do not affect play."
+          ]
+        },
+        {
+          "name": "DarlingLucia",
+          "repo": "Praisser/DarlingLucia",
+          "improved": [
+            "Brings over vodka's v0.7.5 and v0.7.6 speed work: data goes straight into the card's memory where the PC allows it, draw submissions are merged by default, and memory pressure with DLSS Ray Reconstruction is eased; aimed at higher frame rates and fewer stalls, with no new figure stated.",
+            "Intel XeSS 3 upscaling and frame generation can be installed from the launcher in one click, and NVIDIA's Reflex 2 Frame Warp (lower mouse latency) is available as an option. The launcher now checks the values it writes to the settings file and no longer adds unknown ones.",
+            "v2.4.17 and v2.4.18: release builds can now be compiled with profile-guided optimisation, which tunes the processor side of the game (no gain stated), and the launcher suggests settings to suit the PC's hardware."
+          ]
+        },
+        {
+          "name": "mothercore",
+          "repo": "motherforge/mothercore",
+          "improved": [
+            "v0.3.4 and v0.3.5 fix several hangs and missing-texture cases: shader preparation that failed no longer leaves the game waiting forever, the texture memory allocator retries instead of giving up, and frames are no longer shown before the work they depend on is done.",
+            "A new Preload Shaders button (and start-up option) prepares shaders before playing, so fewer stutters happen in the world; identical shaders are now built once instead of several times.",
+            "Glass is drawn again on AMD cards, where a step of it was being skipped automatically. A second launcher design is added, and saves move to the library page."
+          ]
+        },
+        {
+          "name": "Kelvaroq",
+          "repo": "fablinoo/kelvaroq",
+          "improved": [
+            "Its last version (0.3.1-test.46), published as its developers end the project: a safety step that the project says cost Radeon cards a lot of frames per second is now off by default, and a small fix file turns it off for the older prebuilt engine."
+          ]
+        },
+        {
+          "name": "victory-bogdy",
+          "repo": "ByBogdy/victory-bogdy",
+          "improved": [
+            "V2.5.0, released at its new home after the GitHub takedown: on AMD cards with 8 GB of memory or less, shaders are prepared as they are needed and video memory is saved automatically (not yet tried on a real 8 GB card), and crash reports carry more detail. Its own before-and-after figures come from one PC, do not state the ray tracing state, and are given as indicative only.",
+            "Launcher 1.8.0 installs and updates engine versions in one click and can go back to the previous one; NVIDIA's DLSS files are now downloaded by the launcher."
+          ]
+        },
+        {
+          "name": "funk-larp",
+          "repo": "funkyraptorzz/funk-larp",
+          "improved": [
+            "All recorded shaders are prepared again at start-up by default, so fewer stutters happen mid-game while shaders compile; the faster, smaller set stays an option. Shaders can also be prepared ahead without starting the game.",
+            "Weather and rain fixes are on by default, smoke, glass and particles look cleaner with DLSS (the game's reactive mask now reaches it), and anti-stutter work from Kovak is brought in. Memory is reused rather than requested again when video memory runs short."
+          ]
+        },
+        {
+          "name": "vodka",
+          "repo": "skuza-oss/vodka",
+          "improved": [
+            "Video-memory warnings appear only when memory is really short, at most once every three minutes, with advice that fits the situation."
+          ]
+        }
+      ],
+      "todo": [
+        "vodka-rdna: crashes right after loading and driver timeouts on RX 9070 XT cards, a crash at the end of a mission, and reports of higher GPU use with lower frame rates since v1.4.1.",
+        "vodka: GPU hangs on an RX 6700 when entering the car customisation garage and on camera cuts, and a crash in v0.7.6 on an 8 GB RTX 3070 Ti.",
+        "mothercore: several crashes where the graphics card is lost, a report of heavy stutter, and grainy reflections.",
+        "JAXE: picture faults with FSR frame generation since its latest update, red dot sights not showing in first person, and a crash on gunfire on an RX 6950 XT.",
+        "funk-larp: v1.6.0 crashes while preparing shaders on an RX 6750 XT, and trees pop in while textures stream.",
+        "victory-bogdy: GPU hangs on RX 9000 cards are still open, and distant trees while driving are better but not fixed."
+      ]
+    },
+    {
       "date": "2026-12-16",
       "coveredUntil": "2026-12-16T00:12:23Z",
       "intro": "A new Take-Two DMCA notice, filed on 15 December against a fork network of about 1,600 repositories, took down the GitHub repos of victory-bogdy (whose testers had just reached 30 fps with RT on), VIctory-xmem, ReVIctory, ReVictory-RDNA3 and Darner's GitHub copy, along with forks such as larp-amd; LarpCity lives on at its own git home. Among the builds still up, vodka shipped v0.7.4 and v0.7.5 (falling rain restored, streaming and processor work), ReVIve (VictoryX) merged a large port of speed, ray-tracing memory and upscaler work, clancy-larp released 1.9.1 and 1.9.2 with many texture-streaming changes for cards short of memory, kestrel-next went from v0.20.2 to v0.20.5, and mothercore pushed v0.3.1 to v0.3.3. On the tracker, victory-bogdy heads the standings at 4 of 6 on its PortWatch testers' reports (its repo is down), and no build is playable.",
@@ -629,34 +702,6 @@
         "vesper: a run of failed installs and failed launches reported through its launcher (#51-#56), plus open tasks for RDNA 2 performance and a frame generation error (#49, #50).",
         "victory-lowmem: a crash on the loading screen and shaders not preloading (#1, #2)."
       ]
-    },
-    {
-      "date": "2026-12-03",
-      "intro": "First summary. Most projects showed no merged PRs or issues in the last three days. Open pull requests are proposals and are not counted as improvements.",
-      "projects": [
-        {
-          "name": "VIctory-xmem",
-          "repo": "lobomfz/VIctory-xmem",
-          "improved": [
-            "Merged: the DualSense controller's trigger notch, rumble split and per-zone vibration for the PS5 build (#367).",
-            "Not yet merged: about ten open performance PRs (texture memory reuse, shadow-view caching, SIMD texture packing); #369 reports +19% average fps and 1% lows on an RX 6800 XT, the author's own figure."
-          ]
-        },
-        {
-          "name": "vesper",
-          "repo": "monte-alt/vesper",
-          "improved": [
-            "Merged: splitting large lazily loaded title-memory sections (#17), read from the title only."
-          ]
-        }
-      ],
-      "todo": [
-        "VIctory-xmem: a crash at the opening cutscene on an RX 9070 XT (#366) and another in a scene at a character's house (#358).",
-        "VIctory-xmem: frame rate falls from about 15 to 1-2 fps in one scene (#359), and long frames while driving fast on an RX 7900 XTX (#365).",
-        "VIctory-xmem: interior lighting changes with camera framing and a recent merge may have broken lighting (#353, #350).",
-        "vesper: several install and fix-and-verify failure reports (#51, #52, #54, #55), plus claimed tasks for RDNA 2 indirect clamps, an FSR 3.1.6 frame generation error and keeping peak memory under 20 GB for 16 GB RAM machines (#47, #49, #50)."
-      ],
-      "coveredUntil": "2026-12-03T20:57:00Z"
     }
   ]
 }
