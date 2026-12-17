@@ -24,7 +24,20 @@
       "text": "Nothing is playable yet: mothercore leads at 3 of 6, claimed on actiVIty's fair test alone; the day's biggest change was your new RT figure, which only ReVIve passes among builds with 25+ testers, so vodka and MiniXS fell from 4 to 3 of 6.\n\nToday:\n- Best builds graded by PortWatch's testers, all at 3 of 6: victory-bogdy (up from 1: PortWatch now gives its memory use; its V2.3 README says 22.3 fps with RT on in dense scenes), vodka (27.0 fps median with RT on), ReVIve, larp-amd (passed the crash rule for the first time) and MiniXS. None is near 35 fps.\n- mothercore has led two checks in a row, so a leader note was written; its own runs fail frame rate and RT.\n- vodka v0.7.2 drew black squares over the ground and shadows on RTX 40 cards; v0.7.3 fixes it (same day). BuildWatch's v0.7.2 test: 28.9 fps median, a 775 ms spike.\n- Whiskey is gone (account deleted). New: RadeonVI and VIvid-8GB (1 of 6), Dagorhir (0 of 6). tequila is new on PortWatch, left out: its README does not say RT was on.\n- Project-Kovak down to 0 of 6 (lighting rating 0.71). clancy-larp went in and out of the standings as PortWatch added and dropped its RT-on frame rate.\n- GIMZZY (4.7 update) now uses its GTA HUB repo (your fix).\n\nNeeds your input:\n- Claimed builds leading (clancy-larp, now mothercore): apply PortWatch's and README fails to actiVIty-graded builds. Recommend yes.\n- 5 BuildWatch tests always listed as pending: match them by BuildWatch's name. Recommend yes.\n- 4 addresses outside GitHub never pass the activity check: skip them there; keep or drop OceanDrive (its site is blocked here), or allow oceanport.site.\n- BuildWatch sometimes serves a check page: let update.py retry. Recommend yes.\n- Gimmzy and GIMZZY (4.7 update) look like one build: merge if you confirm.\n- Returns to the standings flip: use the two-run wait for those notes too.\n- Proposals on hold: start with a log of repos already read.\n\nCould not do: OceanDrive's site was refused by this session's network all day, so its activity is never seen; BuildWatch's data came from the cached copy on some runs until a retry got through."
     }
   ],
-  "observations": [],
+  "observations": [
+    {
+      "t": "2026-12-17T21:16:00Z",
+      "text": "21:08 check: no grade changes; DarlingLucia still leads at 4 of 6 (26.8 fps median with RT on, 39 RT-on testers). LinkoArts-build (already on the RT-off-only list) goes inactive."
+    },
+    {
+      "t": "2026-12-17T21:16:00Z",
+      "text": "Releases with no new RT-on figures: JAXE v2026.12.17.3 turns its Radeon lighting fix on by default for RX 7000 and RX 9000 cards with 16 GB or more and adds automatic video-memory management for 6 to 12 GB cards (6 GB experimental; not added to the hardware tracks, which take only issues and pull requests); clancy-larp v1.9.8 and Boxon v0.17.5 fix crashes (Boxon: 32 GB PCs running out of system memory)."
+    },
+    {
+      "t": "2026-12-17T21:16:00Z",
+      "text": "New on PortWatch: PengVIn, 1 RT-on report that did not get the game to load. Its repo is on Radicle, a peer-to-peer git network whose seed node this session's network refuses, so it could not be read."
+    }
+  ],
   "decisions": [
     {
       "since": "2026-12-14",
@@ -123,6 +136,12 @@
       "status": "open",
       "text": "victory-bogdy's official home is now its developer's own git site, git.victorybogdy.com, which is neither GitHub nor GTA HUB. CLAUDE.md allows links only to github.com and git.gtahub.st pages or an official home you name, so its row still links to the GTA HUB copy (which points to the new site); the new site is used only as a git home, and this session's network refuses it, so its pushes there are not seen.",
       "recommend": "Name git.victorybogdy.com as victory-bogdy's official home if you want it linked, and allow the host in this environment's network settings so its activity can be read there."
+    },
+    {
+      "since": "2026-12-17",
+      "status": "open",
+      "text": "PengVIn, new on PortWatch, keeps its repo on Radicle (a peer-to-peer git network), not on GitHub or a Forgejo host. update.py cannot check its activity, so it is kept like a build with no public repo, and this session's network refuses the Radicle seed node, so its README cannot be read. It has 1 RT-on report, so nothing depends on it yet.",
+      "recommend": "Nothing for now. If it reaches 15 RT-on reports, either allow iris.radicle.network in this environment's network settings so its activity and README can be read, or confirm it should be treated as a build with no public repo."
     }
   ]
 }
