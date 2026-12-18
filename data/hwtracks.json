@@ -1,6 +1,6 @@
 {
   "about": "Hardware support tracks (site owner, 8 Dec 2026), kept by hand by the scheduled check from tracked projects' issues and pull requests (scripts/hw_watch.py finds leads). Plain-language summaries, repo links only, figures are the authors' or testers' own with their RT state. Never graded. See CLAUDE.md.",
-  "checkedAt": "2026-12-17T01:00:00Z",
+  "checkedAt": "2026-12-18T00:20:00Z",
   "reddit": {
     "reachable": false,
     "note": "Reddit is not read yet: the cloud check cannot reach it."
@@ -77,6 +77,33 @@
         "note": "Its README's own figure (v0.4.0, a 120-second open-world run on the Series S preset, 1080p from a 720p render, no frame generation; 1% lows 23.4 fps), unverified. A tester on the same card reports 18-26 fps on the heavier Series X preset with the RT state not stated."
       },
       "items": [
+        {
+          "date": "2026-12-17",
+          "project": "clancy-larp",
+          "repo": "ka1qux/clancy-larp",
+          "kind": "issue",
+          "number": 1210,
+          "state": "open",
+          "text": "A tester on an RX 6600M 8 GB reports freezes of up to 15 seconds on shaders already prepared and memory use creeping up over a 38-minute session on 1.9.7. 1.9.8 makes the optional shader wait limit cover the rest of the frame and logs what fills the memory; the tester has not yet said whether it helps."
+        },
+        {
+          "date": "2026-12-17",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "pr",
+          "number": 3758,
+          "state": "open",
+          "text": "Proposes packing the game's many small memory copies more tightly on cards that support it. On an 8 GB RTX 5060 its author measured the memory they take fall from 728 to 396 MB. A proposal, not yet merged."
+        },
+        {
+          "date": "2026-12-17",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 3886,
+          "state": "closed",
+          "text": "A tester measured v0.7.7 on an 8 GB laptop card (RTX 4060, Linux) at native 1080p in free play: video memory was at its limit about half of the time (nearly all of it with a timing option on) and the game warned it was nearly full in heavy places. The release's own runs with no memory pressure used a lower render size. Closed by the project after answering."
+        },
         {
           "date": "2026-12-15",
           "project": "Boxon",

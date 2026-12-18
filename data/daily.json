@@ -1,6 +1,56 @@
 {
   "days": [
     {
+      "date": "2026-12-18",
+      "coveredUntil": "2026-12-18T00:11:01Z",
+      "intro": "clancy-larp had the busiest day, with v1.9.7 and v1.9.8 fixing shader compiler crashes on RX 6000 cards and several crashes in missions, in-game settings changes and AMD device losses; JAXE shipped five AMD releases, turning on its fix for flickering Radeon lighting on 16 GB RX 7000 and RX 9000 cards and keeping decoded textures for later visits; vodka released v0.7.7, aimed at 8 GB cards; and DarlingLucia's launcher now shows why the game failed to start. On the tracker, DarlingLucia still heads the standings at 4 of 6 on its PortWatch testers' reports (26.7 fps median with RT on), Kelvaroq slips to 2 of 6, and no build is playable.",
+      "projects": [
+        {
+          "name": "clancy-larp",
+          "repo": "ka1qux/clancy-larp",
+          "improved": [
+            "RX 6000 cards: the driver's shader compiler no longer crashes while preparing the ray-traced lighting shaders, which a change in 1.9.6 had caused (1.9.7 goes back to the earlier way on those cards only).",
+            "1.9.8 fixes several crashes: the mission with the videogame, and other script faults on a missing object, now carry on instead of ending the game; so does a script mod asking for the closest vehicle; changing the upscaler or three shadow settings in the game now takes effect at the next start instead of crashing; and a crash on Windows while shaders are first prepared is fixed.",
+            "On AMD cards, memory is no longer freed while queued work still uses it, aimed at the device-loss crashes seen most on RX 6000 cards (one after five hours of play); the game no longer quits when the card stalls for a few seconds; and the coloured grain over the first picture after a load on AMD cards is now cleared by default.",
+            "When Windows runs out of memory the crash is now named and the launcher asks to enlarge the page file, and the low-RAM mode starts earlier. A program that makes an AMD card pass for an NVIDIA one no longer turns off the AMD fixes, and the optional limit on shader waits now really avoids multi-second freezes on 8 GB cards near their memory limit. The vignette is off by default and upscaler sharpening is lower; donation links and launcher texts do not affect play."
+          ]
+        },
+        {
+          "name": "JAXE",
+          "repo": "eikkapine/jaxe",
+          "improved": [
+            "Its fix for flickering lighting and shadows on Radeon cards is now on by default for RX 7000 and RX 9000 cards with 16 GB or more (the project reports about 1.3 GB more video memory used in its RX 9070 XT test); other AMD cards can turn it on.",
+            "Video memory is managed automatically on 6 to 12 GB cards (6 GB experimental), RX 6000 cards get crash guards and their own automatic setup, and a hang when teleporting, caused by fire and wind effects, is fixed.",
+            "Textures decoded once are kept on disk and reused on later visits to an area, even after a restart, aimed at fewer late textures while driving, especially on 8 GB cards. Saves are shared between installs, can be imported from other launchers, and are backed up first.",
+            "On RX 9000 cards, empty work is no longer sent to the card and FSR's steps are grouped (no figure stated); changes how ray tracing data and texture levels are uploaded. The launcher shows whether Resizable BAR is on and can switch between released versions."
+          ]
+        },
+        {
+          "name": "vodka",
+          "repo": "skuza-oss/vodka",
+          "improved": [
+            "v0.7.7 uses less video memory on 8 GB cards: on an RTX 3070 8 GB its own test reports about 0.9 GB less, no low-memory events, 6 to 13% higher frame rates and far fewer long hitches when driving fast (longest frame 74 ms instead of 3.4 seconds); the ray tracing state of that test is not stated.",
+            "Settings can be saved as profiles, shared and switched in the launcher, Photo Mode saves full-resolution PNG pictures, and each stick's sensitivity can be tuned. Faster processor-side drawing, uploads and audio, and fixes for water, reflections and device-loss reports, come in the same release."
+          ]
+        },
+        {
+          "name": "DarlingLucia",
+          "repo": "Praisser/DarlingLucia",
+          "improved": [
+            "v2.4.19 and v2.4.20: the launcher now shows the error when the game crashes at start-up, finds the game's executable more reliably, and warns on the first start that shaders are being prepared. README and documentation changes do not affect play."
+          ]
+        }
+      ],
+      "todo": [
+        "clancy-larp: many crash reports since 1.9.8 where the graphics card is lost, a PC that restarted by itself after about 80 minutes, and a report of drops to 11 fps with slow textures in towns.",
+        "vodka: crashes in cutscenes and missions and after about 3 hours on v0.7.7, a GPU hang on an RTX 5060 Ti, flickering shadows and clothing on NVIDIA cards, dark and blurry underwater scenes, and an 8 GB laptop card still at its memory limit at native 1080p.",
+        "mothercore: crashes where the graphics card is lost, a report of heavy stutter, foamy reflections, and a back button that sticks in the car shop menu.",
+        "JAXE: saves reported lost, picture faults with FSR frame generation, AMD's neural upscaler not working, and red dot sights missing in first person.",
+        "Dagorhir: a report that the game does not start, and DLSS frame generation failing on an RTX 4080.",
+        "ReVIve: a crash on the way from the motel to Ambrosia in chapter 2."
+      ]
+    },
+    {
       "date": "2026-12-17",
       "coveredUntil": "2026-12-17T00:12:23Z",
       "intro": "vodka-rdna had the busiest day, with v1.4.1 and a v1.4.2 test release aimed at freezes and crashes on cards short of video memory; DarlingLucia went from v2.4.17 to v2.4.18, bringing over vodka's latest speed work; mothercore released v0.3.4 and v0.3.5 with crash fixes and a button to prepare shaders before playing; Kelvaroq's developers published its last version, which stops costing Radeon cards frames; and victory-bogdy, taken off GitHub on 15 December, released V2.5.0 at its new home with memory savings for 8 GB AMD cards. On the tracker, DarlingLucia now heads the standings at 4 of 6 on its PortWatch testers' reports, Kelvaroq enters at 3 of 6, and no build is playable.",
@@ -656,51 +706,6 @@
         "Vesper: automatic fix-and-verify runs keep failing.",
         "longroad: a hard system freeze after about 16 minutes idle, and latency that rises as the cache grows.",
         "MiniVI: new RTX 5060 and RTX 3070 (8 GB) tester reports are waiting to be read."
-      ]
-    },
-    {
-      "date": "2026-12-04",
-      "coveredUntil": "2026-12-04T08:14:29Z",
-      "intro": "Three projects merged real work since yesterday: ReVIctory, VIctory-xmem and Darner (read from its official repo on GTA HUB). The others at the top merged nothing. Take-Two's ten new DMCA notices of 3 December took down mandy, XCL, Kelvaroq, TuxBox and several smaller ports.",
-      "projects": [
-        {
-          "name": "ReVIctory",
-          "repo": "ReTerryDavis/ReVIctory",
-          "improved": [
-            "Runs on Windows 10 now (#8, #38). Until now the build needed Windows 11's newer graphics runtime and simply failed to start on Windows 10; it now ships that runtime itself.",
-            "Upscaling and frame generation in the lighter Series S mode (#35). It looks smoother on weaker cards, but generated frames are not counted here: the rendered frame rate is what our 35 fps rule measures.",
-            "Fewer stutters from sound (#37). Voice decoding and reverb move off the game's own threads, as the console does on dedicated audio hardware, so busy audio scenes should no longer hold up frames.",
-            "Memory no longer grows the longer you play (#26). Unused graphics views are now released, which matters for long sessions on 8-12 GB cards.",
-            "First launch no longer fails when the shader cache folder is missing (#39), and texture uploads are guarded against a cause of hitches and crashes (#15).",
-            "Some effects now render as on the console (#31): the console's per-pixel coverage masks are respected, which fixes edges of things like foliage and fences that were drawn wrongly."
-          ]
-        },
-        {
-          "name": "VIctory-xmem",
-          "repo": "lobomfz/VIctory-xmem",
-          "improved": [
-            "Rendering fix for some graphics cards (#344). Shaders written for the console's 32-wide execution now keep the right lane layout on cards that run 64-wide, a general fix for a class of broken or flickering pixels (issue #189).",
-            "HDR brightness is consistent (#427): the game and the display output now agree on the screen's peak brightness, so HDR highlights should no longer look washed out or clipped.",
-            "Clearer Linux memory advice (#416): the launcher now suggests the larger GPU memory window the README recommends for AMD cards, which avoids out-of-memory stalls.",
-            "About 15 other merges are housekeeping (tests, tools, config files, documentation) with no effect on play."
-          ]
-        },
-        {
-          "name": "Darner",
-          "repo": "tyr0nsur/Darner",
-          "improved": [
-            "Indoor haze looks right (#94): dust and particles indoors no longer add too much light, which made rooms look foggy and over-bright. On by default.",
-            "Fewer wrong or stale textures and effects (#163): some graphics data the game updates was missed when it crossed a memory-page boundary; the author reports both cases he tested are now caught on an RTX 4070 Ti SUPER.",
-            "Safer after updating (#192): shader caches left behind by a different build are no longer loaded, a cause of glitches or crashes right after switching versions."
-          ]
-        }
-      ],
-      "todo": [
-        "VIctory-xmem: a crash in the intro cutscene on an RX 7900 XTX (#444), an allocator freeze (#436), two shader pipelines failing so the game never reaches play (#446), and mouse sensitivity not always applied (#447).",
-        "JAXE: random crashes and 'GPU removed' errors (#194, #195), a crash at 1440p in Series S mode (#191), shadow artefacts and skipped draws on an RX 6700 XT (#192), and trees popping in at short range (#193).",
-        "Darner: a crash with ray tracing on (#246), metal shading and reflections broken again in the newest build (#252), and phone screens showing dark indoors (#254).",
-        "vesper: a run of failed installs and failed launches reported through its launcher (#51-#56), plus open tasks for RDNA 2 performance and a frame generation error (#49, #50).",
-        "victory-lowmem: a crash on the loading screen and shaders not preloading (#1, #2)."
       ]
     }
   ]
