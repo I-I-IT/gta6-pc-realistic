@@ -25,6 +25,13 @@ under 15 they are listed there but not graded. Never name a To watch build as th
 commit messages. Under 15 RT-on reports counts as no community testing, so a hand-checked README entry for that build
 (if any) is used instead, with the README skepticism below.
 
+**BuildWatch shut down (site owner, 18 Dec 2026):** BuildWatch is no longer up. `BUILDWATCH_ACTIVE = False` in
+`update.py`: it is not fetched, its tests in `data/buildwatch.json` stay on file (their links, aliases and git homes still
+apply) but are never graded or used for 1% lows, spikes or the picture average, and there are no BuildWatch tests to
+grade by hand. The section below applies only if the site owner brings it back.
+**Standings split (site owner, 18 Dec 2026):** builds on PortWatch come first; below a line, builds known only from
+actiVIty (or their own report).
+
 **BuildWatch (site owner, 1 Dec 2026):** for builds with fewer than 25 PortWatch RT-on reports, BuildWatch's own
 hands-on test (https://buildwatch.online/, data in `builds.js`) is the main evaluation, ranked above To watch and the
 README. It is graded **by hand** in `data/buildwatch.json`, cross-checked against PortWatch's few RT-on reports and the
@@ -106,8 +113,8 @@ since 11 Dec 2026 runs a "fair test": Series S settings, ray tracing at its lowe
   improbable (under half the fps of the same build on a card that is no faster); those are listed as left out.
   Old-test runs (the build's own settings, before 11 Dec) are never used. Do not trust actiVIty's "updated" date on a
   build: the run's own date is in its title.
-- **Picture rule:** a weighted average over the sources that rate the build: PortWatch's RT-on picture rating 0.5
-  (from 15+ RT-on reports), BuildWatch's graphics rating 0.25, actiVIty's fidelity 0.25 (`PICTURE_WEIGHTS`). Needs 0.9,
+- **Picture rule:** a weighted average over the sources that rate the build: PortWatch's RT-on picture rating 2/3
+  (from 15+ RT-on reports) and actiVIty's fidelity 1/3 (`PICTURE_WEIGHTS`; site owner, 18 Dec 2026, BuildWatch dropped). Needs 0.9,
   and PortWatch's weak-feature floor still applies. This is the one place BuildWatch's own rating is used.
 - **Frame pacing** (share of frames under 50 ms) is shown per run. A longest frame over 150 ms in a **per-frame** log
   (PresentMon) fails the frame rate rule; frame times "estimated from per-second samples" cannot show spikes.

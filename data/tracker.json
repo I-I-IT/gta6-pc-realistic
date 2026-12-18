@@ -110,6 +110,12 @@
  ],
  "notes": [
   {
+   "t": "2026-12-18T20:00:00Z",
+   "pinned": true,
+   "title": "News, 18 Dec",
+   "text": "Buildwatch has shut down, ActiVIty has resumed activity after a low-activity period, and PengVIn (read Penguin I guess, from VIctory-xmem creator and only available on Linux) is the new clear leader. It nears 35 FPS, with excellent graphics (according to Portwatch). A Nvidia version is in the works, but no Windows version : install Linux in dual-boot (Bazite or CachyOS are good choice for gamers), put your game copy on a new partition you can access from both Linux and Windows. Somme Reddit reports seem to confirm the excellent perf of this fork, but we will need to wait to confirm it's a leapfrog. The Vodka has been emotied, long live the Penguin"
+  },
+  {
    "t": "2026-12-18T06:25:00Z",
    "text": "BuildWatch (buildwatch.online), whose own hands-on tests grade the builds with fewer than 25 RT-on PortWatch reports and count for a quarter of the picture rating, has shut down: its data has not been readable since the 21:08 UTC check on 17 Dec, and its site now shows only its owner's announcement that the project is ending and the domain will close within 7 days. No new or repeated BuildWatch tests will come; for now the tracker keeps showing and using its last published tests (data of 16 Dec), each with its own test date."
   },
@@ -166,12 +172,6 @@
    "text": "MiniXS (Androtim/MiniXS) leaves the standings: its developers made the repo private and stopped work on MiniXS v2 to build a new compatibility layer from scratch (see the pinned statement). It was at 3 of 6."
   },
   {
-   "t": "2026-12-15T12:00:00Z",
-   "pinned": true,
-   "title": "MiniXS developer's statement: a new compatibility layer from scratch",
-   "text": "Might be time for a change...\n\nI'm stopping active development on the current MiniXS v2 branch to build a brand-new compatibility layer from scratch. As noted earlier, the MiniXS v2 repository and downloads have been taken private as a precaution against DMCA takedowns. Existing local installs, the Launcher, and playability.minixs.dev stay working as usual. If you want an actively maintained MiniXS-based fork in the meantime, check out DarlingLucia (https://github.com/Praisser/DarlingLucia).\n\nAdding to and patching the same monolithic codebase written by thousands of agents across the globe has turned into a huge mess, and we're hitting its limits. VIctory was beyond saving, and then Darner & Larp revisited much of the code to get things genuinely playable. Now, with Vodka and the latest forks, we can see we're really close and yet so far. Nothing actually works 100%, and incremental fixes keep breaking other parts over and over.\n\nThat's why I'm starting a brand-new compatibility layer from scratch, and anyone who wants to help and contribute is welcome.\n\nWe're taking a thorough, disciplined approach: weighing every architectural decision carefully, writing real tests and benchmarks from Day 1, and making sure the foundation is solid for the long run.\n\nThis will take time, so we'll post updates as we hit milestones, and we'll be sharing a public daily devlog & progress tracker on our website so you can follow every step along the way.\n\nUnless an announcement comes directly from me or a team member here, don't blindly trust rumors about the rework.\n\nIn addition, if a truly playable build that properly works comes along before we finish, we'll likely stop development (stay tuned to official announcements).\n\nThank you @everyone for understanding. See you (hopefully) soon :)"
-  },
-  {
    "t": "2026-12-15T09:45:00Z",
    "text": "Project-Kovak (wagnur/Project-Kovak, 1 of 6, 37 RT-on PortWatch reports) leaves the standings: its repo is gone (not found on GitHub; no takedown notice). Its code continues in a new repo run by another developer, Diegodevcpp/Kovak (versions 1.0 to 1.2 on 15 Dec), which PortWatch lists as a separate build with no reports yet; it will be graded on its own testers' reports."
   },
@@ -222,18 +222,6 @@
   {
    "t": "2026-12-13T15:25:00Z",
    "text": "MiniXS (Androtim/MiniXS, 131 RT-on PortWatch reports) leads again, alone, at 4 of the 6 rules: vodka's ray tracing rating from RT-on reports slips to 0.79, just under the 0.80 mark for console quality, so vodka drops to 3 of 6 (27.0 fps median with RT on). MiniXS's median with RT on is 25.1 fps, still well short of 35. Two builds reach 25 RT-on PortWatch reports and enter the standings: kestrel-next (niansi12580/kestrel-next) at 4 of 6 (23.6 fps median with RT on; ray tracing, picture, VRAM and RAM pass, but it crashes about 1.9 times an hour with RT on) and ReVIve (VictoryX-dev/VictoryX) at 3 of 6 (25.2 fps; its picture rating of 0.83 and 0.36 crashes per hour fail)."
-  },
-  {
-   "t": "2026-12-13T12:00:00Z",
-   "pinned": true,
-   "title": "Site owner's test: Vodka and Larp on Linux",
-   "text": "I tried Vodka (0.6.3) on Linux. It was very buggy, despite having asked AI to merge it with VODKA-Rdna. I didn't try to troubleshoot it for more than a few minutes.. Some graphic settings were also set on medium. Then, I switched to Larp (1.3.1) and played. Had no problem with graphics, but the frame rate is still stuck in the low 20s. I didn't see much improvement from almost a week ago. Personally, I feel like we are hiting a ceiling. We truly need more deep optimisation work, especially on AMD. Don't be fooled by FPS figures, most improvements are small and/or rely on compromises. My test setup: RX 7900 XT (20GB VRAM), Ryzen 5 5600X, 44GB of DDR4 memory, Fedora 45\n\nResults at 1080p Native (asked the AI for this, didn't check what the true res was) were between 7 and 45 FPS, the average was around 20 FPS."
-  },
-  {
-   "t": "2026-12-09T10:36:00Z",
-   "pinned": true,
-   "title": "CNF-based builds render at 540p by default",
-   "text": "Render resolution checked in the code: CNF's original larp, LarpCity and the builds based on them (MiniXS, larp-amd, K0rruptt, Gimmzy and others) render by default at half the output size on each side and upscale with DLSS or FSR: 960x544 for a 1080p picture. The game's own Series S path, which VIctory-based builds keep, renders at two thirds (1280x720), so the default draws about 57% of the console's pixels. activity.wtf's own bench of CNF found the same 960x544. No project claimed native rendering, but CNF's README never mentioned it: only the in-game settings menu (F10) shows it. LarpCity's FAQ has mentioned 540p at Performance since 5 December, and its settings docs have named Performance as the default since 7 December. PortWatch reports do not record the render scale, so frame rates for these builds were probably mostly measured at 960x544 and are not like-for-like with VIctory-based builds or the Series S. Figures that state their scale (BuildWatch's larp-dilih test at DLSS Balanced, larp-xmem's README at FSR 4 Quality or Balanced) are not affected. The six rules are unchanged."
   }
  ],
  "projects": [

@@ -55,7 +55,8 @@ RT_YES_MIN = 0.7                  # site owner (14 Dec 2026): ray tracing is gra
 RENDER_MIN = 0.9                  # crowd render rating needed for "no immersion-breaking artefacts"
 # Site owner (11 Dec): the picture figure is a weighted average of PortWatch's RT-on picture rating, BuildWatch's
 # graphics rating and actiVIty's fidelity, over the sources that have one.
-PICTURE_WEIGHTS = {"portwatch": 0.5, "buildwatch": 0.25, "activity": 0.25}
+PICTURE_WEIGHTS = {"portwatch": 2 / 3, "activity": 1 / 3}   # site owner (18 Dec 2026): BuildWatch dropped
+BUILDWATCH_ACTIVE = False         # site owner (18 Dec 2026): BuildWatch has shut down; its tests are kept on file, unused
 FEATURE_FLOOR = 0.7               # any single feature rated below this counts as an immersion-breaking artefact
 
 
@@ -405,7 +406,7 @@ def grade_portwatch(b, p99_ms=None, rt_stats=None, max_ms=None, cph_prev=None):
     elif med < MEDIAN_MIN:
         checks["fps"] = chk("fail", f"Median {med:g} fps with RT on, needs {MEDIAN_MIN:g}")
     elif p99_ms is None:
-        checks["fps"] = chk("unknown", f"Median {med:g} fps passes; 1% lows are waiting for BuildWatch's 99th-percentile frame time")
+        checks["fps"] = chk("unknown", f"Median {med:g} fps passes; 1% lows not measured yet (BuildWatch, which gave them, has shut down)")
     else:
         low = 1000.0 / p99_ms
         m["low1"], m["low1Source"] = round(low, 1), f"BuildWatch 99th percentile: {p99_ms:g} ms per frame"
@@ -531,7 +532,7 @@ def grade_manual(e, bw=False):
     elif med < MEDIAN_MIN or (low is not None and low < LOW_MIN):
         checks["fps"] = chk("fail", f"Median {med:g} fps{rt_tag}" + (f", 1% lows {low:g}" if low is not None else "") + f"; needs {MEDIAN_MIN:g}/{LOW_MIN:g} with RT on")
     elif low is None:
-        checks["fps"] = chk("unknown", f"Median {med:g} fps passes; 1% lows are waiting for BuildWatch's 99th-percentile frame time")
+        checks["fps"] = chk("unknown", f"Median {med:g} fps passes; 1% lows not measured yet (BuildWatch, which gave them, has shut down)")
     else:
         checks["fps"] = chk("pass", f"Median {med:g} fps, 1% lows {low:g}")
     apply_spike(checks, m, num(e.get("maxFrameMs")), p99)
@@ -605,8 +606,8 @@ def grade_activity(a):
 
 
 def picture_blend(p, bw_graphics):
-    """Site owner (11 Dec): picture = weighted average of PortWatch's RT-on picture rating (0.5, from 15+ RT-on
-    reports), BuildWatch's graphics rating (0.25) and actiVIty's fidelity (0.25), over the sources that have one.
+    """Site owner (11 Dec, reweighted 18 Dec): picture = weighted average of PortWatch's RT-on picture rating (2/3, from
+    15+ RT-on reports) and actiVIty's fidelity (1/3), over the sources that have one (BuildWatch's rating dropped).
     PortWatch's weak-feature floor still applies. Returns (value, parts, weak) or None when only PortWatch rates it."""
     parts = {}
     weak = []
@@ -660,14 +661,19 @@ def main():
         save(os.path.join(DATA, "sources", "portwatch-last.json"), pw)
 
     bw_raw, bw_via = None, None
-    try:
+    if not BUILDWATCH_ACTIVE:
+        bw_via = "shut down"
+    else:
+      try:
         bw_raw, bw_via = fetch_buildwatch(), "direct"
         save(os.path.join(DATA, "sources", "buildwatch-last.json"), bw_raw)
-    except Exception as e:
+      except Exception as e:
         errors.append(f"BuildWatch: {str(e)[:200]}")
         bw_raw = load(os.path.join(DATA, "sources", "buildwatch-last.json"), None)
         bw_via = "cached copy" if bw_raw else None
     bwg = load(os.path.join(DATA, "buildwatch.json"), {"entries": []})
+    # Its hand-graded tests stay on file for their links, aliases and git homes, but are never graded while it is down.
+    bw_tests = bwg.get("entries", []) if BUILDWATCH_ACTIVE else []
 
     aw, aw_via = None, None
     try:
@@ -720,7 +726,7 @@ def main():
     if pw:
         for bid, b in (pw.get("builds") or {}).items():
             hist_runs = [r for r in stab["builds"].get(bid, []) if r.get("t") != slot]
-            _bw = next((x for x in bwg.get("entries", []) if (x.get("repo") or "").lower() == (b.get("repo") or "").lower() and b.get("repo")), None)
+            _bw = next((x for x in bw_tests if (x.get("repo") or "").lower() == (b.get("repo") or "").lower() and b.get("repo")), None)
             m, c = grade_portwatch(b, None if (_bw or {}).get("fpsDropped") else num((_bw or {}).get("p99Ms")), rt_stats.get(bid), num((_bw or {}).get("maxFrameMs")),
                                    [r["cph"] for r in hist_runs])
             if m.get("crashesPerHour") is not None:
@@ -740,7 +746,7 @@ def main():
         m, c = grade_manual(e)
         add(e["name"], e.get("repo"), "manual", m, c, {"asOf": e.get("checkedAt"), "stage": e.get("stage")},
             e.get("platforms"))
-    for e in bwg.get("entries", []):
+    for e in bw_tests:
         m, c = grade_manual(e, bw=True)
         add(e["name"], e.get("repo"), "buildwatch", m, c, {"asOf": e.get("bwUpdated"), "checkedAt": e.get("checkedAt")},
             e.get("platforms"))
@@ -778,7 +784,7 @@ def main():
             p["links"] = [{"label": fix.get("label") or "Repo", "url": fix["url"]}]
 
     # BuildWatch tests that are new or changed since they were last hand-graded: the scheduled check grades these.
-    graded = {(e.get("repo") or "").lower(): e.get("bwUpdated") or "" for e in bwg.get("entries", [])}
+    graded = {(e.get("repo") or "").lower(): e.get("bwUpdated") or "" for e in bw_tests}
     skipped = {x.get("bwName") for x in bwg.get("skipped", [])}
     bw_pending = []
     for bp in (bw_raw or {}).get("projects", []):
@@ -791,7 +797,7 @@ def main():
     # BuildWatch's graphics rating per project (for the picture average), matched like its hand-graded entries.
     bw_graphics = {}
     bw_by_name = {(bp.get("name") or "").lower(): bp for bp in (bw_raw or {}).get("projects", [])}
-    for e in bwg.get("entries", []):
+    for e in bw_tests:
         bp = bw_by_name.get((e.get("bwName") or e.get("name") or "").lower())
         g = str(((bp or {}).get("metrics") or {}).get("graphics") or "").rstrip("%")
         try:
@@ -930,7 +936,7 @@ def main():
         if blend:
             val, parts, weak = blend
             names = {"portwatch": "PortWatch", "buildwatch": "BuildWatch", "activity": "actiVIty fidelity"}
-            how = ", ".join(f"{names[k]} {v:.2f}" + (f" x{PICTURE_WEIGHTS[k]:g}" if len(parts) > 1 else "") for k, v in parts.items())
+            how = ", ".join(f"{names[k]} {v:.2f}" + (f" x{PICTURE_WEIGHTS[k]:.2f}" if len(parts) > 1 else "") for k, v in parts.items())
             best["metrics"]["picture"] = {"value": val, "parts": parts}
             if val >= RENDER_MIN and not weak:
                 best["checks"]["image"] = chk("pass", f"Picture {val:.2f} ({how})")

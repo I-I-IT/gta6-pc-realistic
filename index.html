@@ -102,6 +102,7 @@ a{color:var(--teal);text-underline-offset:2px}
 .facts .src{font-family:var(--f-data);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);border:1px solid var(--line);padding:1px 6px}
 .older{border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:12px}
 .empty{padding:22px;text-align:center;color:var(--muted)}
+.split{border-top:2px solid var(--ink);padding:8px 12px;font-family:var(--f-data);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 @media (max-width:760px){
   .cols{display:none}
   .row > summary{grid-template-columns:2rem minmax(0,1fr) auto;grid-template-areas:"r w s" "g g g"}
@@ -215,7 +216,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
   var UNP_TITLE='Not verified by PortWatch testers: the project\'s own figure or another source\'s';
   var BW_TITLE='Checked only by BuildWatch, not verified by PortWatch testers';
   function star(src){return !src||src==='portwatch'?'':src==='buildwatch'?'<span class="unp" title="'+BW_TITLE+'">**</span>':'<span class="unp" title="'+UNP_TITLE+'">*</span>';}
-  var STAR_LEGEND='<span>'+star('manual')+' Not verified by PortWatch testers</span><span>'+star('buildwatch')+' Checked only by BuildWatch</span>';
+  var STAR_LEGEND='<span>'+star('manual')+' Not verified by PortWatch testers</span>';
   function sq(state,title){return '<span class="sq '+state+'" title="'+esc(title||'')+'"></span>';}
   function plat(p){var o=(p.platforms||{}).os||[],g=(p.platforms||{}).gpu||[];
     if(!o.length&&!g.length)return 'Platforms not reported';
@@ -270,7 +271,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     if(l){var lp=[];if(l.speed!=null)lp.push('speed '+l.speed+'/6');if(l.picture!=null)lp.push('picture '+l.picture+'/5');if(l.stability!=null)lp.push('stability '+l.stability+'/3');
       if(lp.length)facts.push('<span title="Lane steps from issue #8 on vuyp/gta6-pc-race">Lanes: '+lp.join(', ')+'</span>');}
     if(m.fidelity!=null)facts.push('<span title="actiVIty: 100 less points for every shortcut against the console settings">Fidelity '+m.fidelity+star(ev.source)+' of 100</span>');
-    if(m.picture&&m.picture.value!=null)facts.push('<span title="Weighted: PortWatch 0.5, BuildWatch 0.25, actiVIty 0.25, over the sources that rate it">Picture '+m.picture.value.toFixed(2)+'</span>');
+    if(m.picture&&m.picture.value!=null)facts.push('<span title="Weighted: PortWatch 2/3, actiVIty 1/3, over the sources that rate it">Picture '+m.picture.value.toFixed(2)+'</span>');
     if(m.sourceUrl&&/^https:\/\//.test(m.sourceUrl))facts.push('<a href="'+esc(m.sourceUrl)+'" target="_blank" rel="noopener">Source</a>');
     return '<div class="facts">'+facts.join('')+'</div><div class="reasons">'+GROUPS.map(function(g){
       return '<div class="reason"><span class="label">'+g.name+'</span>'+g.rules.map(function(r){var c=ev.checks[r];return '<p>'+sq(c.state)+'<span><b>'+RULE_NAME[r]+'</b>: '+esc(c.why)+'</span></p>';}).join('')+'</div>';
@@ -322,6 +323,12 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
       (older.length?'<div class="older"><span class="label">Older evaluations</span>'+older.map(evalDetail).join('')+'</div>':'')+'</div></details>';
   }
 
+  // Site owner (18 Dec): builds on PortWatch first; below a line, builds known only from actiVIty or their own report.
+  function onPW(p){return p.evaluations.some(function(e){return e.source==='portwatch';});}
+  function groupedRows(list){
+    var a=list.filter(onPW),b=list.filter(function(p){return !onPW(p);});
+    return a.map(rowHtml).join('')+(b.length?'<div class="split">Not on PortWatch: actiVIty or the project\'s own figures only</div>'+b.map(rowHtml).join(''):'');
+  }
   function standingsHtml(d){
     var s=q.trim().toLowerCase();
     var match=function(p){return !s||(p.name+' '+(p.repo||'')+' '+plat(p)).toLowerCase().indexOf(s)>=0;};
@@ -332,7 +339,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
       gpuToggle()+'<input id="q" type="search" placeholder="Build, repo or platform" aria-label="Search builds" value="'+esc(q)+'">'+
       '<label for="one"><input id="one" type="checkbox"'+(showOne?' checked':'')+'> Show '+one+' builds at 1 of 6</label></div></div>'+
       '<div class="table"><div class="cols"><span>#</span><span>Build</span>'+GROUPS.map(function(g){return '<span>'+g.name+'</span>';}).join('')+'<span>Score</span><span style="text-align:right" title="Median frame rate with ray tracing on">Fps, RT on</span></div>'+
-      (list.length?list.map(rowHtml).join(''):'<div class="empty">'+(s?'No build matches that search.':gpuF!=='all'?'No '+gpuF+' build passes any rule yet.':'No build passes any rule yet.')+'</div>')+'</div>'+
+      (list.length?groupedRows(list):'<div class="empty">'+(s?'No build matches that search.':gpuF!=='all'?'No '+gpuF+' build passes any rule yet.':'No build passes any rule yet.')+'</div>')+'</div>'+
       '<div class="legend" style="margin-top:10px"><span>'+sq('pass')+' Pass</span><span>'+sq('fail')+' Fail</span><span>'+sq('unknown')+' No proof yet</span><span>Select a row for the reasons.</span>'+STAR_LEGEND+'</div></section>';
   }
 
@@ -562,17 +569,17 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
         d.inactive.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+repo(x.repo)+'</td><td class="muted">'+esc(x.why)+(x.pushedAt?', last update '+esc(day(x.pushedAt)):'')+'</td></tr>';}).join('')+'</tbody></table></details></section>':'')+
       '<section><details class="fold"><summary>Watching '+d.watching.length+' more projects, not graded yet</summary><table class="wtable"><tbody>'+
         d.watching.map(function(w){return '<tr><td>'+esc(w.name)+'</td><td>'+repo(w.repo)+'</td><td class="muted">'+esc(w.note||'')+'</td></tr>';}).join('')+'</tbody></table></details></section>'+
-      '<footer><h2>Credits</h2><p>The idea of a live race tracker for GTA VI PC ports, and its stage ladder, come from <a href="https://vuyp.github.io/gta6-pc-race/" target="_blank" rel="noopener">vuyp\'s GTA VI PC race</a> (<a href="https://github.com/vuyp/gta6-pc-race" target="_blank" rel="noopener">repo</a>), whose history this site keeps after it stopped on 28 Nov. The lanes come from <a href="https://github.com/vuyp/gta6-pc-race/issues/8" target="_blank" rel="noopener">issue #8</a> and stages 8 and 9 from <a href="https://github.com/vuyp/gta6-pc-race/issues/24" target="_blank" rel="noopener">issue #24</a> there. Community measurements come from <a href="https://portwatch-vi.xyz/lab/" target="_blank" rel="noopener">PortWatch Lab</a> testers, and hands-on tests of each build from <a href="https://buildwatch.online/" target="_blank" rel="noopener">BuildWatch</a>.</p>'+
+      '<footer><h2>Credits</h2><p>The idea of a live race tracker for GTA VI PC ports, and its stage ladder, come from <a href="https://vuyp.github.io/gta6-pc-race/" target="_blank" rel="noopener">vuyp\'s GTA VI PC race</a> (<a href="https://github.com/vuyp/gta6-pc-race" target="_blank" rel="noopener">repo</a>), whose history this site keeps after it stopped on 28 Nov. The lanes come from <a href="https://github.com/vuyp/gta6-pc-race/issues/8" target="_blank" rel="noopener">issue #8</a> and stages 8 and 9 from <a href="https://github.com/vuyp/gta6-pc-race/issues/24" target="_blank" rel="noopener">issue #24</a> there. Community measurements come from <a href="https://portwatch-vi.xyz/lab/" target="_blank" rel="noopener">PortWatch Lab</a> testers, and hands-on tests of each build from BuildWatch until it shut down in December 2026.</p>'+
       '<h2>Method</h2><ul>'+
         '<li>Only runs with ray tracing on are graded: turning RT off breaks the game\'s lighting. PortWatch\'s own scores are not used.</li>'+
-        '<li>PortWatch does not publish 1% lows. A build with a median of 35 fps or more passes the frame rate rule only once BuildWatch&#39;s 99th-percentile frame time (in ms) confirms 1% lows of at least 25 fps (1000 divided by that time). Until then the page says the data is waiting for BuildWatch.</li>'+
-        '<li>No frame spike over '+(thr.spikeMs||150)+' ms outside loading menus. A worst frame over the limit fails the frame rate rule, and so does a 99th-percentile frame time over it. Neither PortWatch nor BuildWatch publishes the worst frame, so a build that otherwise passes the frame rate rule stays "unknown" until a source states it (a project\'s own report counts, with the usual skepticism).</li>'+
+        '<li>PortWatch does not publish 1% lows. BuildWatch, whose 99th-percentile frame times gave them, shut down in December 2026, so a build with a median of 35 fps or more stays "unknown" on the frame rate rule until another source measures its 1% lows (at least 25 fps).</li>'+
+        '<li>No frame spike over '+(thr.spikeMs||150)+' ms outside loading menus. A worst frame over the limit fails the frame rate rule, and so does a 99th-percentile frame time over it. PortWatch does not publish the worst frame, so a build that otherwise passes the frame rate rule stays "unknown" until a source states it (a project\'s own report counts, with the usual skepticism).</li>'+
         '<li>Why 25 fps for the 1% lows: in <a href="https://youtu.be/qsBU0bcpONA?t=2920" target="_blank" rel="noopener">this video (48:40)</a> the PS5 Pro drops to 24 fps while vehicles explode, the lowest edge case on console. 24 fps is the minimum playable, so 25 fps is the bar for the 1% lows.</li>'+
-        '<li>Picture: ray tracing needs at least '+Math.round(thr.rtRating*100)+'% of PortWatch testers with RT on to say it works (&quot;Yes&quot;, the figure PortWatch shows; &quot;Partly&quot; does not count), and lighting a rating of at least '+(thr.lightingRating||0.8)+' of 1; clean image needs a picture rating of '+thr.renderRating+' and no feature below '+thr.featureFloor+'. The picture rating is a weighted average over the sources that rate it: PortWatch&#39;s RT-on picture rating (half), BuildWatch&#39;s graphics rating (a quarter) and actiVIty&#39;s fidelity (a quarter).</li>'+
+        '<li>Picture: ray tracing needs at least '+Math.round(thr.rtRating*100)+'% of PortWatch testers with RT on to say it works (&quot;Yes&quot;, the figure PortWatch shows; &quot;Partly&quot; does not count), and lighting a rating of at least '+(thr.lightingRating||0.8)+' of 1; clean image needs a picture rating of '+thr.renderRating+' and no feature below '+thr.featureFloor+'. The picture rating is a weighted average over the sources that rate it: PortWatch&#39;s RT-on picture rating (two thirds) and actiVIty&#39;s fidelity (one third).</li>'+
         '<li>actiVIty&#39;s fair test runs every build with the Series S settings, ray tracing at its lowest and shortcuts switched off. Its fidelity counts only where actiVIty ran the test itself (never its estimates). Testers&#39; fair-test runs are used like PortWatch reports unless they look improbable. Their frame rates come from single cards, so they are shown, not graded; a longest frame over '+(thr.spikeMs||150)+' ms in a per-frame log fails the frame rate rule.</li>'+
         '<li>Stability: at most '+thr.crashesPerHour+' crashes per hour (one every '+Math.round(1/thr.crashesPerHour)+' hours), averaged over the last '+(thr.stabilityRuns||3)+' checks of this site (one every 3 hours, so about 9 hours). Testers come and go, so PortWatch\'s crash rate swings; a build with fewer checks waits for a consistent number.</li>'+
         '<li>The standings rely only on builds with at least '+thr.minReports+' RT-on reports. Builds with '+(thr.watchMinReports||15)+' to '+(thr.minReports-1)+' are on the To watch tab; fewer than that are listed there but not graded.</li>'+
-        '<li>Builds with fewer than '+thr.minReports+' PortWatch reports are graded from BuildWatch\'s own test instead, cross-checked against PortWatch\'s few reports and the project\'s README, issues and pull requests. The worst figure wins, and an fps measured with RT off can fail the frame-rate rule but never pass it. One test is one tester, so it can never make a build playable on its own. BuildWatch\'s scores and labels are not used.</li>'+
+        '<li>BuildWatch, whose own tests graded builds with fewer than '+thr.minReports+' PortWatch reports, shut down in December 2026. Its tests are no longer used; such builds are graded from actiVIty\'s fair test or the project\'s own figures, with skepticism, and can never be playable on their own. In the standings, builds on PortWatch come first; below a line, builds not on PortWatch.</li>'+
         '<li>Announcements from modding servers, forwarded to a private Fluxer channel, are used only as leads for hand checks: never counted as testing, never quoted.</li>'+
         '<li>Every frame rate on this site is with ray tracing on. A project whose only figures are with RT off, or that does not say, is excluded until an RT-on figure appears. vuyp\'s frozen figures never stated RT, so they do not count.</li>'+
         '<li>A project is excluded when its GitHub repo has had no update (push) in '+(thr.activeHours||48)+' hours, or the repo is gone. Builds on PortWatch with no public repo are kept.</li>'+
