@@ -29,7 +29,12 @@
       "text": "Nothing is playable yet: mothercore leads at 3 of 6, claimed on actiVIty's fair test alone; the day's biggest change was your new RT figure, which only ReVIve passes among builds with 25+ testers, so vodka and MiniXS fell from 4 to 3 of 6.\n\nToday:\n- Best builds graded by PortWatch's testers, all at 3 of 6: victory-bogdy (up from 1: PortWatch now gives its memory use; its V2.3 README says 22.3 fps with RT on in dense scenes), vodka (27.0 fps median with RT on), ReVIve, larp-amd (passed the crash rule for the first time) and MiniXS. None is near 35 fps.\n- mothercore has led two checks in a row, so a leader note was written; its own runs fail frame rate and RT.\n- vodka v0.7.2 drew black squares over the ground and shadows on RTX 40 cards; v0.7.3 fixes it (same day). BuildWatch's v0.7.2 test: 28.9 fps median, a 775 ms spike.\n- Whiskey is gone (account deleted). New: RadeonVI and VIvid-8GB (1 of 6), Dagorhir (0 of 6). tequila is new on PortWatch, left out: its README does not say RT was on.\n- Project-Kovak down to 0 of 6 (lighting rating 0.71). clancy-larp went in and out of the standings as PortWatch added and dropped its RT-on frame rate.\n- GIMZZY (4.7 update) now uses its GTA HUB repo (your fix).\n\nNeeds your input:\n- Claimed builds leading (clancy-larp, now mothercore): apply PortWatch's and README fails to actiVIty-graded builds. Recommend yes.\n- 5 BuildWatch tests always listed as pending: match them by BuildWatch's name. Recommend yes.\n- 4 addresses outside GitHub never pass the activity check: skip them there; keep or drop OceanDrive (its site is blocked here), or allow oceanport.site.\n- BuildWatch sometimes serves a check page: let update.py retry. Recommend yes.\n- Gimmzy and GIMZZY (4.7 update) look like one build: merge if you confirm.\n- Returns to the standings flip: use the two-run wait for those notes too.\n- Proposals on hold: start with a log of repos already read.\n\nCould not do: OceanDrive's site was refused by this session's network all day, so its activity is never seen; BuildWatch's data came from the cached copy on some runs until a retry got through."
     }
   ],
-  "observations": [],
+  "observations": [
+    {
+      "t": "2026-12-18T19:25:00Z",
+      "text": "The site owner had PengVIn's row link to a readable copy of its Radicle repo on GTA HUB (main, unstable branch and release tags; its README states no figures); its grade is unchanged at 5 of 6. The owner also cut the check to two runs a day: the crash rate's 3-run average now spans about a day instead of 9 hours, and a leader note now needs about 12 hours at the top."
+    }
+  ],
   "decisions": [
     {
       "since": "2026-12-14",
@@ -131,9 +136,11 @@
     },
     {
       "since": "2026-12-17",
-      "status": "open",
+      "status": "settled",
       "text": "PengVIn keeps its repo on Radicle (a peer-to-peer git network), not on GitHub or a Forgejo host. update.py cannot check its activity, so it is kept like a build with no public repo, and this session's network refuses every Radicle seed tried (iris.radicle.network and four others). Update 18 Dec, 15:08 UTC: it now has 18 RT-on PortWatch reports and is on the To watch tab at 5 of 6. A GitHub repo, LloydNicholson/PengVIn, describes itself as a mirror of its Radicle repo and carries the same commits (newest 18 Dec, 14:36 UTC; its README states no figures), but nothing says the developer runs it. Update 18 Dec, 18:08 UTC: PengVIn now leads the standings at 5 of 6 on 40 RT-on reports, and the GitHub mirror added a PortWatch verification file at 17:03 UTC, which suggests whoever runs it registered it with PortWatch (PortWatch still links the Radicle address).",
-      "recommend": "Allow iris.radicle.network in this environment's network settings so its activity and README can be read at the source, or say whether the GitHub mirror may be used for its activity and repo link (as gitUrls/links in manual.json). Until then it stays kept as a build with no public repo."
+      "recommend": "Allow iris.radicle.network in this environment's network settings so its activity and README can be read at the source, or say whether the GitHub mirror may be used for its activity and repo link (as gitUrls/links in manual.json). Until then it stays kept as a build with no public repo.",
+      "settledAt": "2026-12-18T19:25:00Z",
+      "decided": "The site owner pointed to a GTA HUB copy (Panzanella/PengVIn) on 18 Dec, 19:10 UTC, and asked for its link: PengVIn's row now links there through a manual.json entry with no figures. That copy has the same main as the GitHub mirror plus the unstable branch and release tags. Activity is still not checked (a Radicle address counts as no public repo, so PengVIn stays in while it is on PortWatch); iris.radicle.network is on the list of hosts given to the owner to allow."
     },
     {
       "since": "2026-12-18",
