@@ -84,6 +84,14 @@
     {
       "t": "2026-12-18T12:16:00Z",
       "text": "Updates with no new RT-on figures: Ravana cuts processor work when binding the game's resource tables (its own in-game profile put that at about half of its command-list threads' busy time) and adds an in-game processor profiler; mothercore releases a lock before waiting to submit GPU work (issue #15), which may stop stalls; Vilocity rewrote its README for 1.0.7 (installer, new launcher, Intel XeSS, DLSS Ray Reconstruction, a low-end mode) with the same 1.0.6 frame rates as before; JAXE has had no release since v2026.12.18.7. No new PortWatch builds, actiVIty tests, relevant Fluxer posts or takedowns; BuildWatch still down (cached copy used)."
+    },
+    {
+      "t": "2026-12-18T15:30:00Z",
+      "text": "15:08 check: Dagorhir (claimed, actiVIty's fair test) still leads at 3 of 6; it goes inactive at about 16:30 UTC unless it pushes, so the lead should change at the 18:08 check. PengVIn jumps from 14 to 18 RT-on PortWatch reports and enters the To watch tab at 5 of 6, provisional: 31.2 fps median with RT on (needs 35), 93% of its RT-on testers say the ray tracing works, lighting 1.00, picture 0.98, 12.3 GB VRAM, 10 GB RAM, no crashes over the last 3 checks. Its reports are almost all Linux with AMD cards (16 Linux, 17 AMD) and rate nearly every feature Yes; PortWatch does not flag them as a burst. Not in the standings until 25 reports, so no note was written."
+    },
+    {
+      "t": "2026-12-18T15:30:00Z",
+      "text": "Ravana's README now gives figures from a two-hour 0.9.0-beta1 session with ray tracing on (RTX 5070 Laptop): about 19 fps in the busiest tenth, a city median of about 26, a 1% low of 12.4 fps and up to 16 GB of RAM. Its entry takes the busiest figure, as before (it took 21 from the older session), so Ravana leaves the standings for the under 20 fps fold. Also: VIctory-xmem down from 1 to 0 of 6 as PortWatch stops publishing its crash rate and picture rating (122 RT-on reports); Palmline (To watch) back to 2 of 6 as its crash rate over 3 checks falls to 0.233 an hour; LarpRTX went inactive as expected. mothercore, clancy-larp and Omega-VI pushed only housekeeping or control fixes."
     }
   ],
   "decisions": [
@@ -188,8 +196,8 @@
     {
       "since": "2026-12-17",
       "status": "open",
-      "text": "PengVIn, new on PortWatch, keeps its repo on Radicle (a peer-to-peer git network), not on GitHub or a Forgejo host. update.py cannot check its activity, so it is kept like a build with no public repo, and this session's network refuses the Radicle seed node, so its README cannot be read. It has 1 RT-on report, so nothing depends on it yet.",
-      "recommend": "Nothing for now. If it reaches 15 RT-on reports, either allow iris.radicle.network in this environment's network settings so its activity and README can be read, or confirm it should be treated as a build with no public repo."
+      "text": "PengVIn keeps its repo on Radicle (a peer-to-peer git network), not on GitHub or a Forgejo host. update.py cannot check its activity, so it is kept like a build with no public repo, and this session's network refuses every Radicle seed tried (iris.radicle.network and four others). Update 18 Dec, 15:08 UTC: it now has 18 RT-on PortWatch reports and is on the To watch tab at 5 of 6. A GitHub repo, LloydNicholson/PengVIn, describes itself as a mirror of its Radicle repo and carries the same commits (newest 18 Dec, 14:36 UTC; its README states no figures), but nothing says the developer runs it.",
+      "recommend": "Allow iris.radicle.network in this environment's network settings so its activity and README can be read at the source, or say whether the GitHub mirror may be used for its activity and repo link (as gitUrls/links in manual.json). Until then it stays kept as a build with no public repo."
     },
     {
       "since": "2026-12-18",
