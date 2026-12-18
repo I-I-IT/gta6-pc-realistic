@@ -1,6 +1,14 @@
 {
-  "lastCheck": "2026-12-18T00:22:00Z",
+  "lastCheck": "2026-12-18T03:20:00Z",
   "notes": [
+    {
+      "t": "2026-12-18T03:22:00Z",
+      "text": "larp-more-better (larp-more-better/larp-more-better, also on GTA HUB) reaches 29 RT-on PortWatch reports, so its testers now grade it in place of BuildWatch's test: it rises from 0 to 3 of 6. Its video memory (14 GB), RAM (16 GB) and crash rate (0.007 an hour over the last 3 checks) pass; its frame rate (27.2 fps median with RT on, needs 35), ray tracing (63% of RT-on testers say it works, needs 70%) and picture (0.86, needs 0.9) fail."
+    },
+    {
+      "t": "2026-12-18T03:22:00Z",
+      "text": "Vilocity, whose GitHub repo was taken down by the 1 Dec notice, is back on its own git site with a backup on GTA HUB (Voidopcode/Vilocity), and is new on PortWatch (1 RT-on report). Its README now gives frame rates with ray tracing on, so it returns from the RT-off-only list: the figure used is the slowest stated, 39 fps on a busy street at 4K with DLSS Balanced on the developer's RTX 5080 (49.1 rendered fps in a 1440p city flight), unverified. With no 1% lows or worst frame given, the frame rate rule stays unknown, and its README does not say the ray-traced lighting matches the console, so the RT rule fails; it sits in the 0 of 6 watchlist."
+    },
     {
       "t": "2026-12-17T18:13:00Z",
       "text": "actiVIty ran its own fair test (Series S settings, ray tracing at its lowest) of four builds on 17 Dec, on an RTX 5050 Laptop 8 GB. Dagorhir passes the picture rule for the first time (fidelity 92) and its memory use passes (6.4 GB VRAM, 14.3 GB RAM at peak), so it rises from 0 to 3 of 6, claimed: actiVIty's frame rates come from single cards and are not graded, and the frame rate and ray tracing rules stay unknown on that test (its own README's figures fail both). tequila, whose own benchmarks do not say ray tracing was on, returns from the RT-off-only list at 2 of 6 (fidelity 77, below the 0.9 picture bar). vodka and larp-more-better were also tested; larp-more-better falls to 0 of 6 as its picture average drops to 0.84."
@@ -1277,6 +1285,51 @@
       },
       "skeptic": "Took the worst figures of the measured play sessions (not benchmark runs) its testers sent for version 0.3.1-test.45, the newest release with results in the repo (benchmarks/results-0.3.1-test.45.json, read 16 Dec), with ray tracing on (DXR) and frame generation off: 36 sessions of 15 and 16 Dec on NVIDIA, AMD and Intel cards. Frame rate: 17.49 fps, the lowest session average (a 5-minute session on an RTX 4070 Laptop 8 GB, Series S profile, DLSS Quality, 2560x1440 output); the session averages are not medians, and they range up to about 52 fps on faster cards (a few sessions of 137 to 871 fps are left aside as implausible, which does not change the worst). 1% lows: 1.07 fps, the lowest stated (an RTX 4090 Laptop session); these lows cover whole sessions, whose per-minute lines show stalls of several seconds, so loading or pauses may be in them; they do not change the grade, as the frame rate already fails. No longest frame is stated (only 99th percentiles and counts of frames over 100 ms), so no worst frame is recorded; the highest session 99th percentile (152.5 ms) comes from a 1.5-minute session and is not used. VRAM: 17.3 GB (17,751 MB), the highest peak in use, on an RTX 5090 32 GB at 4K; cards of 16 GB peak at up to 13.6 GB. RAM: 14.0 GB (14,378 MB), the engine's highest peak working set; its committed memory (up to 33 GB) is not RAM in use. Sessions with frame generation on are not used. Kelvaroq was taken down on 3 Dec (stellarr-studio/kelvaroq); on 16 Dec its developers announced they are ending the project and published its final sources (0.3.1-test.46) in its developer's own repo, fablinoo/kelvaroq, so the old repo is an alias and no newer results are expected. A project's own results cannot make a build playable.",
       "note": "Testers' measured play sessions published by the project for version 0.3.1-test.45 (15-16 Dec 2026, ray tracing on, frame generation off, 36 sessions on many cards): the worst session averaged 17.49 fps on an RTX 4070 Laptop. Its developers announced on 16 Dec that they are ending the project. 1 RT-on PortWatch report; unverified."
+    },
+    {
+      "name": "Vilocity",
+      "repo": "Voidopcode/Vilocity",
+      "aliases": [
+        "gitlab.com/voidopcode0x/vilocity",
+        "vilocity"
+      ],
+      "checkedAt": "2026-12-18T03:20:00Z",
+      "sourceUrl": "https://git.gtahub.st/Voidopcode/Vilocity#status",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "Open world; not playable start to finish, by its own description",
+      "medianFps": 39,
+      "low1": null,
+      "maxFrameMs": null,
+      "vram": null,
+      "ram": null,
+      "rt": "partial",
+      "rtNote": "Its README gives frame rates with ray tracing on and says the game's traced shadows and lights show only with its replacement shaders; it does not say the RT lighting matches the console, so partial",
+      "artefacts": null,
+      "artefactNote": "Not described in its README",
+      "stability": null,
+      "stabilityNote": "Not measured over long runs yet, by its own README",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "NVIDIA",
+          "AMD"
+        ]
+      },
+      "skeptic": "Took 39 fps, the slowest figure its README (read 18 Dec) states with ray tracing on: a busy street at 4K with DLSS Balanced on the developer's RTX 5080 16 GB (Ryzen 9 9950X3D, 64 GB, Windows 11), rather than the 49.1 rendered fps of a two-minute city flight at 1440p with DLSS Quality on Vilocity 1.0.6 (98 shown with 2x frame generation, not counted). The README does not say whether frame generation was on for the 4K figure. Both come from the developer's fast card, so weaker cards could only be slower. The other cards in its table (an RTX 4090's 42.9 fps before frame generation on a contributor's own build, an RTX 4080 SUPER's 33 fps spot reading, an RTX 3060 Ti's 25.6 fps median without the replacement shaders, so without traced light, and an RX 7800 XT's 26 to 46 fps with RT off) do not state ray tracing on, so they are not used. No 1% lows or worst frame are given with RT on (the 24.6 ms longest frame is from the RT-off run). About 6 GB at 1080p and 14 GB of free RAM at 1440p are stated requirements, not measured use. vuyp's frozen figures are not used. A README cannot make a build playable.",
+      "note": "Self-reported by the developer on one RTX 5080 16 GB under Windows 11, RT on: 39 fps on a busy street at 4K with DLSS Balanced, 49.1 rendered fps in a two-minute city flight at 1440p with DLSS Quality (Vilocity 1.0.6). Its GitHub repo was taken down on 1 Dec; it now lives on its own git site with a GTA HUB backup. 1 RT-on PortWatch report; unverified.",
+      "fpsRt": "on",
+      "links": [
+        {
+          "label": "Repo (GTA HUB backup of its own git site)",
+          "url": "https://git.gtahub.st/Voidopcode/Vilocity"
+        }
+      ],
+      "gitUrls": [
+        "https://git.gtahub.st/Voidopcode/Vilocity",
+        "https://gitlab.com/voidopcode0x/vilocity"
+      ]
     }
   ],
   "watchlist": [],
