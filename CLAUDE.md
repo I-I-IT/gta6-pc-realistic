@@ -70,9 +70,14 @@ share of RT-on ratings answering "Yes" (Partly and No count 0), read from the st
 RT-on reports (also those published with RT on), as a whole percent. It needs 70%. Lighting and the other features keep
 Yes 1 / Partly 0.5 / No 0.
 
-**Inclusion threshold (site owner, raised to 15 fps on 7 Dec 2026, to 20 fps on 8 Dec 2026):** a standings build whose RT-on
-median is under 20 fps (`SLOW_FPS` in `update.py`) leaves the standings and is listed in the "under 20 fps" fold instead.
-Do not change it on your own.
+**Inclusion threshold (site owner, raised to 15 fps on 7 Dec 2026, to 20 fps on 8 Dec 2026, to 30 fps on 19 Dec 2026):** a
+standings build whose RT-on median is under 30 fps (`SLOW_FPS` in `update.py`) leaves the standings and is listed under
+"Excluded projects" (subsection "under 30 fps") instead. Do not change it on your own. (The hardware tracks' "20 fps" step is
+separate and unchanged.)
+**Page layout (site owner, 19 Dec 2026):** every project left out of the standings is shown in one "Excluded projects"
+section with a folded subsection per reason (0 of 6 watchlist, under 30 fps, no RT-on frame rate, inactive or taken down,
+watched but not graded); builds under 15 RT-on reports stay on the To watch tab. The check notes show the newest 3, the
+rest folded. The timeline folds every step before the last one reached.
 
 **Hall of fame (site owner, 8 Dec 2026):** `manual.json` → `projectInfo[<repo>].honour` (`since`, `text`) puts a project in
 the Hall of fame on the Tracker tab, wherever it stands today (first: VIctory-xmem, for kickstarting Linux support and being
@@ -118,7 +123,7 @@ since 11 Dec 2026 runs a "fair test": Series S settings, ray tracing at its lowe
   and PortWatch's weak-feature floor still applies. This is the one place BuildWatch's own rating is used.
 - **Frame pacing** (share of frames under 50 ms) is shown per run. A longest frame over 150 ms in a **per-frame** log
   (PresentMon) fails the frame rate rule; frame times "estimated from per-second samples" cannot show spikes.
-- Its frame rates come from single cards: shown, never graded, never used for the 20 fps threshold.
+- Its frame rates come from single cards: shown, never graded, never used for the inclusion threshold (30 fps).
 - An actiVIty-only build can only be "claimed", never "playable". Builds hosted outside GitHub get their host as a git
   home (`gitUrls`); `gitsrc.head_date` falls back to the host's Forgejo API when git over HTTP is refused.
 - **Repo corrections (site owner, 14 Dec 2026):** `manual.json` → `activityRepos` maps an actiVIty build id to the repo

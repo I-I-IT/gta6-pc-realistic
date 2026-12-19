@@ -132,6 +132,8 @@ a{color:var(--teal);text-underline-offset:2px}
 .chart{border:1px solid var(--line);background:var(--surface);padding:14px;overflow-x:auto}
 .chart svg{display:block;width:100%;height:auto;min-width:320px}
 details.fold > summary{cursor:pointer;font-size:.9rem;color:var(--teal);margin-bottom:10px}
+details.fold.sub{border-top:1px solid var(--line);padding-top:10px}
+details.fold.sub > p{margin-bottom:8px}
 .wtable{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--surface);border:1px solid var(--line)}
 .wtable td{padding:7px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .notice{border:1px solid var(--fail);padding:10px 14px;font-size:.9rem}
@@ -343,13 +345,27 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
       '<div class="legend" style="margin-top:10px"><span>'+sq('pass')+' Pass</span><span>'+sq('fail')+' Fail</span><span>'+sq('unknown')+' No proof yet</span><span>Select a row for the reasons.</span>'+STAR_LEGEND+'</div></section>';
   }
 
-  // Builds at 0 of 6: off the standings, watched each run; a build returns as soon as it passes one rule.
-  function zeroHtml(d){
-    var z=d.projects.filter(function(p){return p.passed===0;});
-    if(!z.length)return '';
-    return '<section><details class="fold"><summary>Watchlist: '+z.length+' builds at 0 of 6, back in the standings once they pass a rule</summary><table class="wtable"><tbody>'+
-      z.map(function(p){return '<tr><td>'+esc(p.name)+'</td><td>'+((p.links&&p.links.length)?links(p):repo(p.repo))+'</td><td class="muted">'+(p.fpsRtOn!=null?esc(p.fpsRtOn)+star(p.fpsRtOnSource)+' fps with RT on, ':'')+'0 of 6 rules'+(p.takenDown?', repo taken down':'')+'</td></tr>';}).join('')+
-      '</tbody></table></details></section>';
+  // Site owner (19 Dec): every project left out of the standings in one section, a folded subsection per reason.
+  // Builds at 0 of 6 are watched each run and return as soon as they pass one rule.
+  function excludedHtml(d,thr){
+    var z=d.projects.filter(function(p){return p.passed===0;}),slow=d.tooSlow||[],off=d.rtOffOnly||[],ina=d.inactive||[],w=d.watching||[];
+    var total=z.length+slow.length+off.length+ina.length+w.length;
+    if(!total)return '';
+    function sub(n,title,intro,rows){
+      return n?'<details class="fold sub"><summary>'+title+' <span class="mono">('+n+')</span></summary>'+(intro?'<p class="muted">'+intro+'</p>':'')+'<table class="wtable"><tbody>'+rows+'</tbody></table></details>':'';
+    }
+    return '<section id="excluded"><div class="head"><h2>Excluded projects</h2><span class="label">'+total+' left out of the standings</span></div>'+
+      sub(z.length,'Watchlist: builds at 0 of 6','Back in the standings as soon as they pass a rule.',
+        z.map(function(p){return '<tr><td>'+esc(p.name)+'</td><td>'+((p.links&&p.links.length)?links(p):repo(p.repo))+'</td><td class="muted">'+(p.fpsRtOn!=null?esc(p.fpsRtOn)+star(p.fpsRtOnSource)+' fps with RT on, ':'')+'0 of 6 rules'+(p.takenDown?', repo taken down':'')+'</td></tr>';}).join(''))+
+      sub(slow.length,'Under '+(thr.slowFps||30)+' fps with RT on','A build needs a median of at least '+(thr.slowFps||30)+' fps with ray tracing on to stay in the standings.',
+        slow.map(function(x){var hf=(d.honours||[]).some(function(h){return (h.repo||'').toLowerCase()===(x.repo||'').toLowerCase();});return '<tr><td>'+esc(x.name)+(hf?'<span class="badge">Hall of fame</span>':'')+'</td><td>'+repo(x.repo)+'</td><td class="muted">Median '+esc(x.medianFps)+star(x.fpsSource)+' fps with RT on, '+esc(x.passed)+' of 6 rules'+(x.takenDown?', repo taken down':'')+'</td></tr>';}).join(''))+
+      sub(off.length,'No frame rate measured with RT on','The frame rate that counts is with ray tracing on. These projects only report frame rates with RT off, or do not say, so they are left out until an RT-on figure appears. They are checked daily for one.',
+        off.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+repo(x.repo)+'</td><td class="muted">'+esc(x.medianFps)+star(x.source)+' fps '+(x.fpsRt==='off'?'with RT off':'with RT state not stated')+' ('+esc(SRC[x.source]||x.source)+')'+(x.takenDown?', repo taken down':'')+'</td></tr>';}).join(''))+
+      sub(ina.length,'No update in '+(thr.activeHours||48)+' hours, or taken down','',
+        ina.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+repo(x.repo)+'</td><td class="muted">'+esc(x.why)+(x.pushedAt?', last update '+esc(day(x.pushedAt)):'')+'</td></tr>';}).join(''))+
+      sub(w.length,'Watched, not graded yet','',
+        w.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+repo(x.repo)+'</td><td class="muted">'+esc(x.note||'')+'</td></tr>';}).join(''))+
+      '<p class="muted">Builds with fewer than '+(thr.watchMinReports||15)+' RT-on reports are listed on the <a href="#watch">To watch</a> tab.</p></section>';
   }
   function watchHtml(d,thr){
     var w=(d.toWatch||[]).filter(gpuOk),few=d.tooFew||[],lo=thr.watchMinReports||15,hi=thr.minReports;
@@ -372,6 +388,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     if(hw.officialLaunch)extra.push({state:'estimated',estimate:hw.officialLaunch.date+'T00:00:00Z',name:hw.officialLaunch.label,rule:hw.officialLaunch.note,ext:'Rumour'});
     if(hw.optimised&&hw.optimised.date)extra.push({state:'estimated',estimate:hw.optimised.date,name:'Ports fully optimised',rule:'Best build at 90% of what a fully optimised port could reach. Then '+(hw.lowest.optimised.NVIDIA||{}).name+' / '+(hw.lowest.optimised.AMD||{}).name+'-class cards are enough. See the Hardware tab.'});
     ms=ms.concat(extra).sort(function(a,b){return (rank[a.state]-rank[b.state])||String(a.reachedAt||a.estimate||'9').localeCompare(String(b.reachedAt||b.estimate||'9'));});
+    var done=tl.earlier.map(function(){return true;});
     var rows=tl.earlier.map(function(e){return '<li class="done"><span class="when">'+day(e.date)+'<small>Reached</small></span><span class="what"><h3>'+esc(e.name)+'</h3><p>'+esc(e.note)+'</p></span><span class="state">'+sq('pass')+'Done</span></li>';});
     ms.forEach(function(m){
       var w,st;
@@ -387,9 +404,14 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
       if(m.firstEstimate&&m.estimate&&m.firstEstimate!==m.estimate)bits.push('First estimated '+day(m.firstEstimate));
       if(m.missed)bits.push('Missed an earlier date '+m.missed+'×');
       if(m.credit)bits.push('Step from issue #'+m.credit);
+      done.push(m.state==='reached');
       rows.push('<li class="'+(m.state==='reached'?'done':'')+(m.id==='playable'?' goal':'')+'"><span class="when">'+w+'</span><span class="what"><h3>'+esc(m.name)+'</h3><p>'+bits.join(' · ')+'</p></span><span class="state">'+st+'</span></li>');
     });
-    return '<section><div class="head"><h2>Timeline</h2><span class="label">RT on only · dates only move earlier</span></div><ol class="tl">'+rows.join('')+'</ol></section>';
+    // Site owner (19 Dec): steps before the last one reached are folded.
+    var last=done.lastIndexOf(true),before=last>0?rows.slice(0,last):[],after=last>0?rows.slice(last):rows;
+    return '<section><div class="head"><h2>Timeline</h2><span class="label">RT on only · dates only move earlier</span></div>'+
+      (before.length?'<details class="fold"><summary>'+before.length+' earlier steps, all reached</summary><ol class="tl" style="margin-bottom:10px">'+before.join('')+'</ol></details>':'')+
+      '<ol class="tl">'+after.join('')+'</ol></section>';
   }
 
   function chartHtml(hist,thr){
@@ -478,7 +500,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
   }
   function honoursHtml(d,thr){
     var h=d.honours||[];if(!h.length)return '';
-    var W={standings:'In the standings today',watch:'On the To watch tab today',slow:'Under '+(thr.slowFps||20)+' fps today, so out of the standings',rtOff:'No RT-on frame rate today',few:'Too few reports today',inactive:'No longer updated'};
+    var W={standings:'In the standings today',watch:'On the To watch tab today',slow:'Under '+(thr.slowFps||30)+' fps today, so out of the standings',rtOff:'No RT-on frame rate today',few:'Too few reports today',inactive:'No longer updated'};
     return '<section><div class="head"><h2>Hall of fame</h2><span class="label">Honoured by the site owner</span></div><div class="tiles hof">'+h.map(function(x){
       return '<div class="tile"><span class="label">Honoured'+(x.since?' '+esc(day(x.since+'T12:00:00Z')):'')+'</span><h3>'+esc(x.name)+(x.badges||[]).map(function(b){return '<span class="badge">'+esc(b)+'</span>';}).join('')+'</h3><p>'+esc(x.text)+'</p>'+
         '<span class="muted">'+esc(W[x.where]||'Not tracked today')+(x.fpsRtOn!=null?' · '+esc(x.fpsRtOn)+star(x.fpsSource)+' fps with RT on':'')+' · '+repo(x.repo)+'</span></div>';}).join('')+'</div></section>';
@@ -553,22 +575,22 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
     if(!CL.length)return '';
     return '<section><details class="fold"><summary>Changelog</summary><ul class="lede">'+CL.map(function(n){return '<li><span class="mono">'+esc(when(n.t))+'</span> '+(n.kind==='site'?'<span class="muted">Site</span> ':'<span class="muted">Data</span> ')+esc(n.text)+'</li>';}).join('')+'</ul></details></section>';
   }
+  // Site owner (19 Dec): the newest 3 check notes, the rest folded.
+  function notesHtml(notes){
+    if(!notes.length)return '';
+    notes=notes.slice().sort(function(a,b){return String((b&&b.t)||'').localeCompare(String((a&&a.t)||''));});
+    function li(n){return '<li><span class="mono">'+esc(when(n.t))+'</span> '+esc(n.text||n)+noteVideo(n)+'</li>';}
+    var first=notes.slice(0,3),rest=notes.slice(3);
+    return '<section><div class="head"><h2>Check notes</h2></div><ul class="lede">'+first.map(li).join('')+'</ul>'+
+      (rest.length?'<details class="fold" style="margin-top:10px"><summary>'+rest.length+' older notes</summary><ul class="lede">'+rest.map(li).join('')+'</ul></details>':'')+'</section>';
+  }
   function trackerBody(d,thr){
     var notes=(d.notes||[]).filter(function(n){return !(n&&n.pinned);});
     return pinnedHtml(d)+ownerTestsHtml(d)+statsHtml(d)+
       ((d.errors&&d.errors.length)?'<div class="notice" role="status">The last check could not reach every source: '+esc(d.errors.join('; '))+'. Figures from that source come from its last good copy.</div>':'')+
       groupsHtml(d)+standingsHtml(d)+honoursHtml(d,thr)+timelineHtml(d)+chartHtml(H,thr)+
-      (notes.length?'<section><div class="head"><h2>Check notes</h2></div><ul class="lede">'+notes.map(function(n){return '<li><span class="mono">'+esc(when(n.t))+'</span> '+esc(n.text||n)+noteVideo(n)+'</li>';}).join('')+'</ul></section>':'')+
-      dailyHtml()+changelogHtml()+
-      ((d.rtOffOnly&&d.rtOffOnly.length)?'<section><details class="fold"><summary>'+d.rtOffOnly.length+' projects excluded: no frame rate measured with RT on</summary><p class="muted">The frame rate that counts is with ray tracing on. These projects only report frame rates with RT off, or do not say, so they are left out until an RT-on figure appears. They are checked daily for one.</p><table class="wtable"><tbody>'+
-        d.rtOffOnly.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+repo(x.repo)+'</td><td class="muted">'+esc(x.medianFps)+star(x.source)+' fps '+(x.fpsRt==='off'?'with RT off':'with RT state not stated')+' ('+esc(SRC[x.source]||x.source)+')'+(x.takenDown?', repo taken down':'')+'</td></tr>';}).join('')+'</tbody></table></details></section>':'')+
-      zeroHtml(d)+
-      ((d.tooSlow&&d.tooSlow.length)?'<section><details class="fold"><summary>'+d.tooSlow.length+' projects under '+(thr.slowFps||10)+' fps, left out of the standings</summary><table class="wtable"><tbody>'+
-        d.tooSlow.map(function(x){var hf=(d.honours||[]).some(function(h){return (h.repo||'').toLowerCase()===(x.repo||'').toLowerCase();});return '<tr><td>'+esc(x.name)+(hf?'<span class="badge">Hall of fame</span>':'')+'</td><td>'+repo(x.repo)+'</td><td class="muted">Median '+esc(x.medianFps)+star(x.fpsSource)+' fps with RT on, '+esc(x.passed)+' of 6 rules'+(x.takenDown?', repo taken down':'')+'</td></tr>';}).join('')+'</tbody></table></details></section>':'')+
-      ((d.inactive&&d.inactive.length)?'<section><details class="fold"><summary>'+d.inactive.length+' projects excluded: no update in '+(thr.activeHours||48)+' hours, or taken down</summary><table class="wtable"><tbody>'+
-        d.inactive.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+repo(x.repo)+'</td><td class="muted">'+esc(x.why)+(x.pushedAt?', last update '+esc(day(x.pushedAt)):'')+'</td></tr>';}).join('')+'</tbody></table></details></section>':'')+
-      '<section><details class="fold"><summary>Watching '+d.watching.length+' more projects, not graded yet</summary><table class="wtable"><tbody>'+
-        d.watching.map(function(w){return '<tr><td>'+esc(w.name)+'</td><td>'+repo(w.repo)+'</td><td class="muted">'+esc(w.note||'')+'</td></tr>';}).join('')+'</tbody></table></details></section>'+
+      notesHtml(notes)+
+      dailyHtml()+changelogHtml()+excludedHtml(d,thr)+
       '<footer><h2>Credits</h2><p>The idea of a live race tracker for GTA VI PC ports, and its stage ladder, come from <a href="https://vuyp.github.io/gta6-pc-race/" target="_blank" rel="noopener">vuyp\'s GTA VI PC race</a> (<a href="https://github.com/vuyp/gta6-pc-race" target="_blank" rel="noopener">repo</a>), whose history this site keeps after it stopped on 28 Nov. The lanes come from <a href="https://github.com/vuyp/gta6-pc-race/issues/8" target="_blank" rel="noopener">issue #8</a> and stages 8 and 9 from <a href="https://github.com/vuyp/gta6-pc-race/issues/24" target="_blank" rel="noopener">issue #24</a> there. Community measurements come from <a href="https://portwatch-vi.xyz/lab/" target="_blank" rel="noopener">PortWatch Lab</a> testers, and hands-on tests of each build from BuildWatch until it shut down in December 2026.</p>'+
       '<h2>Method</h2><ul>'+
         '<li>Only runs with ray tracing on are graded: turning RT off breaks the game\'s lighting. PortWatch\'s own scores are not used.</li>'+
@@ -579,6 +601,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
         '<li>actiVIty&#39;s fair test runs every build with the Series S settings, ray tracing at its lowest and shortcuts switched off. Its fidelity counts only where actiVIty ran the test itself (never its estimates). Testers&#39; fair-test runs are used like PortWatch reports unless they look improbable. Their frame rates come from single cards, so they are shown, not graded; a longest frame over '+(thr.spikeMs||150)+' ms in a per-frame log fails the frame rate rule.</li>'+
         '<li>Stability: at most '+thr.crashesPerHour+' crashes per hour (one every '+Math.round(1/thr.crashesPerHour)+' hours), averaged over the last '+(thr.stabilityRuns||3)+' checks of this site (one every 3 hours, so about 9 hours). Testers come and go, so PortWatch\'s crash rate swings; a build with fewer checks waits for a consistent number.</li>'+
         '<li>The standings rely only on builds with at least '+thr.minReports+' RT-on reports. Builds with '+(thr.watchMinReports||15)+' to '+(thr.minReports-1)+' are on the To watch tab; fewer than that are listed there but not graded.</li>'+
+        '<li>A build needs a median of at least '+(thr.slowFps||30)+' fps with ray tracing on to stay in the standings. Slower builds, and every other project left out, are listed under Excluded projects.</li>'+
         '<li>BuildWatch, whose own tests graded builds with fewer than '+thr.minReports+' PortWatch reports, shut down in December 2026. Its tests are no longer used; such builds are graded from actiVIty\'s fair test or the project\'s own figures, with skepticism, and can never be playable on their own. In the standings, builds on PortWatch come first; below a line, builds not on PortWatch.</li>'+
         '<li>Announcements from modding servers, forwarded to a private Fluxer channel, are used only as leads for hand checks: never counted as testing, never quoted.</li>'+
         '<li>Every frame rate on this site is with ray tracing on. A project whose only figures are with RT off, or that does not say, is excluded until an RT-on figure appears. vuyp\'s frozen figures never stated RT, so they do not count.</li>'+
