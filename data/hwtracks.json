@@ -1,6 +1,6 @@
 {
   "about": "Hardware support tracks (site owner, 8 Dec 2026), kept by hand by the scheduled check from tracked projects' issues and pull requests (scripts/hw_watch.py finds leads). Plain-language summaries, repo links only, figures are the authors' or testers' own with their RT state. Never graded. See CLAUDE.md.",
-  "checkedAt": "2026-12-18T00:20:00Z",
+  "checkedAt": "2026-12-19T00:25:00Z",
   "reddit": {
     "reachable": false,
     "note": "Reddit is not read yet: the cloud check cannot reach it."
@@ -77,6 +77,33 @@
         "note": "Its README's own figure (v0.4.0, a 120-second open-world run on the Series S preset, 1080p from a 720p render, no frame generation; 1% lows 23.4 fps), unverified. A tester on the same card reports 18-26 fps on the heavier Series X preset with the RT state not stated."
       },
       "items": [
+        {
+          "date": "2026-12-18",
+          "project": "clancy-larp",
+          "repo": "ka1qux/clancy-larp",
+          "kind": "pr",
+          "number": 1403,
+          "state": "open",
+          "text": "Proposes changes for 8 GB cards with 16 GB of RAM, tried by its author on an RX 6600 8 GB at 1080p (Series S profile, FSR Quality with frame generation): keeping video memory within the card's budget, fewer long freezes from shader and memory paging, and leaner ray tracing shader code on AMD cards. The author reports far fewer memory page faults and smoother frame times in the city; no frame rate in the part read. A proposal, not merged."
+        },
+        {
+          "date": "2026-12-18",
+          "project": "clancy-larp",
+          "repo": "ka1qux/clancy-larp",
+          "kind": "issue",
+          "number": 1433,
+          "state": "open",
+          "text": "On an RX 6600 8 GB with 16 GB of RAM (Series S profile, 1080p with FSR Balanced, 30 fps cap), a tester says clancy-larp otherwise runs well but freezes for 1-2 seconds several times a session on v1.9.8 and v1.9.9, each time while a shader already prepared on disk is loaded during play, with the card's memory sitting at its budget. RT state not stated."
+        },
+        {
+          "date": "2026-12-18",
+          "project": "larp-more-better",
+          "repo": "larp-more-better/larp-more-better",
+          "kind": "issue",
+          "number": 257,
+          "state": "open",
+          "text": "On an RTX 4060 Laptop 8 GB with 16 GB of RAM, a tester had four device-removed crashes mid-session on v0.6.3, then a 98-minute session without one after changing settings, at about 23 fps driving, 26 on foot and 30 indoors (RT state not stated); falling rain is missing. Unverified."
+        },
         {
           "date": "2026-12-17",
           "project": "clancy-larp",
@@ -487,6 +514,15 @@
         "note": "A tester's report in its issues (v0.8.5, 1080p from a 720p FSR render, no frame generation): a 30 fps median capped at 30, 1% lows 9.8, over a session of about 9 hours without a crash, but textures take 20-40 seconds to sharpen and the phone can hang the game; RT state not stated; unverified. Before: MiniXS on an RTX 3060 Laptop 6 GB, a 27.0 fps median with RT off over about a minute, ending in a crash."
       },
       "items": [
+        {
+          "date": "2026-12-18",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 4164,
+          "state": "open",
+          "text": "A tester on an RTX 4050 Laptop 6 GB played 2 h 44 min of v0.7.7 with ray tracing on and no crash, at 25-30 fps on foot and indoors with interiors lit correctly, after capping the game's texture pool at 3 GB with a small patch they offer the project (Series S profile, 1080p from a DLSS Balanced render, no frame generation, textures two levels down). Without the cap it ran at 11-19 fps; with it, driving through the city still drops below 20 fps and the card stays a little over its memory budget. One PC, unverified."
+        },
         {
           "date": "2026-12-15",
           "project": "clancy-larp",

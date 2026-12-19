@@ -1,6 +1,67 @@
 {
   "days": [
     {
+      "date": "2026-12-19",
+      "coveredUntil": "2026-12-19T00:17:18Z",
+      "intro": "PengVIn, now at the top of the standings, released 0.3.0 with separate quality settings for ray tracing, shadows, lighting and textures and work on stutter; funk-larp shipped its 1.7.0 work, with crash fixes for Radeon and RTX 50 cards and a fix for sudden slowdowns on 16 GB cards; clancy-larp 1.9.9 fixes a slowdown that could last days after a graphics card crash and the videogame mission crash; and Palmline no longer shows a black picture when DLSS fails to start. On the tracker, PengVIn leads at 5 of 6 on 78 RT-on PortWatch reports (33.7 fps median with RT on, needs 35), Palmline enters the standings at 3 of 6, and no build is playable.",
+      "projects": [
+        {
+          "name": "PengVIn",
+          "repo": "git.gtahub.st/Panzanella/PengVIn",
+          "improved": [
+            "0.3.0 adds graphics presets with separate quality settings for ray tracing, shadows, lighting and textures, and AMD's and NVIDIA's ray tracing denoisers (Ray Regeneration, DLSS Ray Reconstruction); FSR multi-frame generation and an experimental faster shader mode are optional (frame generation output does not count on this site).",
+            "The project reports quicker shader preparation, better texture streaming and video memory use, steadier frame pacing with less stutter, and fixes for rendering faults, crashes and freezes on AMD and NVIDIA cards; no figures stated.",
+            "Benchmarks no longer risk overwriting the player's saves; the first-person camera, field of view, controller remapping and DualSense features are improved, mods now run natively on Linux with a mod manager, and SteamOS, Bazzite and Fedora Atomic are better supported. It still runs on Linux only; NVIDIA support is planned."
+          ]
+        },
+        {
+          "name": "funk-larp",
+          "repo": "funkyraptorzz/funk-larp",
+          "improved": [
+            "Fixes two shaders that read an uninitialised value, behind 'device hung' crashes on AMD cards and out-of-memory crashes on RTX 50 cards.",
+            "On 16 GB cards, video memory is trimmed earlier and in smaller blocks, aimed at the sudden slowdown when the card filled up; frame generation pauses while the F10 menu is open.",
+            "The 1.7.0 work speeds up the shaders that gather global illumination (the author reports about half the stalls in one of them), sharpens the picture and fixes shadows; underwater effects now load on AMD cards, which had skipped their replacement shaders.",
+            "The game starts at normal priority and leaves two processor cores free while shaders are prepared, so the desktop stays responsive; an outside shader optimiser is off by default and old versions of it are refused; forced weather no longer fights the game's scripts. A shader-ready chime, HUD placement and extra draw distance steps are options."
+          ]
+        },
+        {
+          "name": "clancy-larp",
+          "repo": "ka1qux/clancy-larp",
+          "improved": [
+            "1.9.9: after the graphics card crashed, an extra crash-data mode stayed on for three days and slowed play (an RX 6650 XT ran at 18 fps instead of 30); it is now off unless asked for.",
+            "The videogame mission, which could still end the run on 1.9.8, now carries on past the script fault.",
+            "On processors with 12 threads or fewer, texture reads are no longer queued behind the game's own threads (they waited 120-165 ms each on a six-core PC), so textures arrive sooner.",
+            "GTX cards are now refused with a message instead of starting the game (it supports RTX 20 and newer on NVIDIA); cutscene bars span ultrawide screens, HUD edges look right in HDR10, phone photos are read correctly, and memory, upscaler and drawing fixes from the 1.9.9 work branches are merged."
+          ]
+        },
+        {
+          "name": "Palmline",
+          "repo": "DismalWraps/Palmline",
+          "improved": [
+            "When DLSS refuses to start, Palmline retries with its default setting and then falls back to the game's own upscaler, instead of showing a black picture; when a shader is not ready in time, only scene geometry is skipped, so the frame no longer goes black or unlit.",
+            "Shaders use native 16-bit maths by default on cards that pass a check at start (may be faster) and the shader cache is written in the background; 8 GB cards get a larger texture streaming budget and unused memory is given back.",
+            "Fixes for crashes when leaving an area as people and vehicles are removed, for AMD pixel shaders, and for PlayStation controllers' trigger motors; Linux setup fixes under Proton; the project's own radio stations can appear on the car's radio wheel as an option."
+          ]
+        },
+        {
+          "name": "mothercore",
+          "repo": "motherforge/mothercore",
+          "improved": [
+            "Large texture copies are split across up to four threads with the same result, which may cut hitches when big textures load, and a lock is released before waiting on queued graphics work (merged fix #15), which may reduce stalls.",
+            "The launcher no longer harms the game's state when preloading is cancelled, the ultra preset is off by default, mod downloads work again and language names in Asian scripts display; README, logs and branding clean-up does not affect play."
+          ]
+        }
+      ],
+      "todo": [
+        "clancy-larp: a burst of graphics-card crash reports (device removed) overnight on 1.9.9, and a frame rate that drops and stays low during police chases.",
+        "vodka: crashes on v0.7.7, including device-removed errors after loading or in the cutscene after the dock capture on an RX 9060 XT with the Series S profile and a crash after nearly 5 hours on an RTX 5080; on Linux with NVIDIA, the frame rate can drop to 13-15 fps and stay there with frame generation on.",
+        "larp-more-better: square artefacts and blocky sky textures after its 0.7.0 hotfix 2, flickering trees, slow texture loading while driving, crashes on first start, and no published source for the experimental 0.7.0 releases.",
+        "mothercore: graphics-card crashes (device removed) and, on an RX 9060 XT under Linux, deformed faces and flickering textures on the player character.",
+        "yotikz: corrupted shadows and broken lighting while driving at night on an RTX 2080 Super, and crashes after about 50,000 shaders are compiled.",
+        "funk-larp: device-removed crashes on an RX 9070 XT, and trees popping in while the world streams."
+      ]
+    },
+    {
       "date": "2026-12-18",
       "coveredUntil": "2026-12-18T00:11:01Z",
       "intro": "clancy-larp had the busiest day, with v1.9.7 and v1.9.8 fixing shader compiler crashes on RX 6000 cards and several crashes in missions, in-game settings changes and AMD device losses; JAXE shipped five AMD releases, turning on its fix for flickering Radeon lighting on 16 GB RX 7000 and RX 9000 cards and keeping decoded textures for later visits; vodka released v0.7.7, aimed at 8 GB cards; and DarlingLucia's launcher now shows why the game failed to start. On the tracker, DarlingLucia still heads the standings at 4 of 6 on its PortWatch testers' reports (26.7 fps median with RT on), Kelvaroq slips to 2 of 6, and no build is playable.",
@@ -652,60 +713,6 @@
       "todo": [
         "Issue lists could not be read this run; no new open problems recorded.",
         "Darner, longroad and MiniVI merged nothing user-visible today."
-      ]
-    },
-    {
-      "date": "2026-12-05",
-      "coveredUntil": "2026-12-05T00:08:48Z",
-      "intro": "A busy evening for ReVIctory and MiniVI; most merged changes are about texture memory and shader safety. No frame-rate figures from the projects were verified by us.",
-      "projects": [
-        {
-          "name": "ReVIctory",
-          "repo": "reterrydavis/revictory",
-          "improved": [
-            "Several new opt-in switches guard against bad pixels: one removes invalid (NaN) values that can show up as black or flickering spots, one limits colours to the console's HDR range.",
-            "Texture memory work: an option drops the top detail levels of textures, a small-card floor keeps low-VRAM cards from loading overly tiny levels, and partly loaded textures now show their first complete level instead of garbage. Should help memory use and pop-in; effect unmeasured.",
-            "Shader accesses to shared memory are now bounds-checked, which targets crashes and corrupted output.",
-            "On-screen button prompts can now show PlayStation symbols, and the F3 overlay names memory trouble more clearly."
-          ]
-        },
-        {
-          "name": "VIctory-xmem",
-          "repo": "lobomfz/VIctory-xmem",
-          "improved": [
-            "A texture slot that is still loading now keeps the texture it was showing, which should cut texture swapping and flashing.",
-            "Adds an opt-in driver-based frame generation mode (frame-generated output does not count as fps) and extra upscaler exposure switches that may help brightness handling."
-          ]
-        },
-        {
-          "name": "MiniVI",
-          "repo": "MiniVI",
-          "improved": [
-            "High-VRAM ray-tracing cards are no longer capped at 512 MiB of card buffers, which may lift a memory bottleneck on those GPUs.",
-            "Ray-tracing shader translation and acceleration-structure handling got a batch of fixes and speed-ups, plus anti-flicker and texture-upload fixes ported from ReVIctory; effect on fps is unmeasured."
-          ]
-        },
-        {
-          "name": "Darner",
-          "repo": "TrustNo1/Darner",
-          "improved": [
-            "A new off-by-default option keeps indoor air lighting consistent with what is seen at the surface, aimed at indoor lighting looks."
-          ]
-        },
-        {
-          "name": "VIctory Bogdy",
-          "repo": "bybogdy/victory-bogdy",
-          "improved": [
-            "Beta 21 is now the recommended build; the project reports new FPS figures on its own chart (author's own, unverified)."
-          ]
-        }
-      ],
-      "todo": [
-        "VIctory-xmem: enabling HDR breaks frame generation; the Legion Go benchmark runs but gameplay never loads; water physics misbehave after early chapters.",
-        "Darner: a new crash report (error 0x887A0006) and a rendering oddity are open.",
-        "Vesper: automatic fix-and-verify runs keep failing.",
-        "longroad: a hard system freeze after about 16 minutes idle, and latency that rises as the cache grows.",
-        "MiniVI: new RTX 5060 and RTX 3070 (8 GB) tester reports are waiting to be read."
       ]
     }
   ]

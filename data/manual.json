@@ -1,11 +1,19 @@
 {
-  "lastCheck": "2026-12-18T18:30:00Z",
+  "lastCheck": "2026-12-19T00:25:00Z",
   "notes": [
     {
       "t": "2026-12-18T20:00:00Z",
       "pinned": true,
       "title": "News, 18 Dec",
       "text": "Buildwatch has shut down, ActiVIty has resumed activity after a low-activity period, and PengVIn (read Penguin I guess, from VIctory-xmem creator and only available on Linux) is the new clear leader. It nears 35 FPS, with excellent graphics (according to Portwatch). A Nvidia version is in the works, but no Windows version : install Linux in dual-boot (Bazite or CachyOS are good choice for gamers), put your game copy on a new partition you can access from both Linux and Windows. Somme Reddit reports seem to confirm the excellent perf of this fork, but we will need to wait to confirm it's a leapfrog. The Vodka has been emotied, long live the Penguin"
+    },
+    {
+      "t": "2026-12-19T00:25:00Z",
+      "text": "Palmline (DismalWraps/Palmline) reaches 26 RT-on PortWatch reports and enters the standings at 3 of 6: 82% of its RT-on testers say the ray tracing works (lighting rated 0.83) and its memory use passes (10.5 GB VRAM, 10 GB RAM). Its frame rate (24.3 fps median with RT on, needs 35), picture (0.86, needs 0.9) and crash rate (0.30 an hour over the last 3 checks, limit 0.25) fail."
+    },
+    {
+      "t": "2026-12-19T00:25:00Z",
+      "text": "This check is the first to grade without BuildWatch's tests (site owner, 18 Dec): JAXE (was 3 of 6) and VIvidia (1 of 6) fall to 0 of 6, as nothing else measures them yet; larp-dilih and asda-nvidia, known only from BuildWatch, are no longer listed; Darner (166 RT-on PortWatch reports, ray tracing 46%) and ReVIctory (83 reports, 51%) leave the RT-off-only and under 20 fps lists, where BuildWatch's figures had put them, for the 0 of 6 watchlist."
     },
     {
       "t": "2026-12-18T06:25:00Z",
@@ -1337,6 +1345,36 @@
       "platforms": null,
       "skeptic": "No figures taken: the README of the GTA HUB copy (read 18 Dec) states none.",
       "note": "No figures: this entry only links a readable copy of PengVIn's Radicle repo on GTA HUB (same main as the GitHub mirror, plus its unstable branch and release tags), added at the site owner's request on 18 Dec 2026, as this session's network refuses Radicle."
+    },
+    {
+      "name": "vesper",
+      "repo": "monte-alt/vesper",
+      "checkedAt": "2026-12-19T00:25:00Z",
+      "sourceUrl": "https://github.com/monte-alt/vesper#benchmarks",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 40.2,
+      "low1": 21.6,
+      "maxFrameMs": null,
+      "vram": null,
+      "ram": null,
+      "rt": "partial",
+      "rtNote": "Its README's own benchmark is measured with hardware ray tracing on (1440p native, no upscaling, no frame generation), and the tester's run it shows has a scene marked RT; it does not say the lighting matches the console",
+      "artefacts": null,
+      "artefactNote": "Not described: the README says its own visual checks pass and lists only slower texture streaming in the first session and a brief pause right after loading a save",
+      "stability": null,
+      "stabilityNote": "No crash rate stated; its known issues say occasional GPU crashes (device removed or hung) can still happen on some setups",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "AMD"
+        ]
+      },
+      "fpsRt": "on",
+      "skeptic": "Took 40.2 fps, the slowest figure stated with ray tracing on: the 'Urban Sunset (RT)' scene of a community tester's 7-scene launcher benchmark shown in the README (Console profile, v1.0.0, Radeon RX 9070, Ryzen 7 7800X3D), the only scene of that run marked RT; its other scenes (39.1 to 51.1 fps) do not state the RT state and are not used. The developer's v1.1.0 5-scene suite (1440p native, hardware RT, no upscaling or frame generation, Radeon RX 9070 XT 16 GB, Ryzen 7 5800X3D, Windows 11) gives a 42.36 fps composite. Both are averages, not medians. 1% lows: 21.6 fps, the same scene's (99th percentile 46.4 ms); the developer's suite gives 23.64 (99th percentile 42.3 ms, 0.1% low 19.74). No longest frame is stated: the suite reports no hitch of 100 ms or more, which is not a worst frame time, so it is left empty. VRAM and RAM in use are not stated (16 GB and 32 GB are the cards' and PCs' sizes). No frame generation in either run. RT counted as partial: it does not say the lighting matches the console. PortWatch's 40 RT-on reports grade this build; the README is a second evaluation and cannot make it playable.",
+      "note": "Self-reported in the project's README: the developer's v1.1.0 benchmark on one PC (Radeon RX 9070 XT 16 GB, Ryzen 7 5800X3D, Windows 11) at 1440p native with hardware ray tracing on, and a community tester's v1.0.0 launcher benchmark on a Radeon RX 9070; averages over short benchmark scenes, rendered frames only; unverified."
     }
   ],
   "watchlist": [],

@@ -33,6 +33,14 @@
     {
       "t": "2026-12-18T19:25:00Z",
       "text": "The site owner had PengVIn's row link to a readable copy of its Radicle repo on GTA HUB (main, unstable branch and release tags; its README states no figures); its grade is unchanged at 5 of 6. The owner also cut the check to two runs a day: the crash rate's 3-run average now spans about a day instead of 9 hours, and a leader note now needs about 12 hours at the top."
+    },
+    {
+      "t": "2026-12-19T00:30:00Z",
+      "text": "00:08 check, the first graded without BuildWatch (your change of 18 Dec): JAXE falls from 3 to 0 of 6 and VIvidia from 1 to 0, larp-dilih and asda-nvidia (known only from BuildWatch) are no longer listed, and Darner and ReVIctory move from the RT-off-only and under 20 fps lists to the 0 of 6 watchlist. PengVIn still leads at 5 of 6, now on 78 RT-on reports (33.6 fps median, needs 35), and released 0.3.0; no leader note, as your pinned note of 18 Dec already names it leader. Palmline enters the standings at 3 of 6 (26 reports); LarpRTX and vesper are active again."
+    },
+    {
+      "t": "2026-12-19T00:30:00Z",
+      "text": "Daily summary for 19 Dec written (PengVIn 0.3.0, funk-larp 1.7.0 work, clancy-larp 1.9.9, Palmline, mothercore). scripts/daily_input.py stopped on PengVIn's Radicle address, so this run ran it through a wrapper that reads PengVIn's GTA HUB copy instead, without changing the script. Hardware tracks: 4 items (a vodka tester's 6 GB run with ray tracing on at 25-30 fps on foot, three 8 GB reports and proposals). vesper's README gives 1% lows with ray tracing on (21.6 fps), added as a second evaluation; RT watch found nothing."
     }
   ],
   "decisions": [
@@ -46,9 +54,11 @@
     },
     {
       "since": "2026-12-14",
-      "status": "open",
+      "status": "settled",
       "text": "The same 5 BuildWatch tests (larpcity, JAXE, larp-dilih, Darner, mandy) have been listed as waiting to be graded for 14 runs. Checked on 14 Dec, 12:15 UTC: all 5 are already graded in buildwatch.json at BuildWatch's current test dates. update.py lists them because it matches a test to its grade by BuildWatch's link, and these 5 link to addresses outside GitHub or to a releases page, which never equal the repo in the grade. Grading them again would not empty the list.",
-      "recommend": "Let update.py also match a BuildWatch test to its grade by BuildWatch's name (bwName). It is a script change, so it needs your OK."
+      "recommend": "Let update.py also match a BuildWatch test to its grade by BuildWatch's name (bwName). It is a script change, so it needs your OK.",
+      "settledAt": "2026-12-19T00:30:00Z",
+      "decided": "Moot since BuildWatch shut down (site owner, 18 Dec): its data is no longer fetched or graded, so no test is listed as pending."
     },
     {
       "since": "2026-12-14",
@@ -82,9 +92,11 @@
     },
     {
       "since": "2026-12-14",
-      "status": "open",
+      "status": "settled",
       "text": "BuildWatch sometimes answers with a 'One moment, please...' check page instead of its data (2 of 3 tries at 18:10 UTC on 14 Dec), so update.py falls back to its cached copy and new BuildWatch tests wait for a later run. The 18:08 run got the live data on its third run of update.py.",
-      "recommend": "Let update.py retry BuildWatch two or three times when it gets a web page instead of builds.js. It is a script change, so it needs your OK."
+      "recommend": "Let update.py retry BuildWatch two or three times when it gets a web page instead of builds.js. It is a script change, so it needs your OK.",
+      "settledAt": "2026-12-19T00:30:00Z",
+      "decided": "Moot since BuildWatch shut down (site owner, 18 Dec): update.py no longer fetches it."
     },
     {
       "since": "2026-12-15",
@@ -150,15 +162,29 @@
     },
     {
       "since": "2026-12-18",
-      "status": "open",
+      "status": "settled",
       "text": "BuildWatch has shut down (site replaced by a farewell page on 17-18 Dec; domain to close within 7 days). update.py keeps using its cached copy of 16 Dec, so BuildWatch's last tests still grade 3 builds (JAXE 3 of 6, larp-dilih 2 of 6, VIvidia 1 of 6), are shown as a second evaluation for others, and count for a quarter of the picture rating of 5 builds (vodka, larp-more-better, JAXE, larp-dilih, LarpCity). Those tests are of versions from 7 to 16 Dec and will never be repeated. The open decisions on BuildWatch's check page and its always-pending tests no longer matter once this is settled.",
-      "recommend": "Treat BuildWatch as an ended source, like vuyp: keep its last tests on record with their dates but stop grading from them, and share the picture weights between PortWatch and actiVIty. Builds under 25 RT-on PortWatch reports would then rest on actiVIty, To watch or their README. It is a rule and script change, so it needs your OK; until then nothing changes."
+      "recommend": "Treat BuildWatch as an ended source, like vuyp: keep its last tests on record with their dates but stop grading from them, and share the picture weights between PortWatch and actiVIty. Builds under 25 RT-on PortWatch reports would then rest on actiVIty, To watch or their README. It is a rule and script change, so it needs your OK; until then nothing changes.",
+      "settledAt": "2026-12-19T00:30:00Z",
+      "decided": "The site owner stopped using BuildWatch on 18 Dec (BUILDWATCH_ACTIVE = False in update.py, CLAUDE.md updated): its tests stay on file but are no longer graded, and the picture average is now PortWatch 2/3 and actiVIty 1/3. The 00:08 check on 19 Dec is the first graded without them."
     },
     {
       "since": "2026-12-18",
       "status": "open",
       "text": "larp-more-better (3 of 6) released v0.7.0-experimental at 06:02 UTC on 18 Dec as a tag on a commit that is on no branch. The activity check reads the newest commit on any branch, not tags, so it still sees 17 Dec, 22:06 UTC, and the build will leave the standings at about 22:06 UTC on 19 Dec instead of 06:02 on 20 Dec unless it pushes again. CLAUDE.md counts a push to any branch; it does not say whether a release pushed only as a tag counts.",
       "recommend": "Count the newest tagged commit as well as branches when reading activity over git. It is a script change, so it needs your OK."
+    },
+    {
+      "since": "2026-12-19",
+      "text": "scripts/daily_input.py stops with an error when a top project's repo is not an owner/name address: today PengVIn's Radicle address (rad:...), so the daily summary's input could not be collected as is. This run wrapped the script so it read PengVIn's GTA HUB copy (the link you chose for its row) and left the script unchanged; every daily run will need that while PengVIn is in the top 8.",
+      "recommend": "Let daily_input.py use a project's GTA HUB link or gitUrls when its repo is not owner/name, and skip it if it has none. It is a script change, so it needs your OK.",
+      "status": "open"
+    },
+    {
+      "since": "2026-12-19",
+      "text": "With two runs a day, this run fired at 00:08 UTC (01:08 Paris). The evening summary is sent by the first run at or after 19:00 Paris, so if the two runs are 00:08 and 12:08 UTC, none qualifies and no summary would ever be sent. Also, the crash rule's text on the site still says its 3-run average spans 'about 9 hours' (it now spans about a day), and CLAUDE.md still says runs are every 6 hours.",
+      "recommend": "Keep one run at 18:08 UTC (19:08 Paris in winter), or say which run should send the summary; and allow updating the 'about 9 hours' wording in update.py.",
+      "status": "open"
     }
   ]
 }
