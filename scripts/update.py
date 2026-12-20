@@ -16,7 +16,7 @@ BuildWatch's scores and status labels are never used either.
 Standard library only. Run from the repo root:  python3 scripts/update.py
 """
 import tempfile
-import json, os, re, subprocess, sys, datetime, urllib.parse
+import json, os, re, subprocess, sys, datetime, statistics, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import timeline
 import hardware
@@ -605,6 +605,57 @@ def grade_activity(a):
     return m, checks
 
 
+ACT_LOW_RUNS = 3   # site owner (20 Dec 2026): actiVIty's 1% lows count from the median of at least 3 fair-test runs
+
+
+def frame_rule_rest(best, evals, verdict):
+    """Site owner (20 Dec 2026): since BuildWatch shut down, the 1% lows of a PortWatch-graded build whose median passes
+    come from actiVIty's fair-test runs (median of the runs' 1% lows, at least ACT_LOW_RUNS runs; improbable and old-test
+    runs are already left out), and its worst frame from actiVIty's per-frame logs or a hand-checked entry's stated
+    worst frame (the worst wins). Where these give nothing, the site owner's own verdict decides: manual.json ->
+    projectInfo[<repo>].fpsVerdict = {"met": true|false, "since", "text"}, on the 1% lows and frame spike parts."""
+    c, m = best["checks"]["fps"], best["metrics"]
+    med = m.get("medianFps")
+    if c["state"] != "unknown" or med is None or med < MEDIAN_MIN or m.get("low1") is not None:
+        return
+    runs = [r for ev in evals if ev["source"] == "activity" for r in ev["metrics"].get("runs") or []]
+    lows = [r["low1Fps"] for r in runs if r.get("low1Fps") is not None]
+    spikes = [(r["longestMs"], "actiVIty's per-frame logs") for r in runs if r.get("longestMs") is not None]
+    spikes += [(ev["metrics"]["maxFrameMs"], "a hand-checked report") for ev in evals
+               if ev["source"] == "manual" and ev["metrics"].get("maxFrameMs") is not None]
+    parts, missing = [f"Median {med:g} fps with RT on"], []
+    low_state = spike_state = "unknown"
+    if len(lows) >= ACT_LOW_RUNS:
+        low = round(statistics.median(lows), 1)
+        m["low1"], m["low1Source"] = low, f"actiVIty: median of {len(lows)} fair-test runs"
+        low_state = "pass" if low >= LOW_MIN else "fail"
+        parts.append(f"1% lows {low:g} fps (median of {len(lows)} actiVIty fair-test runs)" + ("" if low_state == "pass" else f", needs {LOW_MIN:g}"))
+    if spikes:
+        worst, src = max(spikes)
+        m["maxFrameMs"] = worst
+        spike_state = "pass" if worst <= SPIKE_MAX_MS else "fail"
+        parts.append(f"worst frame {worst:g} ms ({src})" + ("" if spike_state == "pass" else f", over {SPIKE_MAX_MS:g} ms outside loading menus"))
+    owner = verdict if verdict and isinstance(verdict.get("met"), bool) else None
+    if owner and "unknown" in (low_state, spike_state):
+        st = "pass" if owner["met"] else "fail"
+        what = " and ".join(w for w, s in (("1% lows", low_state), ("frame spikes", spike_state)) if s == "unknown")
+        parts.append(f"{what}: site owner's verdict, {'met' if owner['met'] else 'not met'}"
+                     + (f" ({owner['since']})" if owner.get("since") else "") + (f": {owner['text']}" if owner.get("text") else ""))
+        low_state = st if low_state == "unknown" else low_state
+        spike_state = st if spike_state == "unknown" else spike_state
+    if low_state == "unknown":
+        missing.append(f"1% lows not measured (needs {LOW_MIN:g} fps; actiVIty has fewer than {ACT_LOW_RUNS} fair-test runs)")
+    if spike_state == "unknown":
+        missing.append(f"worst frame time not known (needs no spike over {SPIKE_MAX_MS:g} ms outside loading menus)")
+    why = "; ".join(parts + missing)
+    if "fail" in (low_state, spike_state):
+        best["checks"]["fps"] = chk("fail", why)
+    elif low_state == spike_state == "pass" and (m.get("reportsRtOn") or 0) >= WATCH_MIN:
+        best["checks"]["fps"] = chk("pass", why)
+    else:
+        best["checks"]["fps"] = chk("unknown", why)
+
+
 def picture_blend(p, bw_graphics):
     """Site owner (11 Dec, reweighted 18 Dec): picture = weighted average of PortWatch's RT-on picture rating (2/3, from
     15+ RT-on reports) and actiVIty's fidelity (1/3), over the sources that have one (BuildWatch's rating dropped).
@@ -856,6 +907,9 @@ def main():
                         p[k].append(v)
     # Site owner's per-project facts (e.g. "Linux first"): badges shown next to the name, extra tested-on systems.
     owner_tests_other = []
+    # Site owner's verdict on the 1% lows and frame spike parts of the frame rate rule where actiVIty has no figures (20 Dec).
+    fps_verdicts = {ALIASES.get(k.lower(), k.lower()): info["fpsVerdict"]
+                    for k, info in (manual.get("projectInfo") or {}).items() if info.get("fpsVerdict")}
     for k, info in (manual.get("projectInfo") or {}).items():
         p = projects.get(ALIASES.get(k.lower(), k.lower()))
         if p is None and info.get("ownerTests"):
@@ -931,6 +985,9 @@ def main():
             mx = ev["metrics"].get("maxFrameMs") if ev["source"] == "activity" else None
             if ev is not best and mx and mx > SPIKE_MAX_MS and best["checks"]["fps"]["state"] != "fail":
                 best["checks"]["fps"] = chk("fail", best["checks"]["fps"]["why"] + "; actiVIty: " + ev["checks"]["fps"]["why"])
+        # Site owner (20 Dec): 1% lows and worst frame of a PortWatch-graded build from actiVIty, else the owner's verdict.
+        if best["source"] == "portwatch":
+            frame_rule_rest(best, p["evaluations"], fps_verdicts.get(p["id"]))
         # Picture rule from the weighted average of PortWatch, BuildWatch and actiVIty (site owner, 11 Dec).
         blend = picture_blend(p, bw_graphics.get(key_of(p["name"], p.get("repo"))))
         if blend:

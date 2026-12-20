@@ -123,7 +123,8 @@ since 11 Dec 2026 runs a "fair test": Series S settings, ray tracing at its lowe
   and PortWatch's weak-feature floor still applies. This is the one place BuildWatch's own rating is used.
 - **Frame pacing** (share of frames under 50 ms) is shown per run. A longest frame over 150 ms in a **per-frame** log
   (PresentMon) fails the frame rate rule; frame times "estimated from per-second samples" cannot show spikes.
-- Its frame rates come from single cards: shown, never graded, never used for the inclusion threshold (30 fps).
+- Its frame rates come from single cards: shown, never graded, never used for the inclusion threshold (30 fps). Its
+  1% lows and longest frames are graded for PortWatch builds (see "1% lows after BuildWatch").
 - An actiVIty-only build can only be "claimed", never "playable". Builds hosted outside GitHub get their host as a git
   home (`gitUrls`); `gitsrc.head_date` falls back to the host's Forgejo API when git over HTTP is refused.
 - **Repo corrections (site owner, 14 Dec 2026):** `manual.json` → `activityRepos` maps an actiVIty build id to the repo
@@ -135,6 +136,13 @@ since 11 Dec 2026 runs a "fair test": Series S settings, ray tracing at its lowe
 **1% lows (site owner, 6 Dec 2026):** 1% lows come from BuildWatch's "99th percentile" frame time in ms (1% low fps = 1000 / ms).
 When a BuildWatch test states it, put it in that entry's `p99Ms` in `data/buildwatch.json` (never estimate; skip if not stated).
 `update.py` uses it for PortWatch-graded builds and BuildWatch entries; without it the page says 1% lows are waiting for BuildWatch.
+**1% lows after BuildWatch (site owner, 20 Dec 2026):** for a PortWatch-graded build whose median passes, `update.py`
+(`frame_rule_rest`) takes the 1% lows from actiVIty's fair-test runs (the median of the runs' 1% lows, at least 3 runs,
+`ACT_LOW_RUNS`; improbable and old-test runs left out) and the worst frame from actiVIty's per-frame logs or a hand-checked
+entry's `maxFrameMs` (the worst wins). Where these give nothing, the site owner says whether the rule is met:
+`manual.json` → `projectInfo[<repo>].fpsVerdict` = `{"met": true|false, "since", "text"}`, covering the 1% lows and frame
+spike parts. Only the site owner sets or changes a verdict (first: PengVIn, not met on 20 Dec, from Reddit reports of
+21-23 fps lows); the owner watches Reddit, which the cloud check cannot read. Never set one from a lead you found.
 
 ## Each run
 1. `python3 scripts/update.py`. It fetches PortWatch Lab (the site, which may return 403 from cloud machines, and the copy PortWatch commits to
