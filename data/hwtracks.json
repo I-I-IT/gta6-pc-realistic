@@ -1,6 +1,6 @@
 {
   "about": "Hardware support tracks (site owner, 8 Dec 2026), kept by hand by the scheduled check from tracked projects' issues and pull requests (scripts/hw_watch.py finds leads). Plain-language summaries, repo links only, figures are the authors' or testers' own with their RT state. Never graded. See CLAUDE.md.",
-  "checkedAt": "2026-12-19T00:25:00Z",
+  "checkedAt": "2026-12-20T00:21:18Z",
   "reddit": {
     "reachable": false,
     "note": "Reddit is not read yet: the cloud check cannot reach it."
@@ -77,6 +77,33 @@
         "note": "Its README's own figure (v0.4.0, a 120-second open-world run on the Series S preset, 1080p from a 720p render, no frame generation; 1% lows 23.4 fps), unverified. A tester on the same card reports 18-26 fps on the heavier Series X preset with the RT state not stated."
       },
       "items": [
+        {
+          "date": "2026-12-19",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 4428,
+          "state": "open",
+          "text": "On an RTX 4060 Ti 8 GB (1080p, Series S profile, ray reconstruction on), a tester measured vodka 0.8.1 against 0.7.7 on the same route and save: a slightly lower frame rate and twice as many hitches, so driving stops and starts every few seconds."
+        },
+        {
+          "date": "2026-12-19",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 4450,
+          "state": "open",
+          "text": "On RTX 5060 8 GB cards, a tester reports that vodka 0.8.1 fills video memory as soon as the game starts and keeps growing over a 3-hour session, until stutter becomes severe (longest frame up from 35 to 208 ms; frame generation on, RT state not stated). A restart helps for a while; they see it on several 8 GB PCs."
+        },
+        {
+          "date": "2026-12-19",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 4399,
+          "state": "open",
+          "text": "On an RX 6600 8 GB, vodka 0.8.1 now gets into the world with hardware ray tracing on (0.7.7 crashed at the first frame with it), and a tester averaged 27.1 fps over the first 53 minutes (Series S profile, 1080p, 30 fps cap, no frame generation, textures two steps down). Then video memory went over the card's budget and the frame rate fell to about 9.5 fps and stayed there until a restart, without a crash."
+        },
         {
           "date": "2026-12-18",
           "project": "clancy-larp",
@@ -514,6 +541,15 @@
         "note": "A tester's report in its issues (v0.8.5, 1080p from a 720p FSR render, no frame generation): a 30 fps median capped at 30, 1% lows 9.8, over a session of about 9 hours without a crash, but textures take 20-40 seconds to sharpen and the phone can hang the game; RT state not stated; unverified. Before: MiniXS on an RTX 3060 Laptop 6 GB, a 27.0 fps median with RT off over about a minute, ending in a crash."
       },
       "items": [
+        {
+          "date": "2026-12-19",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 4348,
+          "state": "open",
+          "text": "On an RTX 3050 Ti Laptop 4 GB, a tester shares a vodka 0.8.1 settings profile that gets into the game at about 10-15 fps (720p from a 432x240 DLSS render, quarter textures, no frame generation; RT state not stated). The picture is very rough and heavy scenes stutter, as the game still wants more video memory than the card has."
+        },
         {
           "date": "2026-12-18",
           "project": "vodka",
