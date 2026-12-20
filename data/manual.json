@@ -1,11 +1,15 @@
 {
-  "lastCheck": "2026-12-20T00:25:33Z",
+  "lastCheck": "2026-12-20T12:30:00Z",
   "notes": [
     {
       "t": "2026-12-18T20:00:00Z",
       "pinned": true,
       "title": "News, 18 Dec",
       "text": "Buildwatch has shut down, ActiVIty has resumed activity after a low-activity period, and PengVIn (read Penguin I guess, from VIctory-xmem creator and only available on Linux) is the new clear leader. It nears 35 FPS, with excellent graphics (according to Portwatch). A Nvidia version is in the works, but no Windows version : install Linux in dual-boot (Bazite or CachyOS are good choice for gamers), put your game copy on a new partition you can access from both Linux and Windows. Somme Reddit reports seem to confirm the excellent perf of this fork, but we will need to wait to confirm it's a leapfrog. The Vodka has been emotied, long live the Penguin"
+    },
+    {
+      "t": "2026-12-20T12:30:00Z",
+      "text": "tequila (neon-agi/tequila), an AMD APU-focused build that is a separate project from recompdev/tequila despite the shared name, returns from the RT-off-only list to the To watch tab: its v3.0.0 README now gives benchmarks with ray tracing on (slowest preset, 4K output from 1440p: 27.5 fps median, 1% lows down to 15.13 fps, 10.3 GB VRAM, on one Radeon 8060S APU; unverified). Its 21 RT-on PortWatch reports grade it at 0 of 6 for now: 60% of RT-on testers say the ray tracing works (needs 70%) and it crashes 0.54 times an hour over the last 3 checks (limit 0.25)."
     },
     {
       "t": "2026-12-19T00:25:00Z",
@@ -118,10 +122,6 @@
     {
       "t": "2026-12-13T18:25:00Z",
       "text": "vodka-rdna (VGLALALA/vodka-rdna, an AMD fork of VODKA) reaches 28 RT-on PortWatch reports and enters the standings at 2 of 6: 28.2 fps median with RT on, under 35; its ray tracing rating of 0.76 and picture rating of 0.80 from RT-on reports and about 1.3 crashes an hour with RT on fail, while its VRAM (11.7 GB) and RAM (10 GB) pass."
-    },
-    {
-      "t": "2026-12-13T15:25:00Z",
-      "text": "MiniXS (Androtim/MiniXS, 131 RT-on PortWatch reports) leads again, alone, at 4 of the 6 rules: vodka's ray tracing rating from RT-on reports slips to 0.79, just under the 0.80 mark for console quality, so vodka drops to 3 of 6 (27.0 fps median with RT on). MiniXS's median with RT on is 25.1 fps, still well short of 35. Two builds reach 25 RT-on PortWatch reports and enter the standings: kestrel-next (niansi12580/kestrel-next) at 4 of 6 (23.6 fps median with RT on; ray tracing, picture, VRAM and RAM pass, but it crashes about 1.9 times an hour with RT on) and ReVIve (VictoryX-dev/VictoryX) at 3 of 6 (25.2 fps; its picture rating of 0.83 and 0.36 crashes per hour fail)."
     }
   ],
   "entries": [
@@ -1100,32 +1100,33 @@
     {
       "name": "tequila",
       "repo": "neon-agi/tequila",
-      "checkedAt": "2026-12-17T06:14:00Z",
+      "checkedAt": "2026-12-20T12:17:00Z",
       "sourceUrl": "https://github.com/neon-agi/tequila#benchmarks",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
-      "medianFps": 18.1,
-      "low1": null,
+      "medianFps": 27.5,
+      "low1": 15.13,
       "maxFrameMs": null,
-      "vram": 12.1,
-      "ram": 9.4,
-      "rt": null,
-      "rtNote": "Hardware ray tracing is required and, by its FAQ, switched on automatically on cards that support it, but its benchmark tables do not say ray tracing was on",
+      "vram": 10.26,
+      "ram": 9.21,
+      "rt": "partial",
+      "rtNote": "Its v3.0.0 benchmarks run with ray tracing on, and it calls its settings lossless Series X ones (global illumination medium): a claim about settings, not that the RT lighting was checked against the console; 6 of 10 PortWatch RT-on ratings say its ray tracing works (needs 70%)",
       "artefacts": null,
-      "artefactNote": "Not stated for its default settings; it warns that global illumination at low makes objects flicker, and that the HUD wobbles with frame generation as a Series X",
+      "artefactNote": "Not described in its v3.0 README",
       "stability": null,
-      "stabilityNote": "No crash rate stated; its 2 h 26 min session at 1440p reports no crash (one session)",
+      "stabilityNote": "No crash rate stated; its benchmarks are 70-second runs that ended without errors",
       "platforms": {
         "os": [
           "Windows"
         ],
         "gpu": [
-          "AMD"
+          "AMD",
+          "NVIDIA"
         ]
       },
-      "fpsRt": null,
-      "skeptic": "Took 18.1 fps, the slowest figure its README states (v2.13, re-read 17 Dec after its repo history was restarted): its 4K output test (1440p render, FSR 3.1.6 Quality, frame generation off) in its densest scenes (10,000+ draws), on one Radeon 8060S APU; not the 27.2 fps (1440p output) or 30.6 fps (1080p output) of the same scenes, nor the 57.5 to 87.1 fps with frame generation. Its 99th-percentile frame times (up to 95.7 ms at 4K) are not a worst frame. Ray tracing is on by default in this larp-amd-based build (its FAQ), but the benchmark section does not say it was on for those runs, so the figure is RT state not stated and the project stays out of the standings (as for vigilante). VRAM is the 12.1 GB median use of the GPU's memory pool at 1440p on a unified-memory APU (no peak given); RAM the 9.4 GB top of its 1080p range. A README cannot make a build playable.",
-      "note": "Self-reported by the developer on one AMD Ryzen AI Max+ 392 with Radeon 8060S graphics (32 GB unified memory, 16 GB set aside for the GPU, Windows 11), frame generation off, RT state not stated; a larp-amd and LarpCity-based build for AMD APUs, handhelds and Radeon cards; unverified."
+      "fpsRt": "on",
+      "skeptic": "Took 27.5 fps, the median of its slowest preset with ray tracing on: the 36.32 ms median frame time (1000 / 36.32) of its v3.0.0 4K Quality benchmark (1440p internal, FSR 3.1.6 Quality, frame generation off, RT on, global illumination medium), a 70-second PresentMon run from one save with a warm cache, on its one Radeon 8060S APU (Ryzen AI Max+ 392, 16 GB set aside for the GPU); that run's average is 28.84 fps. Not the 1440p (43.59 fps average) or 1080p (51.75 fps) presets. 1% lows: 15.13 fps, the worst stated (1440p preset; 16.73 at 4K). No worst frame is stated, so the spike figure is left empty, though its 0.1% lows (5.80 fps at 4K, 6.92 at 1440p) point to frames of about 145 to 172 ms. VRAM: 10.26 GB, the 4K run's peak use of the GPU's dedicated memory (L1) on a unified-memory APU; RAM: 9.21 GB, that run's peak. Its older figures (18.1 fps at 4K in v2.13, and an earlier version's 2 h 26 min session) did not say ray tracing was on and are no longer used. RT counted as partial: lossless Series X settings are claimed, not checked, and PortWatch's few RT-on ratings disagree. A separate project from recompdev/tequila despite the shared name (own history since 17 Dec). 21 RT-on PortWatch reports, which publish no frame rate. A README cannot make a build playable.",
+      "note": "Self-reported by the developer: v3.0.0 PresentMon benchmarks on one AMD Ryzen AI Max+ 392 with Radeon 8060S graphics (16 GB set aside for the GPU, Windows 11) with ray tracing on, FSR 3.1.6 Quality and frame generation off: 28.84 fps average at 4K output, 43.59 at 1440p and 51.75 at 1080p, 70-second runs from one save; an AMD APU-focused build, separate from recompdev/tequila; unverified."
     },
     {
       "name": "Omega-VI",
@@ -1399,6 +1400,36 @@
       "platforms": null,
       "skeptic": "No figures taken: the repo could not be read (not found).",
       "note": "No figures: this entry only keeps PortWatch's Smoothlarp build tied to its repo, whose link PortWatch dropped on 20 Dec 2026 after the repo went (not found)."
+    },
+    {
+      "name": "VDL-FSR",
+      "repo": "HJY-hajiyang/VDL-FSR",
+      "checkedAt": "2026-12-20T12:17:00Z",
+      "sourceUrl": "https://github.com/HJY-hajiyang/VDL-FSR#measured-performance-rx-9070-xess-4",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 39.0,
+      "low1": null,
+      "maxFrameMs": null,
+      "vram": null,
+      "ram": null,
+      "rt": null,
+      "rtNote": "Hardware ray tracing is required and its fixes mention ray tracing, but its measured figures do not say ray tracing was on",
+      "artefacts": null,
+      "artefactNote": "Not described; it warns that its experimental 6x frame generation may show pacing issues or artefacts",
+      "stability": null,
+      "stabilityNote": "No crash rate stated",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "AMD"
+        ]
+      },
+      "fpsRt": null,
+      "skeptic": "Took 39.0 fps, the lowest rendered frame rate its README states: real (rendered) presents a second in its XeSS 3x frame generation run, on one Radeon RX 9070 16 GB with a Ryzen 7 9700X at 2560x1440 native. Every figure it gives comes from a 'high but stable' log window picked from local runs (not a controlled benchmark; scene and settings not normalised), so these are near-peak windows and busier scenes could only be slower. Not the 167.7 output pictures a second (frame generation), nor the 51.0 fps 'Off' row, which it calls an estimate it did not measure. Its pacing gaps (up to 56.3 ms) are between presented pictures over one short window, not a worst frame, so the spike figure is left empty. None of its figures says whether ray tracing was on, so the figure is RT state not stated and the project stays out of the standings. 16 GB and 32 GB are the test PC's card and memory sizes, not usage. 4 PortWatch reports, too few to grade. A README cannot make a build playable.",
+      "note": "Self-reported by the developer: log windows from local runs on one PC (Radeon RX 9070 16 GB, Ryzen 7 9700X, 32 GB, Windows) at 2560x1440 native with XeSS frame generation at 2x to 4x, 39.0 to 43.2 rendered fps; RT state not stated; an AMD-focused fork of the VODKA / larp layer; unverified."
     }
   ],
   "watchlist": [],

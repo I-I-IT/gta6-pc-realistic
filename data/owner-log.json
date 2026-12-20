@@ -34,7 +34,20 @@
       "text": "Nothing is playable yet: mothercore leads at 3 of 6, claimed on actiVIty's fair test alone; the day's biggest change was your new RT figure, which only ReVIve passes among builds with 25+ testers, so vodka and MiniXS fell from 4 to 3 of 6.\n\nToday:\n- Best builds graded by PortWatch's testers, all at 3 of 6: victory-bogdy (up from 1: PortWatch now gives its memory use; its V2.3 README says 22.3 fps with RT on in dense scenes), vodka (27.0 fps median with RT on), ReVIve, larp-amd (passed the crash rule for the first time) and MiniXS. None is near 35 fps.\n- mothercore has led two checks in a row, so a leader note was written; its own runs fail frame rate and RT.\n- vodka v0.7.2 drew black squares over the ground and shadows on RTX 40 cards; v0.7.3 fixes it (same day). BuildWatch's v0.7.2 test: 28.9 fps median, a 775 ms spike.\n- Whiskey is gone (account deleted). New: RadeonVI and VIvid-8GB (1 of 6), Dagorhir (0 of 6). tequila is new on PortWatch, left out: its README does not say RT was on.\n- Project-Kovak down to 0 of 6 (lighting rating 0.71). clancy-larp went in and out of the standings as PortWatch added and dropped its RT-on frame rate.\n- GIMZZY (4.7 update) now uses its GTA HUB repo (your fix).\n\nNeeds your input:\n- Claimed builds leading (clancy-larp, now mothercore): apply PortWatch's and README fails to actiVIty-graded builds. Recommend yes.\n- 5 BuildWatch tests always listed as pending: match them by BuildWatch's name. Recommend yes.\n- 4 addresses outside GitHub never pass the activity check: skip them there; keep or drop OceanDrive (its site is blocked here), or allow oceanport.site.\n- BuildWatch sometimes serves a check page: let update.py retry. Recommend yes.\n- Gimmzy and GIMZZY (4.7 update) look like one build: merge if you confirm.\n- Returns to the standings flip: use the two-run wait for those notes too.\n- Proposals on hold: start with a log of repos already read.\n\nCould not do: OceanDrive's site was refused by this session's network all day, so its activity is never seen; BuildWatch's data came from the cached copy on some runs until a retry got through."
     }
   ],
-  "observations": [],
+  "observations": [
+    {
+      "t": "2026-12-20T12:30:00Z",
+      "text": "PengVIn still leads at 5 of 6 on 161 RT-on PortWatch reports (up from 144); its median rose to 34.9 fps with RT on, 0.1 short of 35. Even at 35 the frame rate rule would stay unknown, as no 1% lows or worst frame are on record for it. Its repo copy got new unstable builds today (frame pacing, an RDNA 4 ray tracing crash fix), with no figures."
+    },
+    {
+      "t": "2026-12-20T12:30:00Z",
+      "text": "larpcity (27 RT-on reports, retired on PortWatch) fell from 33.1 to 29.7 fps median as PortWatch recalculated it and left the standings for the under 30 fps list. Palmline went inactive (no push since 18 Dec, 12:18 UTC). DarlingLucia is active again but stays under 30 fps (26.3). yotikz fell to 1 of 6 as PortWatch stopped publishing its picture rating."
+    },
+    {
+      "t": "2026-12-20T12:30:00Z",
+      "text": "neon-agi/tequila's v3.0.0 README gives benchmarks with ray tracing on, so it returned from the RT-off-only list to the To watch tab (0 of 6 on 21 reports; its README: 27.5 fps median at 4K output). It is a separate project from recompdev/tequila (own history since 17 Dec); earlier checks called it tequila's old repo. New on PortWatch: VDL-FSR (4 reports), whose README figures do not say RT was on, so it is listed as RT-off only. Read with no new RT-on figures: tequila 0.5.0, Vertex 3.1.6-3.1.7, vodka-rdna 1.5.0-pre.2, mothercore, Flint-VI (branches only), DarlingLucia."
+    }
+  ],
   "decisions": [
     {
       "since": "2026-12-14",
@@ -183,6 +196,12 @@
       "status": "open",
       "text": "Vertex (2 of 6 on actiVIty's fair test, at git.gtahub.st/proneon/Vertex) is the same project as the gone GitHub repo proneonn/Vertex, which vuyp listed until 27 Nov. Aliasing them, as CLAUDE.md says for a moved project, merges vuyp's frozen evaluation (6.9 fps, RT state not stated); update.py counts that figure when it looks for frame rates and, finding none with RT on, moves Vertex to the RT-off-only list. So the two rows stay apart: the old one is listed as gone.",
       "recommend": "Let update.py ignore vuyp's frozen figures when deciding whether a project has only RT-off frame rates (they never count elsewhere); the next run can then add the alias so Vertex's history merges. It is a script change, so it needs your OK."
+    },
+    {
+      "since": "2026-12-20",
+      "status": "open",
+      "text": "Two separate projects are both called tequila on the page: recompdev/tequila (2 of 6 in the standings, graded by actiVIty) and neon-agi/tequila (To watch, PortWatch's 'tequila' build). They have separate histories and version lines (0.5.0 against 3.0.1), so readers can easily mix them up.",
+      "recommend": "Let the checks show the neon-agi one as 'TEQUILA (neon-agi)' through its manual.json name, or have the page add the owner next to any name two projects share (an index.html change)."
     }
   ]
 }
