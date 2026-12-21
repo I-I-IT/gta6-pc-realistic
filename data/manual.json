@@ -1,5 +1,5 @@
 {
-  "lastCheck": "2026-12-21T00:20:27Z",
+  "lastCheck": "2026-12-21T12:45:00Z",
   "notes": [
     {
       "t": "2026-12-18T20:00:00Z",
@@ -638,7 +638,7 @@
     {
       "name": "LimberDev",
       "repo": "rxmanocontact-del/LimberDev-main",
-      "checkedAt": "2026-12-10T18:10:00Z",
+      "checkedAt": "2026-12-21T12:40:00Z",
       "sourceUrl": "https://github.com/rxmanocontact-del/LimberDev-main#performance-snapshot-and-known-limitations",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
@@ -660,7 +660,7 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took 26 fps, the low end of the 'mostly 26 to 30 rendered fps' it states for the opening areas (Series X profile, 1440p with DLSS Quality, one RTX 4060 Ti PC); frame-generated output is not counted, as the README itself says. The game's own ray tracing does not work in that setup, so the figure is with RT off and the project stays out of the standings. Its earlier 15 to 17 fps Series S baseline is from an older build and not used. 16 GB is the test PC's installed RAM, not usage; no VRAM use is stated.",
+      "skeptic": "Took 26 fps, the low end of the 'mostly 26 to 30 rendered fps' it states for the opening areas (Series X profile, 1440p with DLSS Quality, one RTX 4060 Ti PC); frame-generated output is not counted, as the README itself says. The game's own ray tracing does not work in that setup, so the figure is with RT off and the project stays out of the standings. Its earlier 15 to 17 fps Series S baseline is from an older build and not used. 16 GB is the test PC's installed RAM, not usage; no VRAM use is stated. Its README of 21 Dec, rewritten, states no measured frame rate and now lists hardware ray tracing among its features where the profile and card support it, without a figure measured with it on; the 26 fps is kept as the last figure the project measured, with RT off.",
       "note": "Self-reported by the maintainer on one PC (14th-gen Core i5, 16 GB RAM, RTX 4060 Ti, Windows 11), Series X profile at 1440p with DLSS Quality, rendered frames, with the game's ray tracing not working (its lighting is estimated). An NVIDIA-only build. 0 RT-on PortWatch reports; unverified.",
       "fpsRt": "off"
     },
@@ -908,19 +908,19 @@
     {
       "name": "miamiVice",
       "repo": "arshiatxd/miamiVice",
-      "checkedAt": "2026-12-13T18:25:00Z",
+      "checkedAt": "2026-12-21T12:40:00Z",
       "sourceUrl": "https://github.com/arshiatxd/miamiVice#release-notes",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
-      "medianFps": 16.6,
+      "medianFps": 10.48,
       "low1": null,
       "maxFrameMs": null,
-      "vram": null,
-      "ram": null,
+      "vram": 5.39,
+      "ram": 6.9,
       "rt": null,
-      "rtNote": "Its benchmark does not say whether ray tracing was on; its own settings table turns ray tracing on only with 12 GB or more of video memory and more than 16 GB of RAM, which the test PC does not have, but the run's RT state is not stated",
+      "rtNote": "Its v1.2.0 benchmark runs do not say whether ray tracing was on; the only run that states it (an older v1.1.9 Auto-Optimize run) had RT off, and its own settings table turns ray tracing on only with 12 GB or more of video memory and more than 16 GB of RAM, which the test PC does not have",
       "artefacts": null,
-      "artefactNote": "Not rated; its benchmark reports no flashes from its dynamic resolution, and the README describes no other artefacts",
+      "artefactNote": "Not rated; its benchmark reports no frame generation ghosting and no blocky 8x8 artefacts in the newer runs, and the README describes no other artefacts",
       "stability": null,
       "stabilityNote": "No crash rate stated; its setup steps recommend raising NVIDIA's driver shader heap against device-removed crashes",
       "platforms": {
@@ -931,8 +931,8 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took 16.6 fps, the slowest median of the four v1.1.4 benchmark runs its README states (dynamic resolution aiming at 45 fps with DLAA, game on a hard disk), not the 17.1 of the plain 1080p Auto-Optimize runs; these count the game's own frames, and the 31 to 44 fps it shows with 2x DLSS frame generation is not used. All runs are on one PC (Ryzen 5 3600X, RTX 3080 10 GB, 16 GB RAM, 7200 rpm hard disk) at 1080p with DLSS Quality. The 10.5 and 13.8 fps it gives are 10th-percentile lows, not 1% lows, so 1% lows are left empty. It states frame hitches of up to 1846 ms with its texture cache fix (6427 ms with that cache switched off) without saying whether they came in the world or while loading, so no worst frame is recorded. 10 GB and 16 GB are the test PC's installed memory, not usage, so VRAM and RAM are left empty. The README does not say whether ray tracing was on (its own settings table leaves it off on a 10 GB card with 16 GB of RAM), so the figure counts as RT state not stated and the project stays out of the standings. Its \"26 to 30+ fps\" for the Playable tier is a general claim, not a measurement, and is not used.",
-      "note": "Self-reported by the developer on one PC (Ryzen 5 3600X, RTX 3080 10 GB, 16 GB RAM, game on a hard disk) under Windows, v1.1.4 at 1080p with DLSS Quality, rendered frames only, RT state not stated. An Xbox Series compatibility layer built from VIctory with larp's fixes, new on PortWatch with no reports yet; unverified.",
+      "skeptic": "Took 10.48 fps, the slowest average of rendered frames its README (v1.2.0, read 21 Dec) states: a v1.2.0 baseline run with 4x frame generation, not the 12.47 to 14.89 fps of its later runs with the streaming changes, nor the 26 to 58 fps shown with frame generation, which do not count. These are averages over a run, not medians. The 10.0 fps of a run locked by its own frame cap is a cap, not a measurement, and is not used. All runs are on one PC (Ryzen 5 3600X, RTX 3080 10 GB, 16 GB RAM, 7200 rpm hard disk). It gives no 1% lows or worst frame time, only average frame times (up to 101.5 ms), so both are left empty; its earlier README's hitches of up to 1846 ms are no longer stated. VRAM 5.39 GB and RAM 6.9 GB are the highest in-use figures of those runs, not the PC's installed memory. The README does not say whether ray tracing was on in the v1.2.0 runs (its own settings table leaves it off on a 10 GB card with 16 GB of RAM), so the figure counts as RT state not stated and the project stays out of the standings. It replaces the 16.6 fps of the v1.1.4 README. Its '26 to 30+ fps' for the Playable tier is a general claim, not a measurement, and is not used.",
+      "note": "Self-reported by the developer on one PC (Ryzen 5 3600X, RTX 3080 10 GB, 16 GB RAM, game on a hard disk), v1.2.0, rendered frames only (frame generation on, its generated frames not counted), RT state not stated. An Xbox Series compatibility layer built from VIctory with larp's fixes; no RT-on PortWatch reports; unverified.",
       "fpsRt": null
     },
     {
