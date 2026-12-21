@@ -1,6 +1,6 @@
 {
   "about": "Hardware support tracks (site owner, 8 Dec 2026), kept by hand by the scheduled check from tracked projects' issues and pull requests (scripts/hw_watch.py finds leads). Plain-language summaries, repo links only, figures are the authors' or testers' own with their RT state. Never graded. See CLAUDE.md.",
-  "checkedAt": "2026-12-20T00:21:18Z",
+  "checkedAt": "2026-12-21T00:20:27Z",
   "reddit": {
     "reachable": false,
     "note": "Reddit is not read yet: the cloud check cannot reach it."
@@ -77,6 +77,24 @@
         "note": "Its README's own figure (v0.4.0, a 120-second open-world run on the Series S preset, 1080p from a 720p render, no frame generation; 1% lows 23.4 fps), unverified. A tester on the same card reports 18-26 fps on the heavier Series X preset with the RT state not stated."
       },
       "items": [
+        {
+          "date": "2026-12-20",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "pr",
+          "number": 4834,
+          "state": "open",
+          "text": "Proposes tighter memory pools on cards under 10 GB and PCs with 16 GB of RAM (smaller copies of game data on the card, a smaller idle memory pool, and a RAM floor turned on by default), after its author saw desktop-sized budgets on an RTX 5060 Laptop 8 GB with 16 GB of RAM. A proposal, not yet tried in a release."
+        },
+        {
+          "date": "2026-12-20",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 4852,
+          "state": "open",
+          "text": "On an RTX 3070 8 GB, a tester running vodka 0.8.1 with one open memory proposal and part of another applied had distant textures lowered for only 39 seconds in a 43-minute session, against more than 19 minutes in a comparable earlier session; frame pacing still showed clusters of long frames. A local build, not a release."
+        },
         {
           "date": "2026-12-19",
           "project": "vodka",
@@ -542,6 +560,15 @@
       },
       "items": [
         {
+          "date": "2026-12-20",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 4889,
+          "state": "closed",
+          "text": "On an RTX 3050 Ti Laptop 4 GB, a tester's own changes to vodka 0.8.1 (smaller ray tracing memory pools with ray tracing kept on but reduced, tighter streaming budgets) took it from about 10 to about 15 rendered fps in the world, walking indoors at night and driving (720p from a DLSS Quality render; about 30 shown with frame generation, which does not count). They asked whether a 4 GB preset would be accepted; the request was closed with nothing merged, as vodka supports 8 GB and up."
+        },
+        {
           "date": "2026-12-19",
           "project": "vodka",
           "repo": "skuza-oss/vodka",
@@ -798,6 +825,15 @@
         "note": "Testers' reports in its issues, worst taken: 14-15 fps at native resolution with FSR 4 while driving in the streets; others measure 23-26 fps on average (1% lows 19) or 15-30 fps at a lower render size, without frame generation. These cards cannot run ray tracing; the pack replaces it with stand-in lighting. The author states 15-22 fps on a GTX 1080 at a 768x432 render; unverified."
       },
       "items": [
+        {
+          "date": "2026-12-20",
+          "project": "vodka",
+          "repo": "skuza-oss/vodka",
+          "kind": "issue",
+          "number": 4738,
+          "state": "closed",
+          "text": "A GTX 1080 owner reports that vodka itself, not a GTX 10 fork, gets into the world at about 24 fps but with shaders that fail to load properly (RT state not stated; the about 50 fps they quote with frame generation does not count). Their request for GTX 10 support was closed with no change."
+        },
         {
           "date": "2026-12-14",
           "project": "Vodka Legacy",

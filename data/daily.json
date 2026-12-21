@@ -1,6 +1,57 @@
 {
   "days": [
     {
+      "date": "2026-12-21",
+      "coveredUntil": "2026-12-21T00:11:24Z",
+      "intro": "tequila released 0.5.0 and 0.5.1, with fewer stutters while the world streams in and in gunfights, sharper car liveries and faces on 12 GB cards and phone photos that are no longer black; vodka-rdna's 1.5.0-pre.2 brings vodka 0.8.1's shader work; Vertex shipped seven versions (3.1.7 to 3.2.4) with ray-traced shadow and lighting fixes, steadier frame pacing and fixes for 8 GB, older AMD and GTX 10 cards; mothercore's main branch gets v0.4 memory and start-up work. On the tracker, PengVIn still leads at 5 of 6 on 173 RT-on PortWatch reports (35.6 fps median with RT on), but its frame rate rule fails on the site owner's verdict that its 1% lows are still under 25 fps; no build is playable.",
+      "projects": [
+        {
+          "name": "tequila",
+          "repo": "recompdev/tequila",
+          "improved": [
+            "0.5.0: fewer hitches while the world streams in (the project reports about 12 a minute instead of about 30 in its own test, at the same average frame rate); distant building lights and road textures load in time at speed, textures no longer stay half-loaded, and aiming through a scope or binoculars no longer drops the frame rate. Shaders are rebuilt once after updating.",
+            "0.5.0: black squares in the sky and with DLSS below Native, flickering textures on RTX 50 cards, light moving on trees and grass at night and weather stuck on one cycle are fixed; ray tracing shaders no longer read hit data after a miss, and a crash or 30-second hang at the gym is gone.",
+            "0.5.0: lighter on the processor (Intel processors no longer raise thousands of errors a second on one instruction, and threads are placed better on Ryzen and Intel) and on video memory for 8 and 12 GB cards in long sessions.",
+            "0.5.1: the project reports the worst frames in its gunfight test cut from about 280 ms to 45-55 ms, with less video memory; photos from the in-game phone show the picture instead of black; updating from 0.4.3 no longer fails; PCs with a 12 GB or larger card start on the Series X profile, with sharper car liveries and faces, and the Series S, Series X and PS5 Pro presets now change the graphics settings; PCs short of RAM freeze less. No shader rebuild.",
+            "The launcher in 14 languages, settings sharing, a new look and credits do not affect play."
+          ]
+        },
+        {
+          "name": "vodka-rdna",
+          "repo": "VGLALALA/vodka-rdna",
+          "improved": [
+            "1.5.0-pre.2 (a pre-release) brings vodka 0.8.1's shader translator work, which skips lighting work no pixel needs and brings back early depth testing. The project reports 53.4 fps on average on an RX 7900 XTX (PS5 Pro preset, 4K from 1440p with FSR Quality, no frame generation, RT state not stated, two runs), 1.7% faster than pre.1 and about a third faster than vodka 0.8.1 on the same PC. Shaders are rebuilt once after updating.",
+            "XeSS frame generation up to 6x (frame-generated frames do not count on this site) and launcher fixes."
+          ]
+        },
+        {
+          "name": "Vertex",
+          "repo": "git.gtahub.st/proneon/Vertex",
+          "improved": [
+            "3.2.0: black squares in ray-traced shadows and sunlight, hair and beard colours flickering at 30 fps, light and fog blotches and dark distant street lamps are fixed; DLSS Ray Reconstruction gets cleaned inputs; memory pools the game lets go are released (the project reports about 500 MB saved each time on 8 GB cards). The ray tracing Off setting is removed on cards that support ray tracing, as it was broken.",
+            "3.1.8: steadier frame pacing (the project reports frame-to-frame jitter in the open world cut from 51-62 ms to under 5 ms), and false video memory alarms no longer cause 340 ms resets mid-game.",
+            "3.2.1 to 3.2.3: older AMD cards (RX 400/500, Vega, RX 5000) and GTX 10 cards no longer refuse many shaders or hang; the first start prepares only the pipelines in use, which the project reports as about 10 times faster; 1080p and 1440p no longer allocate 4K buffers (about 100-130 MB of video memory saved); open-world stalls on 8 GB cards and long freezes on 16 GB PCs while shaders compile are addressed; less ghosting behind car taillights with DLSS, and missing shadow tiles and sky patches while panning are fixed.",
+            "3.1.7 and 3.2.4: the upscaler is picked per card (DLSS model, FSR 4, 3.1 or 2.3, XeSS), a quick PC benchmark suggests settings, and sprinting and menu keys work on keyboard and mouse."
+          ]
+        },
+        {
+          "name": "mothercore",
+          "repo": "motherforge/mothercore",
+          "improved": [
+            "Work toward v0.4 on its main branch (no release yet): after an upscaler change or a frame generation toggle, memory the game has let go is pushed out first instead of its textures (the project's Series X run had 1.4 GB of stale memory and 21,644 textures dropped); a compute shader fix for cards that run a different wave size than the console, where values could be taken from the wrong threads; and more shader variants prepared ahead for objects fading in.",
+            "A shader preload's work now speeds up the next start, and normal starts after a preload are no longer muted; launcher speed-ups and settings fixes do not affect play."
+          ]
+        }
+      ],
+      "todo": [
+        "vodka-rdna: on 1.5.0-pre.2 the driver refuses 85 mesh pipelines on every launch on an RX 6800 XT (none on pre.1), and an RX 5500 XT crashes right after the intro video on both pre-releases; players also report crashes on an RX 6700 XT in random encounters, on an RX 7900 XT and in a chapter 3 mission.",
+        "mothercore: a tester reports a crash with the graphics device removed mid-game.",
+        "tequila: textures and people's faces load late while driving through Vice City.",
+        "yotikz: players report crashes while shaders compile, at about 50,000 shaders.",
+        "funk-larp: crashes with the graphics device removed on an RX 9070 XT, and a crash a few minutes into play."
+      ]
+    },
+    {
       "date": "2026-12-20",
       "coveredUntil": "2026-12-20T00:11:50Z",
       "intro": "vodka-rdna released 1.4.2 and merged 1.5.0-pre.1, with a ray tracing crash fix for RX 9000 cards, fixes for black terrain and missing rain, and video memory that no longer climbs on long drives; tequila 0.4.3 stops people flashing in their T-pose; yotikz 3.1 no longer stops the game on 8 GB cards when the map opens; Vertex now starts on older AMD cards; funk-larp and mothercore ship crash and stall work. On the tracker, PengVIn still leads at 5 of 6 on 144 RT-on PortWatch reports (34.3 fps median with RT on, needs 35), the site owner raised the inclusion threshold to 30 fps, and no build is playable.",
@@ -666,68 +717,6 @@
         "SlaktarnVI: reports of everything 3D rendering black and shaders failing to prepare.",
         "sixmoon: severe fps drops (down to 1-16 fps) with RAM and VRAM pressure on an RTX 3060, and shaders still compiling during play after the preload.",
         "Darner: a proposed fix for black and flickering objects on NVIDIA is still open."
-      ]
-    },
-    {
-      "date": "2026-12-07",
-      "coveredUntil": "2026-12-07T00:09:11Z",
-      "intro": "A quiet day for measured results: most merged work was bug fixes in launchers, input and crash handling, plus compatibility and memory fixes. No project published new RT-on frame rates that change the standings.",
-      "projects": [
-        {
-          "name": "ReVictory-RDNA3",
-          "repo": "VGLALALA/ReVictory-RDNA3",
-          "improved": [
-            "Launcher fixes: the frame-cap setting no longer misreads the old 'Uncapped' value as 240 fps (which could judder with frame generation), the language button works, and settings are no longer wiped by the defaults button.",
-            "The F10 settings key no longer also toggles fly mode, so opening the menu does not move the player.",
-            "Memory pressure while shaders compile is handled better: the game now holds back queued shader work when the PC is close to running out of commit memory, aimed at the out-of-memory crashes some users reported. Unproven until testers confirm.",
-            "The saved list of shader pipelines now prunes ones not used for ten runs instead of growing forever, which should cut start-up work.",
-            "If the game asks to restart three times in a row, the launcher stops and says so instead of looping.",
-            "Download and admin-script handling was tightened (the graphics runtime files are verified, the page-file helper no longer uses a temp file). Security hardening, no gameplay change.",
-            "Reports a roughly 6.5% average fps gain from skipping empty host lists (the author's own figure)."
-          ]
-        },
-        {
-          "name": "ReVIctory",
-          "repo": "ReTerryDavis/ReVIctory",
-          "improved": [
-            "Keyboard and mouse bindings can now be changed and have their own F1 page.",
-            "Fewer crashes on exit with DLSS, and the log file is capped at 32 MiB so it cannot fill the disk.",
-            "NVIDIA hair strands are skipped by default, which should avoid a known rendering problem; a runtime borderless-window toggle (F12) and a read-only game-file check were added.",
-            "Shader pipeline caches are now kept per graphics card and driver, so a driver update no longer reuses stale ones."
-          ]
-        },
-        {
-          "name": "Darner",
-          "repo": "tyr0nsur/Darner",
-          "improved": [
-            "Optional keyboard driving controls and a text-cut-off fix in the F1 menu.",
-            "Wrong-looking textures with medium texture quality is under investigation (an opt-out setting exists); an optional shader replacement folder was added for testers.",
-            "A two-hour soak benchmark mode was added to measure memory growth, and benchmark scripts now work on PCs that use a decimal comma.",
-            "Several documents comparing Darner with larp's audio, input, frame generation and translator changes were added; these are notes and do not affect play."
-          ]
-        },
-        {
-          "name": "MiniVI",
-          "repo": "Androtim/MiniVI",
-          "improved": [
-            "A 'MiniXS v2.0.0' launch was merged to main, with README and community-link updates; the merged changes are mostly documentation, so no measurable play change is claimed."
-          ]
-        },
-        {
-          "name": "larp",
-          "repo": "gamingwithhomie/larp",
-          "improved": [
-            "Version 1.2.0 was announced for Windows NVIDIA, Windows AMD and Linux/Steam Deck. The announcement says the first launch recompiles the shader cache once, which takes several minutes. No new figures were taken from it."
-          ]
-        }
-      ],
-      "todo": [
-        "ReVictory-RDNA3: new reports of the pause menu not opening and freezing the character, menus and maps not loading, and freezes after cached pipelines load on launcher 3.2.",
-        "ReVictory-RDNA3: memory keeps growing while shaders compile on an RTX 5080, ending in an out-of-memory crash.",
-        "larp-amd: several fresh crash and black-screen reports on RX 9060 XT and RX 9070 XT, plus missing objects, broken cutscenes and a stutter every few seconds.",
-        "VIctory-xmem: a cross-hatch pattern over foliage on an RX 9060 XT, milky car windows on an RX 9070 XT, and frame drops in cinematic streaming on an RX 7700 XT.",
-        "Darner: wrong textures at medium texture quality, and fps variation of about 8-13% between runs on an RTX 5070 Ti.",
-        "MiniVI: 6 GB cards stuck at about 7-9 fps in a street scene because of per-frame copy cost."
       ]
     }
   ]
