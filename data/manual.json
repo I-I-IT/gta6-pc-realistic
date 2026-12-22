@@ -1,11 +1,15 @@
 {
-  "lastCheck": "2026-12-22T00:21:15Z",
+  "lastCheck": "2026-12-22T12:45:00Z",
   "notes": [
     {
       "t": "2026-12-18T20:00:00Z",
       "pinned": true,
       "title": "News, 18 Dec",
       "text": "Buildwatch has shut down, ActiVIty has resumed activity after a low-activity period, and PengVIn (read Penguin I guess, from VIctory-xmem creator and only available on Linux) is the new clear leader. It nears 35 FPS, with excellent graphics (according to Portwatch). A Nvidia version is in the works, but no Windows version : install Linux in dual-boot (Bazite or CachyOS are good choice for gamers), put your game copy on a new partition you can access from both Linux and Windows. Somme Reddit reports seem to confirm the excellent perf of this fork, but we will need to wait to confirm it's a leapfrog. The Vodka has been emotied, long live the Penguin"
+    },
+    {
+      "t": "2026-12-22T12:45:00Z",
+      "text": "PengVIn is the first build graded playable by this site's rules, at 6 of 6 on 212 RT-on PortWatch reports: 35.8 fps median with RT on, 85% of RT-on testers say the ray tracing works (lighting 0.98), picture 0.99, 11 GB VRAM, 10 GB RAM and 0.037 crashes an hour over the last 3 checks. Its frame rate rule passes on the site owner's verdict of 22 Dec that its 1% lows reach 25 fps (assumed, not measured: few players report 1% lows far under the median), which replaces the verdict of 20 Dec drawn from players' reports of 21 to 23 fps lows on an RX 6700 XT. No worst frame time is on record, so the same verdict stands for frame spikes."
     },
     {
       "t": "2026-12-20T12:30:00Z",
@@ -118,10 +122,6 @@
     {
       "t": "2026-12-14T01:00:00Z",
       "text": "Whiskey (nerofrizzy/Whiskey), a new fork of vodka, was tested by BuildWatch with ray tracing on: 26.9 fps median at 2560x1440 with frame generation off on an RTX 5060 Ti 16 GB, so it enters the standings at 1 of 6 (its picture passes; frame rate and ray tracing fail; memory use and crash rate are not known). BuildWatch also re-tested vodka on v0.7: 24.4 fps median with RT on over several DLSS modes and a 645.8 ms spike on entering busy parts of the open world; vodka stays at 3 of 6 on its PortWatch reports."
-    },
-    {
-      "t": "2026-12-13T18:25:00Z",
-      "text": "vodka-rdna (VGLALALA/vodka-rdna, an AMD fork of VODKA) reaches 28 RT-on PortWatch reports and enters the standings at 2 of 6: 28.2 fps median with RT on, under 35; its ray tracing rating of 0.76 and picture rating of 0.80 from RT-on reports and about 1.3 crashes an hour with RT on fail, while its VRAM (11.7 GB) and RAM (10 GB) pass."
     }
   ],
   "entries": [
@@ -878,7 +878,7 @@
     {
       "name": "vcrr",
       "repo": "sh4rron/vcrr",
-      "checkedAt": "2026-12-13T09:14:06Z",
+      "checkedAt": "2026-12-22T12:40:00Z",
       "sourceUrl": "https://github.com/sh4rron/vcrr#where-it-stands",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
@@ -901,8 +901,8 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took 28.8 fps, the low end of the 28.8 to 29.3 fps average its README states for v0.2.1 (13 Dec 2026, DLSS Quality, no frame generation) over a scripted 10-minute city drive; it replaces v0.2.0's 28.5 to 29.3 fps, and the older builds' rows (21.4 to 26.2 fps) are not used. The headline's \"up to 35\" on lighter roads is a peak and is not used; it says packed downtown streets run lower but gives no figure. These are averages, not medians, and count rendered frames only. The README gives no 1% low: its 27.0 to 27.3 fps is the slowest 10% of 5-second windows and its 42.6 to 44.8 ms a 99th-percentile frame time, so 1% lows are left empty; no longest frame is stated. No video memory or RAM use is measured for the run (8 GB is the card's size; its \"about 10 GB in the city\" of RAM is a general claim, not a measurement), so both are left empty. One tester's open issue reports about 15 fps with stutter on an RTX 5060 with the Series S profile and 2x frame generation, without saying whether that counts generated frames; it is noted, not graded. RT counted as partial: it does not say the lighting matches the console. A README cannot make a build playable.",
-      "note": "Self-reported by the maintainer on one RTX 4060 Laptop (8 GB) with a Ryzen 7 8845HS under Windows, v0.2.1, Series S profile at 1920x1080 with ray tracing on, DLSS Quality, a scripted 10-minute city drive, rendered frames only. A LarpCity fork with 3 RT-on PortWatch reports, too few to grade; unverified.",
+      "skeptic": "Took 28.8 fps, the low end of the 28.8 to 29.3 fps average its README states for v0.2.1 (13 Dec 2026, DLSS Quality, no frame generation) over a scripted 10-minute city drive; it replaces v0.2.0's 28.5 to 29.3 fps, and the older builds' rows (21.4 to 26.2 fps) are not used. The headline's \"up to 35\" on lighter roads is a peak and is not used; it says packed downtown streets run lower but gives no figure. These are averages, not medians, and count rendered frames only. The README gives no 1% low: its 27.0 to 27.3 fps is the slowest 10% of 5-second windows and its 42.6 to 44.8 ms a 99th-percentile frame time, so 1% lows are left empty; no longest frame is stated. No video memory or RAM use is measured for the run (8 GB is the card's size; its \"about 10 GB in the city\" of RAM is a general claim, not a measurement), so both are left empty. One tester's open issue reports about 15 fps with stutter on an RTX 5060 with the Series S profile and 2x frame generation, without saying whether that counts generated frames; it is noted, not graded. RT counted as partial: it does not say the lighting matches the console. A README cannot make a build playable. Re-read 22 Dec 2026 (v0.4.3): the newer rows give only \"30 fps++\" (v0.3.0) and \"35 fps++\" (v0.4.0, Series X profile at 1440p) as averages, with the slowest windows \"not measured yet\" or given only as a change against a baseline; a lower bound with no measured figure is not a measurement, so 28.8 fps (v0.2.1) is kept.",
+      "note": "Self-reported by the maintainer on one RTX 4060 Laptop (8 GB) with a Ryzen 7 8845HS under Windows, v0.2.1, Series S profile at 1920x1080 with ray tracing on, DLSS Quality, a scripted 10-minute city drive, rendered frames only. A LarpCity fork, on the To watch tab with 15 RT-on PortWatch reports (22 Dec); unverified.",
       "fpsRt": "on"
     },
     {
@@ -1485,9 +1485,14 @@
     "rad:z2k8fticzsezb5pf9ydfk2ghy3v3b@iris.radicle.network": {
       "name": "PengVIn",
       "fpsVerdict": {
-        "met": false,
-        "since": "2026-12-20",
-        "text": "1% lows still under 25 fps in players' reports on Reddit (21.0 to 23.3 fps on an RX 6700 XT at 1440p output in its built-in benchmark)"
+        "met": true,
+        "since": "2026-12-22",
+        "text": "assumed met, though not certain: few players report 1% lows far under the median frame rate. No worst frame time is on record, so this verdict also stands for frame spikes",
+        "previous": {
+          "met": false,
+          "since": "2026-12-20",
+          "text": "1% lows still under 25 fps in players' reports on Reddit (21.0 to 23.3 fps on an RX 6700 XT at 1440p output in its built-in benchmark)"
+        }
       }
     }
   }

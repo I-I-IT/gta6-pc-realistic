@@ -44,7 +44,20 @@
       "text": "Nothing is playable yet: mothercore leads at 3 of 6, claimed on actiVIty's fair test alone; the day's biggest change was your new RT figure, which only ReVIve passes among builds with 25+ testers, so vodka and MiniXS fell from 4 to 3 of 6.\n\nToday:\n- Best builds graded by PortWatch's testers, all at 3 of 6: victory-bogdy (up from 1: PortWatch now gives its memory use; its V2.3 README says 22.3 fps with RT on in dense scenes), vodka (27.0 fps median with RT on), ReVIve, larp-amd (passed the crash rule for the first time) and MiniXS. None is near 35 fps.\n- mothercore has led two checks in a row, so a leader note was written; its own runs fail frame rate and RT.\n- vodka v0.7.2 drew black squares over the ground and shadows on RTX 40 cards; v0.7.3 fixes it (same day). BuildWatch's v0.7.2 test: 28.9 fps median, a 775 ms spike.\n- Whiskey is gone (account deleted). New: RadeonVI and VIvid-8GB (1 of 6), Dagorhir (0 of 6). tequila is new on PortWatch, left out: its README does not say RT was on.\n- Project-Kovak down to 0 of 6 (lighting rating 0.71). clancy-larp went in and out of the standings as PortWatch added and dropped its RT-on frame rate.\n- GIMZZY (4.7 update) now uses its GTA HUB repo (your fix).\n\nNeeds your input:\n- Claimed builds leading (clancy-larp, now mothercore): apply PortWatch's and README fails to actiVIty-graded builds. Recommend yes.\n- 5 BuildWatch tests always listed as pending: match them by BuildWatch's name. Recommend yes.\n- 4 addresses outside GitHub never pass the activity check: skip them there; keep or drop OceanDrive (its site is blocked here), or allow oceanport.site.\n- BuildWatch sometimes serves a check page: let update.py retry. Recommend yes.\n- Gimmzy and GIMZZY (4.7 update) look like one build: merge if you confirm.\n- Returns to the standings flip: use the two-run wait for those notes too.\n- Proposals on hold: start with a log of repos already read.\n\nCould not do: OceanDrive's site was refused by this session's network all day, so its activity is never seen; BuildWatch's data came from the cached copy on some runs until a retry got through."
     }
   ],
-  "observations": [],
+  "observations": [
+    {
+      "t": "2026-12-22T12:50:00Z",
+      "text": "You set PengVIn's 1% lows verdict to met in this session (assumed, not certain), replacing the 'not met' of 20 Dec. As the verdict also covers frame spikes and no worst frame is on record, PengVIn now passes all six rules: the first build graded playable (212 RT-on reports, 35.8 fps). The timeline marks 'Playable by this site's rules' as pending; the next check locks it as reached for good if PengVIn is still playable, so a change of mind needs to come before then."
+    },
+    {
+      "t": "2026-12-22T12:50:00Z",
+      "text": "You confirmed that every PortWatch test is now made with RT on. The data agrees (all 102 builds with figures publish only an RT-on mode), so nothing changes in grading. DarlingLucia's and yotikz's medians are missing because PortWatch holds them back until it has more frame-rate reports (it asks for 2 more and 1 more), not because of RT; their per-card-maker figures are 27.8 fps and 23.7 to 24.4 fps."
+    },
+    {
+      "t": "2026-12-22T12:50:00Z",
+      "text": "yotikz (v4.0 out, about 10% more frames in town by its own account, no figures) and vodka (0.9.0) are active again: yotikz is second at 4 of 6 only because its median is withheld (last published 23.1 fps on 19 Dec), vodka at 3 of 6 (30.1 fps). New on PortWatch: nacho-rdna1 (3 reports), probably halfbak3dnacho/Nacho-RDNA1, an RX 5000 build whose README states no figures; not tied to it."
+    }
+  ],
   "decisions": [
     {
       "since": "2026-12-14",
@@ -211,7 +224,7 @@
     {
       "since": "2026-12-22",
       "status": "open",
-      "text": "When PortWatch stops publishing a build's RT-on median, the 30 fps inclusion threshold no longer applies to it, so update.py moves it from the under 30 fps list back into the standings with its frame rate rule 'unknown'. This run that put DarlingLucia second at 4 of 6 (last published median 26.6 fps, same 46 reports). Its own README (v2.4.18, RT on, RTX 3070 Laptop, unverified) gives a median held at its 30 fps cap and says dense driving still has hitches of 150 ms or more.",
+      "text": "When PortWatch stops publishing a build's RT-on median, the 30 fps inclusion threshold no longer applies to it, so update.py moves it from the under 30 fps list back into the standings with its frame rate rule 'unknown'. This run that put DarlingLucia second at 4 of 6 (last published median 26.6 fps, same 46 reports). Its own README (v2.4.18, RT on, RTX 3070 Laptop, unverified) gives a median held at its 30 fps cap and says dense driving still has hitches of 150 ms or more. Update 22 Dec, 12:50 UTC: yotikz is the second case (back at 4 of 6, last published median 23.1 fps on 19 Dec). You said all PortWatch tests are now RT on; that holds in the data, and the missing medians are PortWatch waiting for more frame-rate reports (its 'need perf'), so the question here, which median the 30 fps threshold uses meanwhile, stays open.",
       "recommend": "Let update.py keep a build's last published RT-on median for the inclusion threshold until PortWatch publishes a new one, so a missing figure cannot lift a build back into the standings. It is a script change, so it needs your OK."
     }
   ]
