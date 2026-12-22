@@ -1,6 +1,71 @@
 {
   "days": [
     {
+      "date": "2026-12-22",
+      "coveredUntil": "2026-12-22T00:12:13Z",
+      "intro": "PengVIn released 0.3.1, which its team says brings higher frame rates on RX 6000 cards, less stutter on 6-core processors and a fix for frame rate drops after about 9 minutes of play; tequila 0.5.2 cleans up grainy shadows and flicker on 8 GB cards and now supports NVIDIA RTX cards only; Vertex 3.3.0 removes taillight ghosting with DLSS and stops driving from stalling on unprepared shaders; vodka-rdna merged nine changes, among them a fix for the 85 mesh pipelines the driver refused since 1.5.0-pre.2; GIMZZY's V5 line took in about 50 changes, most not yet tried in game; mothercore reached its 0.4.0 release candidates. On the tracker, PengVIn still leads at 5 of 6 on 203 RT-on PortWatch reports (35.7 fps median with RT on), but its frame rate rule fails on the site owner's verdict that its 1% lows are still under 25 fps; no build is playable.",
+      "projects": [
+        {
+          "name": "PengVIn",
+          "repo": "rad:z2K8fticzSEZb5PF9YDFk2GHY3V3b@iris.radicle.network",
+          "improved": [
+            "0.3.1: the project reports higher frame rates on RX 6000 (RDNA 2) cards, faster DLSS on RX 7000 cards, less processor load and stutter on 6-core processors, and a fix for frame rate drops after about 9 minutes of play (no figures stated); the shader cache is now kept across updates, so updating no longer means a long first load.",
+            "0.3.1: sharper textures seen at an angle, better distant trees and shadows, upscaling quality changed without a restart, and fixed HDR colour filters and white screens; frame generation is smoother (frame-generated frames do not count on this site). The ray tracing setting called RT Off is renamed Minimal.",
+            "0.3.1: several GPU crashes, freezes and memory leaks are fixed; it starts again on Arch, CachyOS and Ubuntu and works better on SteamOS, Bazzite, Kubuntu and Nix; mouse and keyboard fixes in missions and minigames, better controller detection and no more audio gaps. AMD players need to update the driver once through the launcher.",
+            "Unlimited saves, a photo gallery, mod settings in the launcher, an AppImage installer, a replay benchmark, optional crash reports and a Christmas theme do not change how it runs."
+          ]
+        },
+        {
+          "name": "tequila",
+          "repo": "recompdev/tequila",
+          "improved": [
+            "0.5.2: grainy shadows on and around people from street lamps and car lights are clean again; lighting, car and texture flicker with frame generation or when video memory is full (notably on 8 GB cards) is fixed; long sessions should freeze less while streaming and use less RAM, and ground no longer goes missing when video memory runs out. No shader rebuild.",
+            "0.5.2: the phone's selfie preview is no longer black and the F9 overlay's video memory figures are now complete. Its README now says only NVIDIA RTX cards are supported: AMD Radeon and Intel Arc cards are not."
+          ]
+        },
+        {
+          "name": "Vertex",
+          "repo": "git.gtahub.st/proneon/Vertex",
+          "improved": [
+            "3.3.0: DLSS and DLSS Ray Reconstruction now get the game's own masks for moving lights and see-through surfaces, which removes the ghosting behind taillights and licence plates, and false resets that upset frame generation are filtered; shader compiler work meant to cut GPU time (no figures stated).",
+            "3.3.0: the full pipeline catalogue is compiled once again before play so driving never stalls on an unprepared shader (the project says later starts check the cache in about 5-7 seconds); smoother frame pacing and less processor load (a huge audio debug log is gone, large memory pages on PCs with more than 16 GB of RAM); concentric ripples in headlight shadows and page faults on RX 6000 and RX 7000 cards are fixed, and streamed textures that loaded incomplete are repaired."
+          ]
+        },
+        {
+          "name": "vodka-rdna",
+          "repo": "VGLALALA/vodka-rdna",
+          "improved": [
+            "Nine changes merged on 21 Dec, not yet in a release: the 85 mesh pipelines the driver refused on every launch since 1.5.0-pre.2 are now linked properly, so what they draw should come back; the game's memory pools on the card are split into pieces of 512 MB or less, meant to stop video memory spilling into the PC's memory (a cause of sudden slowdowns).",
+            "Ultrawide off is respected again with Auto resolution and 3440x1440 is patched again; photos from the in-game phone are saved to the Pictures folder. One-session launcher profiles, more detailed stutter logging, test and release tooling do not affect play."
+          ]
+        },
+        {
+          "name": "GIMZZY (4.7 update)",
+          "repo": "git.gtahub.st/gimzzy/GimzzyLarp",
+          "improved": [
+            "About 50 changes merged into its V5 line on 21-22 Dec, most marked by the project as not yet tried in game: a video memory leak when the game lets go of textures is fixed, the texture streaming pool is sized from what the card has left (meant for 8 and 12 GB cards), idle textures and buffers are let go before the card is full, and a texture that once failed to load is tried again instead of staying missing.",
+            "V5: fewer stalls on processors with under 14 threads, game saves written on their own thread so a slow disk no longer stops the frame, the game's compute work run alongside its graphics on the card, and guards against crashes in the game's own memory pools and job queues.",
+            "V5: no black terrain or stretched ground on AMD cards, no black squares on sunlit ground, distant street lamps give light again, black bars and blotches in the sky fixed, a less yellow picture without HDR, and native 16:10 output; new installs start capped at 30 fps. DualSense, mouse, photo mode and F10 menu fixes do not affect performance."
+          ]
+        },
+        {
+          "name": "mothercore",
+          "repo": "motherforge/mothercore",
+          "improved": [
+            "Release candidates 0.4.0-rc.1 and rc.2: FSR and DLSS now get the game's own masks for moving lights and see-through surfaces (the fix comes from PengVIn), which usually means less ghosting; after a scene cut FSR no longer blends in the old picture; shader compile workers are sized from free memory rather than installed memory, meant against freezes on PCs short of RAM; spare card memory is freed only once the GPU is done with it; the launcher now defaults to the game's own upscaler.",
+            "Crash reports name the right version and say better what stopped in a GPU hang; larger shader caches by default on Linux; the overlay shows the internal render resolution; achievement pop-ups offline. Licence and repository checks do not affect play."
+          ]
+        }
+      ],
+      "todo": [
+        "vodka-rdna: on 8 GB AMD cards video memory climbs past 7.9 GB within 10 minutes of driving until the frame rate falls to about 10 fps; on RX 9070 XT cards skyscraper window lights flash together at night and tattoos look muddy; an RX 7900 XT crashes in mesh draws on 1.5.0-pre.2, and a crash in a chapter 4 mission.",
+        "mothercore: two more crashes with the graphics device removed mid-game (20 and 22 Dec), and faces that deform and flickering textures on an RX 9060 XT under Linux.",
+        "funk-larp: crashes with the graphics device removed, and an object drawn black with shadows showing on the sky.",
+        "tequila: textures and people's faces still load late while driving through Vice City.",
+        "GIMZZY (4.7 update): freezes of 5-7 seconds on processors with fewer than 14 threads (a fix is merged into V5, not yet tried in game) and random crashes."
+      ]
+    },
+    {
       "date": "2026-12-21",
       "coveredUntil": "2026-12-21T00:11:24Z",
       "intro": "tequila released 0.5.0 and 0.5.1, with fewer stutters while the world streams in and in gunfights, sharper car liveries and faces on 12 GB cards and phone photos that are no longer black; vodka-rdna's 1.5.0-pre.2 brings vodka 0.8.1's shader work; Vertex shipped seven versions (3.1.7 to 3.2.4) with ray-traced shadow and lighting fixes, steadier frame pacing and fixes for 8 GB, older AMD and GTX 10 cards; mothercore's main branch gets v0.4 memory and start-up work. On the tracker, PengVIn still leads at 5 of 6 on 173 RT-on PortWatch reports (35.6 fps median with RT on), but its frame rate rule fails on the site owner's verdict that its 1% lows are still under 25 fps; no build is playable.",
@@ -672,51 +737,6 @@
         "SlaktarnVI: an AMD graphics reset around the boat intro on Linux with an RX 9070 XT, missing or black indoor textures on an RX 7900 GRE, and shaders failing to prepare.",
         "VIctory-Hydra: crashes before the game starts, and an illegal-instruction crash on Intel processors about 30 seconds into play.",
         "VictoryX: its own open work items include black shorelines at a distance, occasionally stretched geometry and frame-time spikes while travelling."
-      ]
-    },
-    {
-      "date": "2026-12-08",
-      "coveredUntil": "2026-12-08T00:09:55Z",
-      "intro": "A quiet day: a few bug fixes and launcher improvements were merged, but no project published new RT-on frame rates that change the standings. BuildWatch tested a new CNF-based fork, larp-dilih, with RT on at 4K output.",
-      "projects": [
-        {
-          "name": "ReVictory-RDNA3",
-          "repo": "VGLALALA/ReVictory-RDNA3",
-          "improved": [
-            "Pause menu, map and the pipeline-loading screen show again: since v3.2 the picture could stop updating on screen while the game kept running underneath.",
-            "On NVIDIA cards the game no longer runs out of memory and crashes while preparing one shadow shader: the build now uses the game's own translated shadow pass there instead of a replacement whose compile kept growing memory.",
-            "First start opens a setup wizard (English and Chinese) that checks the card, driver age, memory and page file before installing; plus a docs update. Neither changes how the game runs."
-          ]
-        },
-        {
-          "name": "VIctory-xmem",
-          "repo": "lobomfz/VIctory-xmem",
-          "improved": [
-            "Its Linux launcher can now run the game inside gamescope, install the parts it needs from inside the app and build a diagnostic report for bug reports; it also touches how GPU descriptors and draws are handled, which may affect stability."
-          ]
-        },
-        {
-          "name": "SlaktarnVI",
-          "repo": "Slaktarn700/SlaktarnVI",
-          "improved": [
-            "The launcher now offers FSR 4 upscaling on every graphics card, not only the RX 9000 series."
-          ]
-        },
-        {
-          "name": "victory-bogdy",
-          "repo": "ByBogdy/victory-bogdy",
-          "improved": [
-            "Documentation only (release notes for V1.3 and launcher 1.0.0, and a troubleshooting entry for a start-up error caused by a missing game file); nothing that changes play."
-          ]
-        }
-      ],
-      "todo": [
-        "larp-amd: GPU hangs on world entry on RX 9070 XT and crashes during the prologue chase and mid-mission.",
-        "ReVictory-RDNA3: GPU hang at a police questioning scene on RX 7900 XTX, crashes a few minutes in on several AMD cards, and performance degrading after about 30 minutes.",
-        "VIctory-xmem: car windows turning into a milky haze after a while and a cross-hatch pattern on foliage on RDNA 4 cards.",
-        "SlaktarnVI: reports of everything 3D rendering black and shaders failing to prepare.",
-        "sixmoon: severe fps drops (down to 1-16 fps) with RAM and VRAM pressure on an RTX 3060, and shaders still compiling during play after the preload.",
-        "Darner: a proposed fix for black and flickering objects on NVIDIA is still open."
       ]
     }
   ]

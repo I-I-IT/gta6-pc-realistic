@@ -1,6 +1,6 @@
 {
   "about": "Hardware support tracks (site owner, 8 Dec 2026), kept by hand by the scheduled check from tracked projects' issues and pull requests (scripts/hw_watch.py finds leads). Plain-language summaries, repo links only, figures are the authors' or testers' own with their RT state. Never graded. See CLAUDE.md.",
-  "checkedAt": "2026-12-21T00:20:27Z",
+  "checkedAt": "2026-12-22T00:19:00Z",
   "reddit": {
     "reachable": false,
     "note": "Reddit is not read yet: the cloud check cannot reach it."
@@ -77,6 +77,33 @@
         "note": "Its README's own figure (v0.4.0, a 120-second open-world run on the Series S preset, 1080p from a 720p render, no frame generation; 1% lows 23.4 fps), unverified. A tester on the same card reports 18-26 fps on the heavier Series X preset with the RT state not stated."
       },
       "items": [
+        {
+          "date": "2026-12-21",
+          "project": "vodka-rdna",
+          "repo": "VGLALALA/vodka-rdna",
+          "kind": "issue",
+          "number": 463,
+          "state": "open",
+          "text": "On 8 GB AMD cards, a player reports that vodka-rdna's 8 GB profile, which the launcher says uses 5.7-6.3 GB of video memory, is already over 7 GB on loading into the world and reaches 7.9 GB after 10 minutes of driving around the city, by which point the frame rate has dropped to about 10 fps; textures also load slowly."
+        },
+        {
+          "date": "2026-12-21",
+          "project": "larp-more-better",
+          "repo": "larp-more-better/larp-more-better",
+          "kind": "issue",
+          "number": 423,
+          "state": "open",
+          "text": "On an RTX 3060 Ti 8 GB with 32 GB of RAM, a player reports that larp-more-better v0.8.1 freezes completely for 2-3 seconds every so often, then runs normally; raising the driver's shader cache, as the release notes suggest, did not help."
+        },
+        {
+          "date": "2026-12-20",
+          "project": "vodka-rdna",
+          "repo": "VGLALALA/vodka-rdna",
+          "kind": "issue",
+          "number": 416,
+          "state": "open",
+          "text": "On an RX 6600 XT 8 GB (v1.5.0-pre.1, Series S profile, 1080p), changing the FSR mode in the F10 menu two or three times during play leaves the old picture buffers in video memory, which then spills into the PC's memory: 12 fps and frames of up to 2.9 seconds until the game is restarted. Choosing the mode in the launcher before starting avoids it."
+        },
         {
           "date": "2026-12-20",
           "project": "vodka",
