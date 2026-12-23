@@ -49,7 +49,20 @@
       "text": "Nothing is playable yet: mothercore leads at 3 of 6, claimed on actiVIty's fair test alone; the day's biggest change was your new RT figure, which only ReVIve passes among builds with 25+ testers, so vodka and MiniXS fell from 4 to 3 of 6.\n\nToday:\n- Best builds graded by PortWatch's testers, all at 3 of 6: victory-bogdy (up from 1: PortWatch now gives its memory use; its V2.3 README says 22.3 fps with RT on in dense scenes), vodka (27.0 fps median with RT on), ReVIve, larp-amd (passed the crash rule for the first time) and MiniXS. None is near 35 fps.\n- mothercore has led two checks in a row, so a leader note was written; its own runs fail frame rate and RT.\n- vodka v0.7.2 drew black squares over the ground and shadows on RTX 40 cards; v0.7.3 fixes it (same day). BuildWatch's v0.7.2 test: 28.9 fps median, a 775 ms spike.\n- Whiskey is gone (account deleted). New: RadeonVI and VIvid-8GB (1 of 6), Dagorhir (0 of 6). tequila is new on PortWatch, left out: its README does not say RT was on.\n- Project-Kovak down to 0 of 6 (lighting rating 0.71). clancy-larp went in and out of the standings as PortWatch added and dropped its RT-on frame rate.\n- GIMZZY (4.7 update) now uses its GTA HUB repo (your fix).\n\nNeeds your input:\n- Claimed builds leading (clancy-larp, now mothercore): apply PortWatch's and README fails to actiVIty-graded builds. Recommend yes.\n- 5 BuildWatch tests always listed as pending: match them by BuildWatch's name. Recommend yes.\n- 4 addresses outside GitHub never pass the activity check: skip them there; keep or drop OceanDrive (its site is blocked here), or allow oceanport.site.\n- BuildWatch sometimes serves a check page: let update.py retry. Recommend yes.\n- Gimmzy and GIMZZY (4.7 update) look like one build: merge if you confirm.\n- Returns to the standings flip: use the two-run wait for those notes too.\n- Proposals on hold: start with a log of repos already read.\n\nCould not do: OceanDrive's site was refused by this session's network all day, so its activity is never seen; BuildWatch's data came from the cached copy on some runs until a retry got through."
     }
   ],
-  "observations": [],
+  "observations": [
+    {
+      "t": "2026-12-23T12:20:00Z",
+      "text": "PengVIn still playable at 6 of 6 on 228 RT-on reports (36.1 fps median with RT on, 0.093 crashes an hour over the last 3 checks). Its test branch has had four updates since the last summary (fixes for blown-out lighting on RX 6600 cards and the Steam Deck, ray tracing crashes on RTX 50, a freeze on AMD cards); none is in its main version yet."
+    },
+    {
+      "t": "2026-12-23T12:20:00Z",
+      "text": "vodka (974 reports) leaves the standings again: its median slipped from 30.2 to 29.9 fps, just under the 30 fps line; it released 0.9.1 the same night. victory-bogdy leaves too (30.1 to 29.7 fps, 173 reports). DarlingLucia is back to 4 of 6 because PortWatch publishes its memory figures again; its median is still withheld. OceanDrive is active again at 2 of 6."
+    },
+    {
+      "t": "2026-12-23T12:20:00Z",
+      "text": "Correction: the summary for 22 Dec listed yotikz at 4 of 6; it was at 2 of 6 in that check, and still is (1.4 crashes an hour; frame rate and memory figures withheld by PortWatch)."
+    }
+  ],
   "decisions": [
     {
       "since": "2026-12-14",
@@ -223,6 +236,12 @@
       "since": "2026-12-23",
       "text": "vodka's GitHub repo was taken down by the 22 Dec DMCA notice; the project says its official home is now its own git server, git.vodka.build, with a GTA HUB mirror (git.gtahub.st/skuza/vodka). This session's network refuses git.vodka.build, so this run added both as vodka's git homes in manual.json, links only the GTA HUB mirror (CLAUDE.md allows github.com and git.gtahub.st pages, or an official home you name), and reads its activity from the mirror.",
       "recommend": "Allow git.vodka.build in this environment's network settings so vodka's own home is read, and name it as vodka's official home only if you want it linked.",
+      "status": "open"
+    },
+    {
+      "since": "2026-12-23",
+      "text": "Builds sitting on the 30 fps line go in and out of the standings on tiny changes: vodka's median has read 29.2 to 30.2 fps since 19 Dec and victory-bogdy's 29.7 to 30.7 since 20 Dec. On 23 Dec at 12:08 UTC both left the standings, on moves of 0.3 and 0.4 fps.",
+      "recommend": "Let update.py move a build across the 30 fps line only when two checks in a row agree. The threshold itself stays at 30. It is a script change, so it needs your OK.",
       "status": "open"
     }
   ]
