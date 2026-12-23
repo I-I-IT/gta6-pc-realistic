@@ -48,6 +48,9 @@ RUN_SLOT_HOURS = 3                # check (one every 3 hours, so about 9 hours);
 MIN_REPORTS = 25                  # site owner (1 Dec): standings rely only on builds with 25+ RT-on reports
 WATCH_MIN = 15                    # 15-24 RT-on reports: shown on the To Watch tab, never in the standings
 SLOW_FPS = 30                     # site owner (3 Dec; raised from 10 on 7 Dec, to 20 on 8 Dec, to 30 on 19 Dec): builds under 30 fps median leave the main list
+SLOW_SURE_FPS = 30.5              # site owner (23 Dec): at or over this a build enters at once; closer to SLOW_FPS it crosses
+                                  # the line, in or out, only when two checks in a row agree (see fps_line)
+FPS_LINE_RUNS = 14                # checks kept per build in data/sources/fps-line.json
 ACTIVE_HOURS = 48                 # site owner (1 Dec): a project whose repo had no push in 48 h is excluded
 RT_FEATURE_MIN = 0.8              # crowd rating of lighting (Yes 1, Partly 0.5, No 0) needed to call it console-quality
 RT_YES_MIN = 0.7                  # site owner (14 Dec 2026): ray tracing is graded on the figure PortWatch's site shows,
@@ -58,6 +61,35 @@ RENDER_MIN = 0.9                  # crowd render rating needed for "no immersion
 PICTURE_WEIGHTS = {"portwatch": 2 / 3, "activity": 1 / 3}   # site owner (18 Dec 2026): BuildWatch dropped
 BUILDWATCH_ACTIVE = False         # site owner (18 Dec 2026): BuildWatch has shut down; its tests are kept on file, unused
 FEATURE_FLOOR = 0.7               # any single feature rated below this counts as an immersion-breaking artefact
+
+
+def fps_line(runs, slot, fps, as_of=None):
+    """Which side of the SLOW_FPS line a build is on (site owner, 23 Dec 2026). Returns (in_standings, runs).
+    runs: this build's earlier checks, oldest first, [{"t": slot, "fps", "asOf", "in"}]. SLOW_SURE_FPS or more is in at
+    once; otherwise a build changes side only when this check and the one before are both on the other side. A build with
+    no earlier check starts out. Two runs of the script in one slot count once, and so does the same PortWatch data
+    (as_of) read twice, e.g. the cached copy while PortWatch is down."""
+    before = [r for r in runs if r["t"] != slot]
+    prev = before[-1] if before else None
+    if prev and as_of and prev.get("asOf") == as_of:
+        return prev["in"], before
+    if fps >= SLOW_SURE_FPS:
+        inside = True
+    elif prev is None:
+        inside = False
+    elif (fps >= SLOW_FPS) == (prev["fps"] >= SLOW_FPS):
+        inside = fps >= SLOW_FPS
+    else:
+        inside = prev["in"]
+    return inside, (before + [{"t": slot, "fps": fps, "asOf": as_of, "in": inside}])[-FPS_LINE_RUNS:]
+
+
+def fps_line_swing(builds):
+    """The typical (median) check-to-check change in PortWatch's median fps, for builds within 3 fps of the line (None
+    under 20 changes). Hand-checked figures (no asOf) never move by themselves, so they are left out."""
+    d = sorted(abs(b["fps"] - a["fps"]) for runs in builds.values() for a, b in zip(runs, runs[1:])
+               if a.get("asOf") and b.get("asOf") and abs(a["fps"] - SLOW_FPS) <= 3)
+    return round(d[len(d) // 2], 1) if len(d) >= 20 else None
 
 
 def now_iso():
@@ -882,6 +914,10 @@ def main():
         best["passed"], best["failed"], best["status"] = summarise(best["checks"], "buildwatch")
 
     out, to_watch, too_few, inactive, too_slow, rt_off_only = [], [], [], [], [], []
+    line_path = os.path.join(DATA, "sources", "fps-line.json")
+    line = load(line_path, {"builds": {}})
+    line["about"] = (f"Median fps with RT on per build and check (t = slot start), newest last, and whether it was on the "
+                     f"standings side of the {SLOW_FPS} fps line (site owner, 23 Dec 2026). See fps_line in update.py.")
     # Site owner (4 Dec): read GitHub's DMCA archive for new Take-Two notices on every run.
     try:
         tracked_repos = {(p.get("repo") or "").lower(): p["name"] for p in projects.values() if p.get("repo")}
@@ -1043,13 +1079,22 @@ def main():
         if _info.get("gpuOnly"):
             p["platforms"]["gpu"] = list(_info["gpuOnly"])
         fps = p.get("fpsRtOn")
-        if tier == "standings" and fps is not None and fps < SLOW_FPS:
+        inside = True
+        if fps is not None:
+            as_of = (pw or {}).get("updated") if p.get("fpsRtOnSource") == "portwatch" else None
+            inside, line["builds"][p["id"]] = fps_line(line["builds"].get(p["id"], []), slot, fps, as_of)
+        if tier == "standings" and not inside:
             # Still listed, but in a fold of its own instead of the standings.
             too_slow.append({"name": p["name"], "repo": p.get("repo"), "medianFps": fps, "passed": p["passed"],
-                             "fpsSource": p.get("fpsRtOnSource"),
+                             "fpsSource": p.get("fpsRtOnSource"), "waiting": fps >= SLOW_FPS,
                              "takenDown": bool(p.get("takenDown")), "pushedAt": p.get("pushedAt")})
             continue
         (to_watch if tier == "watch" else out).append(p)
+    save(line_path, line)
+    swing = fps_line_swing(line["builds"])
+    if swing is not None and swing > SLOW_SURE_FPS - SLOW_FPS:
+        print(f"fps line: medians near {SLOW_FPS} fps now typically move {swing} fps between checks, more than the "
+              f"{SLOW_SURE_FPS - SLOW_FPS:g} fps margin. See CLAUDE.md, Inclusion threshold.")
     standing = lambda p: (p["status"] != "playable", p["status"] == "no-data", -p["passed"], p["failed"],
                           -(p.get("fpsRtOn") or 0), p["name"].lower())
     out.sort(key=standing)
@@ -1091,7 +1136,7 @@ def main():
         "generated": t,
         "rules": RULES,
         "thresholds": {"medianFps": MEDIAN_MIN, "low1Fps": LOW_MIN, "spikeMs": SPIKE_MAX_MS, "vramGb": VRAM_MAX, "ramGb": RAM_MAX,
-                       "crashesPerHour": CRASH_MAX_PER_HOUR, "stabilityRuns": STABILITY_RUNS, "minReports": MIN_REPORTS, "slowFps": SLOW_FPS, "watchMinReports": WATCH_MIN,
+                       "crashesPerHour": CRASH_MAX_PER_HOUR, "stabilityRuns": STABILITY_RUNS, "minReports": MIN_REPORTS, "slowFps": SLOW_FPS, "slowSureFps": SLOW_SURE_FPS, "watchMinReports": WATCH_MIN,
                        "activeHours": ACTIVE_HOURS,
                        "rtRating": RT_YES_MIN, "lightingRating": RT_FEATURE_MIN, "renderRating": RENDER_MIN, "pictureWeights": PICTURE_WEIGHTS, "featureFloor": FEATURE_FLOOR},
         "verdict": {"playable": bool(playable), "playableCount": len(playable),

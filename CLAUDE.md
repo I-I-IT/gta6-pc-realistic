@@ -74,6 +74,14 @@ Yes 1 / Partly 0.5 / No 0.
 standings build whose RT-on median is under 30 fps (`SLOW_FPS` in `update.py`) leaves the standings and is listed under
 "Excluded projects" (subsection "under 30 fps") instead. Do not change it on your own. (The hardware tracks' "20 fps" step is
 separate and unchanged.)
+**Two checks to cross the 30 fps line (site owner, 23 Dec 2026):** medians move a little between checks, so a build leaves or
+enters the standings only when two checks in a row are on the other side of 30 fps; at 30.5 fps or more (`SLOW_SURE_FPS`) it
+enters at once. `fps_line` in `update.py` does it, from `data/sources/fps-line.json` (last 14 checks per build; never edit it
+by hand). A build in the standings can therefore show a median just under 30 for one check: that is not an error.
+The site owner allows adapting that 0.5 fps margin, and only it, if medians start to move by more than tenths of a fps with
+no real change in performance (15 to 23 Dec: typically 0.2 fps between checks near 30 fps). `update.py` prints a line when
+the typical move is larger than the margin: check that the builds behind it had no new release, then raise `SLOW_SURE_FPS`
+to match and say so in `observations`. The 30 fps threshold itself stays the owner's.
 **Page layout (site owner, 19 Dec 2026):** every project left out of the standings is shown in one "Excluded projects"
 section with a folded subsection per reason (0 of 6 watchlist, under 30 fps, no RT-on frame rate, inactive or taken down,
 watched but not graded); builds under 15 RT-on reports stay on the To watch tab. The check notes show the newest 3, the

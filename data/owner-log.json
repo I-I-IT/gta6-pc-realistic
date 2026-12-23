@@ -56,7 +56,7 @@
     },
     {
       "t": "2026-12-23T12:20:00Z",
-      "text": "vodka (974 reports) leaves the standings again: its median slipped from 30.2 to 29.9 fps, just under the 30 fps line; it released 0.9.1 the same night. victory-bogdy leaves too (30.1 to 29.7 fps, 173 reports). DarlingLucia is back to 4 of 6 because PortWatch publishes its memory figures again; its median is still withheld. OceanDrive is active again at 2 of 6."
+      "text": "vodka (974 reports, 29.9 fps) and victory-bogdy (173 reports, 29.7 fps) slipped just under 30 fps at midday. Under your new two-check rule (30.5 fps or more enters at once) they stay in the standings: vodka read 30.0 again within the hour, and victory-bogdy leaves only if the next check agrees. vodka released 0.9.1 the same night. DarlingLucia is back to 4 of 6 because PortWatch publishes its memory figures again; its median is still withheld. OceanDrive is active again at 2 of 6."
     },
     {
       "t": "2026-12-23T12:20:00Z",
@@ -242,7 +242,9 @@
       "since": "2026-12-23",
       "text": "Builds sitting on the 30 fps line go in and out of the standings on tiny changes: vodka's median has read 29.2 to 30.2 fps since 19 Dec and victory-bogdy's 29.7 to 30.7 since 20 Dec. On 23 Dec at 12:08 UTC both left the standings, on moves of 0.3 and 0.4 fps.",
       "recommend": "Let update.py move a build across the 30 fps line only when two checks in a row agree. The threshold itself stays at 30. It is a script change, so it needs your OK.",
-      "status": "open"
+      "status": "settled",
+      "settledAt": "2026-12-23T12:58:00Z",
+      "decided": "Yes: a build crosses the 30 fps line only when two checks in a row agree, but enters at once at 30.5 fps or more. The margin may be adapted if medians start to swing more without any real change in performance."
     }
   ]
 }
