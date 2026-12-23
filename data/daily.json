@@ -1,6 +1,62 @@
 {
   "days": [
     {
+      "date": "2026-12-23",
+      "coveredUntil": "2026-12-23T00:17:51Z",
+      "intro": "Take-Two's DMCA notice of 22 Dec took down the GitHub repos of vodka and vodka-rdna; vodka moved to its own git server that evening, with a GTA HUB mirror, hours after releasing 0.9.0 (smooth frame pacing by default, an end to multi-second freezes while driving, fixes for Radeon ray tracing hangs and night flicker). yotikz shipped 4.0 to 4.1.1, with faster town scenes by its author's account and a fix for 8 GB cards running over their memory budget; mothercore went from 0.4.0-rc.3 to rc.7, fixing a crash and long shader waits under Linux; DarlingLucia released 2.5.0 and FUNK 2 (funk-larp) 2.2.0, both taking in vodka 0.9.0's work. On the tracker, the timeline now marks \"Playable by this site's rules\" as reached: PengVIn stays at 6 of 6 on 222 RT-on PortWatch reports (36.0 fps median with RT on), its 1% lows resting on the site owner's verdict.",
+      "projects": [
+        {
+          "name": "vodka",
+          "repo": "skuza-oss/vodka",
+          "improved": [
+            "0.9.0: smooth frame pacing is on by default, evening out the alternation of short and long frames when the processor is the limit; the multi-second freezes while driving that the 0.9.0 test builds caused (up to 6 seconds, from a disk cache being rewritten) are gone, as that cache is now off by default. The project reports a 1080p city run on an RTX 3070 going from 35.3 to 36.0 fps (RT state not stated).",
+            "0.9.0: fewer picture faults: night glass and distant windows no longer flicker or stay white, hair no longer flashes grey at 30 fps, character and clothing textures no longer flicker on NVIDIA, wet roads no longer sparkle under headlights, and reflections no longer break into squares after leaving Ultra global illumination. 16x anisotropic filtering is on by default (sharper roads at an angle), night water reflections are calmer with Ray Reconstruction, and an optional full-detail reflection mode costs some fps.",
+            "0.9.0: ray tracing hangs on RX 7000 and RX 9000 cards are fixed (RX 6000 hangs are still under investigation) and far objects are no longer dropped from ray tracing on Radeon; a ray tracing memory shortcut is now off by default on RTX 50 cards after crashes; Ray Reconstruction and frame generation hold less video memory; switching ray-traced local shadows during play no longer crashes. AMD support is still called experimental."
+          ]
+        },
+        {
+          "name": "yotikz",
+          "repo": "Kosko4578/yotikz",
+          "improved": [
+            "v4.0: less waiting between the game's threads when they record graphics work; the author reports one 1080p town run going from 31.3 to 33.2 fps and a 720p run from 36.2 to 38.3 fps (RT state not stated). New in-game F9 and F10 panels; frame generation up to 6x (generated frames do not count on this site).",
+            "v4.1.1: on cards with less than 10 GB the texture budget starts lower again (3 GB, 2.5 GB with frame generation) and grows only while there is room; since v4.0 an RTX 5060 had stayed about 1 GB over its budget for a whole run, which slows the game down. Frame generation is now allowed only after a safe start.",
+            "v4.1: installs that update now get the newer presets' picture settings once (quality upscaling instead of performance, high textures instead of low), so the picture is sharper, possibly at some cost in fps; settings the player chose are kept."
+          ]
+        },
+        {
+          "name": "mothercore",
+          "repo": "motherforge/mothercore",
+          "improved": [
+            "A crash at the game's first achievement update is fixed, and under Wine (Linux) a small compute shader no longer waits up to 240 seconds during play; first starts under Wine compile shaders on every processor thread, so they finish sooner.",
+            "Old render targets no longer stay in video memory after changing the upscaler; FSR no longer smears after a skipped frame; the picture now follows the window when it is resized or maximised; on Linux, the settings file now wins over the launcher's defaults (turning the upscaler off really turns DLSS off).",
+            "A start-up window shows progress until the first frame, and the launcher is reorganised into seven pages; diagnostic tools and the rc.3 to rc.7 release housekeeping do not affect play."
+          ]
+        },
+        {
+          "name": "DarlingLucia",
+          "repo": "Praisser/DarlingLucia",
+          "improved": [
+            "v2.5.0: fixes a crash in its drawing code, brings over vodka 0.9.0's processor savings for busy scenes, and tunes its defaults for 8-core processors and 8 GB cards (video memory is split into smaller blocks so Windows keeps them on the card); 16x anisotropic filtering and faster Ray Reconstruction on RTX 30 cards. No figures stated. NVIDIA frame generation now turns on by itself when its files are present (generated frames do not count on this site).",
+            "Launcher checks, release and CI changes do not affect play."
+          ]
+        },
+        {
+          "name": "funk-larp",
+          "repo": "funkyraptorzz/funk-larp",
+          "improved": [
+            "FUNK 2 v2.2.0 (released as a tag): takes in vodka 0.9.0's and larp-more-better 0.8.1's Ray Reconstruction work for cleaner reflections on water and glass, the fixes for night glass and distant window flicker and grey hair flashes at 30 fps, and victory-bogdy V3.0 and V3.1 fixes; its launcher now turns Ray Reconstruction on in the PS5 Pro and PC presets, and an RX 6000 ray tracing fault is guarded. Co-op hosting for a mod is added. No figures stated."
+          ]
+        }
+      ],
+      "todo": [
+        "mothercore: three players report the graphics card dropping out (device removed) on 20-22 Dec, and another a crash reading an empty address.",
+        "vodka: after 0.9.0, a player reports building window lights drawn wrong at night, another that keyboard and mouse stop responding for about 40 seconds in the gym minigame, and the Linux launcher does not recognise an RTX 3060 and hides frame generation.",
+        "yotikz: players report crashes while preparing shaders, at about 50,000 compiled, and the game not starting on some PCs.",
+        "funk-larp: a crash after a heavy scene during a robbery escape, black shapes and shadows drawn in the sky, and graphics card drop-outs on RX 9070 XT cards.",
+        "vodka-rdna: its GitHub repo was taken down on 22 Dec and it has no new home yet, so its open problems cannot be followed."
+      ]
+    },
+    {
       "date": "2026-12-22",
       "coveredUntil": "2026-12-22T00:12:13Z",
       "intro": "PengVIn released 0.3.1, which its team says brings higher frame rates on RX 6000 cards, less stutter on 6-core processors and a fix for frame rate drops after about 9 minutes of play; tequila 0.5.2 cleans up grainy shadows and flicker on 8 GB cards and now supports NVIDIA RTX cards only; Vertex 3.3.0 removes taillight ghosting with DLSS and stops driving from stalling on unprepared shaders; vodka-rdna merged nine changes, among them a fix for the 85 mesh pipelines the driver refused since 1.5.0-pre.2; GIMZZY's V5 line took in about 50 changes, most not yet tried in game; mothercore reached its 0.4.0 release candidates. On the tracker, PengVIn still leads at 5 of 6 on 203 RT-on PortWatch reports (35.7 fps median with RT on), but its frame rate rule fails on the site owner's verdict that its 1% lows are still under 25 fps; no build is playable.",
@@ -701,42 +757,6 @@
         "larp-dilih: crashes after about 30 minutes and low-memory crashes after a couple of hours, palm leaves casting solid triangular shadows, and black voids in fast montage scenes on slower SATA SSDs.",
         "victory-bogdy: a crash report on the new v1.7.0.",
         "kestrel-next: a tester on an RX 9070 XT reports that automatic texture detail drops to quarter resolution a few minutes into every session on a 16 GB card, leaving the picture blurry."
-      ]
-    },
-    {
-      "date": "2026-12-09",
-      "coveredUntil": "2026-12-09T00:09:35Z",
-      "intro": "VictoryX merged a long run of speed and smoothness work plus an installer and an in-launcher updater; the others merged little beyond documentation. LarpCity published v1.3.0 test builds for AMD, Linux and NVIDIA. None of this has yet produced new community RT-on frame rates that change the standings.",
-      "projects": [
-        {
-          "name": "VictoryX",
-          "repo": "VictoryX-dev/VictoryX",
-          "improved": [
-            "Aims to cut hitches when the world streams in, for example driving into a new area: texture uploads, mipmaps and archive reads were reworked so a burst of new textures no longer stalls the frame. No figures given.",
-            "Many changes that lower the processor's work per frame (less locking between threads, fewer repeated checks on each draw, faster texture decompression with AVX2/AVX-512, faster decompression of game archives). This may raise fps where the processor is the limit; the authors state no frame rates.",
-            "On processors with two core clusters (such as dual-CCD Ryzen chips) the game's threads are kept together where possible and background work is moved aside, which may make frame times more even. Archive loading on Windows 11 now reads in parallel (Windows 10 keeps the old way), and the shader cache is stored compressed, taking less disk space.",
-            "Frame generation shows its frames on the display's own queue for steadier pacing (generated frames never count toward our fps).",
-            "DualSense adaptive triggers and light bar work again: they had stopped for everyone since the release that began shipping SDL3.",
-            "Installs with a regular Windows installer (desktop and Start menu shortcuts, uninstall from Windows' app list); the launcher gains an Update button that installs the newest release (first fixed the same day, as it could not start the installer), a Close game button that quits cleanly, a 'Recommended for my PC' preset and a fix-problems tool.",
-            "Documentation, branding, release automation and CI changes; none affects play."
-          ]
-        },
-        {
-          "name": "victory-bogdy",
-          "repo": "ByBogdy/victory-bogdy",
-          "improved": [
-            "Documentation only: its pages now recommend version 1.5 and launcher 1.1.0 and publish their release notes; the merged changes themselves do not change how the game runs."
-          ]
-        }
-      ],
-      "todo": [
-        "larp-amd: crashes a few minutes into Chapter 1 and in the diving mission on RX 7900 XT, a reproducible GPU hang at the lumber yard, and fps falling from 30 to 6 on an RX 6700 XT until the game is restarted.",
-        "larp-amd: on Linux/Proton, testers report that ray tracing is switched off for everyone because one shader instruction is not supported under Wine.",
-        "larp-dilih: blocky shadows that grow worse over a session and smearing under lamp light with RT local shadows above Low; one player reports higher video memory use since 1.2.4.2, another cannot get past the loading screen since 1.2.4.",
-        "MiniXS: textures flicker black after a few minutes on an RTX 3060 Ti 8 GB with version 2.1.0.",
-        "SlaktarnVI: an AMD graphics reset around the boat intro on Linux with an RX 9070 XT, missing or black indoor textures on an RX 7900 GRE, and shaders failing to prepare.",
-        "VIctory-Hydra: crashes before the game starts, and an illegal-instruction crash on Intel processors about 30 seconds into play.",
-        "VictoryX: its own open work items include black shorelines at a distance, occasionally stretched geometry and frame-time spikes while travelling."
       ]
     }
   ]

@@ -1,11 +1,19 @@
 {
-  "lastCheck": "2026-12-22T12:45:00Z",
+  "lastCheck": "2026-12-23T00:55:00Z",
   "notes": [
     {
       "t": "2026-12-18T20:00:00Z",
       "pinned": true,
       "title": "News, 18 Dec",
       "text": "Buildwatch has shut down, ActiVIty has resumed activity after a low-activity period, and PengVIn (read Penguin I guess, from VIctory-xmem creator and only available on Linux) is the new clear leader. It nears 35 FPS, with excellent graphics (according to Portwatch). A Nvidia version is in the works, but no Windows version : install Linux in dual-boot (Bazite or CachyOS are good choice for gamers), put your game copy on a new partition you can access from both Linux and Windows. Somme Reddit reports seem to confirm the excellent perf of this fork, but we will need to wait to confirm it's a leapfrog. The Vodka has been emotied, long live the Penguin"
+    },
+    {
+      "t": "2026-12-23T00:55:00Z",
+      "text": "A new Take-Two DMCA notice, filed on 22 Dec, has taken down the GitHub repos of vodka (skuza-oss/vodka, 958 RT-on PortWatch reports, 3 of 6) and vodka-rdna (VGLALALA/vodka-rdna, 133 reports, 3 of 6), along with seven repos this tracker does not follow. vodka moved to its own git server the same evening, with a GTA HUB mirror; vodka-rdna has no new home yet. PortWatch dropped both repo links, so both builds were tied back to their repos by hand; they stay listed, marked as taken down."
+    },
+    {
+      "t": "2026-12-23T00:55:00Z",
+      "text": "The timeline now marks \"Playable by this site's rules\" as reached for good, dated 22 Dec: PengVIn is still graded playable one check later, at 6 of 6 on 222 RT-on PortWatch reports (36.0 fps median with RT on, 86% of RT-on testers say the ray tracing works, 11 GB VRAM, 10 GB RAM, 0.06 crashes an hour over the last 3 checks). Its 1% lows and frame spikes still rest on the site owner's verdict, not on a measurement."
     },
     {
       "t": "2026-12-22T12:45:00Z",
@@ -114,14 +122,6 @@
     {
       "t": "2026-12-14T09:10:00Z",
       "text": "Whiskey (nerofrizzy/Whiskey), the vodka fork BuildWatch tested on 13 Dec, is gone: its author's GitHub account no longer exists (no DMCA notice names it), so it leaves the standings, where it stood at 1 of 6. A different project with the same name is not it."
-    },
-    {
-      "t": "2026-12-14T06:12:00Z",
-      "text": "vodka (skuza-oss/vodka, 384 RT-on PortWatch reports) is back at 4 of the 6 rules, level with MiniXS, and leads on frame rate: its ray tracing rating from RT-on reports is back at 0.80, the mark for console quality. Its median with RT on is 26.9 fps (MiniXS 25.1), both still well short of 35, and its picture rating of 0.87 is under 0.9."
-    },
-    {
-      "t": "2026-12-14T01:00:00Z",
-      "text": "Whiskey (nerofrizzy/Whiskey), a new fork of vodka, was tested by BuildWatch with ray tracing on: 26.9 fps median at 2560x1440 with frame generation off on an RTX 5060 Ti 16 GB, so it enters the standings at 1 of 6 (its picture passes; frame rate and ray tracing fail; memory use and crash rate are not known). BuildWatch also re-tested vodka on v0.7: 24.4 fps median with RT on over several DLSS modes and a 645.8 ms spike on entering busy parts of the open world; vodka stays at 3 of 6 on its PortWatch reports."
     }
   ],
   "entries": [
@@ -813,7 +813,10 @@
       },
       "skeptic": "Took the worst of its three 120-second RT-on rounds (41.1 fps average, rounds 1 and 2) as the frame rate, the worst 1% low stated (36.3 fps, round 2) and the longest frame stated (29.8 ms, round 2, every frame logged). All three rounds are in the opening scene with the camera turning, on one RX 7900 XTX with a Ryzen 7 9800X3D, at 1920x1080 with no upscaler and a 60 fps cap, measured on 11 Dec; no open-world run or play session is given, so the city could only be slower and spikier. The README states an average, not a median. The NVIDIA tables in the README are VODKA's own figures for VODKA, not this fork, and are not used. 32 GB is the test PC's installed RAM, not usage, so VRAM and RAM are left empty. RT counted as partial: it does not say the lighting matches the console. Artefacts counted as breaking from testers' open issues on the current versions (missing sunlight, black textures, broken RT on single cards each).",
       "note": "Self-reported by the developer on one Radeon RX 7900 XTX with a Ryzen 7 9800X3D and 32 GB under Windows, Series X profile, RT on, frame generation off, three 2-minute rounds in the opening scene. An AMD fork of VODKA, new on PortWatch with 1 RT-on report and no frame rate there; unverified.",
-      "fpsRt": "on"
+      "fpsRt": "on",
+      "aliases": [
+        "vodka-rdna"
+      ]
     },
     {
       "name": "Palmline",
@@ -1400,6 +1403,38 @@
       "platforms": null,
       "skeptic": "No figures taken: the repo could not be read (not found).",
       "note": "No figures: this entry only keeps PortWatch's Smoothlarp build tied to its repo, whose link PortWatch dropped on 20 Dec 2026 after the repo went (not found)."
+    },
+    {
+      "name": "vodka",
+      "repo": "skuza-oss/vodka",
+      "aliases": [
+        "vodka"
+      ],
+      "links": [
+        {
+          "label": "Repo (GTA HUB mirror of its own git site)",
+          "url": "https://git.gtahub.st/skuza/vodka"
+        }
+      ],
+      "gitUrls": [
+        "https://git.vodka.build/skuza/vodka",
+        "https://git.gtahub.st/skuza/vodka"
+      ],
+      "checkedAt": "2026-12-23T00:40:00Z",
+      "sourceUrl": null,
+      "route": "No figures (repo link only)",
+      "stage": null,
+      "medianFps": null,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "fpsRt": null,
+      "rt": null,
+      "artefacts": null,
+      "stability": null,
+      "platforms": null,
+      "skeptic": "No figures taken: this entry only ties the build to its repo and new git home.",
+      "note": "No figures: this entry only keeps PortWatch's vodka build tied to its repo, whose link PortWatch dropped on 23 Dec 2026 after Take-Two's DMCA notice of 22 Dec took the GitHub repo down. The project now hosts its code on its own git server (git.vodka.build, not reachable from the check), with a GTA HUB mirror."
     },
     {
       "name": "VDL-FSR",
