@@ -1,11 +1,15 @@
 {
-  "lastCheck": "2026-12-23T12:13:00Z",
+  "lastCheck": "2026-12-24T00:26:07Z",
   "notes": [
     {
       "t": "2026-12-18T20:00:00Z",
       "pinned": true,
       "title": "News, 18 Dec",
       "text": "Buildwatch has shut down, ActiVIty has resumed activity after a low-activity period, and PengVIn (read Penguin I guess, from VIctory-xmem creator and only available on Linux) is the new clear leader. It nears 35 FPS, with excellent graphics (according to Portwatch). A Nvidia version is in the works, but no Windows version : install Linux in dual-boot (Bazite or CachyOS are good choice for gamers), put your game copy on a new partition you can access from both Linux and Windows. Somme Reddit reports seem to confirm the excellent perf of this fork, but we will need to wait to confirm it's a leapfrog. The Vodka has been emotied, long live the Penguin"
+    },
+    {
+      "t": "2026-12-24T00:26:07Z",
+      "text": "DarlingLucia and yotikz leave the standings: PortWatch publishes their frame rates with RT on again, 25.6 fps (49 RT-on reports, 4 of 6) and 25.0 fps (70 reports, 0 of 6), under the 30 fps the standings need. They had come back only while those figures were missing. victory-bogdy (29.5 fps, 176 reports) leaves too, after a second check in a row under 30. Flint-VI's GitHub repo is no longer public, with no takedown notice naming it, so it is listed as inactive."
     },
     {
       "t": "2026-12-23T00:55:00Z",
@@ -118,10 +122,6 @@
     {
       "t": "2026-12-14T09:15:00Z",
       "text": "clancy-larp (ka1qux/clancy-larp) returns to the standings: PortWatch now gives it a median with RT on (23.1 fps from 17 RT-on reports, provisional), where before none of its frame rates stated the RT state. actiVIty's fair test is its main evaluation, at 3 of 6 claimed (picture, VRAM and RAM pass). Project-Kovak (wagnur/Project-Kovak) reaches 27 RT-on PortWatch reports and enters the standings at 1 of 6: its ray tracing rating of 0.98 passes, but about 0.53 crashes an hour with RT on fails, and PortWatch gives no frame rate with RT on for it yet."
-    },
-    {
-      "t": "2026-12-14T09:10:00Z",
-      "text": "Whiskey (nerofrizzy/Whiskey), the vodka fork BuildWatch tested on 13 Dec, is gone: its author's GitHub account no longer exists (no DMCA notice names it), so it leaves the standings, where it stood at 1 of 6. A different project with the same name is not it."
     }
   ],
   "entries": [
@@ -881,19 +881,19 @@
     {
       "name": "vcrr",
       "repo": "sh4rron/vcrr",
-      "checkedAt": "2026-12-22T12:40:00Z",
+      "checkedAt": "2026-12-24T00:26:07Z",
       "sourceUrl": "https://github.com/sh4rron/vcrr#where-it-stands",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
-      "medianFps": 28.8,
+      "medianFps": 26,
       "low1": null,
       "maxFrameMs": null,
       "vram": null,
       "ram": null,
       "rt": "partial",
-      "rtNote": "Its FAQ says hardware ray tracing is on automatically in both its Series S and Series X profiles on cards with DXR tier 1.1, and its README's runs use the Series S profile on an RTX 4060 Laptop; it does not say the lighting matches the console",
+      "rtNote": "Its FAQ says hardware ray tracing is on automatically in its profiles on cards with DXR tier 1.1, and its newest figure is with DLSS Ray Reconstruction on (which works on ray-traced light) in the PS5 Pro preset; it does not say the lighting matches the console",
       "artefacts": null,
-      "artefactNote": "Not described in the README; its one open issue is about low frame rates, not the picture",
+      "artefactNote": "Not described as a whole in the README; open issues report distant windows flickering at night on the PS5 Pro preset (v0.4.3) and blue outlines near water at night (v0.3.0)",
       "stability": null,
       "stabilityNote": "No crash rate stated; its troubleshooting table lists a device-removed crash a few minutes in on NVIDIA cards until the driver's shader heap is raised, which its launcher now sets on first start",
       "platforms": {
@@ -901,11 +901,12 @@
           "Windows"
         ],
         "gpu": [
-          "NVIDIA"
+          "NVIDIA",
+          "AMD"
         ]
       },
-      "skeptic": "Took 28.8 fps, the low end of the 28.8 to 29.3 fps average its README states for v0.2.1 (13 Dec 2026, DLSS Quality, no frame generation) over a scripted 10-minute city drive; it replaces v0.2.0's 28.5 to 29.3 fps, and the older builds' rows (21.4 to 26.2 fps) are not used. The headline's \"up to 35\" on lighter roads is a peak and is not used; it says packed downtown streets run lower but gives no figure. These are averages, not medians, and count rendered frames only. The README gives no 1% low: its 27.0 to 27.3 fps is the slowest 10% of 5-second windows and its 42.6 to 44.8 ms a 99th-percentile frame time, so 1% lows are left empty; no longest frame is stated. No video memory or RAM use is measured for the run (8 GB is the card's size; its \"about 10 GB in the city\" of RAM is a general claim, not a measurement), so both are left empty. One tester's open issue reports about 15 fps with stutter on an RTX 5060 with the Series S profile and 2x frame generation, without saying whether that counts generated frames; it is noted, not graded. RT counted as partial: it does not say the lighting matches the console. A README cannot make a build playable. Re-read 22 Dec 2026 (v0.4.3): the newer rows give only \"30 fps++\" (v0.3.0) and \"35 fps++\" (v0.4.0, Series X profile at 1440p) as averages, with the slowest windows \"not measured yet\" or given only as a change against a baseline; a lower bound with no measured figure is not a measurement, so 28.8 fps (v0.2.1) is kept.",
-      "note": "Self-reported by the maintainer on one RTX 4060 Laptop (8 GB) with a Ryzen 7 8845HS under Windows, v0.2.1, Series S profile at 1920x1080 with ray tracing on, DLSS Quality, a scripted 10-minute city drive, rendered frames only. A LarpCity fork, on the To watch tab with 15 RT-on PortWatch reports (22 Dec); unverified.",
+      "skeptic": "Took 26 fps, the figure its README's status section states for v0.5.0 (24 Dec 2026): \"about 26 fps\" on its RTX 4060 Laptop with the PS5 Pro preset at 1440p, Ray Reconstruction on and no frame generation. It is the worst figure the README now gives for a current build: its table gives 27.9 to 29.9 fps for the same preset, a row that read 24.7 fps and then \"28 fps / 29.9 (best seconds)\" earlier the same evening, with its slowest windows and 99th-percentile frame times \"not measured yet\". It replaces v0.2.1's 28.8 fps, which came from a lighter profile (Series S at 1080p). Not used: \"30 fps++\" (v0.3.0) and \"35 fps++\" (v0.4.0), which are lower bounds with no measured figure. The figure is an average, not a median, over a run the README does not describe. No 1% low or longest frame is stated for this version, so both are left empty; no video memory or RAM use is measured for the run (8 GB is the card's size; its \"about 10 GB in the city\" of RAM is a general claim). Two testers' open issues report 15 to 25 fps on the maintainer's card model (v0.3.0) and about 15 fps on an RTX 5060 (v0.2.0); noted, not graded. RT counted as partial: it does not say the lighting matches the console. AMD is listed as tried because the README says a fix was checked live on an RX 6600. A README cannot make a build playable.",
+      "note": "Self-reported by the maintainer on one RTX 4060 Laptop (8 GB) with a Ryzen 7 8845HS under Windows, v0.5.0, PS5 Pro preset at 1440p with DLSS Ray Reconstruction (ray tracing on), rendered frames only. A LarpCity fork, on the To watch tab with 16 RT-on PortWatch reports (24 Dec); unverified.",
       "fpsRt": "on"
     },
     {
@@ -1097,7 +1098,8 @@
       "skeptic": "Took 22.3 fps, the slowest RT-on figure V2.3 states: its very dense zones (8,000+ draw calls a frame) on one RX 9060 XT 16 GB with a Ryzen 5 3600X, 1440p with FSR, real frames without frame generation; not the 37.9 fps of light zones or the 33.2 of medium ones (the dense zone's 25.4 rests on 2 samples). It is a figure per zone, not the median of a session, and the author calls the figures an indication from one PC and one tester, over routes that were not identical. V2.4.0 (15 Dec) replaces that table with one short dense-city run per version measured with FSR 2X frame generation on and the RT state not stated (28.5 fps average, 21.4 fps in 8,000+ draw-call scenes); frame-generated figures do not count, so V2.3's figure, the last the project measured without frame generation, is kept and linked at that version. VRAM and RAM not stated (the 16 GB card and 64 GB of RAM are installed sizes, not use). After the 15 Dec takedown of its GitHub repo, the developer moved the project to its own GTA HUB repo (ByBogdy/victory-bogdy, new history from 16 Dec, issues there; read 16 Dec, 21:30 UTC), now its git home. Its V2.5.0 notes (16 Dec) give one driving run per variant on the same RX 9060 XT (27.1 to 32.1 fps average, longest hitches about 1,000 to 1,171 ms) without stating the ray tracing state, and the launcher imposes frame generation, so they are not used. PortWatch's RT-on reports grade the build, so this figure is only shown beside them; a README cannot make a build playable.",
       "note": "Self-reported by the developer on one PC (Radeon RX 9060 XT 16 GB, Ryzen 5 3600X, Windows 11), 1440p with FSR, ray tracing on, no frame generation, V2.3.0; unverified.",
       "aliases": [
-        "victory-bogdy"
+        "victory-bogdy",
+        "rad:zAcnoYcDAjaT2pVwiEwrtdHZ2DRk@iris.radicle.network"
       ]
     },
     {

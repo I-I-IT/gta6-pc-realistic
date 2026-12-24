@@ -1,6 +1,64 @@
 {
   "days": [
     {
+      "date": "2026-12-24",
+      "coveredUntil": "2026-12-24T00:19:21Z",
+      "intro": "vodka released two versions from its new home: 0.9.1, with textures that arrive sooner while driving and fewer dark blocks and rings on roads and shadows, and 0.9.2, with steadier frame pacing and full DualSense support. vcrr reached 0.5.0, its biggest update so far for 8 GB cards and Radeon cards; hyperport went to 0.3.3 with work on memory use; tequila (neon-agi) 3.2.0 takes on Intel Arc cards; and mothercore fixed a cause of graphics card hangs. PengVIn's test builds had several updates, none in its main version yet. On the tracker, PengVIn is still the only playable build, at 6 of 6 on 238 RT-on PortWatch reports (36.3 fps median with RT on), its 1% lows resting on the site owner's verdict. DarlingLucia, yotikz and victory-bogdy are back under the 30 fps line and out of the standings.",
+      "projects": [
+        {
+          "name": "vodka",
+          "repo": "skuza-oss/vodka",
+          "improved": [
+            "0.9.1: road and scenery textures sharpen sooner when driving fast. The project reports about 30% less late texture detail downtown on an RTX 3070, with the frame rate about level downtown (46.3 against 45.4 fps) and 41.8 against 39.4 fps at 180 km/h (RT state not stated). When RAM runs low it now gives memory back gradually and blurs distant surfaces first.",
+            "0.9.1: rings on concrete roads under headlights and flickering dark squares in local shadows are gone, and a saved draw distance applies as soon as the world loads. An optional setting for NVIDIA RTX cards gives fuller reflections, most visibly on water at night, for about 5% fewer fps by the project's own measure.",
+            "0.9.1: two crashes in story missions should no longer end the game; the project has not confirmed that the missions can then be finished.",
+            "0.9.2: the fps limiter spaces frames more evenly, so a capped game should feel smoother (one Linux player reports it still judders at 30 fps in dense areas). A start-up hang under Linux with the new reflections setting is fixed.",
+            "0.9.2: DualSense controllers work over USB and Bluetooth with adaptive triggers, vibration, light bar and speaker, and controller buttons can be remapped. Launcher changes (mod profiles, a playtime counter, Vietnamese) do not affect how it runs. AMD support is still called experimental."
+          ]
+        },
+        {
+          "name": "vcrr",
+          "repo": "sh4rron/vcrr",
+          "improved": [
+            "0.5.0: cleaner ray-traced reflections on water, glass and rough roads, with less ghosting; the dark specks on asphalt behind the car and black chrome on cards under 10 GB are fixed. The author reports about 26 fps at 1440p with the PS5 Pro preset on an RTX 4060 Laptop, without frame generation.",
+            "0.5.0: video memory should no longer creep up over long sessions on 4 to 16 GB cards, which slowed the game down. On RX 6000 and RX 7000 cards, versions 0.4.2 to 0.5.0 fix a crash in the world and black patches on roads and cars.",
+            "0.5.0: 16:10 and wider screens are filled without black bars, with the map and money at the screen's edges, and a start-up crash while loading is fixed. The launcher adds a Low level for 4 GB cards. 0.5.1 only fixes the launcher, which now turns Ray Reconstruction on for players who update."
+          ]
+        },
+        {
+          "name": "hyperport",
+          "repo": "mr-zetra/hyperport",
+          "improved": [
+            "0.3.2 and 0.3.3: on 4 to 8 GB cards it now asks for less texture memory, so changing the upscaler should no longer fill the card and leave textures blurred, or freeze the game for about 2.4 seconds with XeSS; on PCs with 8 to 16 GB of RAM it gives unused memory back during play. No figures stated.",
+            "0.3.2 and 0.3.3: fixes for shadow blocks, rings on roads and the black selfie preview on the phone; an optional steadier sound setting; the saved draw distance is kept. Frame generation can be switched without a restart (generated frames do not count on this site). Its server and launcher work does not affect play."
+          ]
+        },
+        {
+          "name": "tequila (neon-agi)",
+          "repo": "neon-agi/tequila",
+          "improved": [
+            "3.2.0: fixes meant to make it stable on Intel Arc cards, though a player already reports a graphics card hang after about 33 minutes on an Arc B580. It now lowers texture detail by itself when video memory or RAM stays full, and warns on screen.",
+            "3.1.2 and 3.2.1 fix version labels and tidy the code; a longer built-in benchmark is added. None of these changes play."
+          ]
+        },
+        {
+          "name": "mothercore",
+          "repo": "motherforge/mothercore",
+          "improved": [
+            "0.4.0-rc7b: a shader loop that could never end, and so hung the graphics card and closed the game, is fixed; the project reports two clean full routes where the same route hung without the fix. About 900 shaders are prepared again after updating. Whether this is the cause of the hangs players report is not confirmed.",
+            "Crash report and build changes do not affect play."
+          ]
+        }
+      ],
+      "todo": [
+        "vodka: on 0.9.2, a player with an 8 GB RX 6600M reports freezes of 2 to 19 seconds when memory is full; another on an RTX 3080 Ti a graphics card drop-out after 19 to 33 minutes since 0.9.0; a third a crash that comes back in one story mission's cutscenes on an RX 9070 XT.",
+        "mothercore: players still report the graphics card dropping out, on an RTX 5070 among others, and the player character's face deforms and flickers on an RX 9060 XT under Linux.",
+        "vcrr: distant windows flicker at night with the PS5 Pro preset (reported on 0.4.3), and an RTX 5070 Ti laptop owner reports a crash right after loading in.",
+        "tequila (neon-agi): the graphics card hang on an Intel Arc B580 with 3.2.1.",
+        "vodka-rdna: still no new home since its GitHub repo was taken down on 22 Dec, so its open problems cannot be followed."
+      ]
+    },
+    {
       "date": "2026-12-23",
       "coveredUntil": "2026-12-23T00:17:51Z",
       "intro": "Take-Two's DMCA notice of 22 Dec took down the GitHub repos of vodka and vodka-rdna; vodka moved to its own git server that evening, with a GTA HUB mirror, hours after releasing 0.9.0 (smooth frame pacing by default, an end to multi-second freezes while driving, fixes for Radeon ray tracing hangs and night flicker). yotikz shipped 4.0 to 4.1.1, with faster town scenes by its author's account and a fix for 8 GB cards running over their memory budget; mothercore went from 0.4.0-rc.3 to rc.7, fixing a crash and long shader waits under Linux; DarlingLucia released 2.5.0 and FUNK 2 (funk-larp) 2.2.0, both taking in vodka 0.9.0's work. On the tracker, the timeline now marks \"Playable by this site's rules\" as reached: PengVIn stays at 6 of 6 on 222 RT-on PortWatch reports (36.0 fps median with RT on), its 1% lows resting on the site owner's verdict.",
@@ -710,53 +768,6 @@
         "LarpCity: on the v1.3.1 test builds, a gradual fps drop over long sessions on an RX 6600 8 GB, an external RX 9060 XT falling from about 17 to 8.7 fps against the previous test build, people vanishing and a bright halo appearing in rooms every 15 seconds, random hangs on NVIDIA under Linux (a fix is proposed, not merged), and a blurry picture with rainbow smudges on an Intel Arc B570.",
         "larp-dilih: a crash at the same spot every time on 1.3.1, frame rates falling from about 30 to 3-5 fps after a while, memory filling up on an RX 9070 XT in long sessions, blocky black patches on the ground, and the map screen pulling fps down.",
         "victory-bogdy: random crashes and graphics card stalls on an RX 9070 XT, and no sound for one tester on V1.8."
-      ]
-    },
-    {
-      "date": "2026-12-10",
-      "coveredUntil": "2026-12-10T00:10:09Z",
-      "intro": "LarpCity merged a large batch of fixes and speed work: less processor time spent waiting, new shaders no longer compiled twice, and fixes for rare crashes and clipped audio. vodka merged ports of that speed work, a fix for exploding foliage and sharper picture modes. MiniXS fixed how it reads video memory on laptops. None of this has yet produced new community RT-on frame rates; MiniXS still leads but fails the picture rule again.",
-      "projects": [
-        {
-          "name": "LarpCity",
-          "repo": "larpcity/larp",
-          "improved": [
-            "Less processor time wasted: a thread that kept spinning while it waited for the graphics card now sleeps until it is woken, and per-frame bookkeeping of graphics memory is reused instead of rebuilt every frame. This may raise fps where the processor is the limit; no figures given.",
-            "Shorter stalls the first time new materials appear with an empty shader cache: several workers no longer compile the same new shader at once (the author says one new pipeline takes about 5 seconds to compile on NVIDIA). From v1.3.0 on, an update only re-prepares the shaders it changed, so the wait after updating is shorter.",
-            "Fixes for rare crashes: an out-of-date memory answer that could crash the game inside its own error handler, unusual shader code that made shader preparation stop with an error, and missing safety checks when saving and in an in-game dialog box.",
-            "Touches shadows and ray tracing: the tiled shadow shaders now translate exactly on cards that run shaders 32 lanes wide (NVIDIA among them), and rays given a negative starting distance are now clamped. These may fix shadow or RT artefacts on some cards; no before and after shown.",
-            "Loud sounds no longer clip for a few milliseconds at every seam in the audio stream, which could be heard as clicks.",
-            "Frame generation: when the driver refuses DLSS frame generation, FSR now takes over instead of nothing, and a flicker of a driven car's bumper and wheels in generated frames is fixed (generated frames never count toward our fps).",
-            "On-screen button prompts now switch live to the last device used (keyboard and mouse, PlayStation or Xbox pad); the example controls file no longer overrides the launcher's settings; a too-high rumble strength set at launch is capped like the in-game slider.",
-            "A warning now names the setting when a streaming memory budget set too low starves texture streaming, a cause of blurry or missing textures in some reports.",
-            "Documentation, CI, mirror, test tooling and diagnostics changes; none affects play."
-          ]
-        },
-        {
-          "name": "vodka",
-          "repo": "skuza-oss/vodka",
-          "improved": [
-            "Palms, plants and ground cover no longer burst into stretched spikes: four hand-written replacement shaders that mixed up pieces of these meshes are no longer used (v0.4.9).",
-            "Brings over LarpCity's processor-side speed work for busy city streets: less locking between threads, streaming threads no longer burn a whole core when video memory is full, faster handling of large textures and of one Xbox instruction on Intel processors. The author reports about 7% higher median fps in a city test on an RTX 3070; unverified.",
-            "Two sharper picture options: native resolution (DLAA or native anti-aliasing, Series X profile only) and an Ultra Quality step that renders 1472x832 for a 1080p picture, between Quality and native. They render more pixels, so expect a lower frame rate than the default.",
-            "The launcher no longer keeps starting copies of itself when it is picked by mistake instead of the game, and its message after a graphics card reset now offers only the fixes not yet applied."
-          ]
-        },
-        {
-          "name": "MiniXS",
-          "repo": "Androtim/MiniXS",
-          "improved": [
-            "On PCs with two graphics chips (most gaming laptops), the start-up check of video memory now reads the dedicated graphics card instead of the integrated one, so the settings chosen at start fit the card the game runs on."
-          ]
-        }
-      ],
-      "todo": [
-        "vodka: a crash with a memory-corruption code after 15-30 minutes of play, white screens during cutscenes, the main character's and car's shadows missing since v0.4.12, no character reflections in windows, cars or water, and blown-out bloom at night and in 21:9 cutscenes on an RTX 5070 Ti.",
-        "larp-amd: driver timeouts on 4.6.1 across several Radeon cards, some during mission cutscenes; one tester's whole PC crashes 30-90 seconds after entering the world on an RX 6750 XT; about 2 fps and a crash at the first cutscene on an Intel Arc A750.",
-        "LarpCity: the first v1.3.1 test build is reported about a quarter slower than v1.3.0 on an 8 GB laptop card, with more memory used; a crash when turning the narrator on or off in the settings; the phone stuck on a black screen and no character switching while driving.",
-        "larp-dilih: crashes after about 30 minutes and low-memory crashes after a couple of hours, palm leaves casting solid triangular shadows, and black voids in fast montage scenes on slower SATA SSDs.",
-        "victory-bogdy: a crash report on the new v1.7.0.",
-        "kestrel-next: a tester on an RX 9070 XT reports that automatic texture detail drops to quarter resolution a few minutes into every session on a 16 GB card, leaving the picture blurry."
       ]
     }
   ]
