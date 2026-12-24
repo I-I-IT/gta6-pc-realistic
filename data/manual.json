@@ -2,6 +2,11 @@
   "lastCheck": "2026-12-24T00:26:07Z",
   "notes": [
     {
+      "t": "2026-12-24T08:38:12Z",
+      "pinned": true,
+      "text": "Will we ever reach 60 FPS? I am afraid not, at least not on the median PC. Pengvin has already started rewriting some of the game logic functions (either to optimise how the game logic is run, or in some cases reduce the CPU compute used on non-visual aspects, like updating distant NPCs you don't see less often). It also has started rewriting the shaders to use the full potentiel of RDNA3 and RDN4 unique features. In all those areas, there is still progress to be made, but the low-hanging fruit has already been eaten. Expect FPS to go up to the low 40s for the median tester. Now, you might ask why Project X is reporting 60 or 120 FPS? Cheating, basically. They might lower some visuals you will probably not see (like reflections), use upscaling aggressively and/or frame gen. That's why Pengvin graphics shows as 99% on Portwatch while those projects are in the high-80s/low-90s. They look mostly fine but have some flaws. Now, will we ever see GTA 6 running at 60 FPS on most PCs? We might, but it will require new upscaling techniques (see the new patented FOV upscaling technique from Sony, \"Adaptive Super Resolution\", patent application US 2026/0388001 A1) and perhaps new compression techniques for the NPCs logic (in other fields, small AI/ML models can be faster than their algorithmic counterpart). This will not be made in weeks, and will certainly arrive after the official PC release of GTA VI. Another question is whether GTA VI will be more optimised on the official PC version or the unofficial one ? I think the answer will depend on whether Rockstar started from an universal base for the game engine and logic, and then ported that engine and logic to the consoles. If so, it could be more optimised because they can implement it in the most optimised way possible. In any case, I expect the difference to be pretty small, depending on when Rockstart started the work on the internal PC port."
+    },
+    {
       "t": "2026-12-18T20:00:00Z",
       "pinned": true,
       "title": "News, 18 Dec",
@@ -118,10 +123,6 @@
     {
       "t": "2026-12-14T09:20:00Z",
       "text": "MiniXS (Androtim/MiniXS, 136 RT-on PortWatch reports) leads alone again at 4 of the 6 rules: vodka's ray tracing rating from RT-on reports slips back to 0.79, just under the 0.80 mark for console quality, so vodka drops to 3 of 6 (26.9 fps median with RT on at 391 RT-on reports). MiniXS's median with RT on is 24.8 fps, still well short of 35, and its picture rating of 0.86 is under 0.9."
-    },
-    {
-      "t": "2026-12-14T09:15:00Z",
-      "text": "clancy-larp (ka1qux/clancy-larp) returns to the standings: PortWatch now gives it a median with RT on (23.1 fps from 17 RT-on reports, provisional), where before none of its frame rates stated the RT state. actiVIty's fair test is its main evaluation, at 3 of 6 claimed (picture, VRAM and RAM pass). Project-Kovak (wagnur/Project-Kovak) reaches 27 RT-on PortWatch reports and enters the standings at 1 of 6: its ray tracing rating of 0.98 passes, but about 0.53 crashes an hour with RT on fails, and PortWatch gives no frame rate with RT on for it yet."
     }
   ],
   "entries": [
