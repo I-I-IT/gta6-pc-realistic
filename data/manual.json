@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-24T00:26:07Z",
+  "lastCheck": "2026-12-24T12:15:31Z",
   "notes": [
+    {
+      "t": "2026-12-24T12:15:31Z",
+      "text": "vodka, the build with the most PortWatch testers (992 RT-on reports, 3 of 6), leaves the standings: its median is 29.2 fps with RT on, under 30 for the second check in a row. Its future is unclear too: PortWatch now marks it as retired and its GTA HUB mirror is gone, two days after Take-Two's notice took down its GitHub repo. Its last known update is 0.9.2, on 23 Dec. The project's own git server cannot be reached from this check, so whether it has stopped is not confirmed."
+    },
     {
       "t": "2026-12-24T08:38:12Z",
       "pinned": true,
@@ -119,10 +123,6 @@
     {
       "t": "2026-12-14T15:10:00Z",
       "text": "Ray tracing is now judged on the figure PortWatch shows (site owner, 14 Dec): the share of testers with RT on who say the ray tracing works, which must reach 70%. Of the builds with 25 or more RT-on PortWatch reports, only ReVIve (VictoryX) passes, at 76%; vodka (62%), MiniXS (68%), larp-amd (63%) and LarpCity (64%) fail, so the best of them are now at 3 of 6: vodka (26.9 fps median with RT on), ReVIve (25.9), larp-amd (25.2) and MiniXS (24.8). larp-amd (iceboerg00/larp-amd, 391 RT-on reports) passes the crash rule for the first time: 0.24 crashes an hour with RT on, averaged over the last three checks, within the limit of 0.25."
-    },
-    {
-      "t": "2026-12-14T09:20:00Z",
-      "text": "MiniXS (Androtim/MiniXS, 136 RT-on PortWatch reports) leads alone again at 4 of the 6 rules: vodka's ray tracing rating from RT-on reports slips back to 0.79, just under the 0.80 mark for console quality, so vodka drops to 3 of 6 (26.9 fps median with RT on at 391 RT-on reports). MiniXS's median with RT on is 24.8 fps, still well short of 35, and its picture rating of 0.86 is under 0.9."
     }
   ],
   "entries": [
@@ -1413,17 +1413,12 @@
       "aliases": [
         "vodka"
       ],
-      "links": [
-        {
-          "label": "Repo (GTA HUB mirror of its own git site)",
-          "url": "https://git.gtahub.st/skuza/vodka"
-        }
-      ],
+      "links": [],
       "gitUrls": [
         "https://git.vodka.build/skuza/vodka",
         "https://git.gtahub.st/skuza/vodka"
       ],
-      "checkedAt": "2026-12-23T00:40:00Z",
+      "checkedAt": "2026-12-24T12:15:31Z",
       "sourceUrl": null,
       "route": "No figures (repo link only)",
       "stage": null,
@@ -1437,7 +1432,7 @@
       "stability": null,
       "platforms": null,
       "skeptic": "No figures taken: this entry only ties the build to its repo and new git home.",
-      "note": "No figures: this entry only keeps PortWatch's vodka build tied to its repo, whose link PortWatch dropped on 23 Dec 2026 after Take-Two's DMCA notice of 22 Dec took the GitHub repo down. The project now hosts its code on its own git server (git.vodka.build, not reachable from the check), with a GTA HUB mirror."
+      "note": "No figures: this entry only keeps PortWatch's vodka build tied to its repo, whose link PortWatch dropped on 23 Dec 2026 after Take-Two's DMCA notice of 22 Dec took the GitHub repo down. The project moved to its own git server (git.vodka.build, not reachable from the check). Its GTA HUB mirror, linked here until 24 Dec, no longer exists (page not found on 24 Dec)."
     },
     {
       "name": "VDL-FSR",
@@ -1468,6 +1463,39 @@
       "fpsRt": null,
       "skeptic": "Took 39.0 fps, the lowest rendered frame rate its README states: real (rendered) presents a second in its XeSS 3x frame generation run, on one Radeon RX 9070 16 GB with a Ryzen 7 9700X at 2560x1440 native. Every figure it gives comes from a 'high but stable' log window picked from local runs (not a controlled benchmark; scene and settings not normalised), so these are near-peak windows and busier scenes could only be slower. Not the 167.7 output pictures a second (frame generation), nor the 51.0 fps 'Off' row, which it calls an estimate it did not measure. Its pacing gaps (up to 56.3 ms) are between presented pictures over one short window, not a worst frame, so the spike figure is left empty. None of its figures says whether ray tracing was on, so the figure is RT state not stated and the project stays out of the standings. 16 GB and 32 GB are the test PC's card and memory sizes, not usage. 4 PortWatch reports, too few to grade. A README cannot make a build playable.",
       "note": "Self-reported by the developer: log windows from local runs on one PC (Radeon RX 9070 16 GB, Ryzen 7 9700X, 32 GB, Windows) at 2560x1440 native with XeSS frame generation at 2x to 4x, 39.0 to 43.2 rendered fps; RT state not stated; an AMD-focused fork of the VODKA / larp layer; unverified."
+    },
+    {
+      "name": "coroq",
+      "repo": "EternalEXE/coroq",
+      "aliases": [
+        "rad:z4UZCHMaBaq3yLXwHoG1q5DXVQL5U@iris.radicle.network"
+      ],
+      "links": [
+        {
+          "label": "Repo (GTA HUB)",
+          "url": "https://git.gtahub.st/InternalEXE/coroq"
+        }
+      ],
+      "gitUrls": [
+        "https://git.gtahub.st/InternalEXE/coroq"
+      ],
+      "checkedAt": "2026-12-24T12:15:31Z",
+      "sourceUrl": null,
+      "route": "No figures (repo link only)",
+      "stage": null,
+      "medianFps": null,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "fpsRt": null,
+      "rt": null,
+      "artefacts": null,
+      "artefactNote": null,
+      "stability": null,
+      "stabilityNote": null,
+      "platforms": null,
+      "skeptic": "No figures taken: the frame rates in its 1.5.0 changelog (24 Dec) do not say whether ray tracing was on, and its README states none.",
+      "note": "No figures: this entry only ties PortWatch's coroq build (new on 24 Dec 2026, no reports yet) to its repo on GTA HUB, as its GitHub copy is closed. A Windows build based on Kelvaroq."
     }
   ],
   "watchlist": [],
