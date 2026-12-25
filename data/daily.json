@@ -1,6 +1,115 @@
 {
   "days": [
     {
+      "date": "2026-12-25",
+      "coveredUntil": "2026-12-25T00:14:48Z",
+      "intro": "PengVIn released 0.3.2 and a hotfix a few hours later: its team reports higher frame rates on AMD cards, and a series of crashes and freezes are fixed. coroq, new on PortWatch, shipped 1.5.0, a large update aimed at 6 and 8-core processors; mothercore reached its final 0.4.0; hyperport went from 0.3.3 to 0.4.2 with more work on 8 GB cards; Darner now runs the game as a Windows program instead of translating the console version; and clancy-larp 2.1.0, DarlingLucia 2.5.1, tequila (neon-agi) 3.3.0, yotikz 4.2 and Leila 2.3 came out too. On the tracker, PengVIn is still the only playable build, at 6 of 6 on 250 RT-on PortWatch reports (36.4 fps median with RT on), its 1% lows resting on the site owner's verdict. hyperport enters the standings at 1 of 6 while PortWatch withholds its frame rate.",
+      "projects": [
+        {
+          "name": "PengVIn",
+          "repo": "rad:z2K8fticzSEZb5PF9YDFk2GHY3V3b@iris.radicle.network",
+          "improved": [
+            "0.3.2: the project reports higher frame rates on AMD cards, less processor load in crowded streets, and less stutter when aiming; PCs with 16 GB of RAM and handhelds should run short of memory less often. AMD users have to update the driver once, through the launcher.",
+            "Cleaner ray-traced reflections on more AMD cards: AMD's own ray tracing clean-up now works on RX 6000 and 7000 cards too. It rains in free roam, shiny surfaces no longer flash black and blue stripes, and the white screen with FSR on some handhelds (Ryzen Z1 Extreme, Radeon 780M) is gone.",
+            "The hotfix the same day closes several crashes: in the game's physics, in busy scenes, on loading screens, and a freeze that ended the game after 30 seconds. Distant trees are sharp again with upscaling on.",
+            "The launcher can look for the best graphics settings for a given PC."
+          ]
+        },
+        {
+          "name": "mothercore",
+          "repo": "motherforge/mothercore",
+          "improved": [
+            "0.4.0 is out, after a week of release candidates. On a first start it now prepares about 2,800 more pieces of the picture before play, so the first minutes should freeze less: most of the longest waits its author logged on a fresh install came from these.",
+            "Limits that left parts of the scene out of ray tracing are raised or removed, and the switch that skips parts of the picture has to be unlocked on purpose. The effect on frame rate is not stated.",
+            "The game can be closed from its own settings menu. Test and diagnostic changes do not affect play."
+          ]
+        },
+        {
+          "name": "hyperport",
+          "repo": "mr-zetra/hyperport",
+          "improved": [
+            "0.3.5 to 0.4.2: texture detail nobody was looking at was never let go when video memory overflowed; it is now, on cards from 4 to 16 GB, which should mean fewer slowdowns in long sessions.",
+            "Changing the upscaler during play on an 8 GB card should no longer leave the game slow afterwards, and PCs with 16 GB of RAM or less give unused memory back sooner.",
+            "Distant trees no longer vanish at the higher tree settings, and shadows on hair are corrected.",
+            "Launcher and server changes do not affect play."
+          ]
+        },
+        {
+          "name": "coroq",
+          "repo": "InternalEXE/coroq",
+          "improved": [
+            "1.5.0: loading could get stuck for good on processors with 6 cores or fewer; that is fixed. The project also reports higher frame rates when the processor is the limit, with 6 and 8 cores among the cases it measured, without saying whether ray tracing was on.",
+            "The game takes about 2 GB less RAM in the city by the project's own measure, and up to 0.4 GB less video memory on 8 to 10 GB cards.",
+            "With DLSS frame generation on RTX 50 cards, the scenery no longer warps when turning fast and cars no longer leave trails. On Intel Arc A cards, missing fences, foliage and clothes should now show.",
+            "GTX 10 and RX 5000 cards are now accepted, without ray tracing. The project says nobody has tried it on a real card yet.",
+            "Shaders are prepared again once after the update."
+          ]
+        },
+        {
+          "name": "Darner",
+          "repo": "TrustNo1/Darner",
+          "improved": [
+            "Darner now turns the player's copy of the game into a Windows program instead of translating the console version while it plays. This \"native\" version is the default; the older \"classic\" way stays for PCs that cannot use it (it needs Resizable BAR). The project reports higher frame rates than classic in its own test at 1440p, without a figure, and far less stutter, as everything is prepared before play: 11 minutes on a 16-thread processor, once.",
+            "The two updates that followed remove long freezes some PCs had on shaders already prepared, a crash at the start, and grainy reflections left after turning Ray Reconstruction off.",
+            "The phone and the radio menu respond to mouse and keys again in the native version, and the controller keeps working when another window is in front.",
+            "Its 172 RT-on PortWatch reports were mostly made before this version, so its rating may move as testers try it."
+          ]
+        },
+        {
+          "name": "clancy-larp",
+          "repo": "ka1qux/clancy-larp",
+          "improved": [
+            "2.1.0: over 600 pieces of the picture that used to be prepared the first time they appeared, stopping the game for up to two seconds, are now ready before play.",
+            "On full 8 GB cards the game stops giving back and asking again for the same memory, a source of short stutters. Players with an RX 7600 still report the frame rate falling after a few minutes.",
+            "Copy and paste work in the launcher. Changes to logs and posts do not affect play."
+          ]
+        },
+        {
+          "name": "tequila (neon-agi)",
+          "repo": "neon-agi/tequila",
+          "improved": [
+            "3.3.0 takes aim at the graphics card hangs on Intel Arc cards when entering the world, with ray tracing kept on for Arc cards of 8 GB or more. No tester has confirmed it yet.",
+            "Several causes of crashes and hangs in busy moments are guarded against, and more of the picture is prepared at the start. Shaders are prepared again once after the update."
+          ]
+        },
+        {
+          "name": "DarlingLucia",
+          "repo": "Praisser/DarlingLucia",
+          "improved": [
+            "2.5.1: fixes a stutter about once a second on PCs low on free memory, and a freeze of up to a second right after loading in when video memory was full.",
+            "Presets keep textures at full detail and no longer lower the picture on cards with 12 GB or more, except the Performance one.",
+            "Three keyboard layouts, vibration through a DualSense over Bluetooth (little tested), and a version that needs no installation."
+          ]
+        },
+        {
+          "name": "yotikz",
+          "repo": "Kosko4578/yotikz",
+          "improved": [
+            "4.2: sun shadows are drawn for every pixel instead of every other one, so their edges are cleaner, and roads and walls stay sharper at an angle. The 8 GB preset keeps the lighter shadows.",
+            "Frames come more evenly when the processor is the limit.",
+            "Updates install in place and are undone if they fail."
+          ]
+        },
+        {
+          "name": "Leila",
+          "repo": "tshadofr/Leila",
+          "improved": [
+            "2.3: the author reports faster play in their own tests, without a figure, and better use of processors that mix fast and slow cores.",
+            "Specks, blue outlines and foam rings on water, and small squares in reflections on NVIDIA and Intel cards, are now fixed by default. Intel's XeSS upscaler is a new choice.",
+            "Twelve presets with clearer names, and a much larger mod menu."
+          ]
+        }
+      ],
+      "todo": [
+        "Darner: in the new native version, shaded areas are nearly black.",
+        "clancy-larp: on 2.1.0, RX 7600 owners report the frame rate dropping after a few minutes, and several crash reports came in on release day from 8 GB cards (RX 6600, 6600 XT and 7600).",
+        "yotikz: on 4.2, mouths move wrongly on an RX 7700 XT, and an RTX 5060 owner reports car and people models not loading.",
+        "mothercore: a first crash report on 0.4.0, a graphics card drop-out on an RX 9070 XT; the player character's face still deforms and flickers on an RX 9060 XT under Linux.",
+        "tequila (neon-agi): both reports of graphics card hangs on an Intel Arc B580 are still open.",
+        "vodka-rdna: still no new home since its GitHub repo was taken down on 22 Dec, so its open problems cannot be followed."
+      ]
+    },
+    {
       "date": "2026-12-24",
       "coveredUntil": "2026-12-24T00:19:21Z",
       "intro": "vodka released two versions from its new home: 0.9.1, with textures that arrive sooner while driving and fewer dark blocks and rings on roads and shadows, and 0.9.2, with steadier frame pacing and full DualSense support. vcrr reached 0.5.0, its biggest update so far for 8 GB cards and Radeon cards; hyperport went to 0.3.3 with work on memory use; tequila (neon-agi) 3.2.0 takes on Intel Arc cards; and mothercore fixed a cause of graphics card hangs. PengVIn's test builds had several updates, none in its main version yet. On the tracker, PengVIn is still the only playable build, at 6 of 6 on 238 RT-on PortWatch reports (36.3 fps median with RT on), its 1% lows resting on the site owner's verdict. DarlingLucia, yotikz and victory-bogdy are back under the 30 fps line and out of the standings.",
@@ -739,35 +848,6 @@
         "JAXE: crashes on RX 9070, RX 7900 GRE and other cards since its 10 Dec build, a graphics-card reset followed by a Windows blue screen on an RX 6750 XT (the previous build was stable), shadows that still flicker, and areas in shadow turning black since the 9 Dec build.",
         "victory-bogdy: distant trees blurred on V2.1 (a known issue), interface flicker with frame generation on V2.0, and random crashes and graphics-card stalls on an RX 9070 XT.",
         "Port Gellhorn and funk-larp: fps drops after cutscenes and while driving on an RX 7600 (Port Gellhorn 0.12.2); poor performance on funk-larp 1.4.0 and severe visual faults with DLSS Ultra Quality or native."
-      ]
-    },
-    {
-      "date": "2026-12-11",
-      "coveredUntil": "2026-12-11T00:10:01Z",
-      "intro": "A quiet day for merged changes. victory-bogdy now points players to its V2.0, which adds an experimental NVIDIA path beside its AMD one, and vodka fixed its automatic resolution on Windows displays scaled above 100%. Most of the rest was documentation and tooling. Testers' newest reports across several builds are about long sessions: frame rates that sink, or stutter that grows, the longer the game runs.",
-      "projects": [
-        {
-          "name": "victory-bogdy",
-          "repo": "ByBogdy/victory-bogdy",
-          "improved": [
-            "Players are now sent to V2.0 (with launcher 1.4.1) instead of V1.8. V2.0 can run on NVIDIA cards as well as AMD ones: the launcher detects the card and offers both, though the author says play on NVIDIA has not been tested yet. Launcher 1.4.1 fetches the AMD upscaler and DirectX files V2.0 needs, so it no longer stops with a missing-files error at start. The author reports 23.1 rendered fps against V1.8's 20.9 in busy streets on an RX 9060 XT at 1440p, and no gain in the busiest scenes, with the RT state not stated; unverified.",
-            "A structured form for testers to send performance reports, and documentation and website updates; none affects play."
-          ]
-        },
-        {
-          "name": "vodka",
-          "repo": "skuza-oss/vodka",
-          "improved": [
-            "On Windows with display scaling above 100% (common on laptops and 4K screens), the automatic resolution now reads the screen's real size; it used to read the smaller, scaled size.",
-            "Build-script and CI fixes; none affects play."
-          ]
-        }
-      ],
-      "todo": [
-        "vodka: on v0.5.2, play that is smooth for about five minutes and then stutters more and more until it is constant (an RTX 3080 Ti laptop), frame rates sliding to about 2 fps in long sessions, graphics driver resets, surfaces in shadow drawn nearly black on the older ray-tracing path (DXR 1.0), grainy fog and clouds, and freezes of a few seconds when driving fast.",
-        "LarpCity: on the v1.3.1 test builds, a gradual fps drop over long sessions on an RX 6600 8 GB, an external RX 9060 XT falling from about 17 to 8.7 fps against the previous test build, people vanishing and a bright halo appearing in rooms every 15 seconds, random hangs on NVIDIA under Linux (a fix is proposed, not merged), and a blurry picture with rainbow smudges on an Intel Arc B570.",
-        "larp-dilih: a crash at the same spot every time on 1.3.1, frame rates falling from about 30 to 3-5 fps after a while, memory filling up on an RX 9070 XT in long sessions, blocky black patches on the ground, and the map screen pulling fps down.",
-        "victory-bogdy: random crashes and graphics card stalls on an RX 9070 XT, and no sound for one tester on V1.8."
       ]
     }
   ]
