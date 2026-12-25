@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-25T00:18:31Z",
+  "lastCheck": "2026-12-25T12:15:50Z",
   "notes": [
+    {
+      "t": "2026-12-25T12:15:50Z",
+      "text": "mandy, whose first GitHub repo was taken down, is back on GitHub under a new address, with its history intact; it is now listed under 30 fps instead of among the projects without a frame rate with ray tracing on (its own figures with RT on: 13 fps on an RTX 4070 Laptop, 25 to 27 fps on an RTX 3090, unverified). victory-bogdy returns to the standings at 3 of 6 after two checks in a row over 30 fps (30.4 fps, 187 RT-on reports). coroq reaches 28 RT-on reports and is graded for the first time: 4 of 6, but 22.6 fps, so it goes under 30 fps. The repo of tequila (neon-agi) is gone from GitHub, with no takedown notice naming it."
+    },
     {
       "t": "2026-12-25T00:18:31Z",
       "text": "hyperport reaches 30 RT-on PortWatch reports and moves from the To watch tab to the standings, at 1 of 6. It is there only because PortWatch withholds its frame rate with RT on again: the last one published, on 24 Dec, was 26.6 fps, under the 30 fps the standings need. coroq, new on PortWatch, went from no reports to 21 with RT on in half a day and is now on the To watch tab, with its picture rated 0.94 and no crashes reported so far; its frame rate is not published yet."
@@ -119,10 +123,6 @@
     {
       "t": "2026-12-14T18:17:00Z",
       "text": "mothercore (motherforge/mothercore) has headed the standings for two checks in a row, at 3 of the 6 rules, claimed: its main evaluation is actiVIty's fair test, where picture, VRAM and RAM pass and frame rate, ray tracing and crashes are not measured; it is not on PortWatch, so no rule is verified by its testers. Its own v0.3.0 test runs (about 32.5 fps in the world with RT on, on an RTX 5080) fail the frame rate and ray tracing rules. Of the builds graded by PortWatch's testers, the best are at 3 of 6 (victory-bogdy, vodka, ReVIve, larp-amd, MiniXS)."
-    },
-    {
-      "t": "2026-12-14T15:20:00Z",
-      "text": "mothercore (motherforge/mothercore), which is not on PortWatch, now gives figures with ray tracing on: its v0.3.0 test runs on one RTX 5080 (2560x1440, DLSS Quality, no frame generation) log hardware ray tracing on. The figure used is the worst stated, about 32.5 fps over the first minute in the world with its Series X profile (median 36.4 over a 55-second walk), under 35; 1% lows 25.7 fps. Unverified. Its main evaluation stays actiVIty's fair test, at 3 of 6 claimed."
     }
   ],
   "entries": [
@@ -158,38 +158,38 @@
       "fpsRt": "off"
     },
     {
-      "name": "mandy (Leonida Continued)",
-      "repo": "ProjectLeonida/mandy",
+      "name": "mandy",
+      "repo": "MandyFR/mandy",
       "aliases": [
+        "ProjectLeonida/mandy",
         "ubiquitarianism/leonida",
         "Leonida Continued",
+        "mandy (Leonida Continued)",
         "mandy"
       ],
-      "checkedAt": "2026-11-30T23:30:00Z",
-      "sourceUrl": "https://github.com/ProjectLeonida/mandy#readme",
+      "checkedAt": "2026-12-25T12:15:50Z",
+      "sourceUrl": "https://github.com/MandyFR/mandy/blob/main/docs/design.md",
       "stage": "Open world, playable by its own description",
-      "medianFps": 14,
+      "medianFps": 13.15,
       "low1": null,
       "vram": null,
       "ram": null,
-      "rt": "off",
-      "artefacts": "breaking",
-      "artefactNote": "README: one-frame flashes, plants flickering in and out, darker water, ray-traced light replaced by an estimate",
+      "rt": "partial",
+      "artefacts": null,
+      "artefactNote": "Not rated as a whole; its README lists green or red fringes along water edges, or coloured blocks in Focus, on cards under 10 GB",
       "stability": null,
-      "stabilityNote": "No session length or crash rate stated",
+      "stabilityNote": "No crash rate stated; its README says NVIDIA cards are reset until the driver's shader heap is raised, which its launcher offers to do",
       "platforms": {
         "os": [
-          "Windows",
-          "Linux"
+          "Windows"
         ],
         "gpu": [
-          "NVIDIA",
-          "AMD"
+          "NVIDIA"
         ]
       },
-      "skeptic": "The lowest stated rendered rate is used: 14 fps walking downtown on an RX 6800, not 16 to 18 fps standing still on an RTX 4060 Ti. Frame-generated frames are not counted. RT is off by default; an optional real RT mode exists but no frame rate is given for it. The 32 GB in the test PCs is installed RAM, not usage, so RAM stays blank.",
-      "note": "Self-reported by the maintainer with RT off at Series X settings. Unverified by community testers. Linux runs through Wine/Proton per its README.",
-      "fpsRt": "off",
+      "skeptic": "Took 13.15 fps, the slowest figure its own pages state with ray tracing on for Mandy 2: the mean of four 8-minute runs of version 2.0.4 on an automatic drive, on an RTX 4070 Laptop (8 GB), 4K output with DLSS Performance (1080p render), no frame generation. It is a mean, not a median, and the page says that card's memory was 300 to 600 MB over budget at that output. Higher RT-on figures on the same page, not used: 25.0 to 26.6 fps on an RTX 3090 and 35.6 to 36.9 fps on an RTX 5070 Ti at the same output. Also not used: 18.3 to 18.6 fps on the same laptop since 2.0.5 (RT state not stated there), the README's 20 to 29 fps from one player's report of 2.0.2 (settings not stated), and the frame rates of Mandy 1, the earlier code base (14 fps with RT off was this entry's figure until 25 Dec 2026). The RTX 3090's 45.25 ms 99th-percentile frame time comes from another card, so 1% lows are left empty. A project's own pages cannot make a build playable.",
+      "note": "Self-reported by the project for version 2.0.4 (mid-December) on one RTX 4070 Laptop (8 GB) under Windows: ray tracing on, 4K output from a 1080p render, no frame generation. The current version is 2.2.0. Unverified. The project is the former Leonida Continued: its history holds the commits of its previous home, and it is back on GitHub after its first repo there was taken down.",
+      "fpsRt": "on",
       "links": [
         {
           "label": "Official repo (clearfieldswimming.com)",
@@ -198,7 +198,10 @@
       ],
       "gitUrls": [
         "https://clearfieldswimming.com/leonida/mandy"
-      ]
+      ],
+      "route": "Project's own documentation (self-reported, unverified)",
+      "maxFrameMs": null,
+      "rtNote": "Its FAQ says hardware ray tracing is on by default in both console profiles and its measurements state ray tracing on; it does not say the lighting matches the console"
     },
     {
       "name": "foxhound",
@@ -1497,6 +1500,36 @@
       "platforms": null,
       "skeptic": "No figures taken: the frame rates in its 1.5.0 notes (24 Dec, RTX 5080 and CPU-limited runs at 1440p with upscaling off) do not say whether ray tracing was on, and its README states none.",
       "note": "No figures: this entry only ties PortWatch's coroq build (new on 24 Dec 2026, 21 RT-on reports on 25 Dec) to its repo on GTA HUB, as its GitHub copy is closed. A Windows build based on Kelvaroq."
+    },
+    {
+      "name": "VIcious Cycle",
+      "repo": "BvtterFvcker/VIcious-Cycle",
+      "checkedAt": "2026-12-25T12:15:50Z",
+      "sourceUrl": "https://github.com/BvtterFvcker/VIcious-Cycle#what-it-does-on-my-pc",
+      "route": "Project's own README (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 29.4,
+      "low1": null,
+      "maxFrameMs": null,
+      "vram": 6.5,
+      "ram": 10,
+      "fpsRt": "on",
+      "rt": "partial",
+      "rtNote": "Measured on its High preset, which its README describes as the console's own picture quality with full ray tracing: a claim about settings, not that the lighting was compared with the console",
+      "artefacts": null,
+      "artefactNote": "Not described in its README",
+      "stability": null,
+      "stabilityNote": "Its README says the developer's last 20 play sessions, one of them two hours long, ended without a crash; total hours are not stated, so no rate can be worked out",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "NVIDIA"
+        ]
+      },
+      "skeptic": "Took 29.4 fps, the lower of the two rendered averages its v2.0 README states for one drive across the map, on a laptop with an RTX 5060 (8 GB), a Ryzen 9 8940HX and 24 GB of RAM: High preset, 1280x720 with DLSS Quality, no frame generation, with the frame rate limited to 30. Without the limit the same drive averages 35 fps, not used: the worst stated figure counts. The 65 fps shown with frame generation is not counted. Both are averages, not medians, at a low resolution. No 1% low or longest frame is stated. VRAM (under 6.5 GB) and RAM (about 9 GB, 10 at most) are its stated use on that drive. actiVIty's testers measured medians of 24 and 28 fps on an RTX 5070 Ti and an RTX 5090 with an earlier version (11 Dec). A README cannot make a build playable.",
+      "note": "Self-reported by the developer on one laptop (RTX 5060, 8 GB) under Windows, v2.0, High preset with ray tracing on, 1280x720 with DLSS Quality, frame rate limited to 30, no frame generation. Unverified."
     }
   ],
   "watchlist": [],

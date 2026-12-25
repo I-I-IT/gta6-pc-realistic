@@ -59,7 +59,20 @@
       "text": "Nothing is playable yet: mothercore leads at 3 of 6, claimed on actiVIty's fair test alone; the day's biggest change was your new RT figure, which only ReVIve passes among builds with 25+ testers, so vodka and MiniXS fell from 4 to 3 of 6.\n\nToday:\n- Best builds graded by PortWatch's testers, all at 3 of 6: victory-bogdy (up from 1: PortWatch now gives its memory use; its V2.3 README says 22.3 fps with RT on in dense scenes), vodka (27.0 fps median with RT on), ReVIve, larp-amd (passed the crash rule for the first time) and MiniXS. None is near 35 fps.\n- mothercore has led two checks in a row, so a leader note was written; its own runs fail frame rate and RT.\n- vodka v0.7.2 drew black squares over the ground and shadows on RTX 40 cards; v0.7.3 fixes it (same day). BuildWatch's v0.7.2 test: 28.9 fps median, a 775 ms spike.\n- Whiskey is gone (account deleted). New: RadeonVI and VIvid-8GB (1 of 6), Dagorhir (0 of 6). tequila is new on PortWatch, left out: its README does not say RT was on.\n- Project-Kovak down to 0 of 6 (lighting rating 0.71). clancy-larp went in and out of the standings as PortWatch added and dropped its RT-on frame rate.\n- GIMZZY (4.7 update) now uses its GTA HUB repo (your fix).\n\nNeeds your input:\n- Claimed builds leading (clancy-larp, now mothercore): apply PortWatch's and README fails to actiVIty-graded builds. Recommend yes.\n- 5 BuildWatch tests always listed as pending: match them by BuildWatch's name. Recommend yes.\n- 4 addresses outside GitHub never pass the activity check: skip them there; keep or drop OceanDrive (its site is blocked here), or allow oceanport.site.\n- BuildWatch sometimes serves a check page: let update.py retry. Recommend yes.\n- Gimmzy and GIMZZY (4.7 update) look like one build: merge if you confirm.\n- Returns to the standings flip: use the two-run wait for those notes too.\n- Proposals on hold: start with a log of repos already read.\n\nCould not do: OceanDrive's site was refused by this session's network all day, so its activity is never seen; BuildWatch's data came from the cached copy on some runs until a retry got through."
     }
   ],
-  "observations": [],
+  "observations": [
+    {
+      "t": "2026-12-25T12:16:08Z",
+      "text": "PengVIn is still playable at 6 of 6: 36.1 fps median with RT on, 252 RT-on reports, 0.113 crashes an hour averaged over 3 checks. victory-bogdy returns to the standings at 3 of 6 (30.4 fps, second check in a row over 30). OceanDrive leaves them after 48 hours without a push. Two builds pass 25 RT-on reports and leave the To watch tab for the under 30 fps list: coroq, graded for the first time at 4 of 6 with a 22.6 fps median (28 reports), and vcrr at 2 of 6 (27 reports, 26 fps by its own README). The To watch tab is now empty."
+    },
+    {
+      "t": "2026-12-25T12:16:08Z",
+      "text": "mandy is back on GitHub (MandyFR/mandy) with the commits of its earlier home; PortWatch links the new repo and shows it as active again. It is tied to its old row, and its own pages now state frame rates with RT on (13 fps on an RTX 4070 Laptop, unverified), so it moves from the RT-off-only list to under 30 fps. Its README also names git.getmandy.ch as its main release page; this session's network refuses that host, so it was not added as a home."
+    },
+    {
+      "t": "2026-12-25T12:16:08Z",
+      "text": "tequila (neon-agi)'s repo is gone from GitHub, with no takedown notice naming it, and PortWatch marks the build as retired: listed as inactive (3 of 6 on 54 reports, 28.4 fps). VIcious Cycle 2.0 is active again and states its own frame rate with RT on for the first time (29.4 fps with a 30 fps limit on an RTX 5060 laptop, unverified). LarpCity released v1.4-rc.4. No new takedown notices; the activity of 6 repos could not be checked (kept in)."
+    }
+  ],
   "decisions": [
     {
       "since": "2026-12-14",
@@ -212,7 +225,7 @@
     {
       "since": "2026-12-20",
       "status": "open",
-      "text": "Two separate projects are both called tequila on the page: recompdev/tequila (2 of 6 in the standings, graded by actiVIty) and neon-agi/tequila (To watch, PortWatch's 'tequila' build). They have separate histories and version lines (0.5.0 against 3.0.1), so readers can easily mix them up.",
+      "text": "Two separate projects are both called tequila on the page: recompdev/tequila (2 of 6 in the standings, graded by actiVIty) and neon-agi/tequila (To watch, PortWatch's 'tequila' build). They have separate histories and version lines (0.5.0 against 3.0.1), so readers can easily mix them up. Update 25 Dec: neon-agi's repo is gone from GitHub and its build is now listed as inactive, so the two no longer sit side by side in the lists; the name still appears twice.",
       "recommend": "Let the checks show the neon-agi one as 'TEQUILA (neon-agi)' through its manual.json name, or have the page add the owner next to any name two projects share (an index.html change)."
     },
     {
