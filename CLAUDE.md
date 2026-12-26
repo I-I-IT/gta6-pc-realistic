@@ -84,11 +84,12 @@ the typical move is larger than the margin: check that the builds behind it had 
 to match and say so in `observations`. The 30 fps threshold itself stays the owner's.
 **PortWatch's raw median (site owner, 26 Dec 2026):** PortWatch leaves its published median blank until it has enough
 reports, but its stats endpoint always gives the raw one ("Typically N fps", testers' own PCs, RT on). When the published
-median is blank, a build whose raw median is under 30 fps goes to "under 30 fps" too, shown as raw (`raw_fps` in `update.py`;
+median is blank, a build whose raw median, less 2 fps, is under 30 fps goes to "under 30 fps" too, shown as raw (`raw_fps` in `update.py`;
 15+ RT-on reports, 5+ frame-rate reports, same two-check rule, kept under `raw` in `fps-line.json`). Never mix the two: the
-published median is adjusted to one reference PC, the raw one is not (often 1 to 6 fps higher). The raw one is never graded
-and never used by the timeline or the hardware estimates; at 30 fps or more it changes nothing (the build is listed
-with no frame rate, as before).
+published median is adjusted to one reference PC, the raw one is not (often 1 to 6 fps higher). So 2 fps come off the raw
+one before it meets the 30 fps line (`RAW_FPS_PENALTY`; site owner, 26 Dec 2026): it needs 32 fps, and the page shows both
+("27 fps, counted as 25"). The raw one is never graded and never used by the timeline or the hardware estimates; when it
+counts as 30 fps or more it changes nothing (the build is listed with no frame rate, as before).
 **Page layout (site owner, 19 Dec 2026):** every project left out of the standings is shown in one "Excluded projects"
 section with a folded subsection per reason (0 of 6 watchlist, under 30 fps, no RT-on frame rate, inactive or taken down,
 watched but not graded); builds under 15 RT-on reports stay on the To watch tab. The check notes show the newest 3, the

@@ -61,6 +61,7 @@ RENDER_MIN = 0.9                  # crowd render rating needed for "no immersion
 PICTURE_WEIGHTS = {"portwatch": 2 / 3, "activity": 1 / 3}   # site owner (18 Dec 2026): BuildWatch dropped
 BUILDWATCH_ACTIVE = False         # site owner (18 Dec 2026): BuildWatch has shut down; its tests are kept on file, unused
 RAW_FPS_MIN = 5                   # PortWatch's raw median (see raw_fps) needs at least this many frame-rate reports
+RAW_FPS_PENALTY = 2               # site owner (26 Dec 2026): fps taken off that raw median before it meets the SLOW_FPS line
 FEATURE_FLOOR = 0.7               # any single feature rated below this counts as an immersion-breaking artefact
 
 
@@ -90,12 +91,15 @@ def raw_fps(evals):
     owner, 26 Dec 2026). PortWatch publishes its median, adjusted to one reference PC, only once it has enough reports; the
     raw one is what testers got on their own PCs, all with RT on. The two are never mixed: this one only keeps a build
     under SLOW_FPS out of the standings, and is never graded nor used by the timeline or the hardware estimates.
-    Returns {"median", "n"} or None (published median available, under WATCH_MIN RT-on reports, or under RAW_FPS_MIN)."""
+    Testers often have faster cards than that reference PC, so RAW_FPS_PENALTY comes off it first ("counted").
+    Returns {"median", "n", "counted"} or None (published median available, under WATCH_MIN RT-on reports, or under RAW_FPS_MIN)."""
     pwe = [ev["metrics"] for ev in evals if ev["source"] == "portwatch" and (ev["metrics"].get("reportsRtOn") or 0) >= WATCH_MIN]
     if not pwe or any(m.get("medianFps") is not None for m in pwe):
         return None
     f = max(pwe, key=lambda m: m["reportsRtOn"]).get("rawFps") or {}
-    return f if num(f.get("median")) is not None and (f.get("n") or 0) >= RAW_FPS_MIN else None
+    if num(f.get("median")) is None or (f.get("n") or 0) < RAW_FPS_MIN:
+        return None
+    return {"median": f["median"], "n": f["n"], "counted": round(f["median"] - RAW_FPS_PENALTY, 1)}
 
 
 def fps_line_swing(builds):
@@ -933,7 +937,7 @@ def main():
     out, to_watch, too_few, inactive, too_slow, rt_off_only = [], [], [], [], [], []
     line_path = os.path.join(DATA, "sources", "fps-line.json")
     line = load(line_path, {"builds": {}})
-    line.setdefault("raw", {})   # PortWatch's raw medians, kept apart from the published ones (see raw_fps)
+    line.setdefault("raw", {})   # PortWatch's raw medians less RAW_FPS_PENALTY, kept apart from the published ones
     line["about"] = (f"Median fps with RT on per build and check (t = slot start), newest last, and whether it was on the "
                      f"standings side of the {SLOW_FPS} fps line (site owner, 23 Dec 2026). See fps_line in update.py.")
     # Site owner (4 Dec): read GitHub's DMCA archive for new Take-Two notices on every run.
@@ -1064,11 +1068,11 @@ def main():
         # Site owner (26 Dec): PortWatch's published median is blank, but its raw one is under the line: not in the standings.
         raw = raw_fps(p["evaluations"])
         if raw:
-            inside, line["raw"][p["id"]] = fps_line(line["raw"].get(p["id"], []), slot, raw["median"], (pw or {}).get("updated"))
+            inside, line["raw"][p["id"]] = fps_line(line["raw"].get(p["id"], []), slot, raw["counted"], (pw or {}).get("updated"))
             if tier == "standings" and not inside:
-                too_slow.append({"name": p["name"], "repo": p.get("repo"), "medianFps": raw["median"], "fpsKind": "raw",
+                too_slow.append({"name": p["name"], "repo": p.get("repo"), "medianFps": raw["median"], "fpsKind": "raw", "fpsCounted": raw["counted"],
                                  "fpsReports": raw["n"], "passed": best["passed"], "fpsSource": "portwatch",
-                                 "waiting": raw["median"] >= SLOW_FPS, "takenDown": bool(p.get("takenDown")),
+                                 "waiting": raw["counted"] >= SLOW_FPS, "takenDown": bool(p.get("takenDown")),
                                  "pushedAt": p.get("pushedAt")})
                 continue
         # Site owner (4 Dec): the frame rate that counts is with RT on. A project whose only frame rates are with RT off
@@ -1127,7 +1131,7 @@ def main():
                           -(p.get("fpsRtOn") or 0), p["name"].lower())
     out.sort(key=standing)
     to_watch.sort(key=standing)
-    too_slow.sort(key=lambda x: (-x["medianFps"], x["name"].lower()))
+    too_slow.sort(key=lambda x: (-x.get("fpsCounted", x["medianFps"]), x["name"].lower()))
     rt_off_only.sort(key=lambda x: (-(x["medianFps"] or 0), x["name"].lower()))
     too_few.sort(key=lambda x: (-(x["reportsRtOn"] or 0), x["name"].lower()))
 
