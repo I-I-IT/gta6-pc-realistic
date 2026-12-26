@@ -1,6 +1,14 @@
 {
-  "lastCheck": "2026-12-26T00:18:55Z",
+  "lastCheck": "2026-12-26T12:15:16Z",
   "notes": [
+    {
+      "t": "2026-12-26T12:15:16Z",
+      "text": "PortWatch now publishes only about the last 14 days of reports for every build (2,920 in all, down from 5,917 at the last check), so counts and scores of older builds fall without any change to them. VIctory-xmem, Gimmzy, Leila, ReVIctory, ReVictory-RDNA3 and both Whiplash builds drop under 15 recent RT-on reports and leave the standings. PengVIn is hardly touched, as nearly all its reports are recent."
+    },
+    {
+      "t": "2026-12-26T12:15:16Z",
+      "text": "qfv, a Windows build with its own Vulkan renderer, enters at 3 of 6 on actiVIty's fair test, where it ties mothercore for the best fidelity (94 out of 100); its frame rate, ray tracing and crash rules are not proven yet. ViceBar, from Italy, enters at 2 of 6. Suspect is graded for the first time on 39 RT-on PortWatch reports, but its 26.9 fps puts it under 30 fps, as does the first PortWatch figure for tequila (recompdev), 25.8 fps. The other tequila (neon-agi) is back on GitHub and is now called EMU-XBOX."
+    },
     {
       "t": "2026-12-26T00:18:55Z",
       "text": "Suspect is new on PortWatch, with 23 RT-on reports in half a day: 4 of 6 and 27.2 fps, on the To watch tab until it has 25. coroq climbs to 5 of 6 on 52 RT-on reports, the second-best score of any build, but its 27.6 fps keeps it under the 30 fps the standings need. Shiraz, made for laptops with 4 GB cards, and PegasusVI enter the standings at 2 of 6 on actiVIty's fair test."
@@ -115,14 +123,6 @@
     {
       "t": "2026-12-15T13:00:00Z",
       "text": "MiniXS (Androtim/MiniXS) leaves the standings: its developers made the repo private and stopped work on MiniXS v2 to build a new compatibility layer from scratch (see the pinned statement). It was at 3 of 6."
-    },
-    {
-      "t": "2026-12-15T09:45:00Z",
-      "text": "Project-Kovak (wagnur/Project-Kovak, 1 of 6, 37 RT-on PortWatch reports) leaves the standings: its repo is gone (not found on GitHub; no takedown notice). Its code continues in a new repo run by another developer, Diegodevcpp/Kovak (versions 1.0 to 1.2 on 15 Dec), which PortWatch lists as a separate build with no reports yet; it will be graded on its own testers' reports."
-    },
-    {
-      "t": "2026-12-15T03:30:00Z",
-      "text": "larp-amd (iceboerg00/larp-amd, 3 of 6, one of the most tested builds with RT on) leaves the standings: no push to any of its branches since 13 Dec, 02:09 UTC, over 48 hours. ReVIve (VictoryX) fails the crash rule again (0.28 crashes an hour averaged over the last 3 checks, latest 0.41; limit 0.25) and falls to 2 of 6, one check after passing it. LarpCity (823 RT-on PortWatch reports) passes it at the limit (0.25 an hour) and rises to 3 of 6; its ray tracing still fails (64% of RT-on testers say it works, needs 70%)."
     }
   ],
   "entries": [
@@ -1107,10 +1107,10 @@
       ]
     },
     {
-      "name": "tequila",
-      "repo": "neon-agi/tequila",
-      "checkedAt": "2026-12-23T12:13:00Z",
-      "sourceUrl": "https://github.com/neon-agi/tequila#benchmarks",
+      "name": "EMU-XBOX",
+      "repo": "neon-agi/emu-xbox",
+      "checkedAt": "2026-12-26T12:15:16Z",
+      "sourceUrl": "https://github.com/neon-agi/emu-xbox/blob/02a6ecf4261708a9553d96659e846430a2766d6c/README.md",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
       "medianFps": 27.5,
@@ -1134,8 +1134,11 @@
         ]
       },
       "fpsRt": "on",
-      "skeptic": "Took 27.5 fps, the median of its slowest preset with ray tracing on: the 36.32 ms median frame time (1000 / 36.32) of its v3.0.0 4K Quality benchmark (1440p internal, FSR 3.1.6 Quality, frame generation off, RT on, global illumination medium), a 70-second PresentMon run from one save with a warm cache, on its one Radeon 8060S APU (Ryzen AI Max+ 392, 16 GB set aside for the GPU); that run's average is 28.84 fps. Not the 1440p (43.59 fps average) or 1080p (51.75 fps) presets. 1% lows: 15.13 fps, the worst stated (1440p preset; 16.73 at 4K). No worst frame is stated, so the spike figure is left empty, though its 0.1% lows (5.80 fps at 4K, 6.92 at 1440p) point to frames of about 145 to 172 ms. VRAM: 10.26 GB, the 4K run's peak use of the GPU's dedicated memory (L1) on a unified-memory APU; RAM: 9.21 GB, that run's peak. Its older figures (18.1 fps at 4K in v2.13, and an earlier version's 2 h 26 min session) did not say ray tracing was on and are no longer used. RT counted as partial: lossless Series X settings are claimed, not checked, and PortWatch's few RT-on ratings disagree. A separate project from recompdev/tequila despite the shared name (own history since 17 Dec). 21 RT-on PortWatch reports, which publish no frame rate. A README cannot make a build playable.",
-      "note": "Self-reported by the developer: v3.0.0 PresentMon benchmarks on one AMD Ryzen AI Max+ 392 with Radeon 8060S graphics (16 GB set aside for the GPU, Windows 11) with ray tracing on, FSR 3.1.6 Quality and frame generation off: 28.84 fps average at 4K output, 43.59 at 1440p and 51.75 at 1080p, 70-second runs from one save; an AMD APU-focused build, separate from recompdev/tequila; unverified."
+      "skeptic": "Took 27.5 fps, the median of its slowest preset with ray tracing on: the 36.32 ms median frame time (1000 / 36.32) of its v3.0.0 4K Quality benchmark (1440p internal, FSR 3.1.6 Quality, frame generation off, RT on, global illumination medium), a 70-second PresentMon run from one save with a warm cache, on its one Radeon 8060S APU (Ryzen AI Max+ 392, 16 GB set aside for the GPU); that run's average is 28.84 fps. Not the 1440p (43.59 fps average) or 1080p (51.75 fps) presets. 1% lows: 15.13 fps, the worst stated (1440p preset; 16.73 at 4K). No worst frame is stated, so the spike figure is left empty, though its 0.1% lows (5.80 fps at 4K, 6.92 at 1440p) point to frames of about 145 to 172 ms. VRAM: 10.26 GB, the 4K run's peak use of the GPU's dedicated memory (L1) on a unified-memory APU; RAM: 9.21 GB, that run's peak. Its older figures (18.1 fps at 4K in v2.13, and an earlier version's 2 h 26 min session) did not say ray tracing was on and are no longer used. RT counted as partial: lossless Series X settings are claimed, not checked, and PortWatch's few RT-on ratings disagree. Renamed from TEQUILA to EMU-XBOX on 26 Dec 2026 (same repo and history, version numbers restarted at 0.0.1); its current README no longer shows these benchmarks, so the source is its v3.0.0 README. A separate project from recompdev/tequila. PortWatch publishes no frame rate for it. A README cannot make a build playable.",
+      "note": "Self-reported by the developer: v3.0.0 PresentMon benchmarks on one AMD Ryzen AI Max+ 392 with Radeon 8060S graphics (16 GB set aside for the GPU, Windows 11) with ray tracing on, FSR 3.1.6 Quality and frame generation off: 28.84 fps average at 4K output, 43.59 at 1440p and 51.75 at 1080p, 70-second runs from one save; an AMD APU-focused build, called TEQUILA until 26 Dec 2026, separate from recompdev/tequila; unverified.",
+      "aliases": [
+        "neon-agi/tequila"
+      ]
     },
     {
       "name": "Omega-VI",
@@ -1359,21 +1362,21 @@
     {
       "name": "vesper",
       "repo": "monte-alt/vesper",
-      "checkedAt": "2026-12-19T00:25:00Z",
+      "checkedAt": "2026-12-26T12:15:16Z",
       "sourceUrl": "https://github.com/monte-alt/vesper#benchmarks",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
-      "medianFps": 40.2,
-      "low1": 21.6,
+      "medianFps": 38.1,
+      "low1": 22.2,
       "maxFrameMs": null,
       "vram": null,
       "ram": null,
       "rt": "partial",
-      "rtNote": "Its README's own benchmark is measured with hardware ray tracing on (1440p native, no upscaling, no frame generation), and the tester's run it shows has a scene marked RT; it does not say the lighting matches the console",
+      "rtNote": "Its README's own benchmark is measured with hardware ray tracing on (1440p native, no upscaling, no frame generation); it does not say the lighting matches the console",
       "artefacts": null,
-      "artefactNote": "Not described: the README says its own visual checks pass and lists only slower texture streaming in the first session and a brief pause right after loading a save",
+      "artefactNote": "Not described: the README lists only slower texture streaming in the first session and a brief pause right after loading a save",
       "stability": null,
-      "stabilityNote": "No crash rate stated; its known issues say occasional GPU crashes (device removed or hung) can still happen on some setups",
+      "stabilityNote": "No crash rate stated; its known issues say occasional GPU crashes (device removed or hung) can still happen, mostly on RX 7900 cards with ray tracing",
       "platforms": {
         "os": [
           "Windows"
@@ -1383,8 +1386,8 @@
         ]
       },
       "fpsRt": "on",
-      "skeptic": "Took 40.2 fps, the slowest figure stated with ray tracing on: the 'Urban Sunset (RT)' scene of a community tester's 7-scene launcher benchmark shown in the README (Console profile, v1.0.0, Radeon RX 9070, Ryzen 7 7800X3D), the only scene of that run marked RT; its other scenes (39.1 to 51.1 fps) do not state the RT state and are not used. The developer's v1.1.0 5-scene suite (1440p native, hardware RT, no upscaling or frame generation, Radeon RX 9070 XT 16 GB, Ryzen 7 5800X3D, Windows 11) gives a 42.36 fps composite. Both are averages, not medians. 1% lows: 21.6 fps, the same scene's (99th percentile 46.4 ms); the developer's suite gives 23.64 (99th percentile 42.3 ms, 0.1% low 19.74). No longest frame is stated: the suite reports no hitch of 100 ms or more, which is not a worst frame time, so it is left empty. VRAM and RAM in use are not stated (16 GB and 32 GB are the cards' and PCs' sizes). No frame generation in either run. RT counted as partial: it does not say the lighting matches the console. PortWatch's 40 RT-on reports grade this build; the README is a second evaluation and cannot make it playable.",
-      "note": "Self-reported in the project's README: the developer's v1.1.0 benchmark on one PC (Radeon RX 9070 XT 16 GB, Ryzen 7 5800X3D, Windows 11) at 1440p native with hardware ray tracing on, and a community tester's v1.0.0 launcher benchmark on a Radeon RX 9070; averages over short benchmark scenes, rendered frames only; unverified."
+      "skeptic": "Took 38.1 fps, the slowest scene of the developer's v1.2.0 5-scene benchmark (dense city at midday; 1440p native, hardware ray tracing on, no upscaling or frame generation, Radeon RX 9070 XT 16 GB, Ryzen 7 5800X3D, Windows 11), not its 45.0 fps overall average nor the 47.8 fps of a run on a freshly restarted PC. 1% lows: 22.2 fps, the worst scene's (city at sunset); the overall figure is 24.6 and the freshly restarted run's 29.2. These are averages over fixed drives, not medians. No worst frame is stated for the benchmark (the freshly restarted run says no frame took 50 ms or longer, which is one run on a clean PC), so it is left empty. It replaces the 40.2 fps of a tester's v1.0.0 run, which the README no longer shows. VRAM and RAM in use are not stated (16 GB and 32 GB are the card's and PC's sizes). RT counted as partial: it does not say the lighting matches the console. PortWatch has no recent RT-on reports for this build. A README cannot make a build playable.",
+      "note": "Self-reported in the project's README: the developer's v1.2.0 benchmark on one PC (Radeon RX 9070 XT 16 GB, Ryzen 7 5800X3D, Windows 11) at 1440p native with hardware ray tracing on; averages over five fixed drives, rendered frames only; unverified."
     },
     {
       "name": "Smoothlarp",
@@ -1563,6 +1566,36 @@
       },
       "skeptic": "Took 28.5 fps, the slowest run its test page states with ray tracing on: a firefight at native resolution (2560x1440 output, with black bars) with crowds, traffic and draw distance at 150%, on an RTX 5070 Ti with a Ryzen 7 9800X3D, no frame generation, on the first beta of 17 Dec 2026. The 1% low is the worst of its ray-traced runs, 19.6 fps while driving on the same PC (33.6 fps on average); the 28.5 fps run had 20.3. These are averages of single passes without a fixed route, not medians, and from a version well before the current 2.3.0. Not used: 20.2 to 26.2 fps standing still with 2.3.0 on an RTX 3070 (1080p, DLSS Quality, Ray Reconstruction), lower but the page does not say in words that ray tracing was on; and the runs with ray tracing off. It reports stalls over 100 ms without giving the longest frame, so no worst frame is recorded. A README cannot make a build playable.",
       "note": "Self-reported by the project, unverified: 28.5 fps on average with full ray tracing in its slowest run, on an RTX 5070 Ti, with an early beta."
+    },
+    {
+      "name": "qfv",
+      "repo": "lewisdoesstuff/qfv",
+      "checkedAt": "2026-12-26T12:15:16Z",
+      "sourceUrl": "https://github.com/lewisdoesstuff/qfv/blob/main/CHANGELOG.md",
+      "route": "Project's own changelog (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 35.5,
+      "low1": null,
+      "maxFrameMs": null,
+      "vram": null,
+      "ram": null,
+      "fpsRt": "on",
+      "rt": "partial",
+      "rtNote": "Its v0.4.0 benchmarks are measured with hardware ray tracing on; it does not say the lighting was compared with the console",
+      "artefacts": null,
+      "artefactNote": "Not rated; v0.4.0 says it fixes white flicker on trees at 1080p and abrupt detail changes, and that roads can stay coarse for a while on fast drives unless an optional setting is turned on",
+      "stability": null,
+      "stabilityNote": "No crash rate stated; v0.4.0 says it closes the main cause of its intermittent GPU device losses",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "NVIDIA"
+        ]
+      },
+      "skeptic": "Took 35.5 fps, the slowest ordinary scene its v0.4.0 benchmark table states with hardware ray tracing on: a static house scene at 4K output with DLSS Quality (28.1 ms), on one PC (RTX 5070 Ti 16 GB, Ryzen 5 5600X, 32 GB). The street walk, city drive and club walk (37.2 to 37.7 fps) ran at the lighter DLSS Performance setting, so a drive at DLSS Quality would probably be slower. Not used: two stress tests that take video memory away on purpose (one averages 177 ms a frame), and a drive with an optional streaming setting (32.1 ms median), whose page does not say ray tracing was on. 1% lows are left empty: the table gives 99th percentiles only for the two easiest scenes (32.6 and 38.0 ms), and the same drive's 62.8 ms (about 16 fps) is on that other page, without the RT state. No worst frame is stated for the drives, only that none passed 125 ms in one of them. 16 GB and 32 GB are the PC's sizes, not usage. A README cannot make a build playable.",
+      "note": "Self-reported by the developer: v0.4.0 benchmarks on one PC (RTX 5070 Ti 16 GB, Ryzen 5 5600X, 32 GB, Windows) at 4K output with DLSS, hardware ray tracing on, no frame generation mentioned; a Windows build with its own Vulkan renderer; unverified."
     }
   ],
   "watchlist": [],

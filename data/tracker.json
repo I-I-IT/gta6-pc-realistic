@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T00:20:39Z",
+ "generated": "2026-12-26T12:16:42Z",
  "rules": {
   "fps": "Median of at least 35 fps, with 1% lows of at least 25 fps and no frame spike over 150 ms outside loading menus",
   "rt": "Ray-traced lighting on, at Xbox Series S quality or better",
@@ -39,10 +39,10 @@
  "sources": {
   "portwatch": {
    "url": "https://portwatch-vi.xyz/lab/",
-   "updated": "2026-12-26T00:07:12.098Z",
+   "updated": "2026-12-26T12:07:31.883Z",
    "totals": {
-    "testers": 3563,
-    "reports": 5917
+    "testers": 1833,
+    "reports": 2920
    },
    "via": "direct"
   },
@@ -59,24 +59,32 @@
    "pending": []
   },
   "manual": {
-   "entries": 47,
-   "lastCheck": "2026-12-26T00:18:55Z"
+   "entries": 48,
+   "lastCheck": "2026-12-26T12:15:16Z"
   },
   "activity": {
    "url": "https://activity.wtf/",
    "via": "direct",
-   "fetched": "2026-12-26T00:19:27Z",
-   "builds": 29
+   "fetched": "2026-12-26T12:15:51Z",
+   "builds": 32
   },
   "fluxer": {
    "connected": true,
-   "checked": "2026-12-26T00:20:40Z"
+   "checked": "2026-12-26T12:16:44Z"
   }
  },
  "errors": [
-  "GitHub: could not check activity for 6 repos, so they are kept in"
+  "GitHub: could not check activity for 7 repos, so they are kept in"
  ],
  "notes": [
+  {
+   "t": "2026-12-26T12:15:16Z",
+   "text": "PortWatch now publishes only about the last 14 days of reports for every build (2,920 in all, down from 5,917 at the last check), so counts and scores of older builds fall without any change to them. VIctory-xmem, Gimmzy, Leila, ReVIctory, ReVictory-RDNA3 and both Whiplash builds drop under 15 recent RT-on reports and leave the standings. PengVIn is hardly touched, as nearly all its reports are recent."
+  },
+  {
+   "t": "2026-12-26T12:15:16Z",
+   "text": "qfv, a Windows build with its own Vulkan renderer, enters at 3 of 6 on actiVIty's fair test, where it ties mothercore for the best fidelity (94 out of 100); its frame rate, ray tracing and crash rules are not proven yet. ViceBar, from Italy, enters at 2 of 6. Suspect is graded for the first time on 39 RT-on PortWatch reports, but its 26.9 fps puts it under 30 fps, as does the first PortWatch figure for tequila (recompdev), 25.8 fps. The other tequila (neon-agi) is back on GitHub and is now called EMU-XBOX."
+  },
   {
    "t": "2026-12-26T00:18:55Z",
    "text": "Suspect is new on PortWatch, with 23 RT-on reports in half a day: 4 of 6 and 27.2 fps, on the To watch tab until it has 25. coroq climbs to 5 of 6 on 52 RT-on reports, the second-best score of any build, but its 27.6 fps keeps it under the 30 fps the standings need. Shiraz, made for laptops with 4 GB cards, and PegasusVI enter the standings at 2 of 6 on actiVIty's fair test."
@@ -191,14 +199,6 @@
   {
    "t": "2026-12-15T13:00:00Z",
    "text": "MiniXS (Androtim/MiniXS) leaves the standings: its developers made the repo private and stopped work on MiniXS v2 to build a new compatibility layer from scratch (see the pinned statement). It was at 3 of 6."
-  },
-  {
-   "t": "2026-12-15T09:45:00Z",
-   "text": "Project-Kovak (wagnur/Project-Kovak, 1 of 6, 37 RT-on PortWatch reports) leaves the standings: its repo is gone (not found on GitHub; no takedown notice). Its code continues in a new repo run by another developer, Diegodevcpp/Kovak (versions 1.0 to 1.2 on 15 Dec), which PortWatch lists as a separate build with no reports yet; it will be graded on its own testers' reports."
-  },
-  {
-   "t": "2026-12-15T03:30:00Z",
-   "text": "larp-amd (iceboerg00/larp-amd, 3 of 6, one of the most tested builds with RT on) leaves the standings: no push to any of its branches since 13 Dec, 02:09 UTC, over 48 hours. ReVIve (VictoryX) fails the crash rule again (0.28 crashes an hour averaged over the last 3 checks, latest 0.41; limit 0.25) and falls to 2 of 6, one check after passing it. LarpCity (823 RT-on PortWatch reports) passes it at the limit (0.25 an hour) and rises to 3 of 6; its ray tracing still fails (64% of RT-on testers say it works, needs 70%)."
   }
  ],
  "projects": [
@@ -211,20 +211,20 @@
      "source": "portwatch",
      "metrics": {
       "route": "Community reports (PortWatch Lab)",
-      "reportsTotal": 259,
-      "reportsRtOn": 259,
-      "withEvidence": 52,
+      "reportsTotal": 268,
+      "reportsRtOn": 268,
+      "withEvidence": 54,
       "fpsRtOff": null,
-      "medianFps": 36.0,
+      "medianFps": 35.7,
       "fpsRt": "on",
       "low1": null,
       "fpsRange": [
-       35,
-       37
+       34.7,
+       36.8
       ],
       "vram": 11.0,
       "ram": 10.0,
-      "crashesPerHour": 0.11,
+      "crashesPerHour": 0.12,
       "render": 0.99,
       "rtRating": 0.88,
       "lightingRating": 0.98,
@@ -235,7 +235,7 @@
      "checks": {
       "fps": {
        "state": "pass",
-       "why": "Median 36 fps with RT on; 1% lows and frame spikes: site owner's verdict, met (2026-12-22): assumed met, though not certain: few players report 1% lows far under the median frame rate. No worst frame time is on record, so this verdict also stands for frame spikes"
+       "why": "Median 35.7 fps with RT on; 1% lows and frame spikes: site owner's verdict, met (2026-12-22): assumed met, though not certain: few players report 1% lows far under the median frame rate. No worst frame time is on record, so this verdict also stands for frame spikes"
       },
       "rt": {
        "state": "pass",
@@ -255,7 +255,7 @@
       },
       "stability": {
        "state": "pass",
-       "why": "0.113 crashes per hour on average over the last 3 checks, about 9 hours (latest 0.11)"
+       "why": "0.113 crashes per hour on average over the last 3 checks, about 9 hours (latest 0.12)"
       }
      },
      "passed": 6,
@@ -266,7 +266,7 @@
       "picture": 5,
       "stability": 2
      },
-     "asOf": "2026-12-26T00:07:12.098Z"
+     "asOf": "2026-12-26T12:07:31.883Z"
     },
     {
      "source": "manual",
@@ -332,12 +332,157 @@
    ],
    "badges": [],
    "pushedAt": null,
-   "fpsRtOn": 36.0,
+   "fpsRtOn": 35.7,
    "fpsRtOnSource": "portwatch",
    "passed": 6,
    "failed": 0,
    "status": "playable",
    "primary": "portwatch"
+  },
+  {
+   "id": "lewisdoesstuff/qfv",
+   "name": "qfv",
+   "repo": "lewisdoesstuff/qfv",
+   "evaluations": [
+    {
+     "source": "activity",
+     "metrics": {
+      "route": "actiVIty fair test (Series S settings, ray tracing at its lowest)",
+      "fpsRt": "on",
+      "fidelity": 94.0,
+      "shortcuts": [
+       "Default config: -3 simplifies shader float math on NVIDIA",
+       "Integrity: -3 G1, geometry can be skipped while pipelines compile"
+      ],
+      "runs": [
+       {
+        "date": "2026-12-26",
+        "ours": true,
+        "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+        "profile": "Xbox Series S",
+        "medianFps": 28.0,
+        "avgFps": 27.9,
+        "low1Fps": 16.3,
+        "p99Ms": null,
+        "longestMs": null,
+        "pacing": 98.5,
+        "frameLog": "per-second",
+        "peakVramGb": 7.3,
+        "peakRamGb": 13.9,
+        "frameGen": "Off"
+       }
+      ],
+      "improbable": [],
+      "verified": true,
+      "sourceUrl": "https://activity.wtf/builds/qfv",
+      "picture": {
+       "value": 0.94,
+       "parts": {
+        "activity": 0.94
+       }
+      }
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "Not graded from actiVIty (single cards): 28 fps median on NVIDIA RTX 5050 Laptop 8 GB (actiVIty's)"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray tracing on at its lowest in the Series S profile; its quality is not rated"
+      },
+      "image": {
+       "state": "pass",
+       "why": "Picture 0.94 (actiVIty fidelity 0.94)"
+      },
+      "vram": {
+       "state": "pass",
+       "why": "7.3 GB VRAM at peak in the fair test"
+      },
+      "ram": {
+       "state": "pass",
+       "why": "13.9 GB RAM at peak in the fair test"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "actiVIty rates stability; it does not count crashes per hour"
+      }
+     },
+     "passed": 3,
+     "failed": 0,
+     "status": "unproven",
+     "lanes": null,
+     "asOf": "2026-12-26T12:15:51Z",
+     "runDates": [
+      "2026-12-26",
+      "2026-12-26"
+     ]
+    },
+    {
+     "source": "manual",
+     "metrics": {
+      "route": "Project's own changelog (self-reported, unverified)",
+      "selfReported": true,
+      "fpsRt": "on",
+      "skeptic": "Took 35.5 fps, the slowest ordinary scene its v0.4.0 benchmark table states with hardware ray tracing on: a static house scene at 4K output with DLSS Quality (28.1 ms), on one PC (RTX 5070 Ti 16 GB, Ryzen 5 5600X, 32 GB). The street walk, city drive and club walk (37.2 to 37.7 fps) ran at the lighter DLSS Performance setting, so a drive at DLSS Quality would probably be slower. Not used: two stress tests that take video memory away on purpose (one averages 177 ms a frame), and a drive with an optional streaming setting (32.1 ms median), whose page does not say ray tracing was on. 1% lows are left empty: the table gives 99th percentiles only for the two easiest scenes (32.6 and 38.0 ms), and the same drive's 62.8 ms (about 16 fps) is on that other page, without the RT state. No worst frame is stated for the drives, only that none passed 125 ms in one of them. 16 GB and 32 GB are the PC's sizes, not usage. A README cannot make a build playable.",
+      "medianFps": 35.5,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "note": "Self-reported by the developer: v0.4.0 benchmarks on one PC (RTX 5070 Ti 16 GB, Ryzen 5 5600X, 32 GB, Windows) at 4K output with DLSS, hardware ray tracing on, no frame generation mentioned; a Windows build with its own Vulkan renderer; unverified.",
+      "crossCheck": null,
+      "sourceUrl": "https://github.com/lewisdoesstuff/qfv/blob/main/CHANGELOG.md"
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "Median 35.5 fps passes; 1% lows not measured yet (BuildWatch, which gave them, has shut down)"
+      },
+      "rt": {
+       "state": "fail",
+       "why": "Its v0.4.0 benchmarks are measured with hardware ray tracing on; it does not say the lighting was compared with the console"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not described"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No crash rate stated; v0.4.0 says it closes the main cause of its intermittent GPU device losses"
+      }
+     },
+     "passed": 0,
+     "failed": 1,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-12-26T12:15:16Z",
+     "stage": "In-game"
+    }
+   ],
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA",
+     "AMD"
+    ]
+   },
+   "pushedAt": "2026-12-25T17:46:23Z",
+   "fpsRtOn": 35.5,
+   "fpsRtOnSource": "manual",
+   "passed": 3,
+   "failed": 0,
+   "status": "unproven",
+   "primary": "activity"
   },
   {
    "id": "motherforge/mothercore",
@@ -548,23 +693,7 @@
         "frameGen": "Off"
        },
        {
-        "date": "2026-12-24",
-        "ours": false,
-        "gpu": "NVIDIA GeForce RTX 5070 Ti",
-        "profile": "Xbox Series S",
-        "medianFps": 60,
-        "avgFps": 57.9,
-        "low1Fps": 45.7,
-        "p99Ms": null,
-        "longestMs": null,
-        "pacing": 100.0,
-        "frameLog": null,
-        "peakVramGb": null,
-        "peakRamGb": null,
-        "frameGen": null
-       },
-       {
-        "date": "2026-12-24",
+        "date": "2026-12-26",
         "ours": false,
         "gpu": "NVIDIA GeForce RTX 5060",
         "profile": "Xbox Series S",
@@ -574,6 +703,22 @@
         "p99Ms": null,
         "longestMs": null,
         "pacing": 98.7,
+        "frameLog": null,
+        "peakVramGb": null,
+        "peakRamGb": null,
+        "frameGen": null
+       },
+       {
+        "date": "2026-12-26",
+        "ours": false,
+        "gpu": "NVIDIA GeForce RTX 5070 Ti",
+        "profile": "Xbox Series S",
+        "medianFps": 60,
+        "avgFps": 58.2,
+        "low1Fps": 43.3,
+        "p99Ms": null,
+        "longestMs": null,
+        "pacing": 100.0,
         "frameLog": null,
         "peakVramGb": null,
         "peakRamGb": null,
@@ -632,10 +777,10 @@
      "failed": 1,
      "status": "not-playable",
      "lanes": null,
-     "asOf": "2026-12-26T00:19:27Z",
+     "asOf": "2026-12-26T12:15:51Z",
      "runDates": [
       "2026-12-13",
-      "2026-12-24"
+      "2026-12-26"
      ]
     },
     {
@@ -717,35 +862,35 @@
       "reportsRtOn": 136,
       "withEvidence": 35,
       "fpsRtOff": null,
-      "medianFps": 32.6,
+      "medianFps": 32.2,
       "fpsRt": "on",
       "low1": null,
       "fpsRange": [
-       30.2,
-       35.1
+       30,
+       34.5
       ],
       "vram": 13.2,
       "ram": 11.0,
-      "crashesPerHour": 0.06,
+      "crashesPerHour": 0.08,
       "render": 0.82,
       "rtRating": 0.56,
-      "lightingRating": 0.84,
+      "lightingRating": 0.82,
       "featureSource": "published",
-      "crashesPerHourAvg": 0.06,
+      "crashesPerHourAvg": 0.067,
       "crashRuns": 3
      },
      "checks": {
       "fps": {
        "state": "fail",
-       "why": "Median 32.6 fps with RT on, needs 35"
+       "why": "Median 32.2 fps with RT on, needs 35"
       },
       "rt": {
        "state": "fail",
-       "why": "56% of RT-on testers say the ray tracing works (PortWatch; needs 70%), lighting rated 0.84 (needs 0.8)"
+       "why": "56% of RT-on testers say the ray tracing works (PortWatch; needs 70%), lighting rated 0.82 (needs 0.8)"
       },
       "image": {
        "state": "fail",
-       "why": "Picture rated 0.82; weak: reflections 0.65"
+       "why": "Picture rated 0.82; weak: reflections 0.67"
       },
       "vram": {
        "state": "pass",
@@ -757,7 +902,7 @@
       },
       "stability": {
        "state": "pass",
-       "why": "0.06 crashes per hour on average over the last 3 checks, about 9 hours (latest 0.06)"
+       "why": "0.067 crashes per hour on average over the last 3 checks, about 9 hours (latest 0.08)"
       }
      },
      "passed": 3,
@@ -768,7 +913,7 @@
       "picture": 4,
       "stability": 3
      },
-     "asOf": "2026-12-26T00:07:12.098Z"
+     "asOf": "2026-12-26T12:07:31.883Z"
     },
     {
      "source": "manual",
@@ -832,7 +977,7 @@
    "pushedAt": null,
    "takenDown": true,
    "takenDownOn": "2026-12-22",
-   "fpsRtOn": 32.6,
+   "fpsRtOn": 32.2,
    "fpsRtOnSource": "portwatch",
    "passed": 3,
    "failed": 3,
@@ -848,35 +993,35 @@
      "source": "portwatch",
      "metrics": {
       "route": "Community reports (PortWatch Lab)",
-      "reportsTotal": 193,
-      "reportsRtOn": 193,
-      "withEvidence": 42,
+      "reportsTotal": 162,
+      "reportsRtOn": 162,
+      "withEvidence": 28,
       "fpsRtOff": null,
-      "medianFps": 30.3,
+      "medianFps": 30.7,
       "fpsRt": "on",
       "low1": null,
       "fpsRange": [
-       29.1,
-       31.6
+       29.4,
+       32.1
       ],
-      "vram": 12.0,
-      "ram": 14.0,
-      "crashesPerHour": 0.48,
+      "vram": 12.2,
+      "ram": 12.0,
+      "crashesPerHour": 0.34,
       "render": 0.93,
-      "rtRating": 0.67,
-      "lightingRating": 0.93,
+      "rtRating": 0.66,
+      "lightingRating": 0.92,
       "featureSource": "published",
-      "crashesPerHourAvg": 0.5,
+      "crashesPerHourAvg": 0.44,
       "crashRuns": 3
      },
      "checks": {
       "fps": {
        "state": "fail",
-       "why": "Median 30.3 fps with RT on, needs 35"
+       "why": "Median 30.7 fps with RT on, needs 35"
       },
       "rt": {
        "state": "fail",
-       "why": "67% of RT-on testers say the ray tracing works (PortWatch; needs 70%), lighting rated 0.93 (needs 0.8)"
+       "why": "66% of RT-on testers say the ray tracing works (PortWatch; needs 70%), lighting rated 0.92 (needs 0.8)"
       },
       "image": {
        "state": "pass",
@@ -884,15 +1029,15 @@
       },
       "vram": {
        "state": "pass",
-       "why": "12 GB VRAM"
+       "why": "12.2 GB VRAM"
       },
       "ram": {
        "state": "pass",
-       "why": "14 GB RAM"
+       "why": "12 GB RAM"
       },
       "stability": {
        "state": "fail",
-       "why": "0.5 crashes per hour on average over the last 3 checks, about 9 hours (latest 0.48), limit 0.25"
+       "why": "0.44 crashes per hour on average over the last 3 checks, about 9 hours (latest 0.34), limit 0.25"
       }
      },
      "passed": 3,
@@ -903,7 +1048,7 @@
       "picture": 4,
       "stability": 1
      },
-     "asOf": "2026-12-26T00:07:12.098Z"
+     "asOf": "2026-12-26T12:07:31.883Z"
     },
     {
      "source": "manual",
@@ -977,11 +1122,87 @@
    "takenDown": true,
    "takenDownOn": "2026-12-15",
    "movedTo": "https://git.gtahub.st/ByBogdy/victory-bogdy",
-   "fpsRtOn": 30.3,
+   "fpsRtOn": 30.7,
    "fpsRtOnSource": "portwatch",
    "passed": 3,
    "failed": 3,
    "status": "not-playable",
+   "primary": "portwatch"
+  },
+  {
+   "id": "praisser/darlinglucia",
+   "name": "DarlingLucia",
+   "repo": "Praisser/DarlingLucia",
+   "evaluations": [
+    {
+     "source": "portwatch",
+     "metrics": {
+      "route": "Community reports (PortWatch Lab)",
+      "reportsTotal": 43,
+      "reportsRtOn": 43,
+      "withEvidence": 20,
+      "fpsRtOff": null,
+      "medianFps": null,
+      "fpsRt": null,
+      "low1": null,
+      "fpsRange": null,
+      "vram": null,
+      "ram": null,
+      "crashesPerHour": 0.07,
+      "render": null,
+      "rtRating": 0.77,
+      "lightingRating": 0.91,
+      "featureSource": "published",
+      "crashesPerHourAvg": 0.187,
+      "crashRuns": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported with RT on"
+      },
+      "rt": {
+       "state": "pass",
+       "why": "77% of RT-on testers say the ray tracing works (PortWatch), lighting rated 0.91"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture quality not rated"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "pass",
+       "why": "0.187 crashes per hour on average over the last 3 checks, about 9 hours (latest 0.07)"
+      }
+     },
+     "passed": 2,
+     "failed": 0,
+     "status": "unproven",
+     "lanes": {
+      "speed": null,
+      "picture": null,
+      "stability": 3
+     },
+     "asOf": "2026-12-26T12:07:31.883Z"
+    }
+   ],
+   "platforms": {
+    "os": [],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "pushedAt": "2026-12-26T03:43:18Z",
+   "passed": 2,
+   "failed": 0,
+   "status": "unproven",
    "primary": "portwatch"
   },
   {
@@ -993,9 +1214,9 @@
      "source": "portwatch",
      "metrics": {
       "route": "Community reports (PortWatch Lab)",
-      "reportsTotal": 33,
-      "reportsRtOn": 33,
-      "withEvidence": 14,
+      "reportsTotal": 35,
+      "reportsRtOn": 35,
+      "withEvidence": 16,
       "fpsRtOff": null,
       "medianFps": null,
       "fpsRt": null,
@@ -1004,9 +1225,9 @@
       "vram": null,
       "ram": null,
       "crashesPerHour": 0.0,
-      "render": 0.88,
-      "rtRating": 0.9,
-      "lightingRating": 0.86,
+      "render": null,
+      "rtRating": 0.91,
+      "lightingRating": 0.95,
       "featureSource": "published",
       "crashesPerHourAvg": 0.0,
       "crashRuns": 3
@@ -1018,11 +1239,11 @@
       },
       "rt": {
        "state": "pass",
-       "why": "90% of RT-on testers say the ray tracing works (PortWatch), lighting rated 0.86"
+       "why": "91% of RT-on testers say the ray tracing works (PortWatch), lighting rated 0.95"
       },
       "image": {
-       "state": "fail",
-       "why": "Picture rated 0.88"
+       "state": "unknown",
+       "why": "Picture quality not rated"
       },
       "vram": {
        "state": "unknown",
@@ -1038,14 +1259,14 @@
       }
      },
      "passed": 2,
-     "failed": 1,
-     "status": "not-playable",
+     "failed": 0,
+     "status": "unproven",
      "lanes": {
       "speed": null,
-      "picture": 4,
+      "picture": null,
       "stability": 3
      },
-     "asOf": "2026-12-26T00:07:12.098Z"
+     "asOf": "2026-12-26T12:07:31.883Z"
     }
    ],
    "platforms": {
@@ -1057,9 +1278,241 @@
    },
    "pushedAt": "2026-12-25T10:22:48Z",
    "passed": 2,
+   "failed": 0,
+   "status": "unproven",
+   "primary": "portwatch"
+  },
+  {
+   "id": "cixxwastaken/larp-rtx",
+   "name": "LarpRTX",
+   "repo": "cixxwastaken/larp-rtx",
+   "evaluations": [
+    {
+     "source": "activity",
+     "metrics": {
+      "route": "actiVIty fair test (Series S settings, ray tracing at its lowest)",
+      "fpsRt": "on",
+      "fidelity": 74.0,
+      "shortcuts": [
+       "Fair run: -2 111 replacement shaders",
+       "Fair run: -2 its simplified shader float math stayed on",
+       "Default config: -3 DLSS/FSR in place of the game's own upscaler",
+       "Default config: -3 adds sharpening",
+       "Default config: -3 111 replacement shaders by default",
+       "Default config: -3 simplifies shader float math on NVIDIA",
+       "Integrity: -3 G1, geometry can be skipped while pipelines compile",
+       "Integrity: -3 G2, ray-tracing geometry can be missed",
+       "Integrity: -2 G3, Present runs held work past unmet waits",
+       "Integrity: -2 G4, mesh dispatches cut short or loop caps"
+      ],
+      "runs": [
+       {
+        "date": "2026-12-26",
+        "ours": true,
+        "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+        "profile": "Xbox Series S",
+        "medianFps": 37.0,
+        "avgFps": 36.1,
+        "low1Fps": 21.3,
+        "p99Ms": null,
+        "longestMs": null,
+        "pacing": 99.8,
+        "frameLog": "per-second",
+        "peakVramGb": 5.7,
+        "peakRamGb": 11.2,
+        "frameGen": "Off"
+       },
+       {
+        "date": "2026-12-12",
+        "ours": false,
+        "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+        "profile": "Xbox Series S",
+        "medianFps": 45.0,
+        "avgFps": 45.8,
+        "low1Fps": 38.7,
+        "p99Ms": null,
+        "longestMs": null,
+        "pacing": 100.0,
+        "frameLog": "per-second",
+        "peakVramGb": 10.4,
+        "peakRamGb": 10.2,
+        "frameGen": "Off"
+       },
+       {
+        "date": "2026-12-12",
+        "ours": false,
+        "gpu": "NVIDIA RTX 5070 12 GB",
+        "profile": "Xbox Series S",
+        "medianFps": 39.0,
+        "avgFps": 39.3,
+        "low1Fps": 30.0,
+        "p99Ms": 33,
+        "longestMs": 100.5,
+        "pacing": 100.0,
+        "frameLog": "per-frame",
+        "peakVramGb": 7.2,
+        "peakRamGb": 11.1,
+        "frameGen": "Off"
+       },
+       {
+        "date": "2026-12-26",
+        "ours": false,
+        "gpu": "NVIDIA GeForce RTX 5070 Ti",
+        "profile": "Xbox Series S",
+        "medianFps": 60,
+        "avgFps": 60.0,
+        "low1Fps": 58.7,
+        "p99Ms": null,
+        "longestMs": null,
+        "pacing": 100.0,
+        "frameLog": null,
+        "peakVramGb": null,
+        "peakRamGb": null,
+        "frameGen": null
+       },
+       {
+        "date": "2026-12-26",
+        "ours": false,
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "profile": "Xbox Series S",
+        "medianFps": null,
+        "avgFps": 52.3,
+        "low1Fps": 35.1,
+        "p99Ms": null,
+        "longestMs": null,
+        "pacing": null,
+        "frameLog": null,
+        "peakVramGb": null,
+        "peakRamGb": null,
+        "frameGen": null
+       },
+       {
+        "date": "2026-12-26",
+        "ours": false,
+        "gpu": "NVIDIA GeForce RTX 5070",
+        "profile": "Xbox Series S",
+        "medianFps": null,
+        "avgFps": 64.5,
+        "low1Fps": 45.1,
+        "p99Ms": null,
+        "longestMs": null,
+        "pacing": null,
+        "frameLog": null,
+        "peakVramGb": null,
+        "peakRamGb": null,
+        "frameGen": null
+       }
+      ],
+      "improbable": [],
+      "verified": true,
+      "sourceUrl": "https://activity.wtf/builds/larp-rtx",
+      "picture": {
+       "value": 0.74,
+       "parts": {
+        "activity": 0.74
+       }
+      }
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "Not graded from actiVIty (single cards): 37 fps median on NVIDIA RTX 5050 Laptop 8 GB (actiVIty's); 45 fps median on NVIDIA RTX 5070 Ti 16 GB (a tester's); 39 fps median on NVIDIA RTX 5070 12 GB (a tester's); 60 fps median on NVIDIA GeForce RTX 5070 Ti (a tester's)"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray tracing on at its lowest in the Series S profile; its quality is not rated"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture 0.74 (actiVIty fidelity 0.74); needs 0.9"
+      },
+      "vram": {
+       "state": "pass",
+       "why": "5.7 GB VRAM at peak in the fair test"
+      },
+      "ram": {
+       "state": "pass",
+       "why": "11.2 GB RAM at peak in the fair test"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "actiVIty rates stability; it does not count crashes per hour"
+      }
+     },
+     "passed": 2,
+     "failed": 1,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-12-26T12:15:51Z",
+     "runDates": [
+      "2026-12-12",
+      "2026-12-26"
+     ]
+    },
+    {
+     "source": "manual",
+     "metrics": {
+      "route": "Project's own README (self-reported, unverified)",
+      "selfReported": true,
+      "fpsRt": "on",
+      "skeptic": "Took 32.4 fps, the lowest RT-on median the project states: v0.2.0's 40-minute drive on its older LarpCity v1.3.0 base. v0.3.0 (now on LarpCity main) is stated at 33 to 35 fps median over four sessions on the same route (33.1 fps over 17 minutes with its fast-trace switch on), which it calls the same frame rate; the worst figure is kept. All on one RTX 4070 12 GB with a Ryzen 7 7800X3D at 1920x1080 with DLSS Ultra Quality, rendered frames (the fork has no frame generation). The 28.2 fps it gives is a 95th percentile, not a 1% low, so 1% lows are left empty; no longest frame, video memory or RAM use is stated (12 GB is the card's size). actiVIty's two testers' fair-test runs (45 and 39 fps median on an RTX 5070 Ti and an RTX 5070, longest logged frame 100.5 ms) come from single cards and are shown, not graded. RT counted as partial: it does not say the lighting matches the console. A README cannot make a build playable.",
+      "medianFps": 32.4,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "note": "Self-reported by the developer on one PC (RTX 4070 12 GB, Ryzen 7 7800X3D, Windows), 1920x1080 with DLSS Ultra Quality, RT on, rendered frames only, play sessions on one driving route. A fork of LarpCity, not on PortWatch; unverified.",
+      "crossCheck": null,
+      "sourceUrl": "https://github.com/cixxwastaken/larp-rtx/blob/main/FORK.md#status"
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Median 32.4 fps with RT on; needs 35/25 with RT on"
+      },
+      "rt": {
+       "state": "fail",
+       "why": "A LarpCity fork tuned for NVIDIA RTX cards with ray tracing on; every figure it states is with ray tracing on. It does not say the lighting matches the console"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Picture not described"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "No crash rate stated. Its notes say the crash its memory-window fix targets has not come back over several hours of one person's play, while a rarer case of the related memory errors still shows up now and then"
+      }
+     },
+     "passed": 0,
+     "failed": 2,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-12-13T00:13:00Z",
+     "stage": "In-game"
+    }
+   ],
+   "platforms": {
+    "os": [
+     "Windows"
+    ],
+    "gpu": [
+     "NVIDIA"
+    ]
+   },
+   "pushedAt": "2026-12-24T19:18:44Z",
+   "fpsRtOn": 32.4,
+   "fpsRtOnSource": "manual",
+   "passed": 2,
    "failed": 1,
    "status": "not-playable",
-   "primary": "portwatch"
+   "primary": "activity"
   },
   {
    "id": "hellzyeahh/pegasusvi",
@@ -1139,7 +1592,7 @@
      "failed": 1,
      "status": "not-playable",
      "lanes": null,
-     "asOf": "2026-12-26T00:19:27Z",
+     "asOf": "2026-12-26T12:15:51Z",
      "runDates": [
       "2026-12-25",
       "2026-12-25"
@@ -1153,7 +1606,7 @@
      "AMD"
     ]
    },
-   "pushedAt": "2026-12-25T21:10:23Z",
+   "pushedAt": "2026-12-26T02:08:03Z",
    "passed": 2,
    "failed": 1,
    "status": "not-playable",
@@ -1239,7 +1692,7 @@
      "failed": 1,
      "status": "not-playable",
      "lanes": null,
-     "asOf": "2026-12-26T00:19:27Z",
+     "asOf": "2026-12-26T12:15:51Z",
      "runDates": [
       "2026-12-25",
       "2026-12-25"
@@ -1252,16 +1705,16 @@
      "NVIDIA"
     ]
    },
-   "pushedAt": "2026-12-26T00:03:42Z",
+   "pushedAt": "2026-12-26T03:52:15Z",
    "passed": 2,
    "failed": 1,
    "status": "not-playable",
    "primary": "activity"
   },
   {
-   "id": "recompdev/tequila",
-   "name": "tequila",
-   "repo": "recompdev/tequila",
+   "id": "git.gtahub.st/canigia/vicebar",
+   "name": "ViceBar",
+   "repo": "git.gtahub.st/Canigia/ViceBar",
    "evaluations": [
     {
      "source": "activity",
@@ -1270,11 +1723,11 @@
       "fpsRt": "on",
       "fidelity": 74.0,
       "shortcuts": [
-       "Fair run: -2 124 replacement shaders",
+       "Fair run: -2 111 replacement shaders",
        "Fair run: -2 its simplified shader float math stayed on",
        "Default config: -3 DLSS/FSR in place of the game's own upscaler",
-       "Default config: -3 adds RCAS sharpening",
-       "Default config: -3 124 replacement shaders by default",
+       "Default config: -3 adds sharpening",
+       "Default config: -3 111 replacement shaders by default",
        "Default config: -3 simplifies shader float math on NVIDIA",
        "Integrity: -3 G1, geometry can be skipped while pipelines compile",
        "Integrity: -3 G2, ray-tracing geometry can be missed",
@@ -1283,121 +1736,25 @@
       ],
       "runs": [
        {
-        "date": "2026-12-24",
+        "date": "2026-12-26",
         "ours": true,
         "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
         "profile": "Xbox Series S",
-        "medianFps": 27.0,
-        "avgFps": 27.8,
-        "low1Fps": 19.3,
-        "p99Ms": null,
-        "longestMs": null,
-        "pacing": 98.2,
-        "frameLog": "per-second",
-        "peakVramGb": 5.9,
-        "peakRamGb": 11.6,
-        "frameGen": "Off"
-       },
-       {
-        "date": "2026-12-17",
-        "ours": false,
-        "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
-        "profile": "Xbox Series S",
-        "medianFps": 29.0,
-        "avgFps": 29.9,
+        "medianFps": 33.0,
+        "avgFps": 34.5,
         "low1Fps": 21.7,
         "p99Ms": null,
         "longestMs": null,
-        "pacing": null,
+        "pacing": 99.9,
         "frameLog": "per-second",
-        "peakVramGb": 5.8,
-        "peakRamGb": 10.4,
+        "peakVramGb": 6.1,
+        "peakRamGb": 11.2,
         "frameGen": "Off"
-       },
-       {
-        "date": "2026-12-17",
-        "ours": false,
-        "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
-        "profile": "Xbox Series X",
-        "medianFps": 16.0,
-        "avgFps": 16.8,
-        "low1Fps": 14,
-        "p99Ms": null,
-        "longestMs": null,
-        "pacing": null,
-        "frameLog": null,
-        "peakVramGb": 7.2,
-        "peakRamGb": 10.8,
-        "frameGen": "Off"
-       },
-       {
-        "date": "2026-12-19",
-        "ours": false,
-        "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
-        "profile": "Xbox Series S",
-        "medianFps": 31.0,
-        "avgFps": 31.0,
-        "low1Fps": 19.7,
-        "p99Ms": null,
-        "longestMs": null,
-        "pacing": 98.1,
-        "frameLog": "per-second",
-        "peakVramGb": 5.9,
-        "peakRamGb": 11.7,
-        "frameGen": "Off"
-       },
-       {
-        "date": "2026-12-24",
-        "ours": false,
-        "gpu": "NVIDIA GeForce RTX 5070 Ti",
-        "profile": "Xbox Series S",
-        "medianFps": 57,
-        "avgFps": 56.7,
-        "low1Fps": 42.7,
-        "p99Ms": null,
-        "longestMs": null,
-        "pacing": 100.0,
-        "frameLog": null,
-        "peakVramGb": null,
-        "peakRamGb": null,
-        "frameGen": null
-       },
-       {
-        "date": "2026-12-24",
-        "ours": false,
-        "gpu": "NVIDIA GeForce RTX 5060",
-        "profile": "Xbox Series S",
-        "medianFps": 24,
-        "avgFps": 24.2,
-        "low1Fps": 20,
-        "p99Ms": null,
-        "longestMs": null,
-        "pacing": 97.9,
-        "frameLog": null,
-        "peakVramGb": null,
-        "peakRamGb": null,
-        "frameGen": null
-       },
-       {
-        "date": "2026-12-24",
-        "ours": false,
-        "gpu": "NVIDIA GeForce RTX 5060 Ti",
-        "profile": "Xbox Series S",
-        "medianFps": 19,
-        "avgFps": 19.3,
-        "low1Fps": 15.3,
-        "p99Ms": null,
-        "longestMs": null,
-        "pacing": 45.5,
-        "frameLog": null,
-        "peakVramGb": null,
-        "peakRamGb": null,
-        "frameGen": null
        }
       ],
       "improbable": [],
       "verified": true,
-      "sourceUrl": "https://activity.wtf/builds/tequila",
+      "sourceUrl": "https://activity.wtf/builds/vicebar",
       "picture": {
        "value": 0.74,
        "parts": {
@@ -1408,7 +1765,7 @@
      "checks": {
       "fps": {
        "state": "unknown",
-       "why": "Not graded from actiVIty (single cards): 27 fps median on NVIDIA RTX 5050 Laptop 8 GB (actiVIty's); 29 fps median on NVIDIA RTX 5050 Laptop 8 GB (a tester's); 16 fps median on NVIDIA RTX 5050 Laptop 8 GB (a tester's); 31 fps median on NVIDIA RTX 5050 Laptop 8 GB (a tester's); 57 fps median on NVIDIA GeForce RTX 5070 Ti (a tester's); 24 fps median on NVIDIA GeForce RTX 5060 (a tester's); 19 fps median on NVIDIA GeForce RTX 5060 Ti (a tester's)"
+       "why": "Not graded from actiVIty (single cards): 33 fps median on NVIDIA RTX 5050 Laptop 8 GB (actiVIty's)"
       },
       "rt": {
        "state": "unknown",
@@ -1420,11 +1777,11 @@
       },
       "vram": {
        "state": "pass",
-       "why": "5.9 GB VRAM at peak in the fair test"
+       "why": "6.1 GB VRAM at peak in the fair test"
       },
       "ram": {
        "state": "pass",
-       "why": "11.6 GB RAM at peak in the fair test"
+       "why": "11.2 GB RAM at peak in the fair test"
       },
       "stability": {
        "state": "unknown",
@@ -1435,196 +1792,28 @@
      "failed": 1,
      "status": "not-playable",
      "lanes": null,
-     "asOf": "2026-12-26T00:19:27Z",
+     "asOf": "2026-12-26T12:15:51Z",
      "runDates": [
-      "2026-12-17",
-      "2026-12-24"
+      "2026-12-26",
+      "2026-12-26"
      ]
     }
    ],
    "platforms": {
     "os": [],
     "gpu": [
-     "NVIDIA"
+     "NVIDIA",
+     "AMD"
     ]
    },
-   "pushedAt": "2026-12-25T01:46:30Z",
+   "gitUrls": [
+    "https://git.gtahub.st/Canigia/ViceBar"
+   ],
+   "pushedAt": "2026-12-25T22:55:51Z",
    "passed": 2,
    "failed": 1,
    "status": "not-playable",
    "primary": "activity"
-  },
-  {
-   "id": "praisser/darlinglucia",
-   "name": "DarlingLucia",
-   "repo": "Praisser/DarlingLucia",
-   "evaluations": [
-    {
-     "source": "portwatch",
-     "metrics": {
-      "route": "Community reports (PortWatch Lab)",
-      "reportsTotal": 50,
-      "reportsRtOn": 50,
-      "withEvidence": 24,
-      "fpsRtOff": null,
-      "medianFps": null,
-      "fpsRt": null,
-      "low1": null,
-      "fpsRange": [
-       22.2,
-       25.8
-      ],
-      "vram": null,
-      "ram": null,
-      "crashesPerHour": null,
-      "render": null,
-      "rtRating": 0.77,
-      "lightingRating": 0.86,
-      "featureSource": "published"
-     },
-     "checks": {
-      "fps": {
-       "state": "unknown",
-       "why": "No frame rate reported with RT on"
-      },
-      "rt": {
-       "state": "pass",
-       "why": "77% of RT-on testers say the ray tracing works (PortWatch), lighting rated 0.86"
-      },
-      "image": {
-       "state": "unknown",
-       "why": "Picture quality not rated"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "Crash rate not reported"
-      }
-     },
-     "passed": 1,
-     "failed": 0,
-     "status": "unproven",
-     "lanes": {
-      "speed": null,
-      "picture": null,
-      "stability": null
-     },
-     "asOf": "2026-12-26T00:07:12.098Z"
-    }
-   ],
-   "platforms": {
-    "os": [],
-    "gpu": [
-     "NVIDIA",
-     "AMD"
-    ]
-   },
-   "pushedAt": "2026-12-25T19:38:58Z",
-   "passed": 1,
-   "failed": 0,
-   "status": "unproven",
-   "primary": "portwatch"
-  },
-  {
-   "id": "lobomfz/victory-xmem",
-   "name": "VIctory-xmem",
-   "repo": "lobomfz/VIctory-xmem",
-   "evaluations": [
-    {
-     "source": "portwatch",
-     "metrics": {
-      "route": "Community reports (PortWatch Lab)",
-      "reportsTotal": 121,
-      "reportsRtOn": 121,
-      "withEvidence": 42,
-      "fpsRtOff": null,
-      "medianFps": null,
-      "fpsRt": null,
-      "low1": null,
-      "fpsRange": null,
-      "vram": null,
-      "ram": null,
-      "crashesPerHour": null,
-      "render": null,
-      "rtRating": 0.8,
-      "lightingRating": 0.83,
-      "featureSource": "published"
-     },
-     "checks": {
-      "fps": {
-       "state": "unknown",
-       "why": "No frame rate reported with RT on"
-      },
-      "rt": {
-       "state": "pass",
-       "why": "80% of RT-on testers say the ray tracing works (PortWatch), lighting rated 0.83"
-      },
-      "image": {
-       "state": "unknown",
-       "why": "Picture quality not rated"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "Crash rate not reported"
-      }
-     },
-     "passed": 1,
-     "failed": 0,
-     "status": "unproven",
-     "lanes": {
-      "speed": null,
-      "picture": null,
-      "stability": null
-     },
-     "asOf": "2026-12-26T00:07:12.098Z"
-    }
-   ],
-   "platforms": {
-    "os": [
-     "Linux"
-    ],
-    "gpu": [
-     "NVIDIA",
-     "AMD"
-    ]
-   },
-   "badges": [
-    "Linux first"
-   ],
-   "ownerTests": [
-    {
-     "date": "2026-12-05",
-     "tester": "Site owner",
-     "hardware": "RX 7900 XT, Ryzen 5 5600X, 44 GB DDR4, Fedora 45",
-     "resolution": "1080p",
-     "fps": "Around 20 fps, with frame drops",
-     "rt": "on (project default)",
-     "text": "I tried VIctory-xmem today. I could play the game. There were frame drops but generally it was around 20 fps. Not the best experience, especially when you shoot or need to drive. Few graphical bugs, mostly artefacts on faces (some weird pixelated colours on parts of the face) and painting issues on cars and interiors (in black). At the beginning I had an issue with the phone screen being black, but afterwards it worked fine. The game was a bit blurry though, and nowhere near the PS5 experience.",
-     "tip": "Let it warm up and translate before launching the game."
-    }
-   ],
-   "pushedAt": null,
-   "takenDown": true,
-   "takenDownOn": "2026-12-15",
-   "passed": 1,
-   "failed": 0,
-   "status": "unproven",
-   "primary": "portwatch"
   },
   {
    "id": "kosko4578/yotikz",
@@ -1645,12 +1834,12 @@
       "fpsRange": null,
       "vram": null,
       "ram": null,
-      "crashesPerHour": 3.8,
+      "crashesPerHour": 3.72,
       "render": null,
       "rtRating": 0.85,
       "lightingRating": 0.91,
       "featureSource": "published",
-      "crashesPerHourAvg": 1.88,
+      "crashesPerHourAvg": 2.817,
       "crashRuns": 3
      },
      "checks": {
@@ -1676,7 +1865,7 @@
       },
       "stability": {
        "state": "fail",
-       "why": "1.88 crashes per hour on average over the last 3 checks, about 9 hours (latest 3.8), limit 0.25"
+       "why": "2.817 crashes per hour on average over the last 3 checks, about 9 hours (latest 3.72), limit 0.25"
       }
      },
      "passed": 1,
@@ -1687,7 +1876,7 @@
       "picture": null,
       "stability": 0
      },
-     "asOf": "2026-12-26T00:07:12.098Z"
+     "asOf": "2026-12-26T12:07:31.883Z"
     }
    ],
    "platforms": {
@@ -1697,7 +1886,7 @@
      "AMD"
     ]
    },
-   "pushedAt": "2026-12-25T11:47:57Z",
+   "pushedAt": "2026-12-26T02:44:12Z",
    "passed": 1,
    "failed": 1,
    "status": "not-playable",
@@ -1822,10 +2011,10 @@
       "crashesPerHour": 0.0,
       "render": null,
       "rtRating": 0.6,
-      "lightingRating": 0.56,
+      "lightingRating": 0.62,
       "featureSource": "published",
       "crashesPerHourAvg": 0.0,
-      "crashRuns": 1
+      "crashRuns": 2
      },
      "checks": {
       "fps": {
@@ -1834,7 +2023,7 @@
       },
       "rt": {
        "state": "fail",
-       "why": "60% of RT-on testers say the ray tracing works (PortWatch; needs 70%), lighting rated 0.56 (needs 0.8)"
+       "why": "60% of RT-on testers say the ray tracing works (PortWatch; needs 70%), lighting rated 0.62 (needs 0.8)"
       },
       "image": {
        "state": "unknown",
@@ -1850,7 +2039,7 @@
       },
       "stability": {
        "state": "unknown",
-       "why": "0 crashes per hour on average over the last 1 checks, about 3 hours (latest 0); waiting for 3 checks before judging, limit 0.25"
+       "why": "0 crashes per hour on average over the last 2 checks, about 6 hours (latest 0); waiting for 3 checks before judging, limit 0.25"
       }
      },
      "passed": 0,
@@ -1861,7 +2050,7 @@
       "picture": null,
       "stability": 3
      },
-     "asOf": "2026-12-26T00:07:12.098Z"
+     "asOf": "2026-12-26T12:07:31.883Z"
     }
    ],
    "platforms": {
@@ -1883,7 +2072,7 @@
     "https://git.gtahub.st/Voidopcode/Vilocity",
     "https://gitlab.com/voidopcode0x/vilocity"
    ],
-   "pushedAt": "2026-12-25T18:26:06Z",
+   "pushedAt": "2026-12-26T05:32:46Z",
    "takenDown": true,
    "takenDownOn": "2026-12-01",
    "movedTo": "https://git.gtahub.st/Voidopcode/Vilocity",
@@ -1895,220 +2084,33 @@
    "primary": "manual"
   },
   {
-   "id": "gimmzy",
-   "name": "Gimmzy",
-   "repo": null,
+   "id": "monte-alt/vesper",
+   "name": "vesper",
+   "repo": "monte-alt/vesper",
    "evaluations": [
-    {
-     "source": "portwatch",
-     "metrics": {
-      "route": "Community reports (PortWatch Lab)",
-      "reportsTotal": 68,
-      "reportsRtOn": 68,
-      "withEvidence": 16,
-      "fpsRtOff": null,
-      "medianFps": null,
-      "fpsRt": null,
-      "low1": null,
-      "fpsRange": null,
-      "vram": null,
-      "ram": null,
-      "crashesPerHour": null,
-      "render": null,
-      "rtRating": 0.67,
-      "lightingRating": 0.99,
-      "featureSource": "published"
-     },
-     "checks": {
-      "fps": {
-       "state": "unknown",
-       "why": "No frame rate reported with RT on"
-      },
-      "rt": {
-       "state": "fail",
-       "why": "67% of RT-on testers say the ray tracing works (PortWatch; needs 70%), lighting rated 0.99 (needs 0.8)"
-      },
-      "image": {
-       "state": "unknown",
-       "why": "Picture quality not rated"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "Crash rate not reported"
-      }
-     },
-     "passed": 0,
-     "failed": 1,
-     "status": "not-playable",
-     "lanes": {
-      "speed": null,
-      "picture": null,
-      "stability": null
-     },
-     "asOf": "2026-12-26T00:07:12.098Z"
-    }
-   ],
-   "platforms": {
-    "os": [],
-    "gpu": [
-     "NVIDIA"
-    ]
-   },
-   "pushedAt": null,
-   "passed": 0,
-   "failed": 1,
-   "status": "not-playable",
-   "primary": "portwatch"
-  },
-  {
-   "id": "cixxwastaken/larp-rtx",
-   "name": "LarpRTX",
-   "repo": "cixxwastaken/larp-rtx",
-   "evaluations": [
-    {
-     "source": "activity",
-     "metrics": {
-      "route": "actiVIty fair test (Series S settings, ray tracing at its lowest)",
-      "fpsRt": "on",
-      "fidelity": null,
-      "shortcuts": [],
-      "runs": [
-       {
-        "date": "2026-12-12",
-        "ours": false,
-        "gpu": "NVIDIA RTX 5070 Ti 16 GB",
-        "profile": "Xbox Series S",
-        "medianFps": 45.0,
-        "avgFps": 45.8,
-        "low1Fps": 38.7,
-        "p99Ms": null,
-        "longestMs": null,
-        "pacing": 100.0,
-        "frameLog": "per-second",
-        "peakVramGb": 10.4,
-        "peakRamGb": 10.2,
-        "frameGen": "Off"
-       },
-       {
-        "date": "2026-12-12",
-        "ours": false,
-        "gpu": "NVIDIA RTX 5070 12 GB",
-        "profile": "Xbox Series S",
-        "medianFps": 39.0,
-        "avgFps": 39.3,
-        "low1Fps": 30.0,
-        "p99Ms": 33,
-        "longestMs": 100.5,
-        "pacing": 100.0,
-        "frameLog": "per-frame",
-        "peakVramGb": 7.2,
-        "peakRamGb": 11.1,
-        "frameGen": "Off"
-       },
-       {
-        "date": "2026-12-25",
-        "ours": false,
-        "gpu": "NVIDIA GeForce RTX 5070 Ti",
-        "profile": "Xbox Series S",
-        "medianFps": 60,
-        "avgFps": 60.0,
-        "low1Fps": 58.7,
-        "p99Ms": null,
-        "longestMs": null,
-        "pacing": 100.0,
-        "frameLog": null,
-        "peakVramGb": null,
-        "peakRamGb": null,
-        "frameGen": null
-       },
-       {
-        "date": "2026-12-25",
-        "ours": false,
-        "gpu": "NVIDIA GeForce RTX 5070",
-        "profile": "Xbox Series S",
-        "medianFps": null,
-        "avgFps": 52.3,
-        "low1Fps": 35.1,
-        "p99Ms": null,
-        "longestMs": null,
-        "pacing": null,
-        "frameLog": null,
-        "peakVramGb": null,
-        "peakRamGb": null,
-        "frameGen": null
-       }
-      ],
-      "improbable": [],
-      "verified": false,
-      "sourceUrl": "https://activity.wtf/builds/larp-rtx"
-     },
-     "checks": {
-      "fps": {
-       "state": "unknown",
-       "why": "Not graded from actiVIty (single cards): 45 fps median on NVIDIA RTX 5070 Ti 16 GB (a tester's); 39 fps median on NVIDIA RTX 5070 12 GB (a tester's); 60 fps median on NVIDIA GeForce RTX 5070 Ti (a tester's)"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "Ray tracing on at its lowest in the Series S profile; its quality is not rated"
-      },
-      "image": {
-       "state": "unknown",
-       "why": "No fidelity rating (actiVIty has not run the fair test itself)"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not measured"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not measured"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "actiVIty rates stability; it does not count crashes per hour"
-      }
-     },
-     "passed": 0,
-     "failed": 0,
-     "status": "no-data",
-     "lanes": null,
-     "asOf": "2026-12-26T00:19:27Z",
-     "runDates": [
-      "2026-12-12",
-      "2026-12-25"
-     ]
-    },
     {
      "source": "manual",
      "metrics": {
       "route": "Project's own README (self-reported, unverified)",
       "selfReported": true,
       "fpsRt": "on",
-      "skeptic": "Took 32.4 fps, the lowest RT-on median the project states: v0.2.0's 40-minute drive on its older LarpCity v1.3.0 base. v0.3.0 (now on LarpCity main) is stated at 33 to 35 fps median over four sessions on the same route (33.1 fps over 17 minutes with its fast-trace switch on), which it calls the same frame rate; the worst figure is kept. All on one RTX 4070 12 GB with a Ryzen 7 7800X3D at 1920x1080 with DLSS Ultra Quality, rendered frames (the fork has no frame generation). The 28.2 fps it gives is a 95th percentile, not a 1% low, so 1% lows are left empty; no longest frame, video memory or RAM use is stated (12 GB is the card's size). actiVIty's two testers' fair-test runs (45 and 39 fps median on an RTX 5070 Ti and an RTX 5070, longest logged frame 100.5 ms) come from single cards and are shown, not graded. RT counted as partial: it does not say the lighting matches the console. A README cannot make a build playable.",
-      "medianFps": 32.4,
-      "low1": null,
+      "skeptic": "Took 38.1 fps, the slowest scene of the developer's v1.2.0 5-scene benchmark (dense city at midday; 1440p native, hardware ray tracing on, no upscaling or frame generation, Radeon RX 9070 XT 16 GB, Ryzen 7 5800X3D, Windows 11), not its 45.0 fps overall average nor the 47.8 fps of a run on a freshly restarted PC. 1% lows: 22.2 fps, the worst scene's (city at sunset); the overall figure is 24.6 and the freshly restarted run's 29.2. These are averages over fixed drives, not medians. No worst frame is stated for the benchmark (the freshly restarted run says no frame took 50 ms or longer, which is one run on a clean PC), so it is left empty. It replaces the 40.2 fps of a tester's v1.0.0 run, which the README no longer shows. VRAM and RAM in use are not stated (16 GB and 32 GB are the card's and PC's sizes). RT counted as partial: it does not say the lighting matches the console. PortWatch has no recent RT-on reports for this build. A README cannot make a build playable.",
+      "medianFps": 38.1,
+      "low1": 22.2,
       "vram": null,
       "ram": null,
-      "note": "Self-reported by the developer on one PC (RTX 4070 12 GB, Ryzen 7 7800X3D, Windows), 1920x1080 with DLSS Ultra Quality, RT on, rendered frames only, play sessions on one driving route. A fork of LarpCity, not on PortWatch; unverified.",
+      "note": "Self-reported in the project's README: the developer's v1.2.0 benchmark on one PC (Radeon RX 9070 XT 16 GB, Ryzen 7 5800X3D, Windows 11) at 1440p native with hardware ray tracing on; averages over five fixed drives, rendered frames only; unverified.",
       "crossCheck": null,
-      "sourceUrl": "https://github.com/cixxwastaken/larp-rtx/blob/main/FORK.md#status"
+      "sourceUrl": "https://github.com/monte-alt/vesper#benchmarks"
      },
      "checks": {
       "fps": {
        "state": "fail",
-       "why": "Median 32.4 fps with RT on; needs 35/25 with RT on"
+       "why": "Median 38.1 fps with RT on, 1% lows 22.2; needs 35/25 with RT on"
       },
       "rt": {
        "state": "fail",
-       "why": "A LarpCity fork tuned for NVIDIA RTX cards with ray tracing on; every figure it states is with ray tracing on. It does not say the lighting matches the console"
+       "why": "Its README's own benchmark is measured with hardware ray tracing on (1440p native, no upscaling, no frame generation); it does not say the lighting matches the console"
       },
       "image": {
        "state": "unknown",
@@ -2124,15 +2126,60 @@
       },
       "stability": {
        "state": "unknown",
-       "why": "No crash rate stated. Its notes say the crash its memory-window fix targets has not come back over several hours of one person's play, while a rarer case of the related memory errors still shows up now and then"
+       "why": "No crash rate stated; its known issues say occasional GPU crashes (device removed or hung) can still happen, mostly on RX 7900 cards with ray tracing"
       }
      },
      "passed": 0,
      "failed": 2,
      "status": "not-playable",
      "lanes": null,
-     "asOf": "2026-12-13T00:13:00Z",
+     "asOf": "2026-12-26T12:15:16Z",
      "stage": "In-game"
+    },
+    {
+     "source": "portwatch",
+     "metrics": {
+      "route": "Community reports (PortWatch Lab)",
+      "reportsTotal": 0,
+      "reportsRtOn": 0,
+      "withEvidence": null,
+      "fpsRtOff": null
+     },
+     "checks": {
+      "rt": {
+       "state": "fail",
+       "why": "No community runs with ray tracing on"
+      },
+      "fps": {
+       "state": "unknown",
+       "why": "Graded only on RT-on runs, and there are none"
+      },
+      "image": {
+       "state": "unknown",
+       "why": "Graded only on RT-on runs, and there are none"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "Graded only on RT-on runs, and there are none"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "Graded only on RT-on runs, and there are none"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "Graded only on RT-on runs, and there are none"
+      }
+     },
+     "passed": 0,
+     "failed": 1,
+     "status": "not-playable",
+     "lanes": {
+      "speed": null,
+      "picture": null,
+      "stability": null
+     },
+     "asOf": "2026-12-26T12:07:31.883Z"
     }
    ],
    "platforms": {
@@ -2140,144 +2187,66 @@
      "Windows"
     ],
     "gpu": [
-     "NVIDIA"
-    ]
-   },
-   "pushedAt": "2026-12-24T19:18:44Z",
-   "fpsRtOn": 32.4,
-   "fpsRtOnSource": "manual",
-   "passed": 0,
-   "failed": 0,
-   "status": "no-data",
-   "primary": "activity"
-  },
-  {
-   "id": "git.gtahub.st/mreikka/jaxe",
-   "name": "JAXE",
-   "repo": "git.gtahub.st/MrEikka/jaxe",
-   "evaluations": [
-    {
-     "source": "activity",
-     "metrics": {
-      "route": "actiVIty fair test (Series S settings, ray tracing at its lowest)",
-      "fpsRt": "on",
-      "fidelity": null,
-      "shortcuts": [],
-      "runs": [
-       {
-        "date": "2026-12-11",
-        "ours": false,
-        "gpu": "AMD Radeon RX 9070 XT",
-        "profile": "Xbox Series S",
-        "medianFps": 33.0,
-        "avgFps": 35.2,
-        "low1Fps": 23.3,
-        "p99Ms": null,
-        "longestMs": null,
-        "pacing": 99.8,
-        "frameLog": "per-second",
-        "peakVramGb": 8.1,
-        "peakRamGb": 7.9,
-        "frameGen": "Off"
-       }
-      ],
-      "improbable": [],
-      "verified": false,
-      "sourceUrl": "https://activity.wtf/builds/jaxe"
-     },
-     "checks": {
-      "fps": {
-       "state": "unknown",
-       "why": "Not graded from actiVIty (single cards): 33 fps median on AMD Radeon RX 9070 XT (a tester's)"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "Ray tracing on at its lowest in the Series S profile; its quality is not rated"
-      },
-      "image": {
-       "state": "unknown",
-       "why": "No fidelity rating (actiVIty has not run the fair test itself)"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not measured"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not measured"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "actiVIty rates stability; it does not count crashes per hour"
-      }
-     },
-     "passed": 0,
-     "failed": 0,
-     "status": "no-data",
-     "lanes": null,
-     "asOf": "2026-12-26T00:19:27Z",
-     "runDates": [
-      "2026-12-11",
-      "2026-12-11"
-     ]
-    }
-   ],
-   "platforms": {
-    "os": [],
-    "gpu": [
-     "NVIDIA",
      "AMD"
     ]
    },
-   "gitUrls": [
-    "https://git.gtahub.st/MrEikka/jaxe"
-   ],
-   "pushedAt": "2026-12-24T00:50:28Z",
+   "pushedAt": "2026-12-26T04:11:48Z",
+   "fpsRtOn": 38.1,
+   "fpsRtOnSource": "manual",
    "passed": 0,
-   "failed": 0,
-   "status": "no-data",
-   "primary": "activity"
+   "failed": 2,
+   "status": "not-playable",
+   "primary": "manual"
   },
   {
-   "id": "tshadofr/leila",
-   "name": "Leila",
-   "repo": "tshadofr/Leila",
+   "id": "larpcity",
+   "name": "LarpCity",
+   "repo": null,
    "evaluations": [
     {
      "source": "portwatch",
      "metrics": {
       "route": "Community reports (PortWatch Lab)",
-      "reportsTotal": 44,
-      "reportsRtOn": 44,
-      "withEvidence": 23,
+      "reportsTotal": 87,
+      "reportsRtOn": 87,
+      "withEvidence": 26,
       "fpsRtOff": null,
       "medianFps": null,
       "fpsRt": null,
       "low1": null,
       "fpsRange": [
-       8.5,
-       10.1
+       22.7,
+       25.8
       ],
       "vram": null,
       "ram": null,
-      "crashesPerHour": null,
+      "crashesPerHour": 0.8,
       "render": null,
-      "rtRating": null,
-      "lightingRating": 0.86,
-      "featureSource": "published"
+      "rtRating": 0.58,
+      "lightingRating": 0.9,
+      "featureSource": "published",
+      "crashesPerHourAvg": 0.447,
+      "crashRuns": 3,
+      "picture": {
+       "value": 0.803,
+       "parts": {
+        "portwatch": 0.81,
+        "activity": 0.79
+       }
+      }
      },
      "checks": {
       "fps": {
-       "state": "unknown",
-       "why": "No frame rate reported with RT on"
+       "state": "fail",
+       "why": "No frame rate reported with RT on; actiVIty: Frame spike of 197.6 ms in a fair-test run on NVIDIA RTX 5090 32 GB (every frame logged, open world), over 150 ms"
       },
       "rt": {
-       "state": "unknown",
-       "why": "Runs with RT on exist, but RT quality is not rated"
+       "state": "fail",
+       "why": "58% of RT-on testers say the ray tracing works (PortWatch; needs 70%), lighting rated 0.90 (needs 0.8)"
       },
       "image": {
-       "state": "unknown",
-       "why": "Picture quality not rated"
+       "state": "fail",
+       "why": "Picture 0.80 (PortWatch 0.81 x0.67, actiVIty fidelity 0.79 x0.33); needs 0.9"
       },
       "vram": {
        "state": "unknown",
@@ -2288,32 +2257,179 @@
        "why": "RAM not reported"
       },
       "stability": {
-       "state": "unknown",
-       "why": "Crash rate not reported"
+       "state": "fail",
+       "why": "0.447 crashes per hour on average over the last 3 checks, about 9 hours (latest 0.8), limit 0.25"
       }
      },
      "passed": 0,
-     "failed": 0,
-     "status": "no-data",
+     "failed": 4,
+     "status": "not-playable",
      "lanes": {
       "speed": null,
       "picture": null,
-      "stability": null
+      "stability": 1
      },
-     "asOf": "2026-12-26T00:07:12.098Z"
+     "asOf": "2026-12-26T12:07:31.883Z"
+    },
+    {
+     "source": "portwatch",
+     "metrics": {
+      "route": "Community reports (PortWatch Lab)",
+      "reportsTotal": 40,
+      "reportsRtOn": 40,
+      "withEvidence": 11,
+      "fpsRtOff": null,
+      "medianFps": null,
+      "fpsRt": null,
+      "low1": null,
+      "fpsRange": null,
+      "vram": null,
+      "ram": null,
+      "crashesPerHour": 0.48,
+      "render": 0.81,
+      "rtRating": 0.64,
+      "lightingRating": 0.75,
+      "featureSource": "published",
+      "crashesPerHourAvg": 0.413,
+      "crashRuns": 3
+     },
+     "checks": {
+      "fps": {
+       "state": "unknown",
+       "why": "No frame rate reported with RT on"
+      },
+      "rt": {
+       "state": "fail",
+       "why": "64% of RT-on testers say the ray tracing works (PortWatch; needs 70%), lighting rated 0.75 (needs 0.8)"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Picture rated 0.81"
+      },
+      "vram": {
+       "state": "unknown",
+       "why": "VRAM not reported"
+      },
+      "ram": {
+       "state": "unknown",
+       "why": "RAM not reported"
+      },
+      "stability": {
+       "state": "fail",
+       "why": "0.413 crashes per hour on average over the last 3 checks, about 9 hours (latest 0.48), limit 0.25"
+      }
+     },
+     "passed": 0,
+     "failed": 3,
+     "status": "not-playable",
+     "lanes": {
+      "speed": null,
+      "picture": 3,
+      "stability": 1
+     },
+     "asOf": "2026-12-26T12:07:31.883Z"
+    },
+    {
+     "source": "activity",
+     "metrics": {
+      "route": "actiVIty fair test (Series S settings, ray tracing at its lowest)",
+      "fpsRt": "on",
+      "fidelity": 79.0,
+      "shortcuts": [
+       "Fair run: -2 86 replacement shaders",
+       "Default config: -10 renders 540p by default (the console renders 720p)",
+       "Default config: -3 86 replacement shaders by default",
+       "Integrity: -3 G1 not checked, counted as failed: its repository is no longer on GitHub",
+       "Integrity: -3 G2 not checked, counted as failed: its repository is no longer on GitHub"
+      ],
+      "runs": [
+       {
+        "date": "2026-12-11",
+        "ours": true,
+        "gpu": "NVIDIA RTX 5050 Laptop 8 GB",
+        "profile": "Xbox Series S",
+        "medianFps": 19.0,
+        "avgFps": 19.5,
+        "low1Fps": 10.7,
+        "p99Ms": null,
+        "longestMs": null,
+        "pacing": 44.5,
+        "frameLog": "per-second",
+        "peakVramGb": 6.3,
+        "peakRamGb": 11.6,
+        "frameGen": "Off"
+       },
+       {
+        "date": "2026-12-11",
+        "ours": false,
+        "gpu": "NVIDIA RTX 5090 32 GB",
+        "profile": "Xbox Series S",
+        "medianFps": 54.0,
+        "avgFps": 53.8,
+        "low1Fps": 43.0,
+        "p99Ms": 24,
+        "longestMs": 197.6,
+        "pacing": 100.0,
+        "frameLog": "per-frame",
+        "peakVramGb": 8.9,
+        "peakRamGb": 10.2,
+        "frameGen": "Off"
+       }
+      ],
+      "improbable": [],
+      "verified": true,
+      "sourceUrl": "https://activity.wtf/builds/larpcity",
+      "maxFrameMs": 197.6
+     },
+     "checks": {
+      "fps": {
+       "state": "fail",
+       "why": "Frame spike of 197.6 ms in a fair-test run on NVIDIA RTX 5090 32 GB (every frame logged, open world), over 150 ms"
+      },
+      "rt": {
+       "state": "unknown",
+       "why": "Ray tracing on at its lowest in the Series S profile; its quality is not rated"
+      },
+      "image": {
+       "state": "fail",
+       "why": "Fidelity 79 of 100; needs 90"
+      },
+      "vram": {
+       "state": "pass",
+       "why": "6.3 GB VRAM at peak in the fair test"
+      },
+      "ram": {
+       "state": "pass",
+       "why": "11.6 GB RAM at peak in the fair test"
+      },
+      "stability": {
+       "state": "unknown",
+       "why": "actiVIty rates stability; it does not count crashes per hour"
+      }
+     },
+     "passed": 2,
+     "failed": 2,
+     "status": "not-playable",
+     "lanes": null,
+     "asOf": "2026-12-26T12:15:51Z",
+     "runDates": [
+      "2026-12-11",
+      "2026-12-11"
+     ]
     }
    ],
    "platforms": {
     "os": [],
     "gpu": [
      "NVIDIA",
-     "AMD"
+     "AMD",
+     "Intel"
     ]
    },
-   "pushedAt": "2026-12-24T18:32:36Z",
+   "pushedAt": null,
    "passed": 0,
-   "failed": 0,
-   "status": "no-data",
+   "failed": 4,
+   "status": "not-playable",
    "primary": "portwatch"
   },
   {
@@ -2387,163 +2503,6 @@
    "primary": "vuyp"
   },
   {
-   "id": "reterrydavis/revictory",
-   "name": "ReVIctory",
-   "repo": "ReTerryDavis/ReVIctory",
-   "evaluations": [
-    {
-     "source": "portwatch",
-     "metrics": {
-      "route": "Community reports (PortWatch Lab)",
-      "reportsTotal": 83,
-      "reportsRtOn": 83,
-      "withEvidence": 26,
-      "fpsRtOff": null,
-      "medianFps": null,
-      "fpsRt": null,
-      "low1": null,
-      "fpsRange": [
-       21.2,
-       24.6
-      ],
-      "vram": null,
-      "ram": null,
-      "crashesPerHour": null,
-      "render": null,
-      "rtRating": null,
-      "lightingRating": 0.73,
-      "featureSource": "published"
-     },
-     "checks": {
-      "fps": {
-       "state": "unknown",
-       "why": "No frame rate reported with RT on"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "Runs with RT on exist, but RT quality is not rated"
-      },
-      "image": {
-       "state": "unknown",
-       "why": "Picture quality not rated"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "Crash rate not reported"
-      }
-     },
-     "passed": 0,
-     "failed": 0,
-     "status": "no-data",
-     "lanes": {
-      "speed": null,
-      "picture": null,
-      "stability": null
-     },
-     "asOf": "2026-12-26T00:07:12.098Z"
-    }
-   ],
-   "platforms": {
-    "os": [],
-    "gpu": [
-     "NVIDIA",
-     "AMD"
-    ]
-   },
-   "pushedAt": null,
-   "takenDown": true,
-   "takenDownOn": "2026-12-15",
-   "passed": 0,
-   "failed": 0,
-   "status": "no-data",
-   "primary": "portwatch"
-  },
-  {
-   "id": "vglalala/revictory-rdna3",
-   "name": "ReVictory-RDNA3",
-   "repo": "VGLALALA/ReVictory-RDNA3",
-   "evaluations": [
-    {
-     "source": "portwatch",
-     "metrics": {
-      "route": "Community reports (PortWatch Lab)",
-      "reportsTotal": 40,
-      "reportsRtOn": 40,
-      "withEvidence": 15,
-      "fpsRtOff": null,
-      "medianFps": null,
-      "fpsRt": null,
-      "low1": null,
-      "fpsRange": null,
-      "vram": null,
-      "ram": null,
-      "crashesPerHour": null,
-      "render": null,
-      "rtRating": null,
-      "lightingRating": 0.89,
-      "featureSource": "published"
-     },
-     "checks": {
-      "fps": {
-       "state": "unknown",
-       "why": "No frame rate reported with RT on"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "Runs with RT on exist, but RT quality is not rated"
-      },
-      "image": {
-       "state": "unknown",
-       "why": "Picture quality not rated"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "Crash rate not reported"
-      }
-     },
-     "passed": 0,
-     "failed": 0,
-     "status": "no-data",
-     "lanes": {
-      "speed": null,
-      "picture": null,
-      "stability": null
-     },
-     "asOf": "2026-12-26T00:07:12.098Z"
-    }
-   ],
-   "platforms": {
-    "os": [],
-    "gpu": [
-     "NVIDIA",
-     "AMD"
-    ]
-   },
-   "pushedAt": null,
-   "takenDown": true,
-   "takenDownOn": "2026-12-15",
-   "passed": 0,
-   "failed": 0,
-   "status": "no-data",
-   "primary": "portwatch"
-  },
-  {
    "id": "gitgud.io/jrjy3/revive",
    "name": "ReVIve",
    "repo": "gitgud.io/Jrjy3/ReVIve",
@@ -2607,7 +2566,7 @@
      "failed": 0,
      "status": "no-data",
      "lanes": null,
-     "asOf": "2026-12-26T00:19:27Z",
+     "asOf": "2026-12-26T12:15:51Z",
      "runDates": [
       "2026-12-22",
       "2026-12-22"
@@ -2764,160 +2723,6 @@
    "primary": "vuyp"
   },
   {
-   "id": "whiplash-amd",
-   "name": "Whiplash-AMD",
-   "repo": null,
-   "evaluations": [
-    {
-     "source": "portwatch",
-     "metrics": {
-      "route": "Community reports (PortWatch Lab)",
-      "reportsTotal": 54,
-      "reportsRtOn": 54,
-      "withEvidence": 8,
-      "fpsRtOff": null,
-      "medianFps": null,
-      "fpsRt": null,
-      "low1": null,
-      "fpsRange": [
-       5.9,
-       6.7
-      ],
-      "vram": null,
-      "ram": null,
-      "crashesPerHour": null,
-      "render": null,
-      "rtRating": null,
-      "lightingRating": 0.68,
-      "featureSource": "published"
-     },
-     "checks": {
-      "fps": {
-       "state": "unknown",
-       "why": "No frame rate reported with RT on"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "Runs with RT on exist, but RT quality is not rated"
-      },
-      "image": {
-       "state": "unknown",
-       "why": "Picture quality not rated"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "Crash rate not reported"
-      }
-     },
-     "passed": 0,
-     "failed": 0,
-     "status": "no-data",
-     "lanes": {
-      "speed": null,
-      "picture": null,
-      "stability": null
-     },
-     "asOf": "2026-12-26T00:07:12.098Z"
-    }
-   ],
-   "platforms": {
-    "os": [],
-    "gpu": [
-     "AMD"
-    ]
-   },
-   "pushedAt": null,
-   "passed": 0,
-   "failed": 0,
-   "status": "no-data",
-   "primary": "portwatch"
-  },
-  {
-   "id": "whiplash-nvidia",
-   "name": "Whiplash-NVIDIA",
-   "repo": null,
-   "evaluations": [
-    {
-     "source": "portwatch",
-     "metrics": {
-      "route": "Community reports (PortWatch Lab)",
-      "reportsTotal": 88,
-      "reportsRtOn": 88,
-      "withEvidence": 25,
-      "fpsRtOff": null,
-      "medianFps": null,
-      "fpsRt": null,
-      "low1": null,
-      "fpsRange": [
-       12.8,
-       13.9
-      ],
-      "vram": null,
-      "ram": null,
-      "crashesPerHour": null,
-      "render": null,
-      "rtRating": null,
-      "lightingRating": 0.75,
-      "featureSource": "published"
-     },
-     "checks": {
-      "fps": {
-       "state": "unknown",
-       "why": "No frame rate reported with RT on"
-      },
-      "rt": {
-       "state": "unknown",
-       "why": "Runs with RT on exist, but RT quality is not rated"
-      },
-      "image": {
-       "state": "unknown",
-       "why": "Picture quality not rated"
-      },
-      "vram": {
-       "state": "unknown",
-       "why": "VRAM not reported"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "Crash rate not reported"
-      }
-     },
-     "passed": 0,
-     "failed": 0,
-     "status": "no-data",
-     "lanes": {
-      "speed": null,
-      "picture": null,
-      "stability": null
-     },
-     "asOf": "2026-12-26T00:07:12.098Z"
-    }
-   ],
-   "platforms": {
-    "os": [],
-    "gpu": [
-     "NVIDIA"
-    ]
-   },
-   "pushedAt": null,
-   "passed": 0,
-   "failed": 0,
-   "status": "no-data",
-   "primary": "portwatch"
-  },
-  {
    "id": "r0y00/xbox2windows",
    "name": "Xbox2Windows",
    "repo": "R0Y00/Xbox2Windows",
@@ -3056,139 +2861,7 @@
    "primary": "vuyp"
   }
  ],
- "toWatch": [
-  {
-   "id": "dksus17/suspect",
-   "name": "Suspect",
-   "repo": "DKSus17/Suspect",
-   "evaluations": [
-    {
-     "source": "portwatch",
-     "metrics": {
-      "route": "Community reports (PortWatch Lab)",
-      "reportsTotal": 23,
-      "reportsRtOn": 23,
-      "withEvidence": 10,
-      "fpsRtOff": null,
-      "medianFps": 27.2,
-      "fpsRt": "on",
-      "low1": null,
-      "fpsRange": [
-       25,
-       29.5
-      ],
-      "vram": 9.4,
-      "ram": 8.0,
-      "crashesPerHour": 0.01,
-      "render": 0.94,
-      "rtRating": 0.83,
-      "lightingRating": 1.0,
-      "featureSource": "published",
-      "crashesPerHourAvg": 0.01,
-      "crashRuns": 1
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Median 27.2 fps with RT on, needs 35"
-      },
-      "rt": {
-       "state": "pass",
-       "why": "83% of RT-on testers say the ray tracing works (PortWatch), lighting rated 1.00"
-      },
-      "image": {
-       "state": "pass",
-       "why": "Picture rated 0.94"
-      },
-      "vram": {
-       "state": "pass",
-       "why": "9.4 GB VRAM"
-      },
-      "ram": {
-       "state": "pass",
-       "why": "8 GB RAM"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "0.01 crashes per hour on average over the last 1 checks, about 3 hours (latest 0.01); waiting for 3 checks before judging, limit 0.25"
-      }
-     },
-     "passed": 4,
-     "failed": 1,
-     "status": "not-playable",
-     "lanes": {
-      "speed": 4,
-      "picture": 5,
-      "stability": 3
-     },
-     "asOf": "2026-12-26T00:07:12.098Z"
-    },
-    {
-     "source": "manual",
-     "metrics": {
-      "route": "Project's own test results (self-reported, unverified)",
-      "selfReported": true,
-      "fpsRt": "on",
-      "skeptic": "Took 28.5 fps, the slowest run its test page states with ray tracing on: a firefight at native resolution (2560x1440 output, with black bars) with crowds, traffic and draw distance at 150%, on an RTX 5070 Ti with a Ryzen 7 9800X3D, no frame generation, on the first beta of 17 Dec 2026. The 1% low is the worst of its ray-traced runs, 19.6 fps while driving on the same PC (33.6 fps on average); the 28.5 fps run had 20.3. These are averages of single passes without a fixed route, not medians, and from a version well before the current 2.3.0. Not used: 20.2 to 26.2 fps standing still with 2.3.0 on an RTX 3070 (1080p, DLSS Quality, Ray Reconstruction), lower but the page does not say in words that ray tracing was on; and the runs with ray tracing off. It reports stalls over 100 ms without giving the longest frame, so no worst frame is recorded. A README cannot make a build playable.",
-      "medianFps": 28.5,
-      "low1": 19.6,
-      "vram": 12.1,
-      "ram": null,
-      "note": "Self-reported by the project, unverified: 28.5 fps on average with full ray tracing in its slowest run, on an RTX 5070 Ti, with an early beta.",
-      "crossCheck": null,
-      "sourceUrl": "https://github.com/DKSus17/Suspect/blob/main/TEST_RESULTS.md"
-     },
-     "checks": {
-      "fps": {
-       "state": "fail",
-       "why": "Median 28.5 fps with RT on, 1% lows 19.6; needs 35/25 with RT on"
-      },
-      "rt": {
-       "state": "fail",
-       "why": "Measured in its full ray tracing mode with settings above the console's; it does not say the lighting was compared with the console"
-      },
-      "image": {
-       "state": "unknown",
-       "why": "Picture not described"
-      },
-      "vram": {
-       "state": "pass",
-       "why": "12.1 GB VRAM"
-      },
-      "ram": {
-       "state": "unknown",
-       "why": "RAM not reported"
-      },
-      "stability": {
-       "state": "unknown",
-       "why": "No crash rate stated; its tester's sessions on 17 Dec all ended cleanly"
-      }
-     },
-     "passed": 1,
-     "failed": 2,
-     "status": "not-playable",
-     "lanes": null,
-     "asOf": "2026-12-26T00:18:55Z",
-     "stage": "In-game"
-    }
-   ],
-   "platforms": {
-    "os": [
-     "Windows"
-    ],
-    "gpu": [
-     "NVIDIA"
-    ]
-   },
-   "pushedAt": "2026-12-25T16:34:59Z",
-   "fpsRtOn": 27.2,
-   "fpsRtOnSource": "portwatch",
-   "passed": 4,
-   "failed": 1,
-   "status": "not-playable",
-   "primary": "portwatch"
-  }
- ],
+ "toWatch": [],
  "tooFew": [
   {
    "name": "larp-nomesh-patch",
@@ -3197,10 +2870,22 @@
    "reportsTotal": 13
   },
   {
+   "name": "Gimmzy",
+   "repo": null,
+   "reportsRtOn": 12,
+   "reportsTotal": 12
+  },
+  {
    "name": "VI-AIO",
    "repo": "rad:z34m8KP95dmnnc4vqAYsKDMaKjzjt@rosa.radicle.network",
    "reportsRtOn": 8,
    "reportsTotal": 8
+  },
+  {
+   "name": "delphinium",
+   "repo": "ranunculoideae/delphinium",
+   "reportsRtOn": 7,
+   "reportsTotal": 7
   },
   {
    "name": "X2Win",
@@ -3209,8 +2894,8 @@
    "reportsTotal": 7
   },
   {
-   "name": "delphinium",
-   "repo": "ranunculoideae/delphinium",
+   "name": "VIctory-xmem",
+   "repo": "lobomfz/VIctory-xmem",
    "reportsRtOn": 6,
    "reportsTotal": 6
   },
@@ -3221,13 +2906,50 @@
    "reportsTotal": 5
   },
   {
+   "name": "Leila",
+   "repo": "tshadofr/Leila",
+   "reportsRtOn": 0,
+   "reportsTotal": 0
+  },
+  {
+   "name": "ReVIctory",
+   "repo": "ReTerryDavis/ReVIctory",
+   "reportsRtOn": 0,
+   "reportsTotal": 0
+  },
+  {
+   "name": "ReVictory-RDNA3",
+   "repo": "VGLALALA/ReVictory-RDNA3",
+   "reportsRtOn": 0,
+   "reportsTotal": 0
+  },
+  {
    "name": "Whiplash",
+   "repo": null,
+   "reportsRtOn": 0,
+   "reportsTotal": 0
+  },
+  {
+   "name": "Whiplash-AMD",
+   "repo": null,
+   "reportsRtOn": 0,
+   "reportsTotal": 0
+  },
+  {
+   "name": "Whiplash-NVIDIA",
    "repo": null,
    "reportsRtOn": 0,
    "reportsTotal": 0
   }
  ],
  "inactive": [
+  {
+   "name": "JAXE",
+   "repo": "git.gtahub.st/MrEikka/jaxe",
+   "pushedAt": "2026-12-24T00:50:28Z",
+   "why": "No update in 48 hours",
+   "passed": 0
+  },
   {
    "name": "VIctory-MA",
    "repo": "MahanYTT/VIctory-MA",
@@ -3240,7 +2962,7 @@
    "repo": "sh4rron/vcrr",
    "pushedAt": "2026-12-23T20:30:19Z",
    "why": "No update in 48 hours",
-   "passed": 2
+   "passed": 4
   },
   {
    "name": "kestrel-next",
@@ -3253,20 +2975,6 @@
    "name": "Flint-VI",
    "repo": "VexFlint/Flint-VI",
    "pushedAt": "2026-12-23T14:20:48Z",
-   "why": "No update in 48 hours",
-   "passed": 1
-  },
-  {
-   "name": "miamiVice",
-   "repo": "arshiatxd/miamiVice",
-   "pushedAt": "2026-12-23T08:01:03Z",
-   "why": "No update in 48 hours",
-   "passed": 2
-  },
-  {
-   "name": "VDL-FSR",
-   "repo": "HJY-hajiyang/VDL-FSR",
-   "pushedAt": "2026-12-23T07:44:37Z",
    "why": "No update in 48 hours",
    "passed": 1
   },
@@ -3331,7 +3039,7 @@
    "repo": "DismalWraps/Palmline",
    "pushedAt": "2026-12-21T15:36:54Z",
    "why": "No update in 48 hours",
-   "passed": 4
+   "passed": 1
   },
   {
    "name": "Kestrel",
@@ -3339,13 +3047,6 @@
    "pushedAt": "2026-12-21T09:32:29Z",
    "why": "No update in 48 hours",
    "passed": 0
-  },
-  {
-   "name": "larp-more-better",
-   "repo": "larp-more-better/larp-more-better",
-   "pushedAt": "2026-12-21T08:27:53Z",
-   "why": "No update in 48 hours",
-   "passed": 4
   },
   {
    "name": "LimberDev",
@@ -3383,13 +3084,6 @@
    "passed": 1
   },
   {
-   "name": "vesper",
-   "repo": "monte-alt/vesper",
-   "pushedAt": "2026-12-18T19:20:30Z",
-   "why": "No update in 48 hours",
-   "passed": 0
-  },
-  {
    "name": "bandaid",
    "repo": "dasidk/bandaid",
    "pushedAt": "2026-12-18T18:34:52Z",
@@ -3408,7 +3102,7 @@
    "repo": "fablinoo/kelvaroq",
    "pushedAt": "2026-12-16T15:55:48Z",
    "why": "No update in 48 hours",
-   "passed": 3
+   "passed": 4
   },
   {
    "name": "JLVI",
@@ -3845,13 +3539,6 @@
    "passed": 0
   },
   {
-   "name": "tequila",
-   "repo": "neon-agi/tequila",
-   "pushedAt": null,
-   "why": "Repo not found (deleted, renamed or private)",
-   "passed": 3
-  },
-  {
    "name": "suri",
    "repo": "",
    "pushedAt": null,
@@ -3954,7 +3641,7 @@
    "repo": "DekompileDisDih/larp-xmem",
    "pushedAt": null,
    "why": "Repo not found (deleted, renamed or private)",
-   "passed": 0
+   "passed": 2
   },
   {
    "name": "larp-amd-rx6000-21x9-custom",
@@ -4064,6 +3751,16 @@
  ],
  "tooSlow": [
   {
+   "name": "larp-more-better",
+   "repo": "larp-more-better/larp-more-better",
+   "medianFps": 29.4,
+   "passed": 3,
+   "fpsSource": "portwatch",
+   "waiting": false,
+   "takenDown": false,
+   "pushedAt": "2026-12-26T11:21:58Z"
+  },
+  {
    "name": "VIcious Cycle",
    "repo": "BvtterFvcker/VIcious-Cycle",
    "medianFps": 29.4,
@@ -4076,7 +3773,7 @@
   {
    "name": "vodka",
    "repo": "skuza-oss/vodka",
-   "medianFps": 29.1,
+   "medianFps": 29.3,
    "passed": 3,
    "fpsSource": "portwatch",
    "waiting": false,
@@ -4087,7 +3784,7 @@
    "name": "Darner",
    "repo": "rad:z3ULDktgDAGeQZNxJa1e6gfoNzFzt@oak.radicle.garden",
    "medianFps": 27.9,
-   "passed": 3,
+   "passed": 4,
    "fpsSource": "portwatch",
    "waiting": false,
    "takenDown": false,
@@ -4097,31 +3794,41 @@
    "name": "coroq",
    "repo": "EternalEXE/coroq",
    "medianFps": 27.6,
-   "passed": 5,
+   "passed": 4,
    "fpsSource": "portwatch",
    "waiting": false,
    "takenDown": false,
    "pushedAt": "2026-12-25T08:56:04Z"
   },
   {
-   "name": "LarpCity",
-   "repo": null,
-   "medianFps": 22.9,
-   "passed": 2,
-   "fpsSource": "portwatch",
+   "name": "EMU-XBOX",
+   "repo": "neon-agi/emu-xbox",
+   "medianFps": 27.5,
+   "passed": 3,
+   "fpsSource": "manual",
    "waiting": false,
    "takenDown": false,
-   "pushedAt": null
+   "pushedAt": "2026-12-26T11:53:59Z"
   },
   {
-   "name": "clancy-larp",
-   "repo": "ka1qux/clancy-larp",
-   "medianFps": 22.5,
+   "name": "Suspect",
+   "repo": "DKSus17/Suspect",
+   "medianFps": 26.9,
+   "passed": 4,
+   "fpsSource": "portwatch",
+   "waiting": false,
+   "takenDown": false,
+   "pushedAt": "2026-12-25T16:34:59Z"
+  },
+  {
+   "name": "tequila",
+   "repo": "recompdev/tequila",
+   "medianFps": 25.8,
    "passed": 2,
    "fpsSource": "portwatch",
    "waiting": false,
    "takenDown": false,
-   "pushedAt": "2026-12-25T16:55:01Z"
+   "pushedAt": "2026-12-26T05:04:27Z"
   },
   {
    "name": "Omega-VI",
@@ -4131,20 +3838,28 @@
    "fpsSource": "manual",
    "waiting": false,
    "takenDown": false,
-   "pushedAt": "2026-12-25T01:25:27Z"
+   "pushedAt": "2026-12-26T01:14:01Z"
   },
   {
    "name": "mandy",
    "repo": "MandyFR/mandy",
    "medianFps": 13.15,
-   "passed": 1,
+   "passed": 0,
    "fpsSource": "manual",
    "waiting": false,
    "takenDown": false,
-   "pushedAt": "2026-12-26T00:05:26Z"
+   "pushedAt": "2026-12-26T12:02:07Z"
   }
  ],
  "rtOffOnly": [
+  {
+   "name": "VDL-FSR",
+   "repo": "HJY-hajiyang/VDL-FSR",
+   "medianFps": 39.0,
+   "fpsRt": null,
+   "source": "manual",
+   "takenDown": false
+  },
   {
    "name": "VIctory-NVIDIA",
    "repo": "trustno1-coder/VIctory-NVIDIA",
@@ -4202,6 +3917,14 @@
    "takenDown": false
   },
   {
+   "name": "clancy-larp",
+   "repo": "ka1qux/clancy-larp",
+   "medianFps": 17.1,
+   "fpsRt": null,
+   "source": "manual",
+   "takenDown": false
+  },
+  {
    "name": "klbf-lab",
    "repo": "PastiiJay/klbf-lab",
    "medianFps": 14.5,
@@ -4216,6 +3939,14 @@
    "fpsRt": null,
    "source": "vuyp",
    "takenDown": true
+  },
+  {
+   "name": "miamiVice",
+   "repo": "arshiatxd/miamiVice",
+   "medianFps": 10.48,
+   "fpsRt": null,
+   "source": "manual",
+   "takenDown": false
   },
   {
    "name": "Flamingo",
@@ -4460,7 +4191,7 @@
    "repo": "lobomfz/VIctory-xmem",
    "since": "2026-12-08",
    "text": "Surpassed for now, but it kickstarted Linux support for these ports, and it was the first build that ordinary players could actually, somewhat, play.",
-   "where": "standings",
+   "where": "few",
    "fpsRtOn": null,
    "fpsSource": null,
    "badges": [
@@ -4578,7 +4309,7 @@
      "note": "Its README's own figure (v0.4.0, a 120-second open-world run on the Series S preset, 1080p from a 720p render, no frame generation; 1% lows 23.4 fps), unverified. A tester on the same card reports 18-26 fps on the heavier Series X preset with the RT state not stated.",
      "source": "project"
     },
-    "reports": 284,
+    "reports": 298,
     "items": [
      {
       "date": "2026-12-24",
@@ -5143,9 +4874,9 @@
      {
       "project": "LarpCity",
       "rt": "on",
-      "reports": 111,
-      "out": 39,
-      "median": 7
+      "reports": 5,
+      "out": 2,
+      "median": 7.1
      },
      {
       "project": "DarlingLucia",
@@ -5157,93 +4888,37 @@
      {
       "project": "Darner",
       "rt": "on",
-      "reports": 16,
-      "out": 9,
-      "median": 7
-     },
-     {
-      "project": "Gimmzy",
-      "rt": "on",
       "reports": 9,
-      "out": 4,
+      "out": 6,
       "median": 7
      },
      {
       "project": "mandy",
       "rt": "on",
-      "reports": 10,
-      "out": 5,
-      "median": 7
-     },
-     {
-      "project": "ReVIctory",
-      "rt": "on",
-      "reports": 7,
-      "out": 3,
-      "median": 7.2
-     },
-     {
-      "project": "ReVictory-RDNA3",
-      "rt": "on",
-      "reports": 1,
+      "reports": 3,
       "out": 1,
-      "median": null
+      "median": 7.1
      },
      {
       "project": "victory-bogdy",
       "rt": "on",
-      "reports": 17,
-      "out": 8,
-      "median": 7.3
-     },
-     {
-      "project": "VIctory-xmem",
-      "rt": "on",
-      "reports": 2,
-      "out": 2,
-      "median": null
-     },
-     {
-      "project": "Whiplash-AMD",
-      "rt": "on",
-      "reports": 2,
-      "out": 1,
-      "median": 8
-     },
-     {
-      "project": "Whiplash-NVIDIA",
-      "rt": "on",
-      "reports": 9,
-      "out": 5,
-      "median": 6.8
+      "reports": 18,
+      "out": 7,
+      "median": 7.2
      },
      {
       "project": "vodka",
       "rt": "on",
-      "reports": 236,
-      "out": 93,
+      "reports": 203,
+      "out": 88,
       "median": 6.9
-     },
-     {
-      "project": "VIctory-NVIDIA",
-      "rt": "on",
-      "reports": 25,
-      "out": 15,
-      "median": 7.4
-     },
-     {
-      "project": "Leila",
-      "rt": "on",
-      "reports": 10,
-      "out": 4,
-      "median": 7.5
      },
      {
       "project": "clancy-larp",
       "rt": "on",
       "reports": 28,
-      "out": 7,
-      "median": 7
+      "out": 8,
+      "median": 6.9
      },
      {
       "project": "vodka-rdna",
@@ -5253,17 +4928,24 @@
       "median": 6.9
      },
      {
+      "project": "miamiVice",
+      "rt": "on",
+      "reports": 2,
+      "out": 1,
+      "median": 6.6
+     },
+     {
       "project": "yotikz",
       "rt": "on",
-      "reports": 25,
-      "out": 3,
+      "reports": 29,
+      "out": 6,
       "median": 6.5
      },
      {
       "project": "hyperport",
       "rt": "on",
-      "reports": 4,
-      "out": 2,
+      "reports": 5,
+      "out": 3,
       "median": 6.6
      },
      {
@@ -5274,17 +4956,17 @@
       "median": null
      },
      {
-      "project": "DexNom",
+      "project": "tequila",
       "rt": "on",
-      "reports": 2,
-      "out": 2,
-      "median": null
+      "reports": 10,
+      "out": 6,
+      "median": 6.8
      },
      {
       "project": "larpcity",
       "rt": "on",
-      "reports": 7,
-      "out": 4,
+      "reports": 8,
+      "out": 5,
       "median": 7.3
      },
      {
@@ -5302,32 +4984,53 @@
       "median": 7
      },
      {
+      "project": "larp-more-better",
+      "rt": "on",
+      "reports": 37,
+      "out": 12,
+      "median": 6.8
+     },
+     {
       "project": "PengVIn",
       "rt": "on",
-      "reports": 23,
-      "out": 2,
+      "reports": 27,
+      "out": 3,
       "median": 7
+     },
+     {
+      "project": "vilocity",
+      "rt": "on",
+      "reports": 1,
+      "out": 1,
+      "median": null
      },
      {
       "project": "coroq",
       "rt": "on",
-      "reports": 2,
-      "out": 0,
-      "median": 6.5
+      "reports": 12,
+      "out": 6,
+      "median": 6.4
      },
      {
       "project": "Suspect",
       "rt": "on",
-      "reports": 2,
+      "reports": 4,
+      "out": 2,
+      "median": 6.3
+     },
+     {
+      "project": "tequila",
+      "rt": "on",
+      "reports": 3,
       "out": 1,
-      "median": 6.8
+      "median": 6.4
      }
     ],
     "fewestOut": {
      "project": "PengVIn",
      "rt": "on",
-     "reports": 23,
-     "out": 2,
+     "reports": 27,
+     "out": 3,
      "median": 7
     },
     "bestFpsRtOn": null
@@ -5366,7 +5069,7 @@
      "note": "A tester's report in its issues (v0.8.5, 1080p from a 720p FSR render, no frame generation): a 30 fps median capped at 30, 1% lows 9.8, over a session of about 9 hours without a crash, but textures take 20-40 seconds to sharpen and the phone can hang the game; RT state not stated; unverified. Before: MiniXS on an RTX 3060 Laptop 6 GB, a 27.0 fps median with RT off over about a minute, ending in a crash.",
      "source": "project"
     },
-    "reports": 30,
+    "reports": 31,
     "items": [
      {
       "date": "2026-12-25",
@@ -5661,19 +5364,19 @@
      {
       "project": "LarpCity",
       "rt": "on",
-      "reports": 8,
-      "out": 3,
-      "median": null
+      "reports": 1,
+      "out": 0,
+      "median": 5.5
      },
      {
       "project": "DarlingLucia",
       "rt": "on",
-      "reports": 1,
-      "out": 0,
+      "reports": 2,
+      "out": 1,
       "median": 5.9
      },
      {
-      "project": "victory-bogdy",
+      "project": "Darner",
       "rt": "on",
       "reports": 1,
       "out": 1,
@@ -5682,8 +5385,8 @@
      {
       "project": "vodka",
       "rt": "on",
-      "reports": 26,
-      "out": 17,
+      "reports": 22,
+      "out": 15,
       "median": null
      },
      {
@@ -5715,18 +5418,32 @@
       "median": null
      },
      {
+      "project": "larp-more-better",
+      "rt": "on",
+      "reports": 7,
+      "out": 5,
+      "median": 4.6
+     },
+     {
       "project": "Suspect",
       "rt": "on",
-      "reports": 1,
-      "out": 0,
+      "reports": 2,
+      "out": 1,
       "median": 4.9
+     },
+     {
+      "project": "tequila",
+      "rt": "on",
+      "reports": 1,
+      "out": 1,
+      "median": null
      }
     ],
     "fewestOut": {
      "project": "vodka",
      "rt": "on",
-     "reports": 26,
-     "out": 17,
+     "reports": 22,
+     "out": 15,
      "median": null
     }
    },
@@ -5746,11 +5463,11 @@
     "stage": 3,
     "furthest": {
      "stage": 3,
-     "project": "Gimmzy",
+     "project": "larp-more-better",
      "card": "GTX 1070",
-     "fps": 12,
+     "fps": 22,
      "rt": "on",
-     "at": 1797519600000,
+     "at": 1797649200000,
      "n": 1,
      "source": "portwatch"
     },
@@ -5764,7 +5481,7 @@
      "note": "Testers' reports in its issues, worst taken: 14-15 fps at native resolution with FSR 4 while driving in the streets; others measure 23-26 fps on average (1% lows 19) or 15-30 fps at a lower render size, without frame generation. These cards cannot run ray tracing; the pack replaces it with stand-in lighting. The author states 15-22 fps on a GTX 1080 at a 768x432 render; unverified.",
      "source": "project"
     },
-    "reports": 16,
+    "reports": 17,
     "items": [
      {
       "date": "2026-12-25",
@@ -5945,7 +5662,7 @@
    "reachable": false,
    "note": "Reddit is not read yet: the cloud check cannot reach it."
   },
-  "cardsRefreshed": "2026-12-25T12:12:06Z",
+  "cardsRefreshed": "2026-12-26T12:11:52Z",
   "warnings": []
  },
  "timeline": {
@@ -6076,7 +5793,7 @@
     "progress": [
      {
       "metric": "fps",
-      "best": 36.0,
+      "best": 35.7,
       "target": 40,
       "op": ">="
      },
@@ -6088,13 +5805,13 @@
      },
      {
       "metric": "rt",
-      "best": 0.9,
+      "best": 0.91,
       "target": 0.8,
       "op": ">="
      },
      {
       "metric": "lighting",
-      "best": 0.99,
+      "best": 0.98,
       "target": 0.8,
       "op": ">="
      },
@@ -6153,7 +5870,7 @@
     "progress": [
      {
       "metric": "fps",
-      "best": 36.0,
+      "best": 35.7,
       "target": 60,
       "op": ">="
      }
@@ -6198,10 +5915,10 @@
    }
   ],
   "best": {
-   "fps": 36.0,
+   "fps": 35.7,
    "render": 0.99,
-   "lighting": 0.99,
-   "rt": 0.9,
+   "lighting": 0.98,
+   "rt": 0.91,
    "crash": 0.0
   },
   "rates": {
@@ -6218,7 +5935,7 @@
     "basis": "trend"
    },
    "rt": {
-    "value": 0.006253383630610318,
+    "value": 0.007502387912819481,
     "basis": "trend"
    },
    "crash": {
@@ -6244,7 +5961,7 @@
    "optimisedShare": 0.9,
    "margin": 1.5,
    "ceilingRefFps": 133.3,
-   "bestRefFps": 36.0,
+   "bestRefFps": 35.7,
    "rate": 0.016503504299046318,
    "reference": "RTX 4070 / Ryzen 7 7700X class (PortWatch's reference PC)"
   },
@@ -6341,7 +6058,7 @@
     "maker": "NVIDIA",
     "vram": 32,
     "index": 260,
-    "fpsToday": 93.6,
+    "fpsToday": 92.8,
     "fpsOptimised": 346.7,
     "reaches35": "2026-12-17T00:00:00Z",
     "fpsAt35": true,
@@ -6352,7 +6069,7 @@
     "maker": "NVIDIA",
     "vram": 24,
     "index": 215,
-    "fpsToday": 77.4,
+    "fpsToday": 76.8,
     "fpsOptimised": 286.7,
     "reaches35": "2026-12-17T00:00:00Z",
     "fpsAt35": true,
@@ -6363,7 +6080,7 @@
     "maker": "NVIDIA",
     "vram": 16,
     "index": 165,
-    "fpsToday": 59.4,
+    "fpsToday": 58.9,
     "fpsOptimised": 220.0,
     "reaches35": "2026-12-17T00:00:00Z",
     "fpsAt35": true,
@@ -6374,7 +6091,7 @@
     "maker": "NVIDIA",
     "vram": 16,
     "index": 155,
-    "fpsToday": 55.8,
+    "fpsToday": 55.3,
     "fpsOptimised": 206.7,
     "reaches35": "2026-12-17T00:00:00Z",
     "fpsAt35": true,
@@ -6385,7 +6102,7 @@
     "maker": "NVIDIA",
     "vram": 16,
     "index": 150,
-    "fpsToday": 54.0,
+    "fpsToday": 53.5,
     "fpsOptimised": 200.0,
     "reaches35": "2026-12-17T00:00:00Z",
     "fpsAt35": true,
@@ -6396,7 +6113,7 @@
     "maker": "NVIDIA",
     "vram": 16,
     "index": 140,
-    "fpsToday": 50.4,
+    "fpsToday": 50.0,
     "fpsOptimised": 186.7,
     "reaches35": "2026-12-12T00:00:00Z",
     "fpsAt35": true,
@@ -6407,7 +6124,7 @@
     "maker": "NVIDIA",
     "vram": 16,
     "index": 130,
-    "fpsToday": 46.8,
+    "fpsToday": 46.4,
     "fpsOptimised": 173.3,
     "reaches35": "2026-12-18T00:00:00Z",
     "fpsAt35": true,
@@ -6418,7 +6135,7 @@
     "maker": "NVIDIA",
     "vram": 12,
     "index": 120,
-    "fpsToday": 43.2,
+    "fpsToday": 42.8,
     "fpsOptimised": 160.0,
     "reaches35": "2026-12-19T00:00:00Z",
     "fpsAt35": true,
@@ -6429,7 +6146,7 @@
     "maker": "NVIDIA",
     "vram": 12,
     "index": 112,
-    "fpsToday": 40.3,
+    "fpsToday": 40.0,
     "fpsOptimised": 149.3,
     "reaches35": "2026-12-20T00:00:00Z",
     "fpsAt35": true,
@@ -6440,7 +6157,7 @@
     "maker": "NVIDIA",
     "vram": 12,
     "index": 108,
-    "fpsToday": 38.9,
+    "fpsToday": 38.6,
     "fpsOptimised": 144.0,
     "reaches35": "2026-12-19T00:00:00Z",
     "fpsAt35": true,
@@ -6451,7 +6168,7 @@
     "maker": "NVIDIA",
     "vram": 12,
     "index": 100,
-    "fpsToday": 36.0,
+    "fpsToday": 35.7,
     "fpsOptimised": 133.3,
     "reaches35": "2027-01-02T00:00:00Z",
     "fpsAt35": true,
@@ -6462,7 +6179,7 @@
     "maker": "NVIDIA",
     "vram": 24,
     "index": 95,
-    "fpsToday": 34.2,
+    "fpsToday": 33.9,
     "fpsOptimised": 126.7,
     "reaches35": "2026-12-29T00:00:00Z",
     "fpsAt35": false,
@@ -6473,7 +6190,7 @@
     "maker": "NVIDIA",
     "vram": 24,
     "index": 88,
-    "fpsToday": 31.7,
+    "fpsToday": 31.4,
     "fpsOptimised": 117.3,
     "reaches35": "2027-01-03T00:00:00Z",
     "fpsAt35": false,
@@ -6484,7 +6201,7 @@
     "maker": "NVIDIA",
     "vram": 12,
     "index": 86,
-    "fpsToday": 31.0,
+    "fpsToday": 30.7,
     "fpsOptimised": 114.7,
     "reaches35": "2027-01-06T00:00:00Z",
     "fpsAt35": false,
@@ -6495,7 +6212,7 @@
     "maker": "NVIDIA",
     "vram": 10,
     "index": 80,
-    "fpsToday": 28.8,
+    "fpsToday": 28.6,
     "fpsOptimised": 106.7,
     "reaches35": "2027-01-14T00:00:00Z",
     "fpsAt35": false,
@@ -6506,7 +6223,7 @@
     "maker": "NVIDIA",
     "vram": 16,
     "index": 78,
-    "fpsToday": 28.1,
+    "fpsToday": 27.8,
     "fpsOptimised": 104.0,
     "reaches35": "2027-01-21T00:00:00Z",
     "fpsAt35": false,
@@ -6517,7 +6234,7 @@
     "maker": "NVIDIA",
     "vram": 16,
     "index": 72,
-    "fpsToday": 25.9,
+    "fpsToday": 25.7,
     "fpsOptimised": 96.0,
     "reaches35": "2027-02-04T00:00:00Z",
     "fpsAt35": false,
@@ -6528,7 +6245,7 @@
     "maker": "NVIDIA",
     "vram": 8,
     "index": 70,
-    "fpsToday": 25.2,
+    "fpsToday": 25.0,
     "fpsOptimised": 93.3,
     "reaches35": "2026-12-27T00:00:00Z",
     "fpsAt35": false,
@@ -6539,7 +6256,7 @@
     "maker": "NVIDIA",
     "vram": 8,
     "index": 70,
-    "fpsToday": 25.2,
+    "fpsToday": 25.0,
     "fpsOptimised": 93.3,
     "reaches35": "2026-12-27T00:00:00Z",
     "fpsAt35": false,
@@ -6550,7 +6267,7 @@
     "maker": "NVIDIA",
     "vram": 8,
     "index": 68,
-    "fpsToday": 24.5,
+    "fpsToday": 24.3,
     "fpsOptimised": 90.7,
     "reaches35": "2026-12-28T00:00:00Z",
     "fpsAt35": false,
@@ -6561,7 +6278,7 @@
     "maker": "NVIDIA",
     "vram": 8,
     "index": 65,
-    "fpsToday": 23.4,
+    "fpsToday": 23.2,
     "fpsOptimised": 86.7,
     "reaches35": "2026-12-30T00:00:00Z",
     "fpsAt35": false,
@@ -6572,7 +6289,7 @@
     "maker": "NVIDIA",
     "vram": 8,
     "index": 58,
-    "fpsToday": 20.9,
+    "fpsToday": 20.7,
     "fpsOptimised": 77.3,
     "reaches35": "2027-01-04T00:00:00Z",
     "fpsAt35": false,
@@ -6583,7 +6300,7 @@
     "maker": "NVIDIA",
     "vram": 11,
     "index": 58,
-    "fpsToday": 20.9,
+    "fpsToday": 20.7,
     "fpsOptimised": 77.3,
     "reaches35": "2027-01-04T00:00:00Z",
     "fpsAt35": false,
@@ -6594,7 +6311,7 @@
     "maker": "NVIDIA",
     "vram": 8,
     "index": 56,
-    "fpsToday": 20.2,
+    "fpsToday": 20.0,
     "fpsOptimised": 74.7,
     "reaches35": "2027-01-06T00:00:00Z",
     "fpsAt35": false,
@@ -6605,7 +6322,7 @@
     "maker": "NVIDIA",
     "vram": 12,
     "index": 45,
-    "fpsToday": 16.2,
+    "fpsToday": 16.1,
     "fpsOptimised": 60.0,
     "reaches35": "2027-01-16T00:00:00Z",
     "fpsAt35": false,
@@ -6616,7 +6333,7 @@
     "maker": "NVIDIA",
     "vram": 8,
     "index": 45,
-    "fpsToday": 16.2,
+    "fpsToday": 16.1,
     "fpsOptimised": 60.0,
     "reaches35": "2027-01-16T00:00:00Z",
     "fpsAt35": false,
@@ -6627,7 +6344,7 @@
     "maker": "NVIDIA",
     "vram": 8,
     "index": 28,
-    "fpsToday": 10.1,
+    "fpsToday": 10.0,
     "fpsOptimised": 37.3,
     "reaches35": "2027-02-28T00:00:00Z",
     "fpsAt35": false,
@@ -6638,7 +6355,7 @@
     "maker": "NVIDIA",
     "vram": 6,
     "index": 30,
-    "fpsToday": 10.8,
+    "fpsToday": 10.7,
     "fpsOptimised": 40.0,
     "reaches35": "2027-02-22T00:00:00Z",
     "fpsAt35": false,
@@ -6649,7 +6366,7 @@
     "maker": "AMD",
     "vram": 16,
     "index": 115,
-    "fpsToday": 41.4,
+    "fpsToday": 41.1,
     "fpsOptimised": 153.3,
     "reaches35": "2026-12-19T00:00:00Z",
     "fpsAt35": true,
@@ -6660,7 +6377,7 @@
     "maker": "AMD",
     "vram": 24,
     "index": 105,
-    "fpsToday": 37.8,
+    "fpsToday": 37.5,
     "fpsOptimised": 140.0,
     "reaches35": "2026-12-20T00:00:00Z",
     "fpsAt35": true,
@@ -6671,7 +6388,7 @@
     "maker": "AMD",
     "vram": 16,
     "index": 100,
-    "fpsToday": 36.0,
+    "fpsToday": 35.7,
     "fpsOptimised": 133.3,
     "reaches35": "2027-01-02T00:00:00Z",
     "fpsAt35": true,
@@ -6682,7 +6399,7 @@
     "maker": "AMD",
     "vram": 20,
     "index": 90,
-    "fpsToday": 32.4,
+    "fpsToday": 32.1,
     "fpsOptimised": 120.0,
     "reaches35": "2027-01-02T00:00:00Z",
     "fpsAt35": false,
@@ -6693,7 +6410,7 @@
     "maker": "AMD",
     "vram": 16,
     "index": 78,
-    "fpsToday": 28.1,
+    "fpsToday": 27.8,
     "fpsOptimised": 104.0,
     "reaches35": "2027-01-21T00:00:00Z",
     "fpsAt35": false,
@@ -6704,7 +6421,7 @@
     "maker": "AMD",
     "vram": 16,
     "index": 72,
-    "fpsToday": 25.9,
+    "fpsToday": 25.7,
     "fpsOptimised": 96.0,
     "reaches35": "2027-02-04T00:00:00Z",
     "fpsAt35": false,
@@ -6715,7 +6432,7 @@
     "maker": "AMD",
     "vram": 16,
     "index": 70,
-    "fpsToday": 25.2,
+    "fpsToday": 25.0,
     "fpsOptimised": 93.3,
     "reaches35": "2026-12-27T00:00:00Z",
     "fpsAt35": false,
@@ -6726,7 +6443,7 @@
     "maker": "AMD",
     "vram": 16,
     "index": 62,
-    "fpsToday": 22.3,
+    "fpsToday": 22.1,
     "fpsOptimised": 82.7,
     "reaches35": "2027-01-01T00:00:00Z",
     "fpsAt35": false,
@@ -6737,7 +6454,7 @@
     "maker": "AMD",
     "vram": 12,
     "index": 60,
-    "fpsToday": 21.6,
+    "fpsToday": 21.4,
     "fpsOptimised": 80.0,
     "reaches35": "2027-01-03T00:00:00Z",
     "fpsAt35": false,
@@ -6748,7 +6465,7 @@
     "maker": "AMD",
     "vram": 16,
     "index": 58,
-    "fpsToday": 20.9,
+    "fpsToday": 20.7,
     "fpsOptimised": 77.3,
     "reaches35": "2027-01-04T00:00:00Z",
     "fpsAt35": false,
@@ -6759,7 +6476,7 @@
     "maker": "AMD",
     "vram": 16,
     "index": 55,
-    "fpsToday": 19.8,
+    "fpsToday": 19.6,
     "fpsOptimised": 73.3,
     "reaches35": "2027-01-07T00:00:00Z",
     "fpsAt35": false,
@@ -6770,7 +6487,7 @@
     "maker": "AMD",
     "vram": 16,
     "index": 48,
-    "fpsToday": 17.3,
+    "fpsToday": 17.1,
     "fpsOptimised": 64.0,
     "reaches35": "2027-01-13T00:00:00Z",
     "fpsAt35": false,
@@ -6781,7 +6498,7 @@
     "maker": "AMD",
     "vram": 16,
     "index": 42,
-    "fpsToday": 15.1,
+    "fpsToday": 15.0,
     "fpsOptimised": 56.0,
     "reaches35": "2027-01-20T00:00:00Z",
     "fpsAt35": false,
@@ -6792,7 +6509,7 @@
     "maker": "AMD",
     "vram": 12,
     "index": 40,
-    "fpsToday": 14.4,
+    "fpsToday": 14.3,
     "fpsOptimised": 53.3,
     "reaches35": "2027-01-23T00:00:00Z",
     "fpsAt35": false,
@@ -6803,7 +6520,7 @@
     "maker": "AMD",
     "vram": 8,
     "index": 40,
-    "fpsToday": 14.4,
+    "fpsToday": 14.3,
     "fpsOptimised": 53.3,
     "reaches35": "2027-01-23T00:00:00Z",
     "fpsAt35": false,
@@ -6814,7 +6531,7 @@
     "maker": "AMD",
     "vram": 12,
     "index": 38,
-    "fpsToday": 13.7,
+    "fpsToday": 13.6,
     "fpsOptimised": 50.7,
     "reaches35": "2027-01-27T00:00:00Z",
     "fpsAt35": false,
@@ -6825,7 +6542,7 @@
     "maker": "AMD",
     "vram": 8,
     "index": 30,
-    "fpsToday": 10.8,
+    "fpsToday": 10.7,
     "fpsOptimised": 40.0,
     "reaches35": "2027-02-22T00:00:00Z",
     "fpsAt35": false,
@@ -6836,7 +6553,7 @@
     "maker": "AMD",
     "vram": 8,
     "index": 28,
-    "fpsToday": 10.1,
+    "fpsToday": 10.0,
     "fpsOptimised": 37.3,
     "reaches35": "2027-02-28T00:00:00Z",
     "fpsAt35": false,
@@ -6847,7 +6564,7 @@
     "maker": "Intel",
     "vram": 12,
     "index": 60,
-    "fpsToday": 21.6,
+    "fpsToday": 21.4,
     "fpsOptimised": 80.0,
     "reaches35": "2027-01-03T00:00:00Z",
     "fpsAt35": false,
@@ -6858,7 +6575,7 @@
     "maker": "Intel",
     "vram": 10,
     "index": 50,
-    "fpsToday": 18.0,
+    "fpsToday": 17.9,
     "fpsOptimised": 66.7,
     "reaches35": "2027-01-11T00:00:00Z",
     "fpsAt35": false,
@@ -6869,7 +6586,7 @@
     "maker": "Intel",
     "vram": 16,
     "index": 45,
-    "fpsToday": 16.2,
+    "fpsToday": 16.1,
     "fpsOptimised": 60.0,
     "reaches35": "2027-01-16T00:00:00Z",
     "fpsAt35": false,
@@ -6880,7 +6597,7 @@
     "maker": "Intel",
     "vram": 8,
     "index": 40,
-    "fpsToday": 14.4,
+    "fpsToday": 14.3,
     "fpsOptimised": 53.3,
     "reaches35": "2027-01-23T00:00:00Z",
     "fpsAt35": false,

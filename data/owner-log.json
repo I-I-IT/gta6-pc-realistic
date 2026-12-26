@@ -64,7 +64,20 @@
       "text": "Nothing is playable yet: mothercore leads at 3 of 6, claimed on actiVIty's fair test alone; the day's biggest change was your new RT figure, which only ReVIve passes among builds with 25+ testers, so vodka and MiniXS fell from 4 to 3 of 6.\n\nToday:\n- Best builds graded by PortWatch's testers, all at 3 of 6: victory-bogdy (up from 1: PortWatch now gives its memory use; its V2.3 README says 22.3 fps with RT on in dense scenes), vodka (27.0 fps median with RT on), ReVIve, larp-amd (passed the crash rule for the first time) and MiniXS. None is near 35 fps.\n- mothercore has led two checks in a row, so a leader note was written; its own runs fail frame rate and RT.\n- vodka v0.7.2 drew black squares over the ground and shadows on RTX 40 cards; v0.7.3 fixes it (same day). BuildWatch's v0.7.2 test: 28.9 fps median, a 775 ms spike.\n- Whiskey is gone (account deleted). New: RadeonVI and VIvid-8GB (1 of 6), Dagorhir (0 of 6). tequila is new on PortWatch, left out: its README does not say RT was on.\n- Project-Kovak down to 0 of 6 (lighting rating 0.71). clancy-larp went in and out of the standings as PortWatch added and dropped its RT-on frame rate.\n- GIMZZY (4.7 update) now uses its GTA HUB repo (your fix).\n\nNeeds your input:\n- Claimed builds leading (clancy-larp, now mothercore): apply PortWatch's and README fails to actiVIty-graded builds. Recommend yes.\n- 5 BuildWatch tests always listed as pending: match them by BuildWatch's name. Recommend yes.\n- 4 addresses outside GitHub never pass the activity check: skip them there; keep or drop OceanDrive (its site is blocked here), or allow oceanport.site.\n- BuildWatch sometimes serves a check page: let update.py retry. Recommend yes.\n- Gimmzy and GIMZZY (4.7 update) look like one build: merge if you confirm.\n- Returns to the standings flip: use the two-run wait for those notes too.\n- Proposals on hold: start with a log of repos already read.\n\nCould not do: OceanDrive's site was refused by this session's network all day, so its activity is never seen; BuildWatch's data came from the cached copy on some runs until a retry got through."
     }
   ],
-  "observations": [],
+  "observations": [
+    {
+      "t": "2026-12-26T12:17:30Z",
+      "text": "PortWatch now publishes only about the last 14 days of reports (2,920, down from 5,917), so seven older builds fell under 15 RT-on reports and left the standings with no change to them. PengVIn is still 6 of 6: 35.7 fps median on 268 RT-on reports, 0.11 crashes an hour over 3 checks; 0.3.3 and a hotfix came out today."
+    },
+    {
+      "t": "2026-12-26T12:17:30Z",
+      "text": "qfv (own Vulkan renderer, Windows) enters second at 3 of 6 on actiVIty's fair test, tied for the best fidelity (94); it reports 35.5 fps at 4K with DLSS and ray tracing on an RTX 5070 Ti, unverified. ViceBar enters at 2 of 6, LarpRTX goes from 0 to 2 of 6 (its first test by actiVIty itself), vesper is active again (0 of 6; its own slowest scene is now 38.1 fps, 1% lows 22.2)."
+    },
+    {
+      "t": "2026-12-26T12:17:30Z",
+      "text": "First PortWatch frame rate for tequila (recompdev), 25.8 fps, and Suspect graded at 26.9 fps on 39 reports: both under 30 fps. larp-more-better is active again (0.9.0, 29.4 fps). neon-agi's tequila is back on GitHub as EMU-XBOX. JAXE is inactive; mothercore follows at about 17:40 UTC today unless it pushes."
+    }
+  ],
   "decisions": [
     {
       "since": "2026-12-14",
@@ -216,9 +229,11 @@
     },
     {
       "since": "2026-12-20",
-      "status": "open",
+      "status": "settled",
       "text": "Two separate projects are both called tequila on the page: recompdev/tequila (2 of 6 in the standings, graded by actiVIty) and neon-agi/tequila (To watch, PortWatch's 'tequila' build). They have separate histories and version lines (0.5.0 against 3.0.1), so readers can easily mix them up. Update 25 Dec: neon-agi's repo is gone from GitHub and its build is now listed as inactive, so the two no longer sit side by side in the lists; the name still appears twice.",
-      "recommend": "Let the checks show the neon-agi one as 'TEQUILA (neon-agi)' through its manual.json name, or have the page add the owner next to any name two projects share (an index.html change)."
+      "recommend": "Let the checks show the neon-agi one as 'TEQUILA (neon-agi)' through its manual.json name, or have the page add the owner next to any name two projects share (an index.html change).",
+      "settledAt": "2026-12-26T12:17:30Z",
+      "decided": "No decision needed any more: neon-agi renamed its project EMU-XBOX on 26 Dec, and the page now shows that name (its old address is kept as an alias)."
     },
     {
       "since": "2026-12-20",
@@ -231,7 +246,7 @@
     {
       "since": "2026-12-22",
       "status": "open",
-      "text": "When PortWatch stops publishing a build's RT-on median, the 30 fps inclusion threshold no longer applies to it, so update.py moves it from the under 30 fps list back into the standings with its frame rate rule 'unknown'. This run that put DarlingLucia second at 4 of 6 (last published median 26.6 fps, same 46 reports). Its own README (v2.4.18, RT on, RTX 3070 Laptop, unverified) gives a median held at its 30 fps cap and says dense driving still has hitches of 150 ms or more. Update 22 Dec, 12:50 UTC: yotikz is the second case (back at 4 of 6, last published median 23.1 fps on 19 Dec). You said all PortWatch tests are now RT on; that holds in the data, and the missing medians are PortWatch waiting for more frame-rate reports (its 'need perf'), so the question here, which median the 30 fps threshold uses meanwhile, stays open. Update 24 Dec: PortWatch publishes both medians again (DarlingLucia 25.6 fps, yotikz 25.0 fps), so both left the standings: they had been listed for about two days only because the figure was missing. Update 24 Dec, 12:08 UTC: it happened again: yotikz (25.0 fps at the last check) is back in the standings at 1 of 6, as PortWatch withholds its median again. Update 25 Dec, 00:08 UTC: third build: hyperport reached 30 RT-on reports and entered the standings at 1 of 6 with its median withheld; the last one published, 12 hours earlier, was 26.6 fps. Update 26 Dec, 00:08 UTC: DarlingLucia is back in the standings at 1 of 6 the same way (25.0 fps at the last check, 50 reports), so three slow builds are now listed only because their figure is missing (hyperport, yotikz, DarlingLucia).",
+      "text": "When PortWatch stops publishing a build's RT-on median, the 30 fps inclusion threshold no longer applies to it, so update.py moves it from the under 30 fps list back into the standings with its frame rate rule 'unknown'. This run that put DarlingLucia second at 4 of 6 (last published median 26.6 fps, same 46 reports). Its own README (v2.4.18, RT on, RTX 3070 Laptop, unverified) gives a median held at its 30 fps cap and says dense driving still has hitches of 150 ms or more. Update 22 Dec, 12:50 UTC: yotikz is the second case (back at 4 of 6, last published median 23.1 fps on 19 Dec). You said all PortWatch tests are now RT on; that holds in the data, and the missing medians are PortWatch waiting for more frame-rate reports (its 'need perf'), so the question here, which median the 30 fps threshold uses meanwhile, stays open. Update 24 Dec: PortWatch publishes both medians again (DarlingLucia 25.6 fps, yotikz 25.0 fps), so both left the standings: they had been listed for about two days only because the figure was missing. Update 24 Dec, 12:08 UTC: it happened again: yotikz (25.0 fps at the last check) is back in the standings at 1 of 6, as PortWatch withholds its median again. Update 25 Dec, 00:08 UTC: third build: hyperport reached 30 RT-on reports and entered the standings at 1 of 6 with its median withheld; the last one published, 12 hours earlier, was 26.6 fps. Update 26 Dec, 00:08 UTC: DarlingLucia is back in the standings at 1 of 6 the same way (25.0 fps at the last check, 50 reports), so three slow builds are now listed only because their figure is missing (hyperport, yotikz, DarlingLucia). Update 26 Dec, 12:08 UTC: two more: LarpCity (22.9 fps at the last check) is back in the standings lists at 0 of 6, and clancy-larp (22.5 fps, 70 reports) moved to the projects with no RT-on frame rate, because its README figure does not state whether ray tracing was on.",
       "recommend": "Let update.py keep a build's last published RT-on median for the inclusion threshold until PortWatch publishes a new one, so a missing figure cannot lift a build back into the standings. It is a script change, so it needs your OK."
     },
     {
@@ -257,8 +272,8 @@
     {
       "since": "2026-12-26",
       "status": "open",
-      "text": "PortWatch's stats view, which gives the ray tracing figure (your rule of 14 Dec), now covers the last 14 days instead of 30, and no longer period can be asked for. Older builds with few recent testers lose their ratings: VIctory-xmem's ray tracing went from 51% on 93 ratings to 80% on 5, so it now passes that rule and leaves the 0 of 6 watchlist at 1 of 6 without any change to the build; Leila, ReVIctory, ReVictory-RDNA3 and both Whiplash builds went from a fail to unknown. PengVIn is not affected (192 ratings, 88%).",
-      "recommend": "Let update.py keep a build's last 30-day ratings when the 14-day view has fewer than 15 ray tracing ratings, and ask for 15 ratings instead of 5 before a new figure counts. It is a script change, so it needs your OK."
+      "text": "PortWatch's stats view, which gives the ray tracing figure (your rule of 14 Dec), now covers the last 14 days instead of 30, and no longer period can be asked for. Older builds with few recent testers lose their ratings: VIctory-xmem's ray tracing went from 51% on 93 ratings to 80% on 5, so it now passes that rule and leaves the 0 of 6 watchlist at 1 of 6 without any change to the build; Leila, ReVIctory, ReVictory-RDNA3 and both Whiplash builds went from a fail to unknown. PengVIn is not affected (192 ratings, 88%). Update 26 Dec, 12:08 UTC: PortWatch's main data now covers the same 14 days (2,920 reports, 5,917 at the last check), so the report counts behind your 25-report minimum are now recent reports only. Seven older builds fell under 15 and left the standings (VIctory-xmem from 121 to 6 reports, Gimmzy from 68 to 12; Leila, ReVIctory, ReVictory-RDNA3 and both Whiplash builds to 0).",
+      "recommend": "Accept 14 days for the report minimum (it keeps the page to builds people still test), and let update.py ask for 15 ray tracing ratings instead of 5 before a figure counts, keeping the last 30-day ratings until then. The second part is a script change, so it needs your OK."
     }
   ]
 }
