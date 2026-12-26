@@ -1,6 +1,14 @@
 {
-  "lastCheck": "2026-12-25T12:15:50Z",
+  "lastCheck": "2026-12-26T00:18:55Z",
   "notes": [
+    {
+      "t": "2026-12-26T00:18:55Z",
+      "text": "Suspect is new on PortWatch, with 23 RT-on reports in half a day: 4 of 6 and 27.2 fps, on the To watch tab until it has 25. coroq climbs to 5 of 6 on 52 RT-on reports, the second-best score of any build, but its 27.6 fps keeps it under the 30 fps the standings need. Shiraz, made for laptops with 4 GB cards, and PegasusVI enter the standings at 2 of 6 on actiVIty's fair test."
+    },
+    {
+      "t": "2026-12-26T00:18:55Z",
+      "text": "PortWatch's ratings view now covers the last 14 days instead of 30, so older builds with few recent testers lose their ray tracing figure. VIctory-xmem moves to 1 of 6 for that reason alone: its ray tracing now reads 80% on 5 ratings, where it read 51% on 93 at the last check. The build itself has not changed."
+    },
     {
       "t": "2026-12-25T12:15:50Z",
       "text": "mandy, whose first GitHub repo was taken down, is back on GitHub under a new address, with its history intact; it is now listed under 30 fps instead of among the projects without a frame rate with ray tracing on (its own figures with RT on: 13 fps on an RTX 4070 Laptop, 25 to 27 fps on an RTX 3090, unverified). victory-bogdy returns to the standings at 3 of 6 after two checks in a row over 30 fps (30.4 fps, 187 RT-on reports). coroq reaches 28 RT-on reports and is graded for the first time: 4 of 6, but 22.6 fps, so it goes under 30 fps. The repo of tequila (neon-agi) is gone from GitHub, with no takedown notice naming it."
@@ -115,14 +123,6 @@
     {
       "t": "2026-12-15T03:30:00Z",
       "text": "larp-amd (iceboerg00/larp-amd, 3 of 6, one of the most tested builds with RT on) leaves the standings: no push to any of its branches since 13 Dec, 02:09 UTC, over 48 hours. ReVIve (VictoryX) fails the crash rule again (0.28 crashes an hour averaged over the last 3 checks, latest 0.41; limit 0.25) and falls to 2 of 6, one check after passing it. LarpCity (823 RT-on PortWatch reports) passes it at the limit (0.25 an hour) and rises to 3 of 6; its ray tracing still fails (64% of RT-on testers say it works, needs 70%)."
-    },
-    {
-      "t": "2026-12-15T00:40:00Z",
-      "text": "ReVIve (VictoryX, 34 RT-on PortWatch reports) passes the crash rule for the first time: 0.24 crashes an hour averaged over the last 3 checks (limit 0.25). Its ray tracing now fails instead, on PortWatch's lighting rating with RT on (0.71, needs 0.8; it was 0.81), so it stays at 3 of 6 (25.4 fps median with RT on)."
-    },
-    {
-      "t": "2026-12-14T18:17:00Z",
-      "text": "mothercore (motherforge/mothercore) has headed the standings for two checks in a row, at 3 of the 6 rules, claimed: its main evaluation is actiVIty's fair test, where picture, VRAM and RAM pass and frame rate, ray tracing and crashes are not measured; it is not on PortWatch, so no rule is verified by its testers. Its own v0.3.0 test runs (about 32.5 fps in the world with RT on, on an RTX 5080) fail the frame rate and ray tracing rules. Of the builds graded by PortWatch's testers, the best are at 3 of 6 (victory-bogdy, vodka, ReVIve, larp-amd, MiniXS)."
     }
   ],
   "entries": [
@@ -1530,6 +1530,39 @@
       },
       "skeptic": "Took 29.4 fps, the lower of the two rendered averages its v2.0 README states for one drive across the map, on a laptop with an RTX 5060 (8 GB), a Ryzen 9 8940HX and 24 GB of RAM: High preset, 1280x720 with DLSS Quality, no frame generation, with the frame rate limited to 30. Without the limit the same drive averages 35 fps, not used: the worst stated figure counts. The 65 fps shown with frame generation is not counted. Both are averages, not medians, at a low resolution. No 1% low or longest frame is stated. VRAM (under 6.5 GB) and RAM (about 9 GB, 10 at most) are its stated use on that drive. actiVIty's testers measured medians of 24 and 28 fps on an RTX 5070 Ti and an RTX 5090 with an earlier version (11 Dec). A README cannot make a build playable.",
       "note": "Self-reported by the developer on one laptop (RTX 5060, 8 GB) under Windows, v2.0, High preset with ray tracing on, 1280x720 with DLSS Quality, frame rate limited to 30, no frame generation. Unverified."
+    },
+    {
+      "name": "Suspect",
+      "repo": "DKSus17/Suspect",
+      "aliases": [
+        "VIctory Suspect"
+      ],
+      "checkedAt": "2026-12-26T00:18:55Z",
+      "sourceUrl": "https://github.com/DKSus17/Suspect/blob/main/TEST_RESULTS.md",
+      "route": "Project's own test results (self-reported, unverified)",
+      "stage": "In-game",
+      "medianFps": 28.5,
+      "low1": 19.6,
+      "maxFrameMs": null,
+      "vram": 12.1,
+      "ram": null,
+      "fpsRt": "on",
+      "rt": "partial",
+      "rtNote": "Measured in its full ray tracing mode with settings above the console's; it does not say the lighting was compared with the console",
+      "artefacts": null,
+      "artefactNote": "Not rated; players report flickering tree shadows and banding on lit ground on version 2.0 (its issues)",
+      "stability": null,
+      "stabilityNote": "No crash rate stated; its tester's sessions on 17 Dec all ended cleanly",
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "NVIDIA"
+        ]
+      },
+      "skeptic": "Took 28.5 fps, the slowest run its test page states with ray tracing on: a firefight at native resolution (2560x1440 output, with black bars) with crowds, traffic and draw distance at 150%, on an RTX 5070 Ti with a Ryzen 7 9800X3D, no frame generation, on the first beta of 17 Dec 2026. The 1% low is the worst of its ray-traced runs, 19.6 fps while driving on the same PC (33.6 fps on average); the 28.5 fps run had 20.3. These are averages of single passes without a fixed route, not medians, and from a version well before the current 2.3.0. Not used: 20.2 to 26.2 fps standing still with 2.3.0 on an RTX 3070 (1080p, DLSS Quality, Ray Reconstruction), lower but the page does not say in words that ray tracing was on; and the runs with ray tracing off. It reports stalls over 100 ms without giving the longest frame, so no worst frame is recorded. A README cannot make a build playable.",
+      "note": "Self-reported by the project, unverified: 28.5 fps on average with full ray tracing in its slowest run, on an RTX 5070 Ti, with an early beta."
     }
   ],
   "watchlist": [],

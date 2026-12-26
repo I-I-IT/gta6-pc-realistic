@@ -1,6 +1,6 @@
 {
   "about": "Hardware support tracks (site owner, 8 Dec 2026), kept by hand by the scheduled check from tracked projects' issues and pull requests (scripts/hw_watch.py finds leads). Plain-language summaries, repo links only, figures are the authors' or testers' own with their RT state. Never graded. See CLAUDE.md.",
-  "checkedAt": "2026-12-25T00:18:31Z",
+  "checkedAt": "2026-12-26T00:18:55Z",
   "reddit": {
     "reachable": false,
     "note": "Reddit is not read yet: the cloud check cannot reach it."
@@ -650,6 +650,24 @@
       },
       "items": [
         {
+          "date": "2026-12-25",
+          "project": "Shiraz",
+          "repo": "2archiver/Shiraz",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "A build made for one kind of PC: laptops with a GTX 1650 4 GB, a card that cannot run ray tracing, so rooms are lit another way. On 25 Dec it went back to its earlier handling of video memory (3.4), after long sessions of 3.3 fell to about 3 fps for minutes on such a laptop, and then freed more memory for long sessions (3.5). The project says neither has been tried on the card yet, and it states no frame rate."
+        },
+        {
+          "date": "2026-12-14",
+          "project": "Shiraz",
+          "repo": "2archiver/Shiraz",
+          "kind": "issue",
+          "number": 1,
+          "state": "open",
+          "text": "A player reports 5 to 9 fps on a GTX 1650 laptop with version 1.5.0 (Series S profile, 720p), while the same build ran at about 24 fps on a GTX 1660 Super. RT state not stated; neither card can run ray tracing."
+        },
+        {
           "date": "2026-12-20",
           "project": "vodka",
           "repo": "skuza-oss/vodka",
@@ -933,6 +951,24 @@
         "note": "Testers' reports in its issues, worst taken: 14-15 fps at native resolution with FSR 4 while driving in the streets; others measure 23-26 fps on average (1% lows 19) or 15-30 fps at a lower render size, without frame generation. These cards cannot run ray tracing; the pack replaces it with stand-in lighting. The author states 15-22 fps on a GTX 1080 at a 768x432 render; unverified."
       },
       "items": [
+        {
+          "date": "2026-12-25",
+          "project": "Darner",
+          "repo": "TrustNo1/Darner",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "The game now starts on cards without modern ray tracing, which Darner refused until now: ray tracing stays off there and its shaders are made in a separate form for such cards. The project mentions no test on a real GTX 10 card and no frame rate."
+        },
+        {
+          "date": "2026-12-25",
+          "project": "hyperport",
+          "repo": "mr-zetra/hyperport",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "Version 0.4.6 now recognises GTX 9 and GTX 10 cards and adapts how it uses their memory. This is about starting and memory only: the project reports no play test and no frame rate on such a card, and does not say how the world is drawn without the ray tracing these cards lack."
+        },
         {
           "date": "2026-12-24",
           "project": "coroq",
