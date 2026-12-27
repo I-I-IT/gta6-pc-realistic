@@ -69,7 +69,20 @@
       "text": "Nothing is playable yet: mothercore leads at 3 of 6, claimed on actiVIty's fair test alone; the day's biggest change was your new RT figure, which only ReVIve passes among builds with 25+ testers, so vodka and MiniXS fell from 4 to 3 of 6.\n\nToday:\n- Best builds graded by PortWatch's testers, all at 3 of 6: victory-bogdy (up from 1: PortWatch now gives its memory use; its V2.3 README says 22.3 fps with RT on in dense scenes), vodka (27.0 fps median with RT on), ReVIve, larp-amd (passed the crash rule for the first time) and MiniXS. None is near 35 fps.\n- mothercore has led two checks in a row, so a leader note was written; its own runs fail frame rate and RT.\n- vodka v0.7.2 drew black squares over the ground and shadows on RTX 40 cards; v0.7.3 fixes it (same day). BuildWatch's v0.7.2 test: 28.9 fps median, a 775 ms spike.\n- Whiskey is gone (account deleted). New: RadeonVI and VIvid-8GB (1 of 6), Dagorhir (0 of 6). tequila is new on PortWatch, left out: its README does not say RT was on.\n- Project-Kovak down to 0 of 6 (lighting rating 0.71). clancy-larp went in and out of the standings as PortWatch added and dropped its RT-on frame rate.\n- GIMZZY (4.7 update) now uses its GTA HUB repo (your fix).\n\nNeeds your input:\n- Claimed builds leading (clancy-larp, now mothercore): apply PortWatch's and README fails to actiVIty-graded builds. Recommend yes.\n- 5 BuildWatch tests always listed as pending: match them by BuildWatch's name. Recommend yes.\n- 4 addresses outside GitHub never pass the activity check: skip them there; keep or drop OceanDrive (its site is blocked here), or allow oceanport.site.\n- BuildWatch sometimes serves a check page: let update.py retry. Recommend yes.\n- Gimmzy and GIMZZY (4.7 update) look like one build: merge if you confirm.\n- Returns to the standings flip: use the two-run wait for those notes too.\n- Proposals on hold: start with a log of repos already read.\n\nCould not do: OceanDrive's site was refused by this session's network all day, so its activity is never seen; BuildWatch's data came from the cached copy on some runs until a retry got through."
     }
   ],
-  "observations": [],
+  "observations": [
+    {
+      "t": "2026-12-27T12:15:15Z",
+      "text": "vodka-continued, a fork of vodka by another developer, is new on PortWatch: 3 of 6 on 39 RT-on reports, 33.0 fps, 68% for ray tracing (needs 70%), crash rate waiting for 2 more checks. Its README says the original vodka has shut down, and warns of a fake website under its name that spreads malware."
+    },
+    {
+      "t": "2026-12-27T12:15:15Z",
+      "text": "EMU-XBOX (called tequila by neon-agi until 26 Dec) is gone from GitHub again, with no takedown notice naming it. coroq (5 of 6, but under 30 fps), hyperport, VIcious Cycle and delphinium had no push in 48 hours and are now inactive. RAFx NVIDIA (3 of 6), Vertex (2 of 6) and Ravana (19 fps by its README, so under 30 fps) are active again."
+    },
+    {
+      "t": "2026-12-27T12:15:15Z",
+      "text": "Vilocity reached 15 RT-on PortWatch reports and moved to To watch: 60% of its testers say its ray tracing works and its lighting is rated 0.63, both under the bar. PortWatch does not publish its frame rate yet."
+    }
+  ],
   "decisions": [
     {
       "since": "2026-12-14",
@@ -245,8 +258,8 @@
     },
     {
       "since": "2026-12-23",
-      "text": "vodka's GitHub repo was taken down by the 22 Dec DMCA notice; the project says its official home is now its own git server, git.vodka.build, with a GTA HUB mirror (git.gtahub.st/skuza/vodka). This session's network refuses git.vodka.build, so this run added both as vodka's git homes in manual.json, links only the GTA HUB mirror (CLAUDE.md allows github.com and git.gtahub.st pages, or an official home you name), and reads its activity from the mirror. Update 24 Dec, 12:08 UTC: the GTA HUB mirror is gone too (page not found) and PortWatch marks vodka as retired, so no home of it can be read from here and its dead mirror link was removed from its row.",
-      "recommend": "Say whether vodka has stopped, if you know. If it goes on, allow git.vodka.build in this environment's network settings so its own home is read, and name it as vodka's official home only if you want it linked.",
+      "text": "vodka's GitHub repo was taken down by the 22 Dec DMCA notice; the project says its official home is now its own git server, git.vodka.build, with a GTA HUB mirror (git.gtahub.st/skuza/vodka). This session's network refuses git.vodka.build, so this run added both as vodka's git homes in manual.json, links only the GTA HUB mirror (CLAUDE.md allows github.com and git.gtahub.st pages, or an official home you name), and reads its activity from the mirror. Update 24 Dec, 12:08 UTC: the GTA HUB mirror is gone too (page not found) and PortWatch marks vodka as retired, so no home of it can be read from here and its dead mirror link was removed from its row. Update 27 Dec: the README of vodka-continued, a fork by another developer that is now on PortWatch with 39 reports, says the original vodka has shut down. vodka's own site still cannot be read from here.",
+      "recommend": "Treat vodka as stopped and list it as inactive (it is still shown under 30 fps, because builds named in a takedown notice stay listed), and keep vodka-continued as its own row, as for Kovak and Project-Kovak.",
       "status": "open"
     },
     {
