@@ -1,5 +1,5 @@
 {
-  "lastCheck": "2026-12-26T12:27:08Z",
+  "lastCheck": "2026-12-27T00:18:58Z",
   "notes": [
     {
       "t": "2026-12-26T12:27:08Z",
@@ -1540,18 +1540,18 @@
       "aliases": [
         "VIctory Suspect"
       ],
-      "checkedAt": "2026-12-26T00:18:55Z",
+      "checkedAt": "2026-12-27T00:18:58Z",
       "sourceUrl": "https://github.com/DKSus17/Suspect/blob/main/TEST_RESULTS.md",
       "route": "Project's own test results (self-reported, unverified)",
       "stage": "In-game",
-      "medianFps": 28.5,
-      "low1": 19.6,
+      "medianFps": 22.2,
+      "low1": 17.8,
       "maxFrameMs": null,
       "vram": 12.1,
       "ram": null,
       "fpsRt": "on",
       "rt": "partial",
-      "rtNote": "Measured in its full ray tracing mode with settings above the console's; it does not say the lighting was compared with the console",
+      "rtNote": "Measured with ray tracing and Ray Reconstruction on, with the player's own settings; it does not say the lighting was compared with the console",
       "artefacts": null,
       "artefactNote": "Not rated; players report flickering tree shadows and banding on lit ground on version 2.0 (its issues)",
       "stability": null,
@@ -1564,28 +1564,28 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took 28.5 fps, the slowest run its test page states with ray tracing on: a firefight at native resolution (2560x1440 output, with black bars) with crowds, traffic and draw distance at 150%, on an RTX 5070 Ti with a Ryzen 7 9800X3D, no frame generation, on the first beta of 17 Dec 2026. The 1% low is the worst of its ray-traced runs, 19.6 fps while driving on the same PC (33.6 fps on average); the 28.5 fps run had 20.3. These are averages of single passes without a fixed route, not medians, and from a version well before the current 2.3.0. Not used: 20.2 to 26.2 fps standing still with 2.3.0 on an RTX 3070 (1080p, DLSS Quality, Ray Reconstruction), lower but the page does not say in words that ray tracing was on; and the runs with ray tracing off. It reports stalls over 100 ms without giving the longest frame, so no worst frame is recorded. A README cannot make a build playable.",
-      "note": "Self-reported by the project, unverified: 28.5 fps on average with full ray tracing in its slowest run, on an RTX 5070 Ti, with an early beta."
+      "skeptic": "Took 22.2 fps, the slowest part its test page states for the current version (2.4.0) with ray tracing on: the night part of its test route at 1080p with DLSS Balanced and Ray Reconstruction, frame generation off, on an RTX 3070 8 GB with a Ryzen 5 5600X. It is the average of one run, not a median; the whole route averages 27.5 fps (25.5 with 2.3.0) and its day part 27.9. 1% lows: 17.8 fps over that route. This replaces 28.5 fps, an RTX 5070 Ti's slowest run on the first beta. VRAM: 12.1 GB, the worst stated, from the beta's runs on the 16 GB card; the 2.4.0 run used 6.6 GB on the 8 GB card. No worst frame is stated (the slowest frame in a thousand is about 68 ms), so none is recorded. A README cannot make a build playable.",
+      "note": "Self-reported by the project, unverified: 27.5 fps on average over its test route with ray tracing on, 22.2 fps in its night part, on an RTX 3070 8 GB at 1080p with DLSS Balanced (version 2.4.0)."
     },
     {
       "name": "qfv",
       "repo": "lewisdoesstuff/qfv",
-      "checkedAt": "2026-12-26T12:15:16Z",
+      "checkedAt": "2026-12-27T00:18:58Z",
       "sourceUrl": "https://github.com/lewisdoesstuff/qfv/blob/main/CHANGELOG.md",
       "route": "Project's own changelog (self-reported, unverified)",
       "stage": "In-game",
       "medianFps": 35.5,
-      "low1": null,
-      "maxFrameMs": null,
-      "vram": null,
+      "low1": 21.6,
+      "maxFrameMs": 112,
+      "vram": 13.87,
       "ram": null,
       "fpsRt": "on",
       "rt": "partial",
-      "rtNote": "Its v0.4.0 benchmarks are measured with hardware ray tracing on; it does not say the lighting was compared with the console",
+      "rtNote": "Its v0.4.0 and v0.4.1 benchmarks are measured with hardware ray tracing on; it does not say the lighting was compared with the console",
       "artefacts": null,
       "artefactNote": "Not rated; v0.4.0 says it fixes white flicker on trees at 1080p and abrupt detail changes, and that roads can stay coarse for a while on fast drives unless an optional setting is turned on",
       "stability": null,
-      "stabilityNote": "No crash rate stated; v0.4.0 says it closes the main cause of its intermittent GPU device losses",
+      "stabilityNote": "No crash rate stated; players report it stopping within seconds or minutes on an RTX 4070 Ti, an RTX 5070 Ti and an RTX 5060 laptop (its issues, 26 Dec 2026)",
       "platforms": {
         "os": [
           "Windows"
@@ -1594,8 +1594,8 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took 35.5 fps, the slowest ordinary scene its v0.4.0 benchmark table states with hardware ray tracing on: a static house scene at 4K output with DLSS Quality (28.1 ms), on one PC (RTX 5070 Ti 16 GB, Ryzen 5 5600X, 32 GB). The street walk, city drive and club walk (37.2 to 37.7 fps) ran at the lighter DLSS Performance setting, so a drive at DLSS Quality would probably be slower. Not used: two stress tests that take video memory away on purpose (one averages 177 ms a frame), and a drive with an optional streaming setting (32.1 ms median), whose page does not say ray tracing was on. 1% lows are left empty: the table gives 99th percentiles only for the two easiest scenes (32.6 and 38.0 ms), and the same drive's 62.8 ms (about 16 fps) is on that other page, without the RT state. No worst frame is stated for the drives, only that none passed 125 ms in one of them. 16 GB and 32 GB are the PC's sizes, not usage. A README cannot make a build playable.",
-      "note": "Self-reported by the developer: v0.4.0 benchmarks on one PC (RTX 5070 Ti 16 GB, Ryzen 5 5600X, 32 GB, Windows) at 4K output with DLSS, hardware ray tracing on, no frame generation mentioned; a Windows build with its own Vulkan renderer; unverified."
+      "skeptic": "Took 35.5 fps, the slowest ordinary scene its benchmark tables state with hardware ray tracing on: a static house scene at 4K output with DLSS Quality (28.1 ms, v0.4.0), on one PC (RTX 5070 Ti 16 GB, Ryzen 5 5600X, 32 GB). v0.4.1's street walk is a little faster (27.4 ms, about 36.5 fps) but ran at the lighter DLSS Performance setting. 1% lows: 21.6 fps, from the worse of two laps of v0.4.1's heavy city drive (99th percentile 46.4 ms; 1000 / 46.4), hardware ray tracing on, DLSS Performance, with an optional streaming setting on; the same table gives 31.2 and 35.0 ms for two easier scenes. Worst frame: 112 ms, the longest of that drive's scored laps (146 ms in v0.4.0). VRAM: 13.87 GB, that drive's highest use. The drive's median is not stated, so the median used here comes from an easier scene. Not used: two stress tests that take video memory away on purpose. 32 GB is the PC's RAM, not usage. A README cannot make a build playable.",
+      "note": "Self-reported by the developer: v0.4.0 and v0.4.1 benchmarks on one PC (RTX 5070 Ti 16 GB, Ryzen 5 5600X, 32 GB, Windows) at 4K output with DLSS, hardware ray tracing on, no frame generation mentioned; a Windows build with its own Vulkan renderer; unverified."
     }
   ],
   "watchlist": [],

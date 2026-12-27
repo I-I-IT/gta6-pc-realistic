@@ -1,6 +1,6 @@
 {
   "about": "Hardware support tracks (site owner, 8 Dec 2026), kept by hand by the scheduled check from tracked projects' issues and pull requests (scripts/hw_watch.py finds leads). Plain-language summaries, repo links only, figures are the authors' or testers' own with their RT state. Never graded. See CLAUDE.md.",
-  "checkedAt": "2026-12-26T00:18:55Z",
+  "checkedAt": "2026-12-27T00:18:58Z",
   "reddit": {
     "reachable": false,
     "note": "Reddit is not read yet: the cloud check cannot reach it."
@@ -77,6 +77,87 @@
         "note": "Its README's own figure (v0.4.0, a 120-second open-world run on the Series S preset, 1080p from a 720p render, no frame generation; 1% lows 23.4 fps), unverified. A tester on the same card reports 18-26 fps on the heavier Series X preset with the RT state not stated."
       },
       "items": [
+        {
+          "date": "2026-12-26",
+          "project": "Suspect",
+          "repo": "DKSus17/Suspect",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "Version 2.4.0, measured by the project on an RTX 3070 8 GB at 1080p with DLSS Balanced and ray tracing on, no frame generation: 27.5 fps on average over its test route (25.5 with the version before), 22.2 fps at night, 1% lows 17.8, with 6.6 GB of video memory in use. One run, unverified."
+        },
+        {
+          "date": "2026-12-26",
+          "project": "yotikz",
+          "repo": "Kosko4578/yotikz",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "Versions 4.4.1 to 4.5.2 are mostly about 8 GB cards: textures get the room that other programs really leave free, and a crash after 8 minutes on a full RTX 5060 is fixed. Distant textures can be a little less sharp there. The project does not know yet how many frames this gives."
+        },
+        {
+          "date": "2026-12-26",
+          "project": "tequila (recompdev)",
+          "repo": "recompdev/tequila",
+          "kind": "pr",
+          "number": 73,
+          "state": "open",
+          "text": "Proposes tighter memory limits for the new Windows version on 8 GB cards, which filled the card and spilled into the PC's slower memory, and stops ray-traced reflections from turning grainy when there is no room for the step that cleans them."
+        },
+        {
+          "date": "2026-12-26",
+          "project": "tequila (recompdev)",
+          "repo": "recompdev/tequila",
+          "kind": "issue",
+          "number": 55,
+          "state": "open",
+          "text": "On an RTX 3070 Ti 8 GB, the new Windows version draws pitch-black shadows with ray tracing on and stops at the start with it off. The usual version looks right on the same PC."
+        },
+        {
+          "date": "2026-12-26",
+          "project": "tequila (recompdev)",
+          "repo": "recompdev/tequila",
+          "kind": "issue",
+          "number": 56,
+          "state": "open",
+          "text": "On an RTX 5060 8 GB with 32 GB of RAM, preparing the shaders of the new Windows version used up the PC's memory until Windows closed other programs, and then the game stopped."
+        },
+        {
+          "date": "2026-12-26",
+          "project": "tequila (recompdev)",
+          "repo": "recompdev/tequila",
+          "kind": "issue",
+          "number": 48,
+          "state": "open",
+          "text": "On an RTX 3070 8 GB under Linux, a player measures version 0.7.0 as slower than 0.6.0 in the prologue, with most settings at their lowest and a 720p render: 16 to 17 fps against 30 in one view, 11 to 12 against 13 in a heavier one. RT state not stated."
+        },
+        {
+          "date": "2026-12-26",
+          "project": "Suspect",
+          "repo": "DKSus17/Suspect",
+          "kind": "issue",
+          "number": 37,
+          "state": "open",
+          "text": "On an RTX 4060 Ti 8 GB, a player reports a badly corrupted picture in version 2.4.0 with DLSS Balanced at 1080p; DLSS Quality and Performance look right."
+        },
+        {
+          "date": "2026-12-26",
+          "project": "larp-more-better",
+          "repo": "larp-more-better/larp-more-better",
+          "kind": "pr",
+          "number": 885,
+          "state": "open",
+          "text": "Proposes giving 8 GB cards back the memory the city needs with the Series S profile and frame generation, where the game's loads were refused all the time. Its author reports no refused load after the change on an RTX 3060 Ti, but no gain in frame rate (24 to 27 fps, RT state not stated)."
+        },
+        {
+          "date": "2026-12-25",
+          "project": "larp-more-better",
+          "repo": "larp-more-better/larp-more-better",
+          "kind": "pr",
+          "number": 854,
+          "state": "open",
+          "text": "Proposes a fix for the game falling to 3 to 5 fps until a restart after the upscaler is changed during play on an 8 GB card. Its author reports about 25 fps after such a change on an RTX 3060 Ti with 2x frame generation on; it is not stated whether generated frames are counted, nor the RT state."
+        },
         {
           "date": "2026-12-24",
           "project": "clancy-larp",

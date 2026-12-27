@@ -1,6 +1,160 @@
 {
   "days": [
     {
+      "date": "2026-12-27",
+      "coveredUntil": "2026-12-27T00:15:08Z",
+      "intro": "Native Windows versions are the theme: larp-more-better 0.9.0 now runs the game that way, and tequila (recompdev) 0.7 and mandy 2.2.2 offer it as an experiment. PengVIn 0.3.3, qfv 0.4.1, Darner, Suspect 2.4.0, vesper 1.2.0 and seven versions of yotikz came out too. On the tracker, PengVIn is still the only playable build, at 6 of 6 on 277 RT-on PortWatch reports (36.3 fps median with RT on), its 1% lows resting on the site owner's verdict. The list around it changed on 26 Dec: qfv (3 of 6) and ViceBar (2 of 6) entered, while seven older builds left because PortWatch now publishes only the last 14 days of reports, and DarlingLucia, hyperport and yotikz left because their testers' frame rate is under 30 fps.",
+      "projects": [
+        {
+          "name": "PengVIn",
+          "repo": "rad:z2K8fticzSEZb5PF9YDFk2GHY3V3b@iris.radicle.network",
+          "improved": [
+            "0.3.3 and a hotfix: fewer freezes on 8 GB cards, and fewer sound dropouts on Linux.",
+            "Distant textures are sharper when the picture is upscaled, and water reflections are clearer.",
+            "Frame generation is smoother on AMD cards, and V-Sync no longer halves the frame rate on some Linux desktops.",
+            "Ray tracing can no longer be switched off: its lowest level, \"Minimal\", takes that place and uses about 500 MB more video memory.",
+            "Cutscenes and binoculars fill very wide screens properly, and the pause menu holds more settings."
+          ]
+        },
+        {
+          "name": "qfv",
+          "repo": "lewisdoesstuff/qfv",
+          "improved": [
+            "0.4.1 is about steadier driving: in its heaviest city drive, the project reports the slowest frame in a hundred down from 56 ms to between 43 and 46 ms, with nearly 1 GB less video memory. Its average speed hardly changes.",
+            "Textures that stayed blurry, bare rooms and missions that never finished loading after video memory ran short should be gone.",
+            "A crash of AMD's driver while preparing shaders is worked around, and a full NVIDIA shader store no longer causes pauses of several seconds.",
+            "Switching DLSS Ray Reconstruction off during play no longer leaves the game at about 10 fps."
+          ]
+        },
+        {
+          "name": "larp-more-better",
+          "repo": "larp-more-better/larp-more-better",
+          "improved": [
+            "0.9.0: the game is now converted once into a Windows program on the player's PC, and its textures are repacked for the graphics card to unpack. The first set-up needs about 65 GB free and prepares all shaders again.",
+            "The project reports 3 to 4 fps more from each of several changes, on an RTX 5090; it says they do not add up.",
+            "Long sessions no longer run out of room for materials, and the false \"couldn't save\" message at high frame rates is fixed. Path tracing is a new experiment, off by default.",
+            "0.9.1, hours later: removes trails behind vehicles, specks indoors with Ray Reconstruction, and black videos."
+          ]
+        },
+        {
+          "name": "Darner",
+          "repo": "TrustNo1/Darner",
+          "improved": [
+            "The frame rate should drop much less after an hour or more of play, and on fast drives.",
+            "Trees and bushes cast shadows of leaves again instead of solid cards when the sun's shadows are ray traced, and leaves should flicker less at night.",
+            "Menus, map and icons fit very wide screens, first person works from a controller, and Intel's frame generation is a new choice (tried on one NVIDIA card only).",
+            "Fixes a crash when a picture setting is changed during play, one after teleporting, and two rare ones of the game itself.",
+            "Xbox controllers no longer vibrate much too hard while driving."
+          ]
+        },
+        {
+          "name": "Suspect",
+          "repo": "DKSus17/Suspect",
+          "improved": [
+            "2.4.0: about 2 fps more on processors with 6 cores. The project reports 27.5 fps against 25.5 on an RTX 3070 with ray tracing on, one run each.",
+            "The sharper \"Beer RR\" reflections now run on 8 and 10 GB cards. Some presets turn them on, so players may see them without asking.",
+            "About a dozen guards against crashes: at the start, in very full scenes, after a long pause and in missions. The project has not met each of them itself.",
+            "Black glass under water and dark squares in sunlight are corrected."
+          ]
+        },
+        {
+          "name": "tequila (recompdev)",
+          "repo": "recompdev/tequila",
+          "improved": [
+            "0.7.0 and 0.7.1 add an experimental Windows version of the game, made on the player's PC and off by default. The project reports 42 fps in the city against 30 for the usual version, on an RTX 4080 SUPER, without saying whether ray tracing was on. Preparing it can take half an hour or more.",
+            "Textures arrive faster on Intel processors that mix fast and slow cores, and loading them is spread out to avoid hitches.",
+            "Map icons are no longer stretched on wide screens, and a controller-only mode ignores the keyboard and mouse."
+          ]
+        },
+        {
+          "name": "yotikz",
+          "repo": "Kosko4578/yotikz",
+          "improved": [
+            "4.4 to 4.5.2: a small jerk every five seconds in town is gone, and long freezes are rarer. On its RTX 4060, the project counted none over a tenth of a second in a five-minute drive, against two or three a minute before.",
+            "8 GB cards get their texture room by what is really free, and a crash after minutes of play on a full card is fixed. Distant textures can be a little less sharp there.",
+            "Textures are sharper on every card: they were read one or two steps too coarse.",
+            "On AMD cards the fog is back, the constant blur in the distance is off, and a freeze after changing the upscaler is avoided.",
+            "Automatic settings are put in once for everybody; the project says many players had missed them."
+          ]
+        },
+        {
+          "name": "vesper",
+          "repo": "monte-alt/vesper",
+          "improved": [
+            "1.2.0, for AMD cards: fewer drops while driving through the busy city, and memory is given back sooner when it runs short.",
+            "Distant windows, hair and night roads no longer flicker or flash, and trees no longer vanish before their detailed version shows.",
+            "Several crashes and freezes while the world loads are fixed, and a lost graphics card is reported instead of leaving the game frozen. All shaders are prepared again once."
+          ]
+        },
+        {
+          "name": "mandy",
+          "repo": "MandyFR/mandy",
+          "improved": [
+            "2.2.2: an experimental Windows version of the game can be chosen; the project calls it faster on its PC, without a figure in its news.",
+            "The pause menu can quit the game at last, with or without saving.",
+            "26 places where the game could close are guarded, and sound no longer crackles on laptops.",
+            "On Linux, a crash while a save loads is fixed and prepared shaders are kept on NVIDIA cards. Online, people nearby no longer vanish."
+          ]
+        },
+        {
+          "name": "EMU-XBOX",
+          "repo": "neon-agi/emu-xbox",
+          "improved": [
+            "The former tequila (neon-agi) under its new name, 0.0.1 to 0.0.4. Preparing shaders on a PC short of memory should no longer end in a crash.",
+            "Fewer pauses when the game asks for video memory, and local shadows are kept apart so that they do not overwrite each other. No figure is given for the gain.",
+            "0.0.1 closed at once on starting; 0.0.2 fixes that. Shaders are prepared again once from 0.0.3."
+          ]
+        },
+        {
+          "name": "mothercore",
+          "repo": "motherforge/mothercore",
+          "improved": [
+            "In its newest code, on the main branch: the work of drawing a frame is started in a better order. The project reports 37 fps against 32 to 33 in a city walk on an RTX 5080, without saying whether ray tracing was on.",
+            "The on-screen figures and menus were redrawn, which does not affect play."
+          ]
+        },
+        {
+          "name": "PegasusVI",
+          "repo": "HellzYeahh/PegasusVI",
+          "improved": [
+            "3.4.2: reflections no longer shimmer or look grainy when DLSS Ray Reconstruction is off, on NVIDIA, AMD and Intel cards."
+          ]
+        },
+        {
+          "name": "kestrel-next",
+          "repo": "niansi12580/kestrel-next",
+          "improved": [
+            "0.30.2: more picture settings can be changed during play, vehicles and make-up are drawn more correctly, and the picture holds better behind a car with AMD's older upscaler."
+          ]
+        },
+        {
+          "name": "Vilocity",
+          "repo": "Voidopcode/Vilocity",
+          "improved": [
+            "Not in a release yet: the first picture of the world no longer stands still for seconds while NVIDIA's DLSS is prepared (8.1 s before, 0.6 s now on its RTX 5080).",
+            "Specks of light on roads under headlights and squares in lamp shadows should be gone, and a possible crash near cars is guarded. Most shaders on NVIDIA cards are prepared again once.",
+            "A wheel or a worn stick no longer locks out the keyboard and mouse."
+          ]
+        },
+        {
+          "name": "Omega-VI",
+          "repo": "NitricAcidDev/Omega-VI",
+          "improved": [
+            "An attempt to stop crashes in NVIDIA's frame generation by spacing the extra frames another way. The project says it is not shown to work yet."
+          ]
+        }
+      ],
+      "todo": [
+        "qfv: an RTX 5070 Ti owner reports that 0.4.1 stops while starting; just before that version, an RTX 4070 Ti owner reported losing the graphics card after 49 to 80 seconds.",
+        "tequila (recompdev): in the new Windows version, shadows are pitch black with ray tracing on for an RTX 3070 Ti owner, and an RTX 3080 Ti stopped responding three times out of three, probably after scanning a car with the phone.",
+        "Suspect: on 2.4.0, the picture is badly corrupted with DLSS Balanced on an RTX 4060 Ti; Quality and Performance look right.",
+        "larp-more-better: new crash reports came in after 0.9.0 and 0.9.1, one of them on the first frame of the world, and a player finds reflections missing on windscreens.",
+        "mothercore: four more reports of the graphics card dropping out came in on 26 Dec.",
+        "clancy-larp: at least a dozen new crash reports on 26 Dec, most of them the graphics card dropping out.",
+        "Darner: some players still lose the graphics card, and on Linux with NVIDIA cards the game can break as the world appears (listed by the project itself)."
+      ]
+    },
+    {
       "date": "2026-12-26",
       "coveredUntil": "2026-12-26T00:15:11Z",
       "intro": "A busy Christmas Day: coroq 1.5.1 removes long freezes in the first session, Darner drops its older way of running the game, hyperport put out five versions and DarlingLucia six, and yotikz 4.3, Suspect 2.3.0, mandy 2.2.1, PegasusVI 3.4.1, Shiraz 3.5, Omega-VI 4.0.0 and VIcious Cycle 2.0 came out too. PengVIn had no update. On the tracker, PengVIn is still the only playable build, at 6 of 6 on 259 RT-on PortWatch reports (36 fps median with RT on), its 1% lows resting on the site owner's verdict. coroq is the closest behind on rules passed, with 5 of 6, but at 27.6 fps it stays out of the standings. Suspect is new on PortWatch.",
@@ -916,33 +1070,6 @@
         "victory-bogdy: crashes in the Cartel Heist mission and in a pay-and-spray, black shaders, glitching subtitles and minimap, FSR frame generation not working, and the AMD start script failing with an error code.",
         "Whiskey: one tester reports low-detail textures, low-poly cars and people and traffic vanishing while driving; it will not start with one variant of the game's executable.",
         "ReVIve: the game gets stuck on a grey screen when opening the map, and some images show broken."
-      ]
-    },
-    {
-      "date": "2026-12-13",
-      "coveredUntil": "2026-12-13T00:10:45Z",
-      "intro": "LarpCity merged another large batch of fixes: sunlight showing only in flickering squares on NVIDIA cards under Linux, coloured blocks over the picture and fringes on water on smaller cards, about 2.5 GB less video memory at native 4K on 12 GB NVIDIA cards, and less GPU work each frame for ray-traced scenes. vodka released v0.7.0, which adds Radeon support, and larp-amd its 4.7 versions, both pushed straight to their main branches rather than through pull requests, so they are not listed here; testers of both report new crashes on some Radeon cards. On the tracker, vodka takes the lead at 4 of 6 as its ray tracing rating with RT on reaches 0.80.",
-      "projects": [
-        {
-          "name": "LarpCity",
-          "repo": "larpcity/larp",
-          "improved": [
-            "On NVIDIA cards under Linux (Proton), the sun no longer lights only a few flickering 16x16 squares of the picture: the shader that sorts shadow tiles is replaced with one that counts them correctly.",
-            "With the Series S profile on cards under 10 GB, green and yellow blocks over the top of the picture and fringes on water should be gone: textures the game discards before reading are now cleared, as on the console.",
-            "On larger NVIDIA cards, a shared texture pool is now sized by need instead of up front; the authors report about 2.5 GB less video memory at native 4K on a 12 GB card.",
-            "Less work per frame: updates of the ray-tracing structures no longer decode their geometry again (the authors count 97 to 150 small GPU jobs a frame saved in the world), video memory is released without holding up other threads, and shader and pipeline bookkeeping is cheaper. These may raise frame rates or reduce hitches; no measured gain in play is stated. The F10 settings menu also draws about 3.5 times faster at 4K, where each key press in it took about 50 ms.",
-            "Fewer crashes from internal faults: shader preparation recovers from an internal error instead of failing, draws with a missing resource now read blank data instead of stale memory, a memory request is retried after memory pressure, oversized textures are refused cleanly, and a PC with no usable DirectX 12 device now stops with a clear message instead of crashing later at an unrelated address. Shader translation fixes bring some compute shaders closer to the console's; these may fix rendering faults, though none is tied to a named visible one.",
-            "Controls and settings: optional gradual keyboard steering for vehicles, the weapon wheel follows where the mouse points, the render scale now works with the upscaler off, switches such as HDR accept on/off in any case, GE-Proton versions are recognised on Linux, and on PCs whose graphics share system memory the texture streaming budget is no longer cut by that shared reservation.",
-            "Tests, CI, measurement tools, translations of the F10 controls page, documentation and safer loading of system libraries; none affects play."
-          ]
-        }
-      ],
-      "todo": [
-        "vodka: testers of v0.7.0 report a crash at startup on Radeon cards (RX 7600, RX 9060 XT) and a GPU hang about a second after entering the world on Linux with an NVIDIA card; other new issues report broken shadows and water reflections on the AMD build, a crash when loading a save from the menu, controls that stop responding after switching to 60 fps, and an RX 6600M 8 GB at about 21 fps median with video memory over budget and frequent hitches.",
-        "larp-amd: on 4.7.x, testers report the graphics card being reset during a gas-station robbery mission on an RX 9070 XT and seconds after entering the world on an RX 6800 XT, missing or slow-loading textures while driving, uneven frame pacing despite higher frame rates, and a softer picture than LarpCity 1.3.0's AMD build at the same settings.",
-        "victory-bogdy: crashes in a mission and on entering a bunker, random GPU crashes and driver timeouts, and on an RX 9070 XT faces, the phone, map and pause menu loading late on V2.1.0.",
-        "JAXE: a reproducible freeze then crash in a chapter 5 helicopter scene on an RX 7900 XT, a frame-rate collapse when entering a safe code, and under 30 fps on an RX 9060 XT that a tester traces to memory copies on the processor.",
-        "LarpCity: on the v1.3.1 test builds, random GPU hangs on NVIDIA under Linux (a tester says a fix is ready on a branch), people vanishing with a bright halo in rooms every 15 seconds, letterboxed pictures drawn at half width so they look softer, and blurry visuals with rainbow smudges on an Intel Arc B570."
       ]
     }
   ]
