@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-27T12:15:15Z",
+  "lastCheck": "2026-12-28T00:22:56Z",
   "notes": [
+    {
+      "t": "2026-12-28T00:22:56Z",
+      "text": "vodka-continued climbs to second place, at 4 of 6: it went from 39 to 136 RT-on PortWatch reports in half a day, and its ray tracing now passes, working for 72% of testers (70% needed). Its frame rate is what holds it back: 30.1 fps, where the bar asks for 35. Its crash rate (0.04 an hour so far) needs one more check. mandy is graded by its testers for the first time, on 27 reports: 4 of 6, but 28.2 fps, so it stays under 30 fps, where Darner (29.5 fps), Suspect (27.7) and tequila (recompdev) (27.2) now each pass every rule except the frame rate."
+    },
     {
       "t": "2026-12-27T12:15:15Z",
       "text": "vodka-continued is new on PortWatch and enters at 3 of 6 on 39 RT-on reports. It is a fork that goes on from the last version of vodka, which it says has shut down. Its picture (0.93) and memory use (11 GB VRAM, 12 GB RAM) pass; its 33 fps and its ray tracing, which works for 68% of testers, fall just short, and its crash rate needs two more checks. Its developer warns that a website using the project's name spreads malware: its only official homes are GTA HUB and CodeFloe."
@@ -119,10 +123,6 @@
     {
       "t": "2026-12-16T03:15:00Z",
       "text": "yotikz (Kosko4578/yotikz) reaches 25 RT-on PortWatch reports and enters the standings at 2 of 6: 80% of its RT-on testers say the ray tracing works (lighting rated 0.84) and its crash rate passes (0.02 an hour over the last 3 checks). PortWatch publishes no frame rate with RT on, memory use or picture rating for it yet, so those rules are not known; its own README gives no frame rate with RT on either."
-    },
-    {
-      "t": "2026-12-16T00:45:00Z",
-      "text": "A new Take-Two DMCA notice, filed on 15 Dec against a fork network of about 1,600 repositories, has taken down the GitHub repos of victory-bogdy (ByBogdy/victory-bogdy, 69 RT-on PortWatch reports), VIctory-xmem (lobomfz/VIctory-xmem, in the Hall of fame), Darner's GitHub copy (tyr0nsur/Darner; its official home on GTA HUB is not named), and ReVIctory, ReVictory-RDNA3, DexNom and victory-unified, which were already inactive. LarpCity's GitHub repo is named too; the project continues at its own git home. Forks in the same network are gone as well, among them larp-amd, larp-amd-rx6000-21x9-custom, ReVictory-RT, foxhound and VIctory-xmem-cadyx. Builds named in a notice stay listed, marked as taken down."
     }
   ],
   "entries": [
@@ -855,21 +855,21 @@
     {
       "name": "LarpRTX",
       "repo": "cixxwastaken/larp-rtx",
-      "checkedAt": "2026-12-13T00:13:00Z",
-      "sourceUrl": "https://github.com/cixxwastaken/larp-rtx/blob/main/FORK.md#status",
+      "checkedAt": "2026-12-28T00:22:56Z",
+      "sourceUrl": "https://github.com/cixxwastaken/larp-rtx/blob/larprtx-0.5/README.md",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
-      "medianFps": 32.4,
-      "low1": null,
+      "medianFps": 30.4,
+      "low1": 23.4,
       "maxFrameMs": null,
       "vram": null,
       "ram": null,
       "rt": "partial",
-      "rtNote": "A LarpCity fork tuned for NVIDIA RTX cards with ray tracing on; every figure it states is with ray tracing on. It does not say the lighting matches the console",
+      "rtNote": "Its README's benchmark is measured with hardware ray tracing on; it does not say the lighting matches the console",
       "artefacts": null,
-      "artefactNote": "Not described in the README or its notes; no testers' issues filed yet",
+      "artefactNote": "Not described in the README; its changelog says 0.5.1 removes most missing objects while shaders are still being prepared",
       "stability": null,
-      "stabilityNote": "No crash rate stated. Its notes say the crash its memory-window fix targets has not come back over several hours of one person's play, while a rarer case of the related memory errors still shows up now and then",
+      "stabilityNote": "No crash rate stated. Its README warns that even fast AMD cards may crash or fail to start (support is experimental)",
       "platforms": {
         "os": [
           "Windows"
@@ -878,8 +878,8 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took 32.4 fps, the lowest RT-on median the project states: v0.2.0's 40-minute drive on its older LarpCity v1.3.0 base. v0.3.0 (now on LarpCity main) is stated at 33 to 35 fps median over four sessions on the same route (33.1 fps over 17 minutes with its fast-trace switch on), which it calls the same frame rate; the worst figure is kept. All on one RTX 4070 12 GB with a Ryzen 7 7800X3D at 1920x1080 with DLSS Ultra Quality, rendered frames (the fork has no frame generation). The 28.2 fps it gives is a 95th percentile, not a 1% low, so 1% lows are left empty; no longest frame, video memory or RAM use is stated (12 GB is the card's size). actiVIty's two testers' fair-test runs (45 and 39 fps median on an RTX 5070 Ti and an RTX 5070, longest logged frame 100.5 ms) come from single cards and are shown, not graded. RT counted as partial: it does not say the lighting matches the console. A README cannot make a build playable.",
-      "note": "Self-reported by the developer on one PC (RTX 4070 12 GB, Ryzen 7 7800X3D, Windows), 1920x1080 with DLSS Ultra Quality, RT on, rendered frames only, play sessions on one driving route. A fork of LarpCity, not on PortWatch; unverified.",
+      "skeptic": "Took 30.4 fps and 23.4 fps 1% lows, the figures the README of its current line (0.5.x, read 28 Dec 2026) states with hardware ray tracing on and frame generation off: the median and 1% low of a 120-second open-world city run on an RTX 3070 8 GB with a Ryzen 5 7600, Series S preset, 1080p with DLSS Quality. With great caution: since 0.5.0 (24 Dec) LarpRTX is built on the code of a discontinued project, and this table came with that code. It is the one vodka published for its own v0.4.0, with the name changed, so nothing shows that LarpRTX 0.5.x was ever measured itself. It is used because it is the worst figure stated for this code. It replaces the 32.4 fps of LarpRTX 0.2.0, measured on the older LarpCity base that the project now calls legacy. Not used: 29.8 fps, a slice of the same run picked to compare two versions, and the higher prologue and interior figures. The 5.9 GB of video memory in another table is from another run, so VRAM is left empty. actiVIty's fair-test runs come from single cards and are shown, not graded. A README cannot make a build playable.",
+      "note": "Stated in the project's README for one PC (RTX 3070 8 GB, Ryzen 5 7600, Windows) at 1080p with DLSS Quality, hardware ray tracing on, rendered frames only. The table comes from the discontinued project LarpRTX is built on since 0.5.0, so it may not describe LarpRTX itself. Not on PortWatch; unverified.",
       "fpsRt": "on"
     },
     {
