@@ -74,7 +74,20 @@
       "text": "Nothing is playable yet: mothercore leads at 3 of 6, claimed on actiVIty's fair test alone; the day's biggest change was your new RT figure, which only ReVIve passes among builds with 25+ testers, so vodka and MiniXS fell from 4 to 3 of 6.\n\nToday:\n- Best builds graded by PortWatch's testers, all at 3 of 6: victory-bogdy (up from 1: PortWatch now gives its memory use; its V2.3 README says 22.3 fps with RT on in dense scenes), vodka (27.0 fps median with RT on), ReVIve, larp-amd (passed the crash rule for the first time) and MiniXS. None is near 35 fps.\n- mothercore has led two checks in a row, so a leader note was written; its own runs fail frame rate and RT.\n- vodka v0.7.2 drew black squares over the ground and shadows on RTX 40 cards; v0.7.3 fixes it (same day). BuildWatch's v0.7.2 test: 28.9 fps median, a 775 ms spike.\n- Whiskey is gone (account deleted). New: RadeonVI and VIvid-8GB (1 of 6), Dagorhir (0 of 6). tequila is new on PortWatch, left out: its README does not say RT was on.\n- Project-Kovak down to 0 of 6 (lighting rating 0.71). clancy-larp went in and out of the standings as PortWatch added and dropped its RT-on frame rate.\n- GIMZZY (4.7 update) now uses its GTA HUB repo (your fix).\n\nNeeds your input:\n- Claimed builds leading (clancy-larp, now mothercore): apply PortWatch's and README fails to actiVIty-graded builds. Recommend yes.\n- 5 BuildWatch tests always listed as pending: match them by BuildWatch's name. Recommend yes.\n- 4 addresses outside GitHub never pass the activity check: skip them there; keep or drop OceanDrive (its site is blocked here), or allow oceanport.site.\n- BuildWatch sometimes serves a check page: let update.py retry. Recommend yes.\n- Gimmzy and GIMZZY (4.7 update) look like one build: merge if you confirm.\n- Returns to the standings flip: use the two-run wait for those notes too.\n- Proposals on hold: start with a log of repos already read.\n\nCould not do: OceanDrive's site was refused by this session's network all day, so its activity is never seen; BuildWatch's data came from the cached copy on some runs until a retry got through."
     }
   ],
-  "observations": [],
+  "observations": [
+    {
+      "t": "2026-12-28T12:14:13Z",
+      "text": "PengVIn still playable at 6 of 6 (37.3 fps median with RT on, 302 RT-on reports). vodka-continued stays second at 4 of 6 on 182 reports: it passes the crash rule for the first time (0.04 an hour over 3 checks), but its ray tracing falls back to 67%, under the 70% needed; 30.2 fps. A new beta (1.1.4 Beta 2) is about its optional native renderer, which it reports as not faster yet."
+    },
+    {
+      "t": "2026-12-28T12:14:13Z",
+      "text": "Under 30 fps: tequila (recompdev) down from 5 to 4 of 6, because its PortWatch picture rating went from 0.98 to 0.95 and actiVIty's lower one (74 out of 100) pulls the average to 0.88 (0.9 needed); 27.9 fps. Darner (29.4 fps) and Suspect (28.5) still fail only the frame rate. vcrr active again (0.6.1; 4 of 6, 26.2 fps); its entry now has its README's 0.6.0 figures: 25.3 fps, 55 ms for its 99th-percentile frame."
+    },
+    {
+      "t": "2026-12-28T12:14:13Z",
+      "text": "vesper leaves the standings (no push in 48 hours). ReVIve (VictoryX) is back on To watch with 18 RT-on reports, but only because of automatic dependency updates; its last push by a person is from 22 Dec. New releases with no RT-on frame rate stated: clancy-larp 3.1.0, Shiraz 3.7, PegasusVI 3.7.0, tequila (recompdev) 0.8.1, mandy 2.2.3, mothercore 0.4.4. No new takedowns or Fluxer posts."
+    }
+  ],
   "decisions": [
     {
       "since": "2026-12-14",
@@ -281,6 +294,12 @@
       "recommend": "Keep a build out until PortWatch publishes a median of 30 fps or more again, when its last published one was under 30. It is a script change, so it needs your OK.",
       "settledAt": "2026-12-26T22:38:57Z",
       "decided": "2 fps come off PortWatch's raw median before it is held to the 30 fps line, so it needs 32 fps. On the 12:08 UTC figures, Suspect (31.9) and larp-more-better (31) would stay out; tequila (recompdev, 32) would count as exactly 30."
+    },
+    {
+      "since": "2026-12-28",
+      "text": "ReVIve (VictoryX) counts as active again since today only because GitHub's automatic dependency updater pushed three branches on 28 Dec, 07:43 UTC. The newest commit by its developers is from 22 Dec, 12:03 UTC. CLAUDE.md counts a push to any branch and does not say whether pushes by bots count, so it is back on To watch (18 RT-on reports).",
+      "recommend": "Do not count commits made by bots such as Dependabot when reading a project's activity. It is a script change, so it needs your OK.",
+      "status": "open"
     }
   ]
 }

@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-28T00:22:56Z",
+  "lastCheck": "2026-12-28T12:14:13Z",
   "notes": [
+    {
+      "t": "2026-12-28T12:14:13Z",
+      "text": "vodka-continued passes the crash rule for the first time: 0.04 crashes an hour on average over three checks, where the limit is 0.25. Its ray tracing slips back under the line, though: it now works for 67% of testers, down from 72%, and 70% is needed. It went from 137 to 182 RT-on PortWatch reports in half a day and stays second at 4 of 6, with 30.2 fps where the bar asks for 35."
+    },
     {
       "t": "2026-12-28T00:22:56Z",
       "text": "vodka-continued climbs to second place, at 4 of 6: it went from 39 to 136 RT-on PortWatch reports in half a day, and its ray tracing now passes, working for 72% of testers (70% needed). Its frame rate is what holds it back: 30.1 fps, where the bar asks for 35. Its crash rate (0.04 an hour so far) needs one more check. mandy is graded by its testers for the first time, on 27 reports: 4 of 6, but 28.2 fps, so it stays under 30 fps, where Darner (29.5 fps), Suspect (27.7) and tequila (recompdev) (27.2) now each pass every rule except the frame rate."
@@ -119,10 +123,6 @@
     {
       "t": "2026-12-16T18:20:00Z",
       "text": "Kelvaroq, taken down on 3 Dec, is back at a new repo (fablinoo/kelvaroq), but only to leave its sources behind: its developers announced on 16 Dec that they are ending the project and published its final version (0.3.1-test.46) there. Its testers' published sessions give frame rates with ray tracing on, so it returns from the RT-off-only list, but the slowest averaged 17.49 fps (RTX 4070 Laptop), so it is listed under 20 fps; with no more work planned, it should go inactive in two days."
-    },
-    {
-      "t": "2026-12-16T03:15:00Z",
-      "text": "yotikz (Kosko4578/yotikz) reaches 25 RT-on PortWatch reports and enters the standings at 2 of 6: 80% of its RT-on testers say the ray tracing works (lighting rated 0.84) and its crash rate passes (0.02 an hour over the last 3 checks). PortWatch publishes no frame rate with RT on, memory use or picture rating for it yet, so those rules are not known; its own README gives no frame rate with RT on either."
     }
   ],
   "entries": [
@@ -885,17 +885,17 @@
     {
       "name": "vcrr",
       "repo": "sh4rron/vcrr",
-      "checkedAt": "2026-12-24T00:26:07Z",
+      "checkedAt": "2026-12-28T12:14:42Z",
       "sourceUrl": "https://github.com/sh4rron/vcrr#where-it-stands",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
-      "medianFps": 26,
+      "medianFps": 25.3,
       "low1": null,
       "maxFrameMs": null,
       "vram": null,
       "ram": null,
       "rt": "partial",
-      "rtNote": "Its FAQ says hardware ray tracing is on automatically in its profiles on cards with DXR tier 1.1, and its newest figure is with DLSS Ray Reconstruction on (which works on ray-traced light) in the PS5 Pro preset; it does not say the lighting matches the console",
+      "rtNote": "Its FAQ says hardware ray tracing is on automatically in its profiles on cards with DXR tier 1.1, and the figure used is with DLSS Ray Reconstruction on (which works on ray-traced light) in the PS5 Pro preset; it does not say the lighting matches the console",
       "artefacts": null,
       "artefactNote": "Not described as a whole in the README; open issues report distant windows flickering at night on the PS5 Pro preset (v0.4.3) and blue outlines near water at night (v0.3.0)",
       "stability": null,
@@ -909,9 +909,10 @@
           "AMD"
         ]
       },
-      "skeptic": "Took 26 fps, the figure its README's status section states for v0.5.0 (24 Dec 2026): \"about 26 fps\" on its RTX 4060 Laptop with the PS5 Pro preset at 1440p, Ray Reconstruction on and no frame generation. It is the worst figure the README now gives for a current build: its table gives 27.9 to 29.9 fps for the same preset, a row that read 24.7 fps and then \"28 fps / 29.9 (best seconds)\" earlier the same evening, with its slowest windows and 99th-percentile frame times \"not measured yet\". It replaces v0.2.1's 28.8 fps, which came from a lighter profile (Series S at 1080p). Not used: \"30 fps++\" (v0.3.0) and \"35 fps++\" (v0.4.0), which are lower bounds with no measured figure. The figure is an average, not a median, over a run the README does not describe. No 1% low or longest frame is stated for this version, so both are left empty; no video memory or RAM use is measured for the run (8 GB is the card's size; its \"about 10 GB in the city\" of RAM is a general claim). Two testers' open issues report 15 to 25 fps on the maintainer's card model (v0.3.0) and about 15 fps on an RTX 5060 (v0.2.0); noted, not graded. RT counted as partial: it does not say the lighting matches the console. AMD is listed as tried because the README says a fix was checked live on an RX 6600. A README cannot make a build playable.",
-      "note": "Self-reported by the maintainer on one RTX 4060 Laptop (8 GB) with a Ryzen 7 8845HS under Windows, v0.5.0, PS5 Pro preset at 1440p with DLSS Ray Reconstruction (ray tracing on), rendered frames only. A LarpCity fork, on the To watch tab with 16 RT-on PortWatch reports (24 Dec); unverified.",
-      "fpsRt": "on"
+      "skeptic": "Took 25.3 fps, the low end of the 25.3 to 26.6 fps its README's table gives for v0.6.0 (read 28 Dec 2026): a drive through the city on its RTX 4060 Laptop with the PS5 Pro preset at 1440p, Ray Reconstruction on and no frame generation. It is an average, not a median. It replaces v0.5.0's \"about 26 fps\"; the README now says v0.5.1 ran the same drive at 22.9 to 23.0 fps, an older version, so not used. Also not used: 30.2 to 31.9 fps on the same drive without Ray Reconstruction, whose ray tracing state is not stated, and \"30 fps++\" (v0.3.0) and \"35 fps++\" (v0.4.0), which are lower bounds with no measured figure. 1% lows come from the worst 99th-percentile frame time stated for that drive, 55 ms (52 to 55). No longest frame is stated, and no video memory or RAM use is measured for the run (8 GB is the card's size). Two testers' open issues report 15 to 25 fps on the maintainer's card model (v0.3.0) and about 15 fps on an RTX 5060 (v0.2.0); noted, not graded. RT counted as partial: it does not say the lighting matches the console. AMD is listed as tried because the README says a fix was checked live on an RX 6600. A README cannot make a build playable.",
+      "note": "Self-reported by the maintainer on one RTX 4060 Laptop (8 GB) with a Ryzen 7 8845HS, v0.6.0, PS5 Pro preset at 1440p with DLSS Ray Reconstruction (ray tracing on), rendered frames only. A LarpCity fork, graded on its 28 RT-on PortWatch reports (28 Dec); these figures are a second evaluation and are unverified.",
+      "fpsRt": "on",
+      "p99Ms": 55
     },
     {
       "name": "miamiVice",
