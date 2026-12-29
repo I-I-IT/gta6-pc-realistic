@@ -76,12 +76,12 @@
   ],
   "observations": [
     {
-      "t": "2026-12-29T12:18:30Z",
-      "text": "The page was not refreshed by the 29 Dec, 12:08 UTC check and still shows the 00:08 data. PortWatch changed its data format since then: the frame rate update.py reads is now the raw median (testers' own PCs), which your rules never grade, and the adjusted one has a new name. PengVIn is playable at 6 of 6 either way (37.7 fps adjusted, 39.3 raw, 313 RT-on reports). See the new decision."
+      "t": "2026-12-29T14:27:32Z",
+      "text": "PortWatch changed its data format on 29 Dec, so the 12:08 UTC check was held back. With your OK the script now reads the adjusted median under its new name, and the page was refreshed at 14:27 UTC. PengVIn still playable at 6 of 6 (37.8 fps, 315 RT-on reports). You also removed the pinned News note of 18 Dec and added one for Linux (kernel 7.3 or later)."
     },
     {
-      "t": "2026-12-29T12:18:30Z",
-      "text": "What the check would have shown with the adjusted figures (tested on a copy, not published): mandy up to second at 4 of 6 (30.0 fps, ray tracing 80%, picture still under); vodka-continued 4 of 6 at 29.4 fps, so it leaves if the next check agrees; clancy-larp enters at 3 of 6; victory-bogdy down to 2 of 6 on its picture; Darner (28.4), tequila (recompdev) (28.8) and Suspect (27.9) stay under 30 fps; vcrr and kestrel-next fall under 25 RT-on reports and go to To watch; OceanDrive active again (2 of 6). New on PortWatch: WingVIn (4 reports)."
+      "t": "2026-12-29T14:27:32Z",
+      "text": "mandy up to second at 4 of 6: its ray tracing now passes at 76%, but it reads 29.8 fps; vodka-continued 4 of 6 at 29.4 fps. Both leave the standings if the next check is under 30 again. clancy-larp enters at 3 of 6 (40.3 fps adjusted, 75 reports), with a crash rate just under the limit (0.247 an hour). OceanDrive active again (2 of 6). kestrel-next falls under 25 reports and goes to To watch. New on PortWatch: WingVIn (4 reports). Estimated dates earlier: 40 fps with no crashes to 9 Jan, 60 fps to 4 Feb."
     },
     {
       "t": "2026-12-29T12:18:30Z",
@@ -303,7 +303,9 @@
       "since": "2026-12-29",
       "text": "PortWatch changed its data format between 00:08 and 12:08 UTC on 29 Dec. The frame rate update.py reads (fps) used to be the median adjusted to one reference PC; it is now the raw median of testers' own PCs, equal to its stats endpoint's figure for all 12 builds that have one. The adjusted median is now called refFps (and its range refFpsRange). Your rule of 26 Dec says the raw median is never graded and never used by the timeline or the hardware estimates, so the 12:08 check did not publish its results: they would have put Darner (30.0 raw, 28.4 adjusted) and tequila (recompdev) (30.0 raw, 28.8 adjusted) into the standings, shown mandy at 28.0 instead of 30.0, kept clancy-larp out, and moved ratcheted dates on raw figures. Until this is settled, the page stays on the 29 Dec, 00:08 UTC data. Tested on a copy of the script: reading the new name works, and PengVIn stays playable at 37.7 fps. One effect to know about: clancy-larp's two figures are far apart (39.8 adjusted, 26.5 raw), so it would enter the standings at 3 of 6 and move two estimated dates earlier (40 fps with no crashes from 13 to 9 Jan, 60 fps from 9 to 5 Feb).",
       "recommend": "Let update.py read refFps and refFpsRange when PortWatch gives them (two lines in grade_portwatch), then run the check again. It is a script change, so it needs your OK.",
-      "status": "open"
+      "status": "settled",
+      "settledAt": "2026-12-29T14:26:08Z",
+      "decided": "Yes (site owner, 29 Dec): update.py reads refFps and refFpsRange when PortWatch gives them."
     }
   ]
 }

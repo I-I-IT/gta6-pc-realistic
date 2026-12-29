@@ -437,9 +437,12 @@ def grade_portwatch(b, p99_ms=None, rt_stats=None, max_ms=None, cph_prev=None):
         return m, checks
 
     g = on.get("gta") or {}
-    med, vram, ram = num(on.get("fps")), num(g.get("vramGb")), num(g.get("ramGb"))
+    # Since 29 Dec 2026 PortWatch's "fps" is the raw median (testers' own PCs, never graded: see raw_fps) and the one
+    # adjusted to its reference PC is "refFps". Copies from before that have no "fpsMedian", and "fps" is the adjusted one.
+    med = num(on.get("refFps") if "fpsMedian" in on else on.get("fps"))
+    vram, ram = num(g.get("vramGb")), num(g.get("ramGb"))
     cph, render = num(on.get("crashesPerHour")), num(on.get("render"))
-    m.update(medianFps=med, fpsRt="on" if med is not None else None, low1=None, fpsRange=on.get("fpsRange"), vram=vram, ram=ram,
+    m.update(medianFps=med, fpsRt="on" if med is not None else None, low1=None, fpsRange=on.get("refFpsRange") or on.get("fpsRange"), vram=vram, ram=ram,
              crashesPerHour=cph, render=render,
              rtRating=stats_yes_share(rt_stats, "raytracing"), lightingRating=num(feats.get("lighting")))
     if med is None and (rt_stats or {}).get("fps"):
