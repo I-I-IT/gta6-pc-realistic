@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-28T12:14:13Z",
+  "lastCheck": "2026-12-29T00:16:22Z",
   "notes": [
+    {
+      "t": "2026-12-29T00:16:22Z",
+      "text": "mandy enters the standings at 3 of 6: its RT-on median rose from 28.4 to 30.6 fps in half a day, with two new versions out and 36 PortWatch reports. Its memory use and crash rate pass. Its ray tracing works for 69% of testers, one point short of the 70% needed, and its picture is rated 0.88 where 0.9 is needed. Darner (30.2 fps, failing only the frame rate rule) and tequila (recompdev) (30.3 fps, 4 of 6) read above 30 fps this time too; they enter if the next check agrees."
+    },
     {
       "t": "2026-12-28T12:14:13Z",
       "text": "vodka-continued passes the crash rule for the first time: 0.04 crashes an hour on average over three checks, where the limit is 0.25. Its ray tracing slips back under the line, though: it now works for 67% of testers, down from 72%, and 70% is needed. It went from 137 to 182 RT-on PortWatch reports in half a day and stays second at 4 of 6, with 30.2 fps where the bar asks for 35."
@@ -119,10 +123,6 @@
     {
       "t": "2026-12-16T21:35:00Z",
       "text": "victory-bogdy, whose GitHub repo was taken down by the 15 Dec notice, carries on at its developer's own repo on GTA HUB (ByBogdy/victory-bogdy), with new versions (V2.5.0 and a new launcher on 16 Dec) and its issue tracker there. That repo is now its git home, so its activity is read there and actiVIty's test, which now links to it, stays in the same row. It stays at 2 of 6 (28.0 fps median with RT on from its RT-on PortWatch reports, 0.76 crashes an hour over the last 3 checks, picture 0.85); V2.5.0's own figures do not state the ray tracing state and are not used."
-    },
-    {
-      "t": "2026-12-16T18:20:00Z",
-      "text": "Kelvaroq, taken down on 3 Dec, is back at a new repo (fablinoo/kelvaroq), but only to leave its sources behind: its developers announced on 16 Dec that they are ending the project and published its final version (0.3.1-test.46) there. Its testers' published sessions give frame rates with ray tracing on, so it returns from the RT-off-only list, but the slowest averaged 17.49 fps (RTX 4070 Laptop), so it is listed under 20 fps; with no more work planned, it should go inactive in two days."
     }
   ],
   "entries": [
@@ -266,7 +266,7 @@
     {
       "name": "Flint-VI",
       "repo": "VexFlint/Flint-VI",
-      "checkedAt": "2026-12-14T03:14:00Z",
+      "checkedAt": "2026-12-29T00:16:22Z",
       "sourceUrl": "https://github.com/VexFlint/Flint-VI/blob/16ea3bcb3d5f5488f3df740c3ec3be6ff3960ccb/README.md",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
@@ -287,8 +287,8 @@
           "AMD"
         ]
       },
-      "skeptic": "Took the low end of the ~43-46 fps open-world range and the stated 1% low of 33 fps that the README of 10 Dec (LarpCity v1.3.1-linux-rc.3 base; linked at that version) gives for its 4K supersampling mode with Series X ray tracing on and frame generation off (rendered at 1440p with FSR 4.1.2 Quality, at 97-100% GPU load). Its README since 12 Dec (after it moved to LarpCity's 11 Dec main as its new base) states no measured frame rate, so the figure is for the previous base and may not match today's build; it is kept as the last figure the project measured. Its README of 14 Dec, which adds a Light mode for 6 to 8 GB cards (Series S profile at 1080p), says only that the processor is the main limit, at about 20 to 30 fps on most hardware: a general claim with no card, scene or RT state, not a measurement, so it is not counted (noted as the likely floor; it suggests the 43 fps is optimistic). It supersedes the ~31-32 fps of an earlier version's README. Measured on the maintainer's one fast card, not a play session over time, and no worst frame time is stated. VRAM 11.2 GB is kept from the earlier README's RT-on mode at the same 1440p render, since later ones state no memory use. RT is counted as partial because the README named the Series X RT preset but did not say the lighting matches the console. 64 GB is installed RAM, not usage, so RAM is left empty. A README cannot make a build playable.",
-      "note": "Self-reported by the maintainer on one RX 9070 XT with a Ryzen 7 5700X3D under CachyOS Linux and Proton, Series X ray tracing on, frame generation off, 1440p render (FSR 4.1.2 Quality to 4K, shown at 1080p), open world, on its previous base (README of 10 Dec; the current one states no measured figures). Only a few PortWatch RT-on reports; unverified.",
+      "skeptic": "Took the low end of the ~43-46 fps open-world range and the stated 1% low of 33 fps that the README of 10 Dec (LarpCity v1.3.1-linux-rc.3 base; linked at that version) gives for its 4K supersampling mode with Series X ray tracing on and frame generation off (rendered at 1440p with FSR 4.1.2 Quality, at 97-100% GPU load). Its README since 12 Dec (after it moved to LarpCity's 11 Dec main as its new base) states no measured frame rate, so the figure is for the previous base and may not match today's build; it is kept as the last figure the project measured. Its README of 14 Dec, which adds a Light mode for 6 to 8 GB cards (Series S profile at 1080p), says only that the processor is the main limit, at about 20 to 30 fps on most hardware: a general claim with no card, scene or RT state, not a measurement, so it is not counted (noted as the likely floor; it suggests the 43 fps is optimistic). On 28 Dec 2026 it moved again, onto vodka-continued 1.1.3; its README (read 29 Dec) still states no measured frame rate, so the figure is now two bases old. It supersedes the ~31-32 fps of an earlier version's README. Measured on the maintainer's one fast card, not a play session over time, and no worst frame time is stated. VRAM 11.2 GB is kept from the earlier README's RT-on mode at the same 1440p render, since later ones state no memory use. RT is counted as partial because the README named the Series X RT preset but did not say the lighting matches the console. 64 GB is installed RAM, not usage, so RAM is left empty. A README cannot make a build playable.",
+      "note": "Self-reported by the maintainer on one RX 9070 XT with a Ryzen 7 5700X3D under CachyOS Linux and Proton, Series X ray tracing on, frame generation off, 1440p render (FSR 4.1.2 Quality to 4K, shown at 1080p), open world, on an earlier base (README of 10 Dec; it has changed base twice since, and the current README states no measured figures). Only a few PortWatch RT-on reports; unverified.",
       "fpsRt": "on"
     },
     {
@@ -496,7 +496,7 @@
     {
       "name": "Ravana",
       "repo": "iamsandakelum/ravana",
-      "checkedAt": "2026-12-27T12:15:15Z",
+      "checkedAt": "2026-12-29T00:16:22Z",
       "sourceUrl": "https://github.com/iamsandakelum/ravana#performance",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
@@ -517,8 +517,8 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took about 19 fps, the busiest tenth of the story on its reference laptop, not the city median of about 26 or the about 36 fps of light scenes. The README (27 Dec 2026) says these figures come from 97 minutes of play in a two-hour session with 0.9.0-beta3 (on 18 Dec it gave the same figures for 0.9.0-beta1), mostly in the city, with the Series S profile, DLSS Performance, ray tracing on the hardware and a 60 fps cap, menus and loading screens left out, so the figure is RT on; it replaces the 0.4.0-beta5 figures (about 21 fps in the busiest scenes) used since 13 Dec, from scenes the README says were less busy. 1% lows: the session's stated 1% low of 12.4 fps (the 27.8 in its run-panel illustration is not a measurement). RAM: took the 16 GB peak it states, not the usual 11 GB; 8 GB is the laptop GPU's size, not usage, and no VRAM use is stated. No longest frame is stated. It counts rendered frames only (frame generation does not count toward its goal). A README cannot make a build playable.",
-      "note": "Self-reported by the developer on one RTX 5070 Laptop GPU 8 GB with a Core i9-14900HX and 32 GB under Windows 11, version 0.9.0-beta3, Series S profile, DLSS Performance, hardware ray tracing on, 97 minutes of play without menus or loading screens. 12 RT-on PortWatch reports; unverified.",
+      "skeptic": "Took about 19 fps, the busiest tenth of the story on its reference laptop, not the city median of about 26 or the about 36 fps of light scenes. The README (read 29 Dec 2026) says these figures come from 97 minutes of play in a two-hour session with 0.9.0-beta4; it gave the same figures for beta1 on 18 Dec and for beta3 on 27 Dec, so they were probably not measured again, mostly in the city, with the Series S profile, DLSS Performance, ray tracing on the hardware and a 60 fps cap, menus and loading screens left out, so the figure is RT on; it replaces the 0.4.0-beta5 figures (about 21 fps in the busiest scenes) used since 13 Dec, from scenes the README says were less busy. 1% lows: the session's stated 1% low of 12.4 fps (the 27.8 in its run-panel illustration is not a measurement). RAM: took the 16 GB peak it states, not the usual 11 GB; 8 GB is the laptop GPU's size, not usage, and no VRAM use is stated. No longest frame is stated. It counts rendered frames only (frame generation does not count toward its goal). A README cannot make a build playable.",
+      "note": "Self-reported by the developer on one RTX 5070 Laptop GPU 8 GB with a Core i9-14900HX and 32 GB under Windows 11, version 0.9.0-beta4 by its README (the same figures as for beta1), Series S profile, DLSS Performance, hardware ray tracing on, 97 minutes of play without menus or loading screens. 12 RT-on PortWatch reports; unverified.",
       "fpsRt": "on",
       "maxFrameMs": null,
       "rtNote": "Its README's figures are with hardware ray tracing on (DXR 1.1 on the RT cores, Series S profile), which it says gives the game's own lighting instead of its estimated light; it does not say the result matches the console (it says that only of its slower software mode), so partial"
@@ -855,8 +855,8 @@
     {
       "name": "LarpRTX",
       "repo": "cixxwastaken/larp-rtx",
-      "checkedAt": "2026-12-28T00:22:56Z",
-      "sourceUrl": "https://github.com/cixxwastaken/larp-rtx/blob/larprtx-0.5/README.md",
+      "checkedAt": "2026-12-29T00:16:22Z",
+      "sourceUrl": "https://github.com/cixxwastaken/larp-rtx/blob/a400f71867c415142291a8bed8e3115c2c76e6e3/README.md",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
       "medianFps": 30.4,
@@ -878,8 +878,8 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took 30.4 fps and 23.4 fps 1% lows, the figures the README of its current line (0.5.x, read 28 Dec 2026) states with hardware ray tracing on and frame generation off: the median and 1% low of a 120-second open-world city run on an RTX 3070 8 GB with a Ryzen 5 7600, Series S preset, 1080p with DLSS Quality. With great caution: since 0.5.0 (24 Dec) LarpRTX is built on the code of a discontinued project, and this table came with that code. It is the one vodka published for its own v0.4.0, with the name changed, so nothing shows that LarpRTX 0.5.x was ever measured itself. It is used because it is the worst figure stated for this code. It replaces the 32.4 fps of LarpRTX 0.2.0, measured on the older LarpCity base that the project now calls legacy. Not used: 29.8 fps, a slice of the same run picked to compare two versions, and the higher prologue and interior figures. The 5.9 GB of video memory in another table is from another run, so VRAM is left empty. actiVIty's fair-test runs come from single cards and are shown, not graded. A README cannot make a build playable.",
-      "note": "Stated in the project's README for one PC (RTX 3070 8 GB, Ryzen 5 7600, Windows) at 1080p with DLSS Quality, hardware ray tracing on, rendered frames only. The table comes from the discontinued project LarpRTX is built on since 0.5.0, so it may not describe LarpRTX itself. Not on PortWatch; unverified.",
+      "skeptic": "Took 30.4 fps and 23.4 fps 1% lows, the figures the README of its current line (0.5.x) stated until 28 Dec 2026 (linked at that version) with hardware ray tracing on and frame generation off: the median and 1% low of a 120-second open-world city run on an RTX 3070 8 GB with a Ryzen 5 7600, Series S preset, 1080p with DLSS Quality. With great caution: since 0.5.0 (24 Dec) LarpRTX is built on the code of a discontinued project, and this table came with that code. It is the one vodka published for its own v0.4.0, with the name changed, so nothing shows that LarpRTX 0.5.x was ever measured itself. The project rewrote its README on 28 Dec and took the table out, so it states no frame rate today; the figure is kept only as the last one stated for this code. It replaces the 32.4 fps of LarpRTX 0.2.0, measured on the older LarpCity base that the project now calls legacy. Not used: 29.8 fps, a slice of the same run picked to compare two versions, and the higher prologue and interior figures. The 5.9 GB of video memory in another table is from another run, so VRAM is left empty. actiVIty's fair-test runs come from single cards and are shown, not graded. A README cannot make a build playable.",
+      "note": "Stated in the project's README until 28 Dec 2026 for one PC (RTX 3070 8 GB, Ryzen 5 7600, Windows) at 1080p with DLSS Quality, hardware ray tracing on, rendered frames only. The table comes from the discontinued project LarpRTX is built on since 0.5.0, so it may not describe LarpRTX itself. Not on PortWatch; unverified.",
       "fpsRt": "on"
     },
     {
@@ -1541,22 +1541,22 @@
       "aliases": [
         "VIctory Suspect"
       ],
-      "checkedAt": "2026-12-27T00:18:58Z",
+      "checkedAt": "2026-12-29T00:16:22Z",
       "sourceUrl": "https://github.com/DKSus17/Suspect/blob/main/TEST_RESULTS.md",
       "route": "Project's own test results (self-reported, unverified)",
       "stage": "In-game",
-      "medianFps": 22.2,
-      "low1": 17.8,
+      "medianFps": 19.51,
+      "low1": 7.33,
       "maxFrameMs": null,
       "vram": 12.1,
       "ram": null,
       "fpsRt": "on",
       "rt": "partial",
-      "rtNote": "Measured with ray tracing and Ray Reconstruction on, with the player's own settings; it does not say the lighting was compared with the console",
+      "rtNote": "Measured with ray tracing on; it does not say the lighting was compared with the console",
       "artefacts": null,
       "artefactNote": "Not rated; players report flickering tree shadows and banding on lit ground on version 2.0 (its issues)",
       "stability": null,
-      "stabilityNote": "No crash rate stated; its tester's sessions on 17 Dec all ended cleanly",
+      "stabilityNote": "No crash rate stated; players report a crash after about 9 minutes on 3.0.1 and a frame rate that halves after 15 (its issues, 28 Dec 2026)",
       "platforms": {
         "os": [
           "Windows"
@@ -1565,28 +1565,28 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took 22.2 fps, the slowest part its test page states for the current version (2.4.0) with ray tracing on: the night part of its test route at 1080p with DLSS Balanced and Ray Reconstruction, frame generation off, on an RTX 3070 8 GB with a Ryzen 5 5600X. It is the average of one run, not a median; the whole route averages 27.5 fps (25.5 with 2.3.0) and its day part 27.9. 1% lows: 17.8 fps over that route. This replaces 28.5 fps, an RTX 5070 Ti's slowest run on the first beta. VRAM: 12.1 GB, the worst stated, from the beta's runs on the 16 GB card; the 2.4.0 run used 6.6 GB on the 8 GB card. No worst frame is stated (the slowest frame in a thousand is about 68 ms), so none is recorded. A README cannot make a build playable.",
-      "note": "Self-reported by the project, unverified: 27.5 fps on average over its test route with ray tracing on, 22.2 fps in its night part, on an RTX 3070 8 GB at 1080p with DLSS Balanced (version 2.4.0)."
+      "skeptic": "Took 19.51 fps, the lower of the two sessions its test page (read 29 Dec 2026) states for version 3.1.0's Native engine with ray tracing on: seven benchmark flights with the Series X profile at 3840x2160 with DLSS Quality, no frame generation, on an RTX 3070 8 GB with a Ryzen 5 5600X. It is an average, not a median, and 4K is heavy for an 8 GB card. 1% lows: 7.33 fps, the worse of the same two sessions. It replaces 22.2 fps, the night part of 2.4.0's test route at 1080p. Not used: the Classic engine's 18.99 and 19.10 fps (1% lows 2.56 and 3.61), because the project says one of its two 3.1.0 sessions was not valid without saying which. No worst frame is recorded: the 84 ms it states is for places the game had already been through, and it says new places may still pause. VRAM: 12.1 GB, the worst stated, from the first beta's runs on a 16 GB card. A README cannot make a build playable.",
+      "note": "Self-reported by the project, unverified: 19.5 fps on average over seven benchmark flights with ray tracing on, on an RTX 3070 8 GB at 4K with DLSS Quality and the Series X profile (version 3.1.0, Native engine)."
     },
     {
       "name": "qfv",
       "repo": "lewisdoesstuff/qfv",
-      "checkedAt": "2026-12-27T00:18:58Z",
+      "checkedAt": "2026-12-29T00:16:22Z",
       "sourceUrl": "https://github.com/lewisdoesstuff/qfv/blob/main/CHANGELOG.md",
       "route": "Project's own changelog (self-reported, unverified)",
       "stage": "In-game",
-      "medianFps": 35.5,
-      "low1": 21.6,
+      "medianFps": 34.7,
+      "low1": 23.9,
       "maxFrameMs": 112,
       "vram": 13.87,
       "ram": null,
       "fpsRt": "on",
       "rt": "partial",
-      "rtNote": "Its v0.4.0 and v0.4.1 benchmarks are measured with hardware ray tracing on; it does not say the lighting was compared with the console",
+      "rtNote": "Its v0.4.0 to v0.4.2 benchmarks are measured with hardware ray tracing on; it does not say the lighting was compared with the console",
       "artefacts": null,
       "artefactNote": "Not rated; v0.4.0 says it fixes white flicker on trees at 1080p and abrupt detail changes, and that roads can stay coarse for a while on fast drives unless an optional setting is turned on",
       "stability": null,
-      "stabilityNote": "No crash rate stated; players report it stopping within seconds or minutes on an RTX 4070 Ti, an RTX 5070 Ti and an RTX 5060 laptop (its issues, 26 Dec 2026)",
+      "stabilityNote": "No crash rate stated; players report it stopping within seconds or minutes on several RTX cards with 0.4.0 and 0.4.1 (its issues, 26 and 27 Dec 2026); 0.4.2 says it fixes some of these",
       "platforms": {
         "os": [
           "Windows"
@@ -1595,8 +1595,8 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took 35.5 fps, the slowest ordinary scene its benchmark tables state with hardware ray tracing on: a static house scene at 4K output with DLSS Quality (28.1 ms, v0.4.0), on one PC (RTX 5070 Ti 16 GB, Ryzen 5 5600X, 32 GB). v0.4.1's street walk is a little faster (27.4 ms, about 36.5 fps) but ran at the lighter DLSS Performance setting. 1% lows: 21.6 fps, from the worse of two laps of v0.4.1's heavy city drive (99th percentile 46.4 ms; 1000 / 46.4), hardware ray tracing on, DLSS Performance, with an optional streaming setting on; the same table gives 31.2 and 35.0 ms for two easier scenes. Worst frame: 112 ms, the longest of that drive's scored laps (146 ms in v0.4.0). VRAM: 13.87 GB, that drive's highest use. The drive's median is not stated, so the median used here comes from an easier scene. Not used: two stress tests that take video memory away on purpose. 32 GB is the PC's RAM, not usage. A README cannot make a build playable.",
-      "note": "Self-reported by the developer: v0.4.0 and v0.4.1 benchmarks on one PC (RTX 5070 Ti 16 GB, Ryzen 5 5600X, 32 GB, Windows) at 4K output with DLSS, hardware ray tracing on, no frame generation mentioned; a Windows build with its own Vulkan renderer; unverified."
+      "skeptic": "Took 34.7 fps, the average its changelog (read 29 Dec 2026) states for v0.4.2 on its dense-city drive with hardware ray tracing on: 4K output with DLSS Performance on one PC (RTX 5070 Ti 16 GB, Ryzen 5 5600X). It is an average, taken because it is lower than the same run's median (28.3 ms, about 35.3 fps). It replaces 35.5 fps, an easier scene of v0.4.0; the drive is the project's heaviest scene, though at a lighter upscaling setting. 1% lows: 23.9 fps, from that run's 99th percentile (41.9 ms; 1000 / 41.9); the same table now gives v0.4.1 31.6 fps and 49.6 ms, an older version, so not used. The run had an optional streaming setting on, which is off by default. Worst frame: 112 ms, from v0.4.1's scored laps, kept because v0.4.2 states none. VRAM: 13.87 GB, v0.4.1's highest use; v0.4.2 says only that it uses about 0.15 GB less. Its 27.1 GB is memory reserved from Windows, not RAM in use, so RAM is left empty. A README cannot make a build playable.",
+      "note": "Self-reported by the developer: v0.4.2's benchmark on one PC (RTX 5070 Ti 16 GB, Ryzen 5 5600X, Windows) at 4K output with DLSS Performance, hardware ray tracing on; worst frame and VRAM from v0.4.1; a Windows build with its own Vulkan renderer; unverified."
     },
     {
       "name": "vodka-continued",

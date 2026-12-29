@@ -1,6 +1,6 @@
 {
   "about": "Hardware support tracks (site owner, 8 Dec 2026), kept by hand by the scheduled check from tracked projects' issues and pull requests (scripts/hw_watch.py finds leads). Plain-language summaries, repo links only, figures are the authors' or testers' own with their RT state. Never graded. See CLAUDE.md.",
-  "checkedAt": "2026-12-28T00:22:56Z",
+  "checkedAt": "2026-12-29T00:16:39Z",
   "reddit": {
     "reachable": false,
     "note": "Reddit is not read yet: the cloud check cannot reach it."
@@ -77,6 +77,78 @@
         "note": "Its README's own figure (v0.4.0, a 120-second open-world run on the Series S preset, 1080p from a 720p render, no frame generation; 1% lows 23.4 fps), unverified. A tester on the same card reports 18-26 fps on the heavier Series X preset with the RT state not stated."
       },
       "items": [
+        {
+          "date": "2026-12-28",
+          "project": "mandy",
+          "repo": "MandyFR/mandy",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "Version 2.2.4 holds less in video memory with its Windows-native engine, most of all on 8 GB cards. When the card is full, detail far away is lowered a little instead. The project gives no frame rate."
+        },
+        {
+          "date": "2026-12-28",
+          "project": "tequila (recompdev)",
+          "repo": "recompdev/tequila",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "Version 0.8.1 loses less video memory to holes on 8 to 12 GB cards in the Windows version, and textures Windows had pushed off the card come back once there is steady room. No frame rate stated."
+        },
+        {
+          "date": "2026-12-28",
+          "project": "Suspect",
+          "repo": "DKSus17/Suspect",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "Version 3.1.0 limits how much room textures out of sight may take, which should keep 8 GB cards from filling up. On its RTX 3070 the project reports about 19.5 fps with ray tracing on at 4K, up from about 16, and advises against FSR frame generation there: it slows the game a lot."
+        },
+        {
+          "date": "2026-12-28",
+          "project": "Darner",
+          "repo": "TrustNo1/Darner",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "On a full 8 GB card, room that has just been freed is now kept for five seconds for the next texture, instead of going back to Windows and being asked for again. That should mean fewer hitches; no frame rate given."
+        },
+        {
+          "date": "2026-12-28",
+          "project": "clancy-larp",
+          "repo": "ka1qux/clancy-larp",
+          "kind": "issue",
+          "number": 2144,
+          "state": "open",
+          "text": "On an RX 7600 8 GB, the game drops to 11 fps after some minutes on versions 3.1.0 and 3.1.1 and stays there until it is closed; before the update the same PC held 20 to 30 fps for hours. RT state not stated."
+        },
+        {
+          "date": "2026-12-28",
+          "project": "clancy-larp",
+          "repo": "ka1qux/clancy-larp",
+          "kind": "issue",
+          "number": 2069,
+          "state": "open",
+          "text": "On another RX 7600 8 GB with ray tracing on, version 3.0.0's native engine falls to about 5 fps after a few minutes, once Windows has moved part of the game's data off the card. Version 3.1.1 brings such data back sooner; nobody has confirmed yet that it cures this."
+        },
+        {
+          "date": "2026-12-28",
+          "project": "clancy-larp",
+          "repo": "ka1qux/clancy-larp",
+          "kind": "issue",
+          "number": 2134,
+          "state": "open",
+          "text": "On an RX 7600 8 GB, version 3.1.1 holds its 30 fps cap but draws rainbow-coloured blocks on fallen leaves and sometimes on skin. RT state not stated."
+        },
+        {
+          "date": "2026-12-28",
+          "project": "tequila (recompdev)",
+          "repo": "recompdev/tequila",
+          "kind": "pr",
+          "number": 292,
+          "state": "open",
+          "text": "Proposes keeping more of the world's shapes on 8 GB cards. Since 0.8.0 they go to the PC's slower memory while the card still has room, which on an RTX 3070 cost about half a millisecond a frame for every 100 MB moved."
+        },
         {
           "date": "2026-12-27",
           "project": "yotikz",
@@ -802,6 +874,33 @@
         "note": "A tester's report in its issues (v0.8.5, 1080p from a 720p FSR render, no frame generation): a 30 fps median capped at 30, 1% lows 9.8, over a session of about 9 hours without a crash, but textures take 20-40 seconds to sharpen and the phone can hang the game; RT state not stated; unverified. Before: MiniXS on an RTX 3060 Laptop 6 GB, a 27.0 fps median with RT off over about a minute, ending in a crash."
       },
       "items": [
+        {
+          "date": "2026-12-28",
+          "project": "Shiraz",
+          "repo": "2archiver/Shiraz",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "Version 3.8 makes the new native renderer start: in 3.7 the launcher did not find it. On a GTX 1650 4 GB, about 127 MB read in every frame now stay on the card, and shaders are made before play instead of during it. The usual renderer stays the default, and the project says the native one still needs a longer run on that card."
+        },
+        {
+          "date": "2026-12-28",
+          "project": "Shiraz",
+          "repo": "2archiver/Shiraz",
+          "kind": "issue",
+          "number": 2,
+          "state": "open",
+          "text": "On a GTX 1660 Ti 6 GB, a player finds version 3.7's native renderer much faster than the usual one, but it crashes, and the light is wrong with both. No frame rate given."
+        },
+        {
+          "date": "2026-12-28",
+          "project": "Suspect",
+          "repo": "DKSus17/Suspect",
+          "kind": "issue",
+          "number": 93,
+          "state": "open",
+          "text": "On a GTX 1660 Super 6 GB with the Series S settings, version 3.0.1's native engine runs at 24 to 35 fps without frame generation, then drops at once to 10 after about 15 minutes, until the game is started again. The player says ray tracing is on, though this card has no hardware for it."
+        },
         {
           "date": "2026-12-27",
           "project": "Shiraz",

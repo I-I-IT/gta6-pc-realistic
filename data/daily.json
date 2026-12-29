@@ -1,6 +1,166 @@
 {
   "days": [
     {
+      "date": "2026-12-29",
+      "coveredUntil": "2026-12-29T00:10:43Z",
+      "intro": "A day of releases for full graphics cards and native Windows engines. clancy-larp 3.0 ships a native engine, tequila (recompdev) 0.8 and mandy 2.2.3 and 2.2.4 improve theirs, Suspect 3.1.0 makes its own easier to set, and Shiraz 3.8 gets its new one to start. qfv 0.4.2, Vertex 3.3.2, PegasusVI 3.7.0, vcrr 0.6 and a new Darner version came out too. On the tracker, PengVIn is still the only playable build, at 6 of 6 on 318 RT-on PortWatch reports (38.1 fps median with RT on), its 1% lows resting on the site owner's verdict; no new release of it was seen. mandy enters the standings at 3 of 6 with 30.6 fps, and Darner and tequila (recompdev) follow if the next check agrees.",
+      "projects": [
+        {
+          "name": "clancy-larp",
+          "repo": "ka1qux/clancy-larp",
+          "improved": [
+            "3.0.0: the game can run as a Windows program of its own, with a new native engine beside the usual one.",
+            "3.1.0: when the graphics card stays too full, some textures wait in the PC's memory and come back later. Before, a frame could take 300 ms from then on.",
+            "3.1.1: on 8 GB cards, textures pushed off the card come back much sooner; until now only a restart brought them all back.",
+            "Also in 3.1.1: hair no longer glows in the sun, cars stay in reflections in full streets, and fog in the rain has no more rows of blue and purple lights on AMD cards. Intel's XeSS can be used on any card."
+          ]
+        },
+        {
+          "name": "tequila (recompdev)",
+          "repo": "recompdev/tequila",
+          "improved": [
+            "0.8.0: fewer stutters on the first drives, as more is prepared before play and textures arrive sooner. It accepts Radeon and Intel Arc cards for the first time, as early support: not every card works yet.",
+            "Also in 0.8.0: light from surrounding surfaces no longer flashes with DLSS, for example on shop shelves, cars and people show in reflections from farther away, and the game's warm yellow tint can be turned down.",
+            "0.8.1, hours later: the steadier light and the far reflections are now off unless chosen, the latter because they cost processor time. The steadier light leaves fewer trails behind cars when it is on.",
+            "Preparing shaders no longer stops at every start because of one that crashes the driver, and no longer fills the PC's memory.",
+            "On 8 to 12 GB cards, less video memory is lost to holes, and crowded places have more room before the game crashes."
+          ]
+        },
+        {
+          "name": "mandy",
+          "repo": "MandyFR/mandy",
+          "improved": [
+            "2.2.3: its native engine gets frame generation, with fewer long frames and less memory in use. No more dark boxes under street lamps, and full reflections at 4K no longer show stripes on NVIDIA cards.",
+            "Fewer crashes in the city, in missions and at the start.",
+            "2.2.4: the native engine holds less video memory, most of all on 8 GB cards. In it, lamps stay lit at night without ray tracing and the phone's screen is no longer black.",
+            "Cards without ray tracing no longer stop as the world loads, and a new button in the F1 panel tries settings in your own game and compares them."
+          ]
+        },
+        {
+          "name": "Suspect",
+          "repo": "DKSus17/Suspect",
+          "improved": [
+            "3.1.0: with the native engine, the project reports 21% more frames on average on its RTX 3070 at 4K with ray tracing on: about 19.5 fps, from 16.",
+            "Going back to places already seen no longer brings long stops: its longest frame there fell from 307 ms or more to 84 ms at most. New places may still pause.",
+            "Trees cast the shadow of their leaves, surfaces are sharper with DLSS or FSR, and a crash shortly after a teleport is fixed.",
+            "The native engine's options are now in the launcher, with a one-click PS5 Pro profile and a benchmark."
+          ]
+        },
+        {
+          "name": "qfv",
+          "repo": "lewisdoesstuff/qfv",
+          "improved": [
+            "0.4.2: on its heavy city drive with ray tracing on, the project reports 34.7 fps on average, up from 31.6, and shorter long frames (RTX 5070 Ti, with an optional setting on).",
+            "It starts on Windows 10, and on some PCs with an RTX 50 card and an Intel processor that ran at 1 to 5 fps before closing.",
+            "4K without upscaling no longer crashes at the start (24 GB cards advised), wide screens are fully supported, and menus have the right size below 4K.",
+            "Rain falls again, the weather no longer gets stuck, and phone photos are no longer black.",
+            "In its newest code, not released yet: less ghosting and a steadier pace with DLSS frame generation."
+          ]
+        },
+        {
+          "name": "Darner",
+          "repo": "TrustNo1/Darner",
+          "improved": [
+            "Version of 28 Dec: hair is finer with DLSS and no longer glows with the sun behind it, and reflections at 4K no longer break off along a line.",
+            "On a full 8 GB card, freed room is kept a moment for the next texture, which should mean fewer hitches.",
+            "Without ray tracing, light in rooms comes from the room instead of the sky.",
+            "New options: evenly spaced frames when the PC cannot hold the limit, aiming by moving a PlayStation pad, and silence while another window is in front."
+          ]
+        },
+        {
+          "name": "Shiraz",
+          "repo": "2archiver/Shiraz",
+          "improved": [
+            "3.8: the new native renderer now starts; in 3.7 the launcher could not find it. The usual one stays the default.",
+            "17 places where the game stopped itself or froze are guarded, 14 of them in both renderers.",
+            "Native prepares its shaders before play, which should mean fewer freezes on a first drive, and dark boxes at night are gone. The project says it still needs longer tests on a GTX 1650 and an RTX card."
+          ]
+        },
+        {
+          "name": "Vertex",
+          "repo": "git.gtahub.st/proneon/Vertex",
+          "improved": [
+            "3.3.2: a Console mode copies the Series S or Series X setup, resolution and ray tracing included. New installs start in it.",
+            "On NVIDIA cards, the game loads fewer textures when the card is really full, instead of slipping into slow memory.",
+            "Four causes of crashes are fixed, and the launcher no longer hangs on \"Saving\". It says driving can still stutter in the first minutes, and that AMD and Intel cards can still crash."
+          ]
+        },
+        {
+          "name": "vcrr",
+          "repo": "sh4rron/vcrr",
+          "improved": [
+            "0.6.0: the first start prepares about 10,000 shader sets instead of 99,000; the rest is made in the background. The project says minutes instead of hours.",
+            "It also reports 25 to 27 fps on its city drive with an RTX 4060 laptop, up from 23, and less reloading of textures on 8 GB cards."
+          ]
+        },
+        {
+          "name": "PegasusVI",
+          "repo": "HellzYeahh/PegasusVI",
+          "improved": [
+            "3.7.0: an optional step converts the game's textures ahead of time, so that the graphics card can load them itself. It needs extra disk space.",
+            "The launcher is redone. The project says dips at certain places are gone, without giving a frame rate."
+          ]
+        },
+        {
+          "name": "GIMZZY (4.7 update)",
+          "repo": "git.gtahub.st/gimzzy/GimzzyLarp",
+          "improved": [
+            "V6, its first update in a week: a new launcher and in-game menu, with your own changes kept apart from the presets.",
+            "Dark squares on sunny ground are fixed, by its notes not tried in the game yet. The frame counter now shows real and generated frames apart."
+          ]
+        },
+        {
+          "name": "RAFx NVIDIA",
+          "repo": "FaelSemW/Rafx-Nvidia",
+          "improved": [
+            "1.2.7 drops its replacement shaders and no longer leaves out draws or ray tracing work, so the picture should be closer to the console's, possibly at some cost in speed.",
+            "The blurry Series S picture is fixed, and the frame rate can go above 60 without speeding up the game."
+          ]
+        },
+        {
+          "name": "mothercore",
+          "repo": "motherforge/mothercore",
+          "improved": [
+            "0.4.4 is about Linux: fixes taken over from ReVIve for ray tracing on NVIDIA cards and for Radeon RX 9000 cards, keys that no longer react late, and upscaling and frame generation choices that are now followed."
+          ]
+        },
+        {
+          "name": "Vilocity",
+          "repo": "Voidopcode/Vilocity",
+          "improved": [
+            "In its newest code, not in a release yet: four picture fixes, among them steadier lamp and sun shadows and cleaner reflections with Ray Reconstruction.",
+            "More room and more checks against crashes, video memory given back when DLSS frame generation is turned off, and a gentler start after a crash.",
+            "On Linux, the picture is chosen to fit the card, as on Windows."
+          ]
+        },
+        {
+          "name": "Ravana",
+          "repo": "iamsandakelum/ravana",
+          "improved": [
+            "0.9.0-beta4: with the Series S profile and ray tracing on, the game stopped after about an hour and three quarters because a memory area filled up. That area is now larger.",
+            "Pool can be played with the mouse."
+          ]
+        },
+        {
+          "name": "Flint-VI",
+          "repo": "VexFlint/Flint-VI",
+          "improved": [
+            "Back after five days: its newest code moves onto vodka-continued 1.1.3, so earlier results may no longer apply. No frame rate is given."
+          ]
+        }
+      ],
+      "todo": [
+        "clancy-larp: on 3.1.0 and 3.1.1, an RX 7600 8 GB drops to 11 fps after some minutes and stays there, and another shows rainbow-coloured blocks on fallen leaves. On an RX 6600, the frame rate collapses when aiming with a sniper rifle.",
+        "tequila (recompdev): with 0.8.1, an RTX 3080 owner sees drops to 12 fps while textures load, and an RTX 5080 falls to 1 fps when its memory fills up.",
+        "Suspect: on 3.0.1, a GTX 1660 Super falls from 24 to 35 fps to 10 after about 15 minutes, until a restart. Whether 3.1.0 helps is not known yet.",
+        "Suspect: DLSS frame generation together with the Reverse ReBAR option halves the real frame rate on 3.0.1.",
+        "Shiraz: on a GTX 1660 Ti, version 3.7 crashes in its native renderer, and the light is wrong in both.",
+        "PegasusVI: shadow faults seen since 3.6.2 are still open.",
+        "vodka-continued: in the test version of 1.1.4, blood on characters breaks into squares with the native renderer.",
+        "mothercore: the graphics card stops responding on an RX 7900 XTX, among several such reports."
+      ]
+    },
+    {
       "date": "2026-12-28",
       "coveredUntil": "2026-12-28T00:15:38Z",
       "intro": "Native Windows engines keep spreading: Suspect 3.0 and kestrel-next 0.40 now ship one, both based on Darner's work, and vodka-continued 1.1.2 and VIctory-MA add one as an experiment. Darner, clancy-larp 2.2.0, yotikz (four versions), Vilocity 1.1.0, Vertex 3.3.1, PegasusVI 3.6.2 and LarpCity 1.4.0 came out too. On the tracker, PengVIn is still the only playable build, at 6 of 6 on 297 RT-on PortWatch reports (37.1 fps median with RT on), its 1% lows resting on the site owner's verdict; no new version of it was seen. vodka-continued climbs to second place in a day: 4 of 6 on 136 reports, at 30.1 fps. mandy is graded by its testers for the first time, at 4 of 6 but 28.2 fps, under the 30 the standings need.",
@@ -1132,71 +1292,6 @@
         "JAXE: the graphics card is removed when firing a gun on an RX 6950 XT, crashes in the loading screen, fps drops, and glitches with FSR frame generation.",
         "funk-larp: v1.6.0 crashes while preparing shaders on an RX 6750 XT, and trees still pop in while streaming.",
         "kestrel-next: crashes when starting after idling at the main menu, and after switching quality presets a few times."
-      ]
-    },
-    {
-      "date": "2026-12-15",
-      "coveredUntil": "2026-12-15T00:11:12Z",
-      "intro": "ReVIve (VictoryX) merged 16 changes, most of them fixes brought over from LarpCity's v1.4 test build, larp-amd and Ravana: diagonal black blocks over textures and wrong shader results on RX 9000 cards, hangs on NVIDIA cards under Linux, and updates that failed on a second drive. MiniXS made v2.2.0 its stable release and followed with v2.2.1, aimed at video memory that creeps up over long sessions. DarlingLucia's v2.4.9 and v2.4.10 cut waits between the game's threads. vodka pushed three releases (v0.7.1 to v0.7.3) straight to its main branch: smoke and other particles stop blinking, a faster shader path the authors measure at 8 to 15% more fps in the prologue (preliminary), and a fix in v0.7.3 for dark squares that v0.7.2 drew on RTX 40 cards; testers of v0.7.3 report higher processor load and more hitches. mothercore's v0.3.0, also pushed directly, aims at a GPU crash and at shader loops that could run away. On the tracker, mothercore still heads the standings at 3 of 6 (claimed, on actiVIty's fair test), and the best builds graded by PortWatch's testers stay at 3 of 6.",
-      "projects": [
-        {
-          "name": "ReVIve (VictoryX)",
-          "repo": "VictoryX-dev/VictoryX",
-          "improved": [
-            "On RX 9000 cards (RDNA 4), the diagonal black blocks that could appear over textures after an earlier change should be gone, and four errors in how the console's shaders run on these cards are fixed, which could give wrong results in some effects. The shader cache rebuilds once.",
-            "On NVIDIA cards under Linux (Proton), hangs caused by reading textures before they were ready are avoided (brought over from LarpCity); Windows and AMD cards are unchanged by default.",
-            "Picture and stability fixes from LarpCity's v1.4 test build and from Ravana: shadow and ray-tracing shader corrections, streamed textures no longer swapped for incomplete ones (fewer blurry or missing detail levels), tiled lighting that now covers super-ultrawide and 5K-8K screens, the lighter DLSS preset by default on RTX 20 and 30 cards, and guards against missing or out-of-range draw data that could crash the game.",
-            "Speed work: frames are handed to the card in smaller, earlier batches, mesh shaders produce only the geometry they need, some memory copies are faster, and the world's pipelines stay loaded to avoid stalls when entering it. The authors report no frame-rate loss on AMD or NVIDIA but state no gain in play. Pipeline pre-building is faster and leaves the PC responsive.",
-            "Updates now install on a second drive (such as D: or E:); they used to fail with a Windows Installer access error."
-          ]
-        },
-        {
-          "name": "vodka",
-          "repo": "skuza-oss/vodka",
-          "improved": [
-            "v0.7.1: smoke plumes and other particles no longer blink or show the wrong texture on cards that run shaders 32 lanes wide (NVIDIA and many Radeons); a possible GPU hang in a decal shader is avoided, cloud textures are laid out correctly, and exposure flashes, coloured dots near waterlines and bright fringes on water at night are targeted.",
-            "v0.7.1 on Radeon: the car-glass shader is skipped on RX 6000 cards to avoid a driver hang near the end of startup (car windows may look dark or flicker there instead), and lighting maths is more conservative on Radeon; other fixes aimed at Radeon hangs are opt-in or not yet checked on the cards.",
-            "v0.7.2 speeds up shaders (resources bound directly, fewer barriers, lighter shadow shaders) and shares memory between command lists. The authors report 8 to 15% more fps in the prologue on an RTX 3070 with hardware ray tracing, but call it preliminary: the picture was not confirmed to match and peak RAM use about doubled in those runs.",
-            "v0.7.2 lets nearby textures drop detail when video memory runs out instead of overflowing, frees spare memory sooner on PCs with 16 GB of RAM or less, and keeps ray-tracing data alive while the card still uses it, aimed at crashes reported on an RX 7900 XTX.",
-            "v0.7.3 removes the dark 16x16 squares that v0.7.2 drew on RTX 40 cards without rebuilding the shader cache, and targets stutter while driving (texture decompression twice as fast, more streaming workers on 6-core processors) and audio stalls; the authors report 4.4% more fps in heavy scenes and 14% shorter worst frame times than v0.7.2 on a Ryzen 5 7600 with an RTX 3070.",
-            "Keys no longer stay stuck after closing the F10 menu or a brief loss of focus, Reload and Ctrl are no longer confused, and the vehicle radial wheel works from the keyboard. Linux gets a desktop launcher (Proton or Wine) with shader preparation, the same launcher as on Windows from v0.7.3.",
-            "Also: an experimental DLSS 5 Neural Rendering option, off by default and costing fps and video memory (RTX 50 in v0.7.2, every RTX card in v0.7.3), and a redesigned launcher with guided setup, save backups and crash recovery tips; translations, CI and the sponsor button do not affect play."
-          ]
-        },
-        {
-          "name": "MiniXS",
-          "repo": "Androtim/MiniXS",
-          "improved": [
-            "v2.2.0 is now the stable release that the launcher updates to, after a test round on several Radeon and GeForce cards; it includes a fix for shadows drawn as blocks on NVIDIA cards.",
-            "v2.2.1 aims to stop video memory creeping up over long sessions by clearing slots that still point at freed textures, and lets the game's own threads go first when texture streaming is busy on 6-core processors, which may reduce hitches there. No measured gain is stated.",
-            "Community files and a check for empty issue reports; they do not affect play."
-          ]
-        },
-        {
-          "name": "DarlingLucia",
-          "repo": "Praisser/DarlingLucia",
-          "improved": [
-            "v2.4.9 and v2.4.10 cut the time the game's threads spend waiting on each other when binding resources and recording ray-tracing work, keep the list of warm pipelines between runs for quicker later starts, and add a safeguard for a shadow shader on NVIDIA drivers 621 and newer. The author gives no figure for these two versions.",
-            "Per its v2.4.9 notes, the launcher's Auto profile now turns ray tracing on for every card, DLSS Ray Reconstruction is installed with DLSS, and DualShock 4 and DualSense pads work without extra setup."
-          ]
-        },
-        {
-          "name": "mothercore",
-          "repo": "motherforge/mothercore",
-          "improved": [
-            "v0.3.0 and its v0.3.1 test builds: a GPU crash (the card being removed) and a hang in the shader that draws decals should be avoided, and shader loops that could run away on cards running 32 lanes wide are fixed; the safety cap that cut long shader loops short is gone from release builds, so effects are no longer stopped early.",
-            "Speed work: fewer redundant GPU barriers, cached texture bindings, lighter ray-tracing updates and faster draw recording on the processor; it also changes how ray-traced see-through surfaces such as foliage are rebuilt (all within the frame, no longer spread out) and where loaded texture detail levels are kept. No measured gain in play is stated for these changes.",
-            "A diagnostics switch that skipped drawing some pipelines no longer works in release builds, so every frame is drawn in full; version bumps, documentation and verification notes do not affect play."
-          ]
-        }
-      ],
-      "todo": [
-        "vodka: on v0.7.3, testers report much higher processor load with hitches of up to about 90 ms while frames are prepared, steady micro-stutter with DLSS and frame generation, rain drops missing in hurricanes since v0.7.2, and GPU crashes on an RX 9060 XT parked in the city and on an RX 9070 XT in a late-story cutscene.",
-        "larp-amd: on amd-4.7.3, GPU crashes on RX 6700 XT and RX 6800 cards minutes after entering the world or at a fixed spot in a mission, a crash after about an hour every time on an RX 7900 XT, and faces deforming again on an RX 9070 XT under Linux.",
-        "victory-bogdy: on V2.3.0, broken shadows and shadow-covered textures, frequent GPU crashes on an RTX 4060 8 GB, and crashes in a mission and in a pay-and-spray.",
-        "mothercore: more reports of the graphics card being removed (a GPU crash) during play, and a shader problem.",
-        "SHADDER: about 6 fps on an RX 6750 XT, and textures staying blurry while driving on an RTX 4060 8 GB.",
-        "ReVIve: the game still gets stuck on a grey screen when opening the map, and some images show broken."
       ]
     }
   ]
