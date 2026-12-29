@@ -562,14 +562,16 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
   function dailyHtml(){
     if(!DY||!DY.days||!DY.days.length)return '';
     var days=DY.days.slice(0,7);
-    return '<section><div class="head"><h2>Daily summary</h2><span class="label">From each project\'s merged PRs and issues, once a day</span></div>'+days.map(function(d,i){
+    return '<section><div class="head"><h2>Daily summary</h2><span class="label">What each day changed, written just after midnight UTC</span></div>'+days.map(function(d,i){
       var projs=(d.projects||[]).map(function(p){return '<li><strong>'+esc(p.name)+'</strong> '+(p.repo?'<span class="muted">'+repo(p.repo)+'</span> ':'')+
         (p.improved&&p.improved.length?'<ul>'+p.improved.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':'<span class="muted">No notable improvement.</span>')+'</li>';}).join('');
-      var todo=(d.todo||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
+      function lis(a){return (a||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');}
+      var areas=lis(d.areas),todo=lis(d.todo);   // areas: general work left (site owner, 29 Dec 2026); older entries have none
       return '<details class="fold"'+(i===0?' open':'')+'><summary>'+esc(day(d.date+'T12:00:00Z'))+'</summary>'+
         (d.intro?'<p class="lede">'+esc(d.intro)+'</p>':'')+'<h3>Improved</h3><ul class="lede">'+(projs||'<li class="muted">Nothing notable.</li>')+'</ul>'+
-        '<h3>Still to work on</h3><ul class="lede">'+(todo||'<li class="muted">Nothing listed.</li>')+'</ul></details>';}).join('')+
-      '<p class="muted">Read from public pull requests and issues. Open pull requests are proposals, not improvements. Performance figures are the authors\' own.</p></section>';
+        '<h3>What is left to improve</h3>'+(areas?'<p class="muted">In general</p><ul class="lede">'+areas+'</ul>'+(todo?'<p class="muted">Problems players report</p>':''):'')+
+        (todo||!areas?'<ul class="lede">'+(todo||'<li class="muted">Nothing listed.</li>')+'</ul>':'')+'</details>';}).join('')+
+      '<p class="muted">Read from public pull requests, commits and issues, and from testers\' reports. Open pull requests are proposals, not improvements. Performance figures under Improved are the authors\' own.</p></section>';
   }
   function changelogHtml(){
     if(!CL.length)return '';

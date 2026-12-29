@@ -90,6 +90,10 @@
     {
       "t": "2026-12-29T14:40:29Z",
       "text": "At your request, Stage 9 on the timeline now says \"barely any crashes\" instead of \"no crashes\" (at most 1 every 10 hours, as before), and the timeline judges crashes on the average of the last 3 checks, like the crash rule. No date or milestone changed; PengVIn averages 0.093 an hour."
+    },
+    {
+      "t": "2026-12-29T14:58:00Z",
+      "text": "At your request, the daily summary is now about the day before and dated that day (the older entries were re-dated to match), keeps to improvements a player would notice, and lists general areas to work on besides bugs. The entry for 28 Dec was rewritten that way; the next check after midnight UTC writes the one for 29 Dec."
     }
   ],
   "decisions": [
@@ -217,7 +221,7 @@
     },
     {
       "since": "2026-12-19",
-      "text": "scripts/daily_input.py stops with an error when a top project's repo is not an owner/name address: today PengVIn's Radicle address (rad:...), so the daily summary's input could not be collected as is. This run wrapped the script so it read PengVIn's GTA HUB copy (the link you chose for its row) and left the script unchanged; every daily run will need that while PengVIn is in the top 8. Update 27 Dec: still needed on every daily run; Darner's and coroq's homes also have to be given by hand.",
+      "text": "scripts/daily_input.py stops with an error when a top project's repo is not an owner/name address: today PengVIn's Radicle address (rad:...), so the daily summary's input could not be collected as is. This run wrapped the script so it read PengVIn's GTA HUB copy (the link you chose for its row) and left the script unchanged; every daily run will need that while PengVIn is in the top 8. Update 27 Dec: still needed on every daily run; Darner's and coroq's homes also have to be given by hand. Update 29 Dec: the script also finds nothing for mandy, second in the standings, because it reads mandy's dead address (clearfieldswimming.com) instead of its GitHub copy. Until this is fixed, each daily run reads both projects by hand.",
       "recommend": "Let daily_input.py use a project's GTA HUB link or gitUrls when its repo is not owner/name, and skip it if it has none. It is a script change, so it needs your OK.",
       "status": "open"
     },
