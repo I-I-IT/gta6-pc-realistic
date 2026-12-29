@@ -13,6 +13,7 @@ import math, datetime
 
 DAY = 86400.0
 MIN_REPORTS = 25                  # site owner (1 Dec): only builds with 25+ RT-on reports feed the estimates
+CRASH_RUNS = 3           # checks averaged for a crash rate; same as STABILITY_RUNS in update.py
 WINDOW_DAYS = 4          # trend window
 MARGIN = 1.5             # +50% on every raw estimate
 CONVERGE_DAYS = 7        # extra time for one build to combine several achievements
@@ -76,7 +77,7 @@ MILESTONES = [
     {"id": "playable", "lane": "Bar", "name": "Playable by this site's rules", "rule": "One build passes all six rules",
      "cond": [("fps", ">=", 35), ("rt", ">=", 0.7), ("lighting", ">=", 0.8), ("render", ">=", 0.9), ("crash", "<=", 0.25)],
      "extra": "Also needs 1% lows of 25 fps, 16 GB VRAM and 32 GB RAM in the same build.", "credit": None},
-    {"id": "stage-9", "lane": "Stage", "name": "Stage 9: Perfect experience", "rule": "One build: 40+ fps, no crashes, console-like picture with RT",
+    {"id": "stage-9", "lane": "Stage", "name": "Stage 9: Perfect experience", "rule": "One build: 40+ fps, barely any crashes, console-like picture with RT",
      "cond": [("fps", ">=", 40), ("crash", "<=", 0.1), ("rt", ">=", 0.8), ("lighting", ">=", 0.8), ("render", ">=", 0.9)], "credit": 24},
     {"id": "speed-6", "lane": "Speed", "name": "Speed 6: Ultra-fast", "rule": "60 fps or more with RT on",
      "cond": [("fps", ">=", 60)], "credit": 8},
@@ -103,6 +104,12 @@ def meets(v, op, x):
     return v is not None and (v >= x if op == ">=" else v <= x)
 
 
+def steady_crash(m):
+    """Crashes per hour as the crash rule judges them (site owner, 29 Dec 2026): the average of the last 3 checks,
+    None until there are 3."""
+    return m.get("crashesPerHourAvg") if (m.get("crashRuns") or 0) >= CRASH_RUNS else None
+
+
 def samples(projects):
     """Per-project RT-on measurement sets usable for the timeline."""
     out = []
@@ -115,7 +122,7 @@ def samples(projects):
                 rt_known = ev["checks"]["rt"]["state"] != "unknown"
                 out.append({"name": p["name"], "fps": m.get("medianFps"), "render": m.get("render"),
                             "lighting": m.get("lightingRating"), "rt": m.get("rtRating") if rt_known else None,
-                            "crash": m.get("crashesPerHour")})
+                            "crash": steady_crash(m)})
             elif ev["source"] in ("manual", "buildwatch") and ev["checks"]["rt"]["state"] == "pass":
                 out.append({"name": p["name"], "fps": m.get("medianFps"), "render": None, "lighting": None,
                             "rt": None, "crash": None})
