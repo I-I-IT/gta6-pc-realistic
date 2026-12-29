@@ -74,7 +74,20 @@
       "text": "Nothing is playable yet: mothercore leads at 3 of 6, claimed on actiVIty's fair test alone; the day's biggest change is victory-bogdy, the first build whose testers reach 30 fps with RT on (30.2 fps median, 55 reports), still 3 of 6.\n\nToday:\n- Best builds graded by PortWatch's testers, all at 3 of 6: victory-bogdy (30.2 fps median with RT on, the timeline's 'Console-like' step; a note was written), vodka (27.1, 484 RT-on reports), larp-amd (26.1), ReVIve (25.3), DarlingLucia (23.8). 35 fps is still out of reach.\n- MiniXS ended: its developers made the repo private and stopped work, so it left the standings (it was at 3 of 6).\n- Project-Kovak's repo vanished (no takedown notice); its code goes on in another developer's new repo (not merged). SHADDER (3 of 6) went inactive.\n- larp-amd was out for 12 hours (no push in 48 h) and came back with a new version; it may drop again tonight (see below).\n- ReVIve flipped on PortWatch's weighted lighting (0.71, then 0.91 tonight with no new report) and is 3 of 6 again. LarpCity fell to 2 of 6 at 0.253 crashes an hour (limit 0.25).\n- yotikz arrived on To watch at 5 of 6 (provisional), now 1 of 6 after PortWatch dropped its memory and picture figures. New: velox (LarpCity fork, 1 report), Omega-VI (under 20 fps).\n- Hardware tab: Vodka Legacy read at your request; GTX 10 cards reach the world at 9-22 fps.\n- The daily summary now counts direct commits (your change).\n\nNeeds your input:\n- 5 BuildWatch tests always pending: match them by BuildWatch's name. Recommend yes.\n- 4 addresses outside GitHub never pass the activity check: skip them there; keep or drop OceanDrive, or allow oceanport.site.\n- Claimed builds leading (mothercore): apply PortWatch's and README fails to actiVIty-graded builds. Recommend yes.\n- Feature ratings for builds PortWatch publishes with RT on swing (ReVIve, yotikz): read them from the stats endpoint. Recommend yes.\n- larp-amd will drop tonight although updated today: remember when a new commit is first seen. Recommend yes.\n- BuildWatch sometimes serves a check page: let update.py retry. Recommend yes.\n- Project-Kovak's new repo: keep it separate unless you know it is the same project.\n- Gimmzy and GIMZZY (4.7 update) look like one build: merge if you confirm.\n- Returns to the standings flip: use the two-run wait for those notes too.\n- Proposals on hold: start with a log of repos already read.\n\nCould not do: OceanDrive's site and the DNS-over-HTTPS resolvers were refused by this session's network all day; 4 repos' activity was never checked (kept in); BuildWatch served a page without data on some tries (no new tests missed)."
     }
   ],
-  "observations": [],
+  "observations": [
+    {
+      "t": "2026-12-29T12:18:30Z",
+      "text": "The page was not refreshed by the 29 Dec, 12:08 UTC check and still shows the 00:08 data. PortWatch changed its data format since then: the frame rate update.py reads is now the raw median (testers' own PCs), which your rules never grade, and the adjusted one has a new name. PengVIn is playable at 6 of 6 either way (37.7 fps adjusted, 39.3 raw, 313 RT-on reports). See the new decision."
+    },
+    {
+      "t": "2026-12-29T12:18:30Z",
+      "text": "What the check would have shown with the adjusted figures (tested on a copy, not published): mandy up to second at 4 of 6 (30.0 fps, ray tracing 80%, picture still under); vodka-continued 4 of 6 at 29.4 fps, so it leaves if the next check agrees; clancy-larp enters at 3 of 6; victory-bogdy down to 2 of 6 on its picture; Darner (28.4), tequila (recompdev) (28.8) and Suspect (27.9) stay under 30 fps; vcrr and kestrel-next fall under 25 RT-on reports and go to To watch; OceanDrive active again (2 of 6). New on PortWatch: WingVIn (4 reports)."
+    },
+    {
+      "t": "2026-12-29T12:18:30Z",
+      "text": "Projects read: Ravana 1.0.0 gives the same figures as its 0.9.0 betas; Suspect 3.1.1 gives 20.1 fps from one run, so its entry keeps the lower 19.5. New releases with no new RT-on frame rate found: tequila (recompdev) 0.8.2, clancy-larp 3.1.3. RAFx NVIDIA took back its experimental 1.2.7 changes. No new takedowns or Fluxer posts. Not reachable from here: codefloe.com (vodka-continued) and Radicle (WingVIn, PengVIn, Darner's official repo)."
+    }
+  ],
   "decisions": [
     {
       "since": "2026-12-14",
@@ -284,6 +297,12 @@
       "since": "2026-12-29",
       "text": "mandy's README now names git.getmandy.ch as its home, for releases and contributions. The home you gave on 5 Dec, clearfieldswimming.com, answers 'page not found' (one try, 29 Dec, 00:14 UTC), and its row still links there as the official repo. This session's network refuses git.getmandy.ch, so the new address was not opened; the row's GitHub copy is up and its activity is read there.",
       "recommend": "Name git.getmandy.ch as mandy's official home, so the next check replaces the dead link, and allow the host in this environment's network settings.",
+      "status": "open"
+    },
+    {
+      "since": "2026-12-29",
+      "text": "PortWatch changed its data format between 00:08 and 12:08 UTC on 29 Dec. The frame rate update.py reads (fps) used to be the median adjusted to one reference PC; it is now the raw median of testers' own PCs, equal to its stats endpoint's figure for all 12 builds that have one. The adjusted median is now called refFps (and its range refFpsRange). Your rule of 26 Dec says the raw median is never graded and never used by the timeline or the hardware estimates, so the 12:08 check did not publish its results: they would have put Darner (30.0 raw, 28.4 adjusted) and tequila (recompdev) (30.0 raw, 28.8 adjusted) into the standings, shown mandy at 28.0 instead of 30.0, kept clancy-larp out, and moved ratcheted dates on raw figures. Until this is settled, the page stays on the 29 Dec, 00:08 UTC data. Tested on a copy of the script: reading the new name works, and PengVIn stays playable at 37.7 fps. One effect to know about: clancy-larp's two figures are far apart (39.8 adjusted, 26.5 raw), so it would enter the standings at 3 of 6 and move two estimated dates earlier (40 fps with no crashes from 13 to 9 Jan, 60 fps from 9 to 5 Feb).",
+      "recommend": "Let update.py read refFps and refFpsRange when PortWatch gives them (two lines in grade_portwatch), then run the check again. It is a script change, so it needs your OK.",
       "status": "open"
     }
   ]
