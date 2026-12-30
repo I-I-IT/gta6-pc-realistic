@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-30T00:19:30Z",
+  "lastCheck": "2026-12-30T12:15:17Z",
   "notes": [
+    {
+      "t": "2026-12-30T12:15:17Z",
+      "text": "tequila (recompdev) enters the standings in second place, at 4 of 6. Its RT-on median has been above 30 fps for two checks in a row (31.1 fps now, on 108 PortWatch reports), and version 1.0.0 came out last night. Its ray tracing works for 78% of testers, and its memory use and crash rate pass. It still lacks speed (35 fps needed) and picture quality (0.86 on average, 0.9 needed). PengVIn stays the only playable build, at 37.1 fps. victory-bogdy (29.6 fps) and clancy-larp (29.2) have slipped under 30 fps and leave the standings if the next check agrees; coroq (30.1) and mandy (30.0) enter if it does."
+    },
     {
       "t": "2026-12-30T00:19:30Z",
       "text": "Two builds slip and one leaves. vodka-continued drops to 3 of 6: actiVIty rated its picture for the first time, at 76 out of 100, which brings its average to 0.85 where 0.9 is needed. clancy-larp drops to 2 of 6: it now crashes 0.30 times an hour on average, over the limit of 0.25, and its RT-on median went from 40.3 to 33.7 fps. mandy leaves the standings after a second check under 30 fps (29.5). PengVIn is still the only playable build, at 38 fps."
@@ -119,10 +123,6 @@
     {
       "t": "2026-12-17T12:15:00Z",
       "text": "Kelvaroq (fablinoo/kelvaroq, 50 RT-on PortWatch reports) passes the ray tracing rule for the first time: 71% of its RT-on testers say the ray tracing works (70% needed), lighting rated 0.90. It is back at 4 of 6, level with DarlingLucia and Gimmzy; its frame rate (21.2 fps median with RT on, needs 35) and crash rate (0.27 an hour over the last 3 checks, limit 0.25) fail. Its developers ended the project on 16 Dec, so no new versions are expected."
-    },
-    {
-      "t": "2026-12-17T03:15:00Z",
-      "text": "DarlingLucia (Praisser/DarlingLucia, 35 RT-on PortWatch reports) has headed the standings for two checks in a row, at 4 of 6: 73% of its RT-on testers say the ray tracing works (lighting rated 0.93), it uses 13 GB of VRAM and 10 GB of RAM, and its crash rate passes (0.17 an hour over the last 3 checks). It fails on frame rate (25.3 fps median with RT on, needs 35) and picture (0.88, needs 0.9). Kelvaroq joins it at 4 of 6 as its crash rate, graded for the first time over 3 checks, passes (0.177 an hour); its frame rate (21.8 fps median with RT on) and ray tracing (69%, needs 70%) fail."
     }
   ],
   "entries": [
@@ -237,7 +237,7 @@
     {
       "name": "VIvidia",
       "repo": "RedLightDOWN/VIvidia",
-      "checkedAt": "2026-12-17T09:30:00Z",
+      "checkedAt": "2026-12-30T12:15:17Z",
       "sourceUrl": "https://github.com/RedLightDOWN/VIvidia/blob/main/docs/findings.md",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
@@ -259,8 +259,8 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Kept the slowest stated frame rate with RT on: 35.0 rendered fps in the heaviest city scenes (up to 11,955 draws per frame) from the 8-9 Dec benchmark that docs/findings.md still lists, rather than 37.0 or the 41-48 of standard scenes. That run was on one RTX 4090, the fastest consumer card, at 2560x1440 from a 1488x832 render (DLSS Balanced) with 2x frame generation on; the 70-74 fps output with generated frames is not used. The new benchmarks of 17 Dec (README and docs/findings.md, read 17 Dec) on the same RTX 4090 with an i9-13900K, RT on, rendered fps before frame generation, measure lighter scenes (about 6,800-7,500 draws per frame) in a 75-second automated circling run: 36.2 to 41.7 fps on average (worst run 36.21 average, 36.70 median, 30.8 fps at its 10th percentile); they do not cover the heaviest city scenes, so they do not replace the older, lower figure. Bench scenes, not a play session. No 1% low or worst frame time stated (a 13.5-minute city drive reports no hitches but gives no frame rates). 24 GB is the card's size, not usage, so VRAM is left empty; 32 GB of RAM is a stated requirement, not usage. A README cannot make a build playable.",
-      "note": "Self-reported by the developer on one RTX 4090 under Windows, RT on: 35.0 rendered fps in its heaviest city scenes on the 8-9 Dec builds (2560x1440 with DLSS Balanced and 2x frame generation, rendered frames counted); its 17 Dec benchmark of lighter scenes gives 36.2-41.7 fps. Not on PortWatch; unverified.",
+      "skeptic": "Kept the slowest stated frame rate with RT on: 35.0 rendered fps in the heaviest city scenes (up to 11,955 draws per frame) from the 8-9 Dec benchmark that docs/findings.md still lists, rather than 37.0 or the 41-48 of standard scenes. That run was on one RTX 4090, the fastest consumer card, at 2560x1440 from a 1488x832 render (DLSS Balanced) with 2x frame generation on; the 70-74 fps output with generated frames is not used. The new benchmarks of 17 Dec (README and docs/findings.md, read 17 Dec) on the same RTX 4090 with an i9-13900K, RT on, rendered fps before frame generation, measure lighter scenes (about 6,800-7,500 draws per frame) in a 75-second automated circling run: 36.2 to 41.7 fps on average (worst run 36.21 average, 36.70 median, 30.8 fps at its 10th percentile); they do not cover the heaviest city scenes, so they do not replace the older, lower figure. Bench scenes, not a play session. No 1% low or worst frame time stated (a 13.5-minute city drive reports no hitches but gives no frame rates). 24 GB is the card's size, not usage, so VRAM is left empty; 32 GB of RAM is a stated requirement, not usage. README and docs/findings.md read again on 30 Dec 2026: figures unchanged. A README cannot make a build playable.",
+      "note": "Self-reported by the developer on one RTX 4090 under Windows, RT on: 35.0 rendered fps in its heaviest city scenes on the 8-9 Dec builds (2560x1440 with DLSS Balanced and 2x frame generation, rendered frames counted); its 17 Dec benchmark of lighter scenes gives 36.2-41.7 fps. PortWatch's testers now report less (a raw median of 25.5 fps on 10 frame-rate reports, 30 Dec); unverified.",
       "fpsRt": "on"
     },
     {
@@ -322,7 +322,7 @@
     {
       "name": "ReVIve (VictoryX)",
       "repo": "VictoryX-dev/VictoryX",
-      "checkedAt": "2026-12-11T03:30:00Z",
+      "checkedAt": "2026-12-30T12:15:17Z",
       "sourceUrl": "https://github.com/VictoryX-dev/VictoryX#performance",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
@@ -344,7 +344,7 @@
         ]
       },
       "skeptic": "Took the slowest scene of the current build's benchmark (driving, 35.6 fps average, 4K output with FSR 4 Quality, RT on, frame generation off) rather than the 38.4 mean of all seven scenes, and the worst 1% low stated (15.8, driving east). Only fixed-scene bench runs are given, no play session. 16 GB and 32 GB are the test PC's installed memory, not usage, so VRAM and RAM are left empty. RT counted as partial: ray tracing is on, but the README does not say the lighting matches the console.",
-      "note": "Self-reported by the developers' benchmark on one Radeon RX 9070 XT with a Ryzen 7 7800X3D and 32 GB under Windows 11, Series X profile, RT on, build 2026.12.08-r6 (mean of two runs). 3 PortWatch RT-on reports, none with a frame rate; unverified. The project renamed itself Project ReVIve on 10 Dec; its README now links VictoryX-dev/Revive, and the old address still leads to the same repo.",
+      "note": "Self-reported by the developers' benchmark on one Radeon RX 9070 XT with a Ryzen 7 7800X3D and 32 GB under Windows 11, Series X profile, RT on, build 2026.12.08-r6 (mean of two runs). README read again on 30 Dec: still the same build's figures. 13 PortWatch RT-on reports on 30 Dec, none with a published frame rate; unverified. The project renamed itself Project ReVIve on 10 Dec; its README now links VictoryX-dev/Revive, and the old address still leads to the same repo.",
       "fpsRt": "on",
       "aliases": [
         "VictoryX-dev/Revive"
@@ -1145,13 +1145,13 @@
     {
       "name": "Omega-VI",
       "repo": "NitricAcidDev/Omega-VI",
-      "checkedAt": "2026-12-18T09:18:00Z",
-      "sourceUrl": "https://github.com/NitricAcidDev/Omega-VI/blob/Main/docs/performance.md#omega-runner-ng-matched-baseline-15-december-2026",
+      "checkedAt": "2026-12-30T12:15:17Z",
+      "sourceUrl": "https://github.com/NitricAcidDev/Omega-VI/blob/Main/docs/performance.md#gpu-submission-range-storage--18-december-2026",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
-      "medianFps": 16.6,
-      "low1": 14.8,
-      "maxFrameMs": 77,
+      "medianFps": 14.3,
+      "low1": 10.1,
+      "maxFrameMs": null,
       "vram": 15.3,
       "ram": 38,
       "fpsRt": "on",
@@ -1169,8 +1169,8 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took 16.6 fps, the slowest RT-on figure for its current runner in its own pages: a 4-minute scripted walk on 15 Dec 2026 with the build on VODKA 0.7.3 (docs/performance.md, 'Omega Runner NG matched baseline'), Series X profile, hardware RT, Ray Reconstruction, frame generation off, 3840x2160 output with DLSS Quality (2560x1440 render), on the weaker of its two test PCs (RTX 5060 Ti 16 GB, Ryzen 5 9600X, 32 GB); the median of 5-second lines. Its README's Port watch section gives two other 4K Quality runs that day at 18.8 and 18.0 fps, and its matched runs of the build before the 0.7.3 rebase 19.1 fps (4K output) and 28.0 fps (native 1080p); all are higher, and the report says the walk leaves out busy city streets, which are slower. This replaces the 18.5 fps median of its V448 play log (8 Dec) from the older runner, whose table the README dropped on 18 Dec. Its current-issues page of 18 Dec puts real play on the same RTX 5060 Ti PC at about 23 to 26 base fps against a 30 fps goal, with no RT state, scene or session stated: not a measurement and higher than the figure taken, so not used. 1% lows: 14.8 fps, the worst stated (one 4K Quality run of 15 Dec in its GPU-time breakdown; 15.0 in the 16.6 fps run). VRAM: 15.3 GB, the 16.6 fps run's use, the worst stated. Worst frame: 77 ms, from one unmatched 1080p run on the 0.7.3 build that reached the world only after the walk had started. Not used: the RTX 5080's 'stable 30 FPS' (base or generated frames not stated, faster PC), the older runner's rows, and the 0.7.3 run's 31.9 fps (one unmatched run). RAM: 38 GB, the game's working set in its own log of build V473 (11 Dec, RTX 5080, Series X, hardware RT). A README cannot make a build playable.",
-      "note": "Self-reported by the developer on one RTX 5060 Ti 16 GB with a Ryzen 5 9600X and 32 GB: the median, 1% lows and VRAM from its scripted 4K-output runs of 15 Dec 2026 (Series X profile, hardware ray tracing, DLSS Quality, rendered frames only). 1 RT-on PortWatch report; unverified."
+      "skeptic": "Took 14.3 fps, the slowest median its performance page (read 30 Dec 2026) states for its current runner with hardware ray tracing on: a scripted walk of 96 seconds in a very heavy scene on 18 Dec (about 11,200 draws per frame), Series X profile, native 1920x1080, Ray Reconstruction and Neural Rendering on, frame generation off, on the weaker of its two test PCs (RTX 5060 Ti 16 GB, Ryzen 5 9600X, 32 GB). That run had an experimental patch on; the project found no repeatable effect on speed, and puts the gap down to the heavier scene (its three other runs gave 22.0 to 23.6 fps). A heavy-save capture of 19 Dec without the patch agrees: 15.75 fps standing still. This replaces 16.6 fps (15 Dec, 4K output with DLSS Quality). 1% lows: 10.1 fps, from the same run's 99th-percentile frame of 99.0 ms (1000 / 99.0); the heavy-save capture gives about 10.5. Worst frame: none stated for these runs, so left empty (the 77 ms kept before came from a lighter run and is shorter than this run's 99th percentile). VRAM: 15.3 GB, the highest use stated (the 4K run of 15 Dec). RAM: 38 GB, the highest working set its page still states (build V473, 11 Dec); its runs of 18 and 19 Dec used about 12.4 GB. Not used: its newer figures of 15 to 25 fps in story play (no ray tracing state or render resolution given) and 28.6 fps over two hours of play on 26 Dec (DLSS Quality from 1280x720), both higher. A README cannot make a build playable.",
+      "note": "Self-reported by the developer on one RTX 5060 Ti 16 GB with a Ryzen 5 9600X and 32 GB: the median and 1% lows of its slowest scripted run, in a very heavy scene at native 1080p on 18 Dec 2026 (Series X profile, hardware ray tracing, rendered frames only); VRAM and RAM from other runs. Lighter scenes run at 20 to 38 fps by its own figures. Unverified."
     },
     {
       "name": "JLVI",
@@ -1509,7 +1509,7 @@
     {
       "name": "VIcious Cycle",
       "repo": "BvtterFvcker/VIcious-Cycle",
-      "checkedAt": "2026-12-25T12:15:50Z",
+      "checkedAt": "2026-12-30T12:15:17Z",
       "sourceUrl": "https://github.com/BvtterFvcker/VIcious-Cycle#what-it-does-on-my-pc",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
@@ -1524,7 +1524,7 @@
       "artefacts": null,
       "artefactNote": "Not described in its README",
       "stability": null,
-      "stabilityNote": "Its README says the developer's last 20 play sessions, one of them two hours long, ended without a crash; total hours are not stated, so no rate can be worked out",
+      "stabilityNote": "No crash rate stated",
       "platforms": {
         "os": [
           "Windows"
@@ -1533,8 +1533,8 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took 29.4 fps, the lower of the two rendered averages its v2.0 README states for one drive across the map, on a laptop with an RTX 5060 (8 GB), a Ryzen 9 8940HX and 24 GB of RAM: High preset, 1280x720 with DLSS Quality, no frame generation, with the frame rate limited to 30. Without the limit the same drive averages 35 fps, not used: the worst stated figure counts. The 65 fps shown with frame generation is not counted. Both are averages, not medians, at a low resolution. No 1% low or longest frame is stated. VRAM (under 6.5 GB) and RAM (about 9 GB, 10 at most) are its stated use on that drive. actiVIty's testers measured medians of 24 and 28 fps on an RTX 5070 Ti and an RTX 5090 with an earlier version (11 Dec). A README cannot make a build playable.",
-      "note": "Self-reported by the developer on one laptop (RTX 5060, 8 GB) under Windows, v2.0, High preset with ray tracing on, 1280x720 with DLSS Quality, frame rate limited to 30, no frame generation. Unverified."
+      "skeptic": "Took 29.4 fps, the lower of the two rendered averages its v3.0 README (read 30 Dec 2026, same figures as v2.0) states for one drive across the map, on a laptop with an RTX 5060 (8 GB), a Ryzen 9 8940HX and 24 GB of RAM: High preset, 1280x720 with DLSS Quality, no frame generation, with the frame rate limited to 30. Without the limit the same drive averages 35 fps, not used: the worst stated figure counts. The 65 fps shown with frame generation is not counted. Both are averages, not medians, at a low resolution. No 1% low or longest frame is stated. VRAM (under 6.5 GB) and RAM (about 9 GB, 10 at most) are its stated use on that drive. actiVIty's testers measured medians of 24 and 28 fps on an RTX 5070 Ti and an RTX 5090 with an earlier version (11 Dec). A README cannot make a build playable.",
+      "note": "Self-reported by the developer on one laptop (RTX 5060, 8 GB) under Windows, figures unchanged from v2.0 to v3.0, High preset with ray tracing on, 1280x720 with DLSS Quality, frame rate limited to 30, no frame generation. Unverified."
     },
     {
       "name": "Suspect",
