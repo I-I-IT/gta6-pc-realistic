@@ -1,6 +1,14 @@
 {
-  "lastCheck": "2026-12-29T14:26:04Z",
+  "lastCheck": "2026-12-30T00:19:30Z",
   "notes": [
+    {
+      "t": "2026-12-30T00:19:30Z",
+      "text": "Two builds slip and one leaves. vodka-continued drops to 3 of 6: actiVIty rated its picture for the first time, at 76 out of 100, which brings its average to 0.85 where 0.9 is needed. clancy-larp drops to 2 of 6: it now crashes 0.30 times an hour on average, over the limit of 0.25, and its RT-on median went from 40.3 to 33.7 fps. mandy leaves the standings after a second check under 30 fps (29.5). PengVIn is still the only playable build, at 38 fps."
+    },
+    {
+      "t": "2026-12-30T00:19:30Z",
+      "text": "actiVIty now tests builds in a new way, and four of them lose points here because of that, not because they got worse. Since 29 Dec its own test runs with ray tracing at the console's own setting instead of the lowest one, and this page cannot read those runs yet. Until it does, mothercore (1 of 6), Shiraz, LarpRTX and PegasusVI (0 of 6 each) show no memory figures, and their earlier test on actiVIty's laptop is wrongly labelled as a tester's."
+    },
     {
       "t": "2026-12-29T14:26:04Z",
       "pinned": true,
@@ -115,14 +123,6 @@
     {
       "t": "2026-12-17T03:15:00Z",
       "text": "DarlingLucia (Praisser/DarlingLucia, 35 RT-on PortWatch reports) has headed the standings for two checks in a row, at 4 of 6: 73% of its RT-on testers say the ray tracing works (lighting rated 0.93), it uses 13 GB of VRAM and 10 GB of RAM, and its crash rate passes (0.17 an hour over the last 3 checks). It fails on frame rate (25.3 fps median with RT on, needs 35) and picture (0.88, needs 0.9). Kelvaroq joins it at 4 of 6 as its crash rate, graded for the first time over 3 checks, passes (0.177 an hour); its frame rate (21.8 fps median with RT on) and ray tracing (69%, needs 70%) fail."
-    },
-    {
-      "t": "2026-12-17T00:45:00Z",
-      "text": "Kelvaroq, whose developers ended the project on 16 Dec and published its final sources, enters the standings at 3 of 6 now that PortWatch publishes its frame rate with RT on (33 RT-on reports): 22.2 fps median with RT on, picture 0.95, 12.4 GB VRAM and 11 GB RAM pass; ray tracing 68% (needs 70%); the crash rule waits for a third check."
-    },
-    {
-      "t": "2026-12-16T21:35:00Z",
-      "text": "victory-bogdy, whose GitHub repo was taken down by the 15 Dec notice, carries on at its developer's own repo on GTA HUB (ByBogdy/victory-bogdy), with new versions (V2.5.0 and a new launcher on 16 Dec) and its issue tracker there. That repo is now its git home, so its activity is read there and actiVIty's test, which now links to it, stays in the same row. It stays at 2 of 6 (28.0 fps median with RT on from its RT-on PortWatch reports, 0.76 crashes an hour over the last 3 checks, picture 0.85); V2.5.0's own figures do not state the ray tracing state and are not used."
     }
   ],
   "entries": [
@@ -1108,9 +1108,9 @@
       ]
     },
     {
-      "name": "EMU-XBOX",
-      "repo": "neon-agi/emu-xbox",
-      "checkedAt": "2026-12-26T12:15:16Z",
+      "name": "MERLIN",
+      "repo": "neon-agi/merlin",
+      "checkedAt": "2026-12-30T00:19:30Z",
       "sourceUrl": "https://github.com/neon-agi/emu-xbox/blob/02a6ecf4261708a9553d96659e846430a2766d6c/README.md",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
@@ -1135,10 +1135,11 @@
         ]
       },
       "fpsRt": "on",
-      "skeptic": "Took 27.5 fps, the median of its slowest preset with ray tracing on: the 36.32 ms median frame time (1000 / 36.32) of its v3.0.0 4K Quality benchmark (1440p internal, FSR 3.1.6 Quality, frame generation off, RT on, global illumination medium), a 70-second PresentMon run from one save with a warm cache, on its one Radeon 8060S APU (Ryzen AI Max+ 392, 16 GB set aside for the GPU); that run's average is 28.84 fps. Not the 1440p (43.59 fps average) or 1080p (51.75 fps) presets. 1% lows: 15.13 fps, the worst stated (1440p preset; 16.73 at 4K). No worst frame is stated, so the spike figure is left empty, though its 0.1% lows (5.80 fps at 4K, 6.92 at 1440p) point to frames of about 145 to 172 ms. VRAM: 10.26 GB, the 4K run's peak use of the GPU's dedicated memory (L1) on a unified-memory APU; RAM: 9.21 GB, that run's peak. Its older figures (18.1 fps at 4K in v2.13, and an earlier version's 2 h 26 min session) did not say ray tracing was on and are no longer used. RT counted as partial: lossless Series X settings are claimed, not checked, and PortWatch's few RT-on ratings disagree. Renamed from TEQUILA to EMU-XBOX on 26 Dec 2026 (same repo and history, version numbers restarted at 0.0.1); its current README no longer shows these benchmarks, so the source is its v3.0.0 README. A separate project from recompdev/tequila. PortWatch publishes no frame rate for it. A README cannot make a build playable.",
+      "skeptic": "Took 27.5 fps, the median of its slowest preset with ray tracing on: the 36.32 ms median frame time (1000 / 36.32) of its v3.0.0 4K Quality benchmark (1440p internal, FSR 3.1.6 Quality, frame generation off, RT on, global illumination medium), a 70-second PresentMon run from one save with a warm cache, on its one Radeon 8060S APU (Ryzen AI Max+ 392, 16 GB set aside for the GPU); that run's average is 28.84 fps. Not the 1440p (43.59 fps average) or 1080p (51.75 fps) presets. 1% lows: 15.13 fps, the worst stated (1440p preset; 16.73 at 4K). No worst frame is stated, so the spike figure is left empty, though its 0.1% lows (5.80 fps at 4K, 6.92 at 1440p) point to frames of about 145 to 172 ms. VRAM: 10.26 GB, the 4K run's peak use of the GPU's dedicated memory (L1) on a unified-memory APU; RAM: 9.21 GB, that run's peak. Its older figures (18.1 fps at 4K in v2.13, and an earlier version's 2 h 26 min session) did not say ray tracing was on and are no longer used. RT counted as partial: lossless Series X settings are claimed, not checked, and PortWatch's few RT-on ratings disagree. Renamed from TEQUILA to EMU-XBOX on 26 Dec 2026 (same repo and history, version numbers restarted at 0.0.1); its current README no longer shows these benchmarks, so the source is its v3.0.0 README. Renamed again, to MERLIN, on 29 Dec 2026 (same repo and history; version numbers restarted at 0.0.1 once more); its README of that day states no measured frame rate. A separate project from recompdev/tequila. PortWatch, where it is still called tequila, publishes no adjusted frame rate for it. A README cannot make a build playable.",
       "note": "Self-reported by the developer: v3.0.0 PresentMon benchmarks on one AMD Ryzen AI Max+ 392 with Radeon 8060S graphics (16 GB set aside for the GPU, Windows 11) with ray tracing on, FSR 3.1.6 Quality and frame generation off: 28.84 fps average at 4K output, 43.59 at 1440p and 51.75 at 1080p, 70-second runs from one save; an AMD APU-focused build, called TEQUILA until 26 Dec 2026, separate from recompdev/tequila; unverified.",
       "aliases": [
-        "neon-agi/tequila"
+        "neon-agi/tequila",
+        "neon-agi/emu-xbox"
       ]
     },
     {
@@ -1541,7 +1542,7 @@
       "aliases": [
         "VIctory Suspect"
       ],
-      "checkedAt": "2026-12-29T12:18:30Z",
+      "checkedAt": "2026-12-30T00:19:30Z",
       "sourceUrl": "https://github.com/DKSus17/Suspect/blob/main/TEST_RESULTS.md",
       "route": "Project's own test results (self-reported, unverified)",
       "stage": "In-game",
@@ -1565,13 +1566,13 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took 19.51 fps, the lower of the two sessions its test page (read 29 Dec 2026) states for version 3.1.0's Native engine with ray tracing on: seven benchmark flights with the Series X profile at 3840x2160 with DLSS Quality, no frame generation, on an RTX 3070 8 GB with a Ryzen 5 5600X. It is an average, not a median, and 4K is heavy for an 8 GB card. 1% lows: 7.33 fps, the worse of the same two sessions. It replaces 22.2 fps, the night part of 2.4.0's test route at 1080p. Version 3.1.1 (29 Dec) states 20.1 fps from a single run in the same conditions and says one run does not show a gain, so the lower figure is kept. Not used: the Classic engine's 18.99 and 19.10 fps (1% lows 2.56 and 3.61), because the project says one of its two 3.1.0 sessions was not valid without saying which. No worst frame is recorded: the 84 ms it states is for places the game had already been through, and it says new places may still pause. VRAM: 12.1 GB, the worst stated, from the first beta's runs on a 16 GB card. A README cannot make a build playable.",
+      "skeptic": "Took 19.51 fps, the lower of the two sessions its test page (read 29 Dec 2026) states for version 3.1.0's Native engine with ray tracing on: seven benchmark flights with the Series X profile at 3840x2160 with DLSS Quality, no frame generation, on an RTX 3070 8 GB with a Ryzen 5 5600X. It is an average, not a median, and 4K is heavy for an 8 GB card. 1% lows: 7.33 fps, the worse of the same two sessions. It replaces 22.2 fps, the night part of 2.4.0's test route at 1080p. Version 3.1.1 (29 Dec) states 20.1 fps from a single run in the same conditions and says one run does not show a gain, so the lower figure is kept. Version 3.2.0 (29 Dec, late) states 20.5 fps with 1% lows of 9.6 from one run, against 19.8 fps and 10.2 for 3.1.1 in the same conditions: again one run, so nothing changes. Not used: the Classic engine's 18.99 and 19.10 fps (1% lows 2.56 and 3.61), because the project says one of its two 3.1.0 sessions was not valid without saying which. No worst frame is recorded: the 84 ms it states is for places the game had already been through, and it says new places may still pause. VRAM: 12.1 GB, the worst stated, from the first beta's runs on a 16 GB card. A README cannot make a build playable.",
       "note": "Self-reported by the project, unverified: 19.5 fps on average over seven benchmark flights with ray tracing on, on an RTX 3070 8 GB at 4K with DLSS Quality and the Series X profile (version 3.1.0, Native engine)."
     },
     {
       "name": "qfv",
       "repo": "lewisdoesstuff/qfv",
-      "checkedAt": "2026-12-29T00:16:22Z",
+      "checkedAt": "2026-12-30T00:19:30Z",
       "sourceUrl": "https://github.com/lewisdoesstuff/qfv/blob/main/CHANGELOG.md",
       "route": "Project's own changelog (self-reported, unverified)",
       "stage": "In-game",
@@ -1595,7 +1596,7 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took 34.7 fps, the average its changelog (read 29 Dec 2026) states for v0.4.2 on its dense-city drive with hardware ray tracing on: 4K output with DLSS Performance on one PC (RTX 5070 Ti 16 GB, Ryzen 5 5600X). It is an average, taken because it is lower than the same run's median (28.3 ms, about 35.3 fps). It replaces 35.5 fps, an easier scene of v0.4.0; the drive is the project's heaviest scene, though at a lighter upscaling setting. 1% lows: 23.9 fps, from that run's 99th percentile (41.9 ms; 1000 / 41.9); the same table now gives v0.4.1 31.6 fps and 49.6 ms, an older version, so not used. The run had an optional streaming setting on, which is off by default. Worst frame: 112 ms, from v0.4.1's scored laps, kept because v0.4.2 states none. VRAM: 13.87 GB, v0.4.1's highest use; v0.4.2 says only that it uses about 0.15 GB less. Its 27.1 GB is memory reserved from Windows, not RAM in use, so RAM is left empty. A README cannot make a build playable.",
+      "skeptic": "Took 34.7 fps, the average its changelog (read 29 Dec 2026) states for v0.4.2 on its dense-city drive with hardware ray tracing on: 4K output with DLSS Performance on one PC (RTX 5070 Ti 16 GB, Ryzen 5 5600X). It is an average, taken because it is lower than the same run's median (28.3 ms, about 35.3 fps). It replaces 35.5 fps, an easier scene of v0.4.0; the drive is the project's heaviest scene, though at a lighter upscaling setting. 1% lows: 23.9 fps, from that run's 99th percentile (41.9 ms; 1000 / 41.9); the same table now gives v0.4.1 31.6 fps and 49.6 ms, an older version, so not used. The run had an optional streaming setting on, which is off by default. Worst frame: 112 ms, from v0.4.1's scored laps, kept because v0.4.2 states none. VRAM: 13.87 GB, v0.4.1's highest use; v0.4.2 says only that it uses about 0.15 GB less. Its 27.1 GB is memory reserved from Windows, not RAM in use, so RAM is left empty. A README cannot make a build playable. Version 0.4.3 (read 30 Dec 2026) states a median frame of 27.4 ms and a 99th percentile of 58.0 ms on its city drive, but with 2x frame generation on and without saying whether ray tracing was on, so neither is used.",
       "note": "Self-reported by the developer: v0.4.2's benchmark on one PC (RTX 5070 Ti 16 GB, Ryzen 5 5600X, Windows) at 4K output with DLSS Performance, hardware ray tracing on; worst frame and VRAM from v0.4.1; a Windows build with its own Vulkan renderer; unverified."
     },
     {

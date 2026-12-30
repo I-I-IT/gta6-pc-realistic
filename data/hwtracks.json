@@ -1,6 +1,6 @@
 {
   "about": "Hardware support tracks (site owner, 8 Dec 2026), kept by hand by the scheduled check from tracked projects' issues and pull requests (scripts/hw_watch.py finds leads). Plain-language summaries, repo links only, figures are the authors' or testers' own with their RT state. Never graded. See CLAUDE.md.",
-  "checkedAt": "2026-12-29T00:16:39Z",
+  "checkedAt": "2026-12-30T00:21:43Z",
   "reddit": {
     "reachable": false,
     "note": "Reddit is not read yet: the cloud check cannot reach it."
@@ -78,6 +78,51 @@
       },
       "items": [
         {
+          "date": "2026-12-29",
+          "project": "tequila (recompdev)",
+          "repo": "recompdev/tequila",
+          "kind": "issue",
+          "number": 393,
+          "state": "open",
+          "text": "On an RTX 3070 8 GB, changing the upscaler while playing, with the card nearly full, takes the native engine from about 35 fps to 11 until the game is restarted. RT state not stated."
+        },
+        {
+          "date": "2026-12-29",
+          "project": "tequila (recompdev)",
+          "repo": "recompdev/tequila",
+          "kind": "issue",
+          "number": 381,
+          "state": "open",
+          "text": "On an RTX 3070 8 GB, version 0.8.2's native engine runs at 3.6 fps with ray tracing on and 10.5 with it off (1440p with DLSS, Series S profile, generated frames not counted). With it on, nearly half of the card's time goes to one lighting step."
+        },
+        {
+          "date": "2026-12-29",
+          "project": "tequila (recompdev)",
+          "repo": "recompdev/tequila",
+          "kind": "issue",
+          "number": 325,
+          "state": "open",
+          "text": "Under Linux on an RTX 3070 8 GB with ray tracing off, version 0.8.2 fills the card while it prepares the game for the first time, and the whole desktop freezes until a restart. Version 0.6.0 is stable on the same PC."
+        },
+        {
+          "date": "2026-12-29",
+          "project": "yotikz",
+          "repo": "Kosko4578/yotikz",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "Version 4.5.9 gives unused memory back to 8 GB cards sooner: on an RTX 5060, 570 MB stood empty after 40 minutes while the card was over its limit. The project says the picture is the same and gives no frame rate."
+        },
+        {
+          "date": "2026-12-29",
+          "project": "clancy-larp",
+          "repo": "ka1qux/clancy-larp",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "Versions 3.1.6 to 3.1.8 waste less memory on 8 GB cards and bring the pictures the game draws most back to the card when Windows has moved them off it. No frame rate given; on the same day a player with an RX 7600 still reports a drop to 7 fps, without saying on which version."
+        },
+        {
           "date": "2026-12-28",
           "project": "mandy",
           "repo": "MandyFR/mandy",
@@ -128,7 +173,7 @@
           "repo": "ka1qux/clancy-larp",
           "kind": "issue",
           "number": 2069,
-          "state": "open",
+          "state": "closed",
           "text": "On another RX 7600 8 GB with ray tracing on, version 3.0.0's native engine falls to about 5 fps after a few minutes, once Windows has moved part of the game's data off the card. Version 3.1.1 brings such data back sooner; nobody has confirmed yet that it cures this."
         },
         {
@@ -875,6 +920,33 @@
       },
       "items": [
         {
+          "date": "2026-12-29",
+          "project": "tequila (recompdev)",
+          "repo": "recompdev/tequila",
+          "kind": "issue",
+          "number": 380,
+          "state": "open",
+          "text": "On an RTX 3050 laptop with 4 GB and ray tracing off, a test version of 0.8.3 runs for 19 minutes without a crash, but at 15 to 31 fps in Vice City with pauses of up to 0.17 seconds, as the game wants far more memory than the card has. Frame generation was on, so the game's own frame rate may be lower."
+        },
+        {
+          "date": "2026-12-29",
+          "project": "Shiraz",
+          "repo": "2archiver/Shiraz",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "Version 3.9 keeps near roads and walls sharp on a full 4 GB card, and 4.0 gives its native engine more room for cars and roads there. 4.0 also makes clouds and fog lighter, which took up to 23 ms of a frame on a GTX 1650. The project gives no frame rate, and says nobody has played 4.0 on a real PC yet."
+        },
+        {
+          "date": "2026-12-29",
+          "project": "hyperport",
+          "repo": "mr-zetra/hyperport",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "Version 0.6.1 extends to 4 and 6 GB cards a safeguard that keeps the game's data on the card, and moves data back there once Windows has pushed it off. No play test or frame rate on such a card is given."
+        },
+        {
           "date": "2026-12-28",
           "project": "Shiraz",
           "repo": "2archiver/Shiraz",
@@ -1230,6 +1302,24 @@
         "note": "Testers' reports in its issues, worst taken: 14-15 fps at native resolution with FSR 4 while driving in the streets; others measure 23-26 fps on average (1% lows 19) or 15-30 fps at a lower render size, without frame generation. These cards cannot run ray tracing; the pack replaces it with stand-in lighting. The author states 15-22 fps on a GTX 1080 at a 768x432 render; unverified."
       },
       "items": [
+        {
+          "date": "2026-12-29",
+          "project": "tequila (recompdev)",
+          "repo": "recompdev/tequila",
+          "kind": "pr",
+          "number": 326,
+          "state": "open",
+          "text": "Proposes light and reflections for cards without modern ray tracing (GTX 10 and GTX 16), where shade and rooms are black today: the light is estimated from what is on the screen. Tried by one player on a GTX 1660 Super, at about 18 fps with or without it; not on a GTX 10 card."
+        },
+        {
+          "date": "2026-12-29",
+          "project": "hyperport",
+          "repo": "mr-zetra/hyperport",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "Version 0.6.0 removes errors on GTX 10 and GTX 16 cards, by leaving out ray tracing programs these cards cannot run. No play test on such a card is mentioned."
+        },
         {
           "date": "2026-12-27",
           "project": "vodka-continued",
