@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-31T00:22:09Z",
+  "lastCheck": "2026-12-31T12:25:00Z",
   "notes": [
+    {
+      "t": "2026-12-31T12:25:00Z",
+      "text": "mandy moves up to second place at 5 of 6: only its frame rate is still short, at 33.1 fps with RT on where 35 is needed (30.6 fps at the last check). Its crash rate now averages 0.25 an hour over three checks, exactly at the limit, and the latest reading is lower (0.12). Ray tracing works for 82% of its testers. It has 39 PortWatch reports, so these figures can still move. PengVIn is still the only playable build, at 38.1 fps."
+    },
     {
       "t": "2026-12-31T00:22:09Z",
       "text": "mandy and coroq enter the standings, both at 4 of 6, after two checks in a row above 30 fps (30.6 and 30.1 fps with RT on). mandy still crashes too often (0.38 times an hour, 0.25 allowed) and coroq lacks picture quality (0.84, 0.9 needed); both need 35 fps. vodka-continued is back at 4 of 6: ray tracing works for 71% of its testers, just over the 70% line. victory-bogdy (29.6 fps) and clancy-larp (28.6) leave after two checks under 30. WingVIn, the Windows port of PengVIn, now has enough reports for the To watch tab. PengVIn is still the only playable build, at 38 fps."
@@ -119,10 +123,6 @@
     {
       "t": "2026-12-18T03:22:00Z",
       "text": "Vilocity, whose GitHub repo was taken down by the 1 Dec notice, is back on its own git site with a backup on GTA HUB (Voidopcode/Vilocity), and is new on PortWatch (1 RT-on report). Its README now gives frame rates with ray tracing on, so it returns from the RT-off-only list: the figure used is the slowest stated, 39 fps on a busy street at 4K with DLSS Balanced on the developer's RTX 5080 (49.1 rendered fps in a 1440p city flight), unverified. With no 1% lows or worst frame given, the frame rate rule stays unknown, and its README does not say the ray-traced lighting matches the console, so the RT rule fails; it sits in the 0 of 6 watchlist."
-    },
-    {
-      "t": "2026-12-17T18:13:00Z",
-      "text": "actiVIty ran its own fair test (Series S settings, ray tracing at its lowest) of four builds on 17 Dec, on an RTX 5050 Laptop 8 GB. Dagorhir passes the picture rule for the first time (fidelity 92) and its memory use passes (6.4 GB VRAM, 14.3 GB RAM at peak), so it rises from 0 to 3 of 6, claimed: actiVIty's frame rates come from single cards and are not graded, and the frame rate and ray tracing rules stay unknown on that test (its own README's figures fail both). tequila, whose own benchmarks do not say ray tracing was on, returns from the RT-off-only list at 2 of 6 (fidelity 77, below the 0.9 picture bar). vodka and larp-more-better were also tested; larp-more-better falls to 0 of 6 as its picture average drops to 0.84."
     }
   ],
   "entries": [
@@ -322,7 +322,7 @@
     {
       "name": "ReVIve (VictoryX)",
       "repo": "VictoryX-dev/VictoryX",
-      "checkedAt": "2026-12-30T12:15:17Z",
+      "checkedAt": "2026-12-31T12:25:00Z",
       "sourceUrl": "https://github.com/VictoryX-dev/VictoryX#performance",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
@@ -344,7 +344,7 @@
         ]
       },
       "skeptic": "Took the slowest scene of the current build's benchmark (driving, 35.6 fps average, 4K output with FSR 4 Quality, RT on, frame generation off) rather than the 38.4 mean of all seven scenes, and the worst 1% low stated (15.8, driving east). Only fixed-scene bench runs are given, no play session. 16 GB and 32 GB are the test PC's installed memory, not usage, so VRAM and RAM are left empty. RT counted as partial: ray tracing is on, but the README does not say the lighting matches the console.",
-      "note": "Self-reported by the developers' benchmark on one Radeon RX 9070 XT with a Ryzen 7 7800X3D and 32 GB under Windows 11, Series X profile, RT on, build 2026.12.08-r6 (mean of two runs). README read again on 30 Dec: still the same build's figures. 13 PortWatch RT-on reports on 30 Dec, none with a published frame rate; unverified. The project renamed itself Project ReVIve on 10 Dec; its README now links VictoryX-dev/Revive, and the old address still leads to the same repo.",
+      "note": "Self-reported by the developers' benchmark on one Radeon RX 9070 XT with a Ryzen 7 7800X3D and 32 GB under Windows 11, Series X profile, RT on, build 2026.12.08-r6 (mean of two runs). README read again on 31 Dec: still the same build's figures. 11 PortWatch RT-on reports on 31 Dec, none with a published frame rate; unverified. The project renamed itself Project ReVIve on 10 Dec; its README now links VictoryX-dev/Revive, and the old address still leads to the same repo.",
       "fpsRt": "on",
       "aliases": [
         "VictoryX-dev/Revive"
@@ -645,7 +645,7 @@
     {
       "name": "LimberDev",
       "repo": "rxmanocontact-del/LimberDev-main",
-      "checkedAt": "2026-12-21T12:40:00Z",
+      "checkedAt": "2026-12-31T12:25:00Z",
       "sourceUrl": "https://github.com/rxmanocontact-del/LimberDev-main#performance-snapshot-and-known-limitations",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
@@ -667,7 +667,7 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took 26 fps, the low end of the 'mostly 26 to 30 rendered fps' it states for the opening areas (Series X profile, 1440p with DLSS Quality, one RTX 4060 Ti PC); frame-generated output is not counted, as the README itself says. The game's own ray tracing does not work in that setup, so the figure is with RT off and the project stays out of the standings. Its earlier 15 to 17 fps Series S baseline is from an older build and not used. 16 GB is the test PC's installed RAM, not usage; no VRAM use is stated. Its README of 21 Dec, rewritten, states no measured frame rate and now lists hardware ray tracing among its features where the profile and card support it, without a figure measured with it on; the 26 fps is kept as the last figure the project measured, with RT off.",
+      "skeptic": "Took 26 fps, the low end of the 'mostly 26 to 30 rendered fps' it states for the opening areas (Series X profile, 1440p with DLSS Quality, one RTX 4060 Ti PC); frame-generated output is not counted, as the README itself says. The game's own ray tracing does not work in that setup, so the figure is with RT off and the project stays out of the standings. Its earlier 15 to 17 fps Series S baseline is from an older build and not used. 16 GB is the test PC's installed RAM, not usage; no VRAM use is stated. Its README of 21 Dec, rewritten, states no measured frame rate and now lists hardware ray tracing among its features where the profile and card support it, without a figure measured with it on; the 26 fps is kept as the last figure the project measured, with RT off. Read again on 31 Dec: that day the project replaced its code with a copy of mandy 2.2.6. Its design notes give 13.15 and 25.2 to 25.6 fps with ray tracing on, but they are mandy's own notes with the name changed, so those figures belong to mandy and are not used; its README still states none.",
       "note": "Self-reported by the maintainer on one PC (14th-gen Core i5, 16 GB RAM, RTX 4060 Ti, Windows 11), Series X profile at 1440p with DLSS Quality, rendered frames, with the game's ray tracing not working (its lighting is estimated). An NVIDIA-only build. 0 RT-on PortWatch reports; unverified.",
       "fpsRt": "off"
     },
@@ -1147,7 +1147,7 @@
     {
       "name": "Omega-VI",
       "repo": "NitricAcidDev/Omega-VI",
-      "checkedAt": "2026-12-30T12:15:17Z",
+      "checkedAt": "2026-12-31T12:25:00Z",
       "sourceUrl": "https://github.com/NitricAcidDev/Omega-VI/blob/Main/docs/performance.md#gpu-submission-range-storage--18-december-2026",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
@@ -1171,7 +1171,7 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took 14.3 fps, the slowest median its performance page (read 30 Dec 2026) states for its current runner with hardware ray tracing on: a scripted walk of 96 seconds in a very heavy scene on 18 Dec (about 11,200 draws per frame), Series X profile, native 1920x1080, Ray Reconstruction and Neural Rendering on, frame generation off, on the weaker of its two test PCs (RTX 5060 Ti 16 GB, Ryzen 5 9600X, 32 GB). That run had an experimental patch on; the project found no repeatable effect on speed, and puts the gap down to the heavier scene (its three other runs gave 22.0 to 23.6 fps). A heavy-save capture of 19 Dec without the patch agrees: 15.75 fps standing still. This replaces 16.6 fps (15 Dec, 4K output with DLSS Quality). 1% lows: 10.1 fps, from the same run's 99th-percentile frame of 99.0 ms (1000 / 99.0); the heavy-save capture gives about 10.5. Worst frame: none stated for these runs, so left empty (the 77 ms kept before came from a lighter run and is shorter than this run's 99th percentile). VRAM: 15.3 GB, the highest use stated (the 4K run of 15 Dec). RAM: 38 GB, the highest working set its page still states (build V473, 11 Dec); its runs of 18 and 19 Dec used about 12.4 GB. Not used: its newer figures of 15 to 25 fps in story play (no ray tracing state or render resolution given) and 28.6 fps over two hours of play on 26 Dec (DLSS Quality from 1280x720), both higher. A README cannot make a build playable.",
+      "skeptic": "Took 14.3 fps, the slowest median its performance page (read 30 Dec 2026) states for its current runner with hardware ray tracing on: a scripted walk of 96 seconds in a very heavy scene on 18 Dec (about 11,200 draws per frame), Series X profile, native 1920x1080, Ray Reconstruction and Neural Rendering on, frame generation off, on the weaker of its two test PCs (RTX 5060 Ti 16 GB, Ryzen 5 9600X, 32 GB). That run had an experimental patch on; the project found no repeatable effect on speed, and puts the gap down to the heavier scene (its three other runs gave 22.0 to 23.6 fps). A heavy-save capture of 19 Dec without the patch agrees: 15.75 fps standing still. This replaces 16.6 fps (15 Dec, 4K output with DLSS Quality). 1% lows: 10.1 fps, from the same run's 99th-percentile frame of 99.0 ms (1000 / 99.0); the heavy-save capture gives about 10.5. Worst frame: none stated for these runs, so left empty (the 77 ms kept before came from a lighter run and is shorter than this run's 99th percentile). VRAM: 15.3 GB, the highest use stated (the 4K run of 15 Dec). RAM: 38 GB, the highest working set its page still states (build V473, 11 Dec); its runs of 18 and 19 Dec used about 12.4 GB. Not used: its newer figures of 15 to 25 fps in story play (no ray tracing state or render resolution given) and 28.6 fps over two hours of play on 26 Dec (DLSS Quality from 1280x720), both higher. Its page (read 31 Dec, version 4.1.0) adds two play sessions of 29 Dec with Ray Reconstruction on, 31.8 and 35.6 fps at the median, rendered at 1280x720; these are lighter scenes and higher, so not used either. A README cannot make a build playable.",
       "note": "Self-reported by the developer on one RTX 5060 Ti 16 GB with a Ryzen 5 9600X and 32 GB: the median and 1% lows of its slowest scripted run, in a very heavy scene at native 1080p on 18 Dec 2026 (Series X profile, hardware ray tracing, rendered frames only); VRAM and RAM from other runs. Lighter scenes run at 20 to 38 fps by its own figures. Unverified."
     },
     {
@@ -1298,7 +1298,7 @@
         "gitlab.com/voidopcode0x/vilocity",
         "vilocity"
       ],
-      "checkedAt": "2026-12-31T00:22:09Z",
+      "checkedAt": "2026-12-31T12:25:00Z",
       "sourceUrl": "https://git.gtahub.st/Voidopcode/Vilocity#status",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "Open world; not playable start to finish, by its own description",
@@ -1630,6 +1630,31 @@
       "platforms": null,
       "skeptic": "No figures taken: the benchmark in its README (read 27 Dec 2026; version 1.0.0 on one RTX 4070 SUPER 12 GB at 1440p with DLSS Quality and frame generation off: 42.2 fps on average with 1% lows of 29.8 over the whole track, 39.6 and 27.9 on its slowest route) does not say whether ray tracing was on. It also gives averages, not medians, and no longest frame.",
       "note": "No figures: this entry only links PortWatch's vodka-continued build (new on 27 Dec 2026, 39 RT-on reports) to its repo on GTA HUB, which its README names as one of its two official homes, with CodeFloe, a host this session's network refuses. A fork that goes on from the last version of vodka, which its README says has shut down; kept apart from vodka, as another developer runs it."
+    },
+    {
+      "name": "LarpCity",
+      "repo": "rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn@iris.radicle.network",
+      "aliases": [
+        "larpcity",
+        "larpcity/larp"
+      ],
+      "checkedAt": "2026-12-31T12:25:00Z",
+      "sourceUrl": null,
+      "route": "No figures (repo link only)",
+      "stage": null,
+      "medianFps": null,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "fpsRt": null,
+      "rt": null,
+      "artefacts": null,
+      "artefactNote": null,
+      "stability": null,
+      "stabilityNote": null,
+      "platforms": null,
+      "skeptic": "No figures taken: its repo is on Radicle, which this session's network refuses, so no README was read.",
+      "note": "No figures: this entry only keeps LarpCity's two PortWatch pages in one row. On 31 Dec 2026 PortWatch linked its current page to a Radicle repo; its older page, retired, has no link, so the two had split."
     }
   ],
   "watchlist": [],
