@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-30T12:15:17Z",
+  "lastCheck": "2026-12-31T00:22:09Z",
   "notes": [
+    {
+      "t": "2026-12-31T00:22:09Z",
+      "text": "mandy and coroq enter the standings, both at 4 of 6, after two checks in a row above 30 fps (30.6 and 30.1 fps with RT on). mandy still crashes too often (0.38 times an hour, 0.25 allowed) and coroq lacks picture quality (0.84, 0.9 needed); both need 35 fps. vodka-continued is back at 4 of 6: ray tracing works for 71% of its testers, just over the 70% line. victory-bogdy (29.6 fps) and clancy-larp (28.6) leave after two checks under 30. WingVIn, the Windows port of PengVIn, now has enough reports for the To watch tab. PengVIn is still the only playable build, at 38 fps."
+    },
     {
       "t": "2026-12-30T12:15:17Z",
       "text": "tequila (recompdev) enters the standings in second place, at 4 of 6. Its RT-on median has been above 30 fps for two checks in a row (31.1 fps now, on 108 PortWatch reports), and version 1.0.0 came out last night. Its ray tracing works for 78% of testers, and its memory use and crash rate pass. It still lacks speed (35 fps needed) and picture quality (0.86 on average, 0.9 needed). PengVIn stays the only playable build, at 37.1 fps. victory-bogdy (29.6 fps) and clancy-larp (29.2) have slipped under 30 fps and leave the standings if the next check agrees; coroq (30.1) and mandy (30.0) enter if it does."
@@ -119,10 +123,6 @@
     {
       "t": "2026-12-17T18:13:00Z",
       "text": "actiVIty ran its own fair test (Series S settings, ray tracing at its lowest) of four builds on 17 Dec, on an RTX 5050 Laptop 8 GB. Dagorhir passes the picture rule for the first time (fidelity 92) and its memory use passes (6.4 GB VRAM, 14.3 GB RAM at peak), so it rises from 0 to 3 of 6, claimed: actiVIty's frame rates come from single cards and are not graded, and the frame rate and ray tracing rules stay unknown on that test (its own README's figures fail both). tequila, whose own benchmarks do not say ray tracing was on, returns from the RT-off-only list at 2 of 6 (fidelity 77, below the 0.9 picture bar). vodka and larp-more-better were also tested; larp-more-better falls to 0 of 6 as its picture average drops to 0.84."
-    },
-    {
-      "t": "2026-12-17T12:15:00Z",
-      "text": "Kelvaroq (fablinoo/kelvaroq, 50 RT-on PortWatch reports) passes the ray tracing rule for the first time: 71% of its RT-on testers say the ray tracing works (70% needed), lighting rated 0.90. It is back at 4 of 6, level with DarlingLucia and Gimmzy; its frame rate (21.2 fps median with RT on, needs 35) and crash rate (0.27 an hour over the last 3 checks, limit 0.25) fail. Its developers ended the project on 16 Dec, so no new versions are expected."
     }
   ],
   "entries": [
@@ -584,7 +584,7 @@
     {
       "name": "sixmoon2",
       "repo": "srmooon/sixmoon2",
-      "checkedAt": "2026-12-18T09:18:00Z",
+      "checkedAt": "2026-12-31T00:22:09Z",
       "sourceUrl": "https://github.com/srmooon/sixmoon2#from-50",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
@@ -605,9 +605,12 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took 37 fps, the low end of the 37 to 39 fps its README (now presenting sixmoon 6, read 18 Dec) gives since version 5.0 on an RTX 5060 Ti with the Series S profile at 1080p and DLSS Quality: the weakest card and slowest figure it states for the current build. Not the about 51 to 55 fps of sixmoon 3 on an RTX 5090 at 1440p, nor the 41 to 50 fps of its 6-core processor test (4.0, card not given). None of its figures says whether ray tracing was on, so the figure is RT state not stated and the project stays out of the standings. About 10 GB is the game's RAM use it states (sixmoon 3, RTX 5090 PC). NVIDIA RTX cards with 10 GB or more only, by its own requirements.",
-      "note": "Self-reported by the developer: 37 to 39 fps on an RTX 5060 Ti at 1080p with DLSS Quality and the Series S profile since sixmoon 5, RT state not stated (earlier about 51 to 55 fps on an RTX 5090 at 1440p, sixmoon 3). The README now presents sixmoon 6 (6.1 of 18 Dec adds AMD and Intel builds it calls a trial, not yet tested on such cards), the sixth generation of sixmoon (an older generation is a separate, retired build on PortWatch); this GitHub repo holds the README and the code is on the project's own git server, which the cloud check cannot reach. 4 PortWatch reports, too few to grade; unverified.",
-      "fpsRt": null
+      "skeptic": "Took 37 fps, the low end of the 37 to 39 fps its README (now presenting sixmoon 6, read 18 Dec) gives since version 5.0 on an RTX 5060 Ti with the Series S profile at 1080p and DLSS Quality: the weakest card and slowest figure it states for the current build. Not the about 51 to 55 fps of sixmoon 3 on an RTX 5090 at 1440p, nor the 41 to 50 fps of its 6-core processor test (4.0, card not given). None of its figures says whether ray tracing was on, so the figure is RT state not stated and the project stays out of the standings. About 10 GB is the game's RAM use it states (sixmoon 3, RTX 5090 PC). NVIDIA RTX cards with 10 GB or more only, by its own requirements. Read again on 31 Dec 2026: the README now presents sixmoon 8, with 66 to 72 fps on an RTX 5090 at 1440p (DLSS Quality, no frame generation) against 48 to 55 for 7.9. It still never says whether ray tracing was on, so the older, slower figure is kept and the project stays out of the standings.",
+      "note": "Self-reported by the developer: 37 to 39 fps on an RTX 5060 Ti at 1080p with DLSS Quality and the Series S profile since sixmoon 5, RT state not stated (earlier about 51 to 55 fps on an RTX 5090 at 1440p, sixmoon 3). The README now presents sixmoon 6 (6.1 of 18 Dec adds AMD and Intel builds it calls a trial, not yet tested on such cards), the sixth generation of sixmoon (an older generation is a separate, retired build on PortWatch); this GitHub repo holds the README and the code is on the project's own git server, which the cloud check cannot reach. 4 PortWatch reports, too few to grade; unverified. On 31 Dec the README presents sixmoon 8 (new engine, same developer) and the GitHub repo is now called sixmoon7; the old address leads to it.",
+      "fpsRt": null,
+      "aliases": [
+        "srmooon/sixmoon7"
+      ]
     },
     {
       "name": "Port Gellhorn",
@@ -885,17 +888,17 @@
     {
       "name": "vcrr",
       "repo": "sh4rron/vcrr",
-      "checkedAt": "2026-12-28T12:14:42Z",
+      "checkedAt": "2026-12-31T00:22:09Z",
       "sourceUrl": "https://github.com/sh4rron/vcrr#where-it-stands",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
-      "medianFps": 25.3,
+      "medianFps": 22.1,
       "low1": null,
       "maxFrameMs": null,
-      "vram": null,
+      "vram": 6.52,
       "ram": null,
       "rt": "partial",
-      "rtNote": "Its FAQ says hardware ray tracing is on automatically in its profiles on cards with DXR tier 1.1, and the figure used is with DLSS Ray Reconstruction on (which works on ray-traced light) in the PS5 Pro preset; it does not say the lighting matches the console",
+      "rtNote": "The figure used is with DLSS Ray Reconstruction forced on (which works on ray-traced light) in the PS5 Pro preset; it does not say the lighting matches the console",
       "artefacts": null,
       "artefactNote": "Not described as a whole in the README; open issues report distant windows flickering at night on the PS5 Pro preset (v0.4.3) and blue outlines near water at night (v0.3.0)",
       "stability": null,
@@ -909,10 +912,9 @@
           "AMD"
         ]
       },
-      "skeptic": "Took 25.3 fps, the low end of the 25.3 to 26.6 fps its README's table gives for v0.6.0 (read 28 Dec 2026): a drive through the city on its RTX 4060 Laptop with the PS5 Pro preset at 1440p, Ray Reconstruction on and no frame generation. It is an average, not a median. It replaces v0.5.0's \"about 26 fps\"; the README now says v0.5.1 ran the same drive at 22.9 to 23.0 fps, an older version, so not used. Also not used: 30.2 to 31.9 fps on the same drive without Ray Reconstruction, whose ray tracing state is not stated, and \"30 fps++\" (v0.3.0) and \"35 fps++\" (v0.4.0), which are lower bounds with no measured figure. 1% lows come from the worst 99th-percentile frame time stated for that drive, 55 ms (52 to 55). No longest frame is stated, and no video memory or RAM use is measured for the run (8 GB is the card's size). Two testers' open issues report 15 to 25 fps on the maintainer's card model (v0.3.0) and about 15 fps on an RTX 5060 (v0.2.0); noted, not graded. RT counted as partial: it does not say the lighting matches the console. AMD is listed as tried because the README says a fix was checked live on an RX 6600. A README cannot make a build playable.",
-      "note": "Self-reported by the maintainer on one RTX 4060 Laptop (8 GB) with a Ryzen 7 8845HS, v0.6.0, PS5 Pro preset at 1440p with DLSS Ray Reconstruction (ray tracing on), rendered frames only. A LarpCity fork, graded on its 28 RT-on PortWatch reports (28 Dec); these figures are a second evaluation and are unverified.",
-      "fpsRt": "on",
-      "p99Ms": 55
+      "skeptic": "Took 22.1 fps, the slowest rendered figure its README (read 31 Dec 2026) states for v0.7.0's new native engine: 1440p with DLSS Quality and 2x frame generation on, counting only the frames the game renders (45 shown), on its RTX 4060 Laptop 8 GB with the PS5 Pro preset and Ray Reconstruction on. It is an average, not a median. It replaces v0.6.0's 25.3 fps, measured without frame generation. Not used, because they are its better cases: 38.3 fps at 1440p with DLSS Performance and no frame generation (its table gives 35.8 to 40.3), 31.1 rendered fps there with 2x, and 40.4 to 47.1 at 1080p. No 99th percentile is stated for the run used, so 1% lows are left empty (it gives 34.4 to 42.2 ms at 1440p in lighter settings). VRAM: 6.52 GB, stated for the same run. No longest frame or RAM use is stated. RT counted as partial: it does not say the lighting matches the console. A README cannot make a build playable.",
+      "note": "Self-reported by the maintainer on one RTX 4060 Laptop (8 GB) with a Ryzen 7 8845HS, v0.7.0, PS5 Pro preset at 1440p with DLSS Quality and Ray Reconstruction (ray tracing on), rendered frames only. A LarpCity fork, graded on its PortWatch reports; these figures are a second evaluation and are unverified.",
+      "fpsRt": "on"
     },
     {
       "name": "miamiVice",
@@ -1296,7 +1298,7 @@
         "gitlab.com/voidopcode0x/vilocity",
         "vilocity"
       ],
-      "checkedAt": "2026-12-27T12:15:15Z",
+      "checkedAt": "2026-12-31T00:22:09Z",
       "sourceUrl": "https://git.gtahub.st/Voidopcode/Vilocity#status",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "Open world; not playable start to finish, by its own description",
@@ -1320,8 +1322,8 @@
           "AMD"
         ]
       },
-      "skeptic": "Took 39 fps, the slowest figure its README (read 27 Dec, unchanged since 18 Dec) states with ray tracing on: a busy street at 4K with DLSS Balanced on the developer's RTX 5080 16 GB (Ryzen 9 9950X3D, 64 GB, Windows 11), rather than the 49.1 rendered fps of a two-minute city flight at 1440p with DLSS Quality on Vilocity 1.0.6 (98 shown with 2x frame generation, not counted). The README does not say whether frame generation was on for the 4K figure. Both come from the developer's fast card, so weaker cards could only be slower. The other cards in its table (an RTX 4090's 42.9 fps before frame generation on a contributor's own build, an RTX 4080 SUPER's 33 fps spot reading, an RTX 3060 Ti's 25.6 fps median without the replacement shaders, so without traced light, and an RX 7800 XT's 26 to 46 fps with RT off) do not state ray tracing on, so they are not used. No 1% lows or worst frame are given with RT on (the 24.6 ms longest frame is from the RT-off run). About 6 GB at 1080p and 14 GB of free RAM at 1440p are stated requirements, not measured use. vuyp's frozen figures are not used. A README cannot make a build playable.",
-      "note": "Self-reported by the developer on one RTX 5080 16 GB under Windows 11, RT on: 39 fps on a busy street at 4K with DLSS Balanced, 49.1 rendered fps in a two-minute city flight at 1440p with DLSS Quality (Vilocity 1.0.6). Its GitHub repo was taken down on 1 Dec; it now lives on its own git site with a GTA HUB backup. 15 RT-on PortWatch reports on 27 Dec, which come first; unverified.",
+      "skeptic": "Took 39 fps, the slowest figure its README (read 31 Dec, unchanged since 18 Dec) states with ray tracing on: a busy street at 4K with DLSS Balanced on the developer's RTX 5080 16 GB (Ryzen 9 9950X3D, 64 GB, Windows 11), rather than the 49.1 rendered fps of a two-minute city flight at 1440p with DLSS Quality on Vilocity 1.0.6 (98 shown with 2x frame generation, not counted). The README does not say whether frame generation was on for the 4K figure. Both come from the developer's fast card, so weaker cards could only be slower. The other cards in its table (an RTX 4090's 42.9 fps before frame generation on a contributor's own build, an RTX 4080 SUPER's 33 fps spot reading, an RTX 3060 Ti's 25.6 fps median without the replacement shaders, so without traced light, and an RX 7800 XT's 26 to 46 fps with RT off) do not state ray tracing on, so they are not used. No 1% lows or worst frame are given with RT on (the 24.6 ms longest frame is from the RT-off run). About 6 GB at 1080p and 14 GB of free RAM at 1440p are stated requirements, not measured use. vuyp's frozen figures are not used. A README cannot make a build playable.",
+      "note": "Self-reported by the developer on one RTX 5080 16 GB under Windows 11, RT on: 39 fps on a busy street at 4K with DLSS Balanced, 49.1 rendered fps in a two-minute city flight at 1440p with DLSS Quality (Vilocity 1.0.6). Its GitHub repo was taken down on 1 Dec; it now lives on its own git site with a GTA HUB backup. Under 15 RT-on PortWatch reports again on 31 Dec, so this README entry is used; unverified.",
       "fpsRt": "on",
       "links": [
         {
@@ -1572,18 +1574,18 @@
     {
       "name": "qfv",
       "repo": "lewisdoesstuff/qfv",
-      "checkedAt": "2026-12-30T00:19:30Z",
+      "checkedAt": "2026-12-31T00:22:09Z",
       "sourceUrl": "https://github.com/lewisdoesstuff/qfv/blob/main/CHANGELOG.md",
       "route": "Project's own changelog (self-reported, unverified)",
       "stage": "In-game",
-      "medianFps": 34.7,
-      "low1": 23.9,
+      "medianFps": 33.2,
+      "low1": 22.3,
       "maxFrameMs": 112,
       "vram": 13.87,
       "ram": null,
       "fpsRt": "on",
       "rt": "partial",
-      "rtNote": "Its v0.4.0 to v0.4.2 benchmarks are measured with hardware ray tracing on; it does not say the lighting was compared with the console",
+      "rtNote": "Its v0.4.0 to v0.4.4 benchmarks are measured with hardware ray tracing on; it does not say the lighting was compared with the console",
       "artefacts": null,
       "artefactNote": "Not rated; v0.4.0 says it fixes white flicker on trees at 1080p and abrupt detail changes, and that roads can stay coarse for a while on fast drives unless an optional setting is turned on",
       "stability": null,
@@ -1596,8 +1598,8 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took 34.7 fps, the average its changelog (read 29 Dec 2026) states for v0.4.2 on its dense-city drive with hardware ray tracing on: 4K output with DLSS Performance on one PC (RTX 5070 Ti 16 GB, Ryzen 5 5600X). It is an average, taken because it is lower than the same run's median (28.3 ms, about 35.3 fps). It replaces 35.5 fps, an easier scene of v0.4.0; the drive is the project's heaviest scene, though at a lighter upscaling setting. 1% lows: 23.9 fps, from that run's 99th percentile (41.9 ms; 1000 / 41.9); the same table now gives v0.4.1 31.6 fps and 49.6 ms, an older version, so not used. The run had an optional streaming setting on, which is off by default. Worst frame: 112 ms, from v0.4.1's scored laps, kept because v0.4.2 states none. VRAM: 13.87 GB, v0.4.1's highest use; v0.4.2 says only that it uses about 0.15 GB less. Its 27.1 GB is memory reserved from Windows, not RAM in use, so RAM is left empty. A README cannot make a build playable. Version 0.4.3 (read 30 Dec 2026) states a median frame of 27.4 ms and a 99th percentile of 58.0 ms on its city drive, but with 2x frame generation on and without saying whether ray tracing was on, so neither is used.",
-      "note": "Self-reported by the developer: v0.4.2's benchmark on one PC (RTX 5070 Ti 16 GB, Ryzen 5 5600X, Windows) at 4K output with DLSS Performance, hardware ray tracing on; worst frame and VRAM from v0.4.1; a Windows build with its own Vulkan renderer; unverified."
+      "skeptic": "Took 33.2 fps, from the median frame of 30.1 ms (1000 / 30.1) its changelog (read 31 Dec 2026) states for v0.4.4 on its dense-city drive, the slowest of the four scenes it gives: hardware ray tracing on, 4K output with DLSS Performance, no frame generation, on one PC (RTX 5070 Ti 16 GB). 1% lows: 22.3 fps, from the same scene's 99th percentile of 44.8 ms (1000 / 44.8). It replaces v0.4.2's 34.7 and 23.9 fps on its own dense-city drive: the newer version's figures are a little lower, though the project presents 0.4.4 as smoother. Not used: its lighter scenes (22.8 to 24.4 ms). Worst frame: 112 ms, from v0.4.1's scored laps, kept because v0.4.4 says only that no frame took more than 125 ms. VRAM: 13.87 GB, v0.4.1's highest use; later versions say only that they use less. RAM is left empty: only reserved memory is stated. A README cannot make a build playable.",
+      "note": "Self-reported by the developer: v0.4.4's benchmark on one PC (RTX 5070 Ti 16 GB, Windows) at 4K output with DLSS Performance, hardware ray tracing on, no frame generation; worst frame and VRAM from v0.4.1; a Windows build with its own Vulkan renderer; unverified."
     },
     {
       "name": "vodka-continued",

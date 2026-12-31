@@ -1,6 +1,129 @@
 {
   "days": [
     {
+      "date": "2026-12-30",
+      "coveredUntil": "2026-12-31T00:00:00Z",
+      "intro": "Most of the day's work went into freezes, crashes and graphics cards that run out of memory. vcrr reports the biggest speed gain, and tequila reached version 1.0.0, though players opened issues about it within hours. PengVIn only made its installation easier; it is still the only playable build, at 6 of 6 with 38 fps.",
+      "projects": [
+        {
+          "name": "vcrr",
+          "repo": "sh4rron/vcrr",
+          "improved": [
+            "Much faster with its new engine: the project reports 38 fps instead of 29 at 1440p on a laptop with an RTX 4060 (version 0.7.0 against 0.6.1, no generated frames).",
+            "It stays under 6 GB of graphics card memory in that test, without growing over time."
+          ]
+        },
+        {
+          "name": "qfv",
+          "repo": "lewisdoesstuff/qfv",
+          "improved": [
+            "No more freezes of several seconds while driving, the project says (version 0.4.4).",
+            "Smoother walks in the city: the slowest frames take 29 ms instead of 35 in version 0.4.1, by its own figures (RTX 5070 Ti, ray tracing on)."
+          ]
+        },
+        {
+          "name": "Nebula",
+          "repo": "nebulabeta/NebulaLauncher",
+          "improved": [
+            "5 to 10 fps more on an RTX 4060, by the project's own count in a single play session. Nearby cars were drawn too simply during that test; it has fixed this since, so the real gain may differ.",
+            "The long freezes when the card's memory is full are fixed, it says."
+          ]
+        },
+        {
+          "name": "Shiraz",
+          "repo": "2archiver/Shiraz",
+          "improved": [
+            "Freezes of 3.6 to 5 seconds, seen on a GTX 1650 with version 4.0, should be gone: the game stood still while a missing effect was prepared.",
+            "The game carries on in 29 places where it used to crash. Version 4.1 has not been measured in play yet."
+          ]
+        },
+        {
+          "name": "vodka-continued",
+          "repo": "codefloe.com/ClemEsBot1/vodka-continued",
+          "improved": [
+            "Graphics card memory no longer keeps growing during play for several known reasons. The author of the fixes ran them for six hours (version 1.1.5).",
+            "One crash right after the first preparation is gone. The one that stops some NVIDIA cards after 20 to 50 minutes is not known to be fixed."
+          ]
+        },
+        {
+          "name": "mandy",
+          "repo": "MandyFR/mandy",
+          "improved": [
+            "Fewer crashes expected: the game's own code no longer trips over missing data in dozens of places, and breaking glass is repaired on RTX 50 cards (version 2.2.6).",
+            "Finer roads and signs, and corrected lamp shadows, distant lights and water at night."
+          ]
+        },
+        {
+          "name": "tequila (recompdev)",
+          "repo": "recompdev/tequila",
+          "improved": [
+            "Trees, objects and textures fade in instead of popping up suddenly (version 1.0.0).",
+            "On ultrawide screens, menus, cutscenes and mini-games keep their proper shape."
+          ]
+        },
+        {
+          "name": "clancy-larp",
+          "repo": "ka1qux/clancy-larp",
+          "improved": [
+            "The game starts again on PCs without Resizable BAR, a setting that lets the processor reach all of the card's memory.",
+            "Ray tracing takes less memory, and full 8 GB cards are emptied sooner (versions 3.1.9 to 3.1.14). Players with such cards still report lasting drops on the newest version."
+          ]
+        },
+        {
+          "name": "WingVIn",
+          "repo": "rad:z3LpR11DDTA6XyYrPfBAXGt4DGCho@oak.radicle.garden",
+          "improved": [
+            "Random crashes that came with version 0.1.20 are fixed in 0.1.21.",
+            "The game no longer stays at about 15 fps when the card's memory is full. Short stops can still happen."
+          ]
+        },
+        {
+          "name": "Suspect",
+          "repo": "DKSus17/Suspect",
+          "improved": [
+            "Intel Arc B cards: lamps light the whole screen, not only its left part. A tester with an Arc B580 confirms it (version 3.2.1).",
+            "Version 3.2.1 could close at the start on Radeon cards. Version 3.2.2 takes back the change it suspects, but the project has no Radeon to try it on."
+          ]
+        },
+        {
+          "name": "hyperport",
+          "repo": "mr-zetra/hyperport",
+          "improved": [
+            "Less smearing while driving with AMD's generated frames (version 0.6.7).",
+            "New protection against drops to 5 fps when a card's memory is full. The project gives no play test."
+          ]
+        },
+        {
+          "name": "VIctory-MA",
+          "repo": "MahanYTT/VIctory-MA",
+          "improved": [
+            "Water looks right again: white balls under water, a white flash when surfacing and a violet glow are gone."
+          ]
+        },
+        {
+          "name": "ReVIve (VictoryX)",
+          "repo": "VictoryX-dev/VictoryX",
+          "improved": [
+            "Black spots on characters should be gone on NVIDIA cards."
+          ]
+        }
+      ],
+      "areas": [
+        "Speed on NVIDIA cards: PengVIn, the only playable build, gives its testers about 29 fps on NVIDIA cards against 39 on AMD.",
+        "Speed in general: the nine other builds with a PortWatch frame rate and 25 or more reports run at 29 to 32 fps with ray tracing on, where 35 is needed.",
+        "Picture quality: tequila (0.87), vodka-continued (0.86) and coroq (0.84) are close, but 0.9 is needed.",
+        "8 GB cards: the memory ran out in 23 of 49 reports on vodka-continued, 12 of 27 on tequila and 8 of 17 on coroq, against 4 of 40 on PengVIn.",
+        "Long freezes: in actiVIty's tests, one frame took 1.4 seconds in mothercore, even on an RTX 5090."
+      ],
+      "todo": [
+        "clancy-larp: on 3.1.14, an RX 6600 holds 30 fps for about 50 minutes, then falls to 11 to 13 for good. An RX 7600 falls from about 35 to 8.",
+        "tequila (recompdev): on 1.0.0, players report graphics cards that stop responding, buildings and streets that are not drawn, and a frame rate stuck at about 27 after opening the map.",
+        "vodka-continued: an RX 6600 runs at 28 to 30 fps by day but 13 to 16 in the city at night, in a 12-hour test of 1.1.4 without a crash.",
+        "Suspect: on 3.2.1, a laptop with an RTX 5060 falls from about 30 fps to 8 to 12 after 5 to 15 minutes, with ray tracing off.",
+        "mandy: on 2.2.5, the new engine stops an Intel Arc B570 each time the world loads. Whether 2.2.6 helps is not known yet."
+      ]
+    },
+    {
       "date": "2026-12-29",
       "coveredUntil": "2026-12-30T00:00:00Z",
       "intro": "A busy day of releases, mostly about freezes, crashes and graphics cards that run out of memory. Coroq reports the clearest speed gain, and qfv goes after freezes of several seconds while driving. PengVIn had no new release and is still the only playable build, at 6 of 6 with 38 fps.",
@@ -1208,79 +1331,6 @@
         "JAXE: saves reported lost, picture faults with FSR frame generation, AMD's neural upscaler not working, and red dot sights missing in first person.",
         "Dagorhir: a report that the game does not start, and DLSS frame generation failing on an RTX 4080.",
         "ReVIve: a crash on the way from the motel to Ambrosia in chapter 2."
-      ]
-    },
-    {
-      "date": "2026-12-16",
-      "coveredUntil": "2026-12-17T00:12:23Z",
-      "intro": "vodka-rdna had the busiest day, with v1.4.1 and a v1.4.2 test release aimed at freezes and crashes on cards short of video memory; DarlingLucia went from v2.4.17 to v2.4.18, bringing over vodka's latest speed work; mothercore released v0.3.4 and v0.3.5 with crash fixes and a button to prepare shaders before playing; Kelvaroq's developers published its last version, which stops costing Radeon cards frames; and victory-bogdy, taken off GitHub on 15 December, released V2.5.0 at its new home with memory savings for 8 GB AMD cards. On the tracker, DarlingLucia now heads the standings at 4 of 6 on its PortWatch testers' reports, Kelvaroq enters at 3 of 6, and no build is playable.",
-      "projects": [
-        {
-          "name": "vodka-rdna",
-          "repo": "VGLALALA/vodka-rdna",
-          "improved": [
-            "Freezes on cards over their video-memory budget: when Windows has to move memory around, the game used to wait forever and the picture froze; those waits now end, and memory is freed outside them.",
-            "Second and later starts no longer slow down, or lose the graphics card, after a long first session: the number of shaders loaded ahead at start-up is now capped by the card's memory. On 8 to 12 GB AMD cards this was making FSR frame generation crash on those starts.",
-            "Menus answer the keyboard and controller while shaders are still being prepared at start-up. A build tuned for Ryzen 9000 (Zen 5) processors is included and picked automatically on CPUs that can run it. Frame generation on Auto no longer picks Intel XeSS when its files are missing.",
-            "Changes how streaming texture memory is tidied (sooner, and less often when idle), how small per-draw data is kept on the card, and how translated shaders are stored on disk; aimed at memory use over long sessions and loading, with no figure stated. Renaming, tests, mirroring and documentation do not affect play."
-          ]
-        },
-        {
-          "name": "DarlingLucia",
-          "repo": "Praisser/DarlingLucia",
-          "improved": [
-            "Brings over vodka's v0.7.5 and v0.7.6 speed work: data goes straight into the card's memory where the PC allows it, draw submissions are merged by default, and memory pressure with DLSS Ray Reconstruction is eased; aimed at higher frame rates and fewer stalls, with no new figure stated.",
-            "Intel XeSS 3 upscaling and frame generation can be installed from the launcher in one click, and NVIDIA's Reflex 2 Frame Warp (lower mouse latency) is available as an option. The launcher now checks the values it writes to the settings file and no longer adds unknown ones.",
-            "v2.4.17 and v2.4.18: release builds can now be compiled with profile-guided optimisation, which tunes the processor side of the game (no gain stated), and the launcher suggests settings to suit the PC's hardware."
-          ]
-        },
-        {
-          "name": "mothercore",
-          "repo": "motherforge/mothercore",
-          "improved": [
-            "v0.3.4 and v0.3.5 fix several hangs and missing-texture cases: shader preparation that failed no longer leaves the game waiting forever, the texture memory allocator retries instead of giving up, and frames are no longer shown before the work they depend on is done.",
-            "A new Preload Shaders button (and start-up option) prepares shaders before playing, so fewer stutters happen in the world; identical shaders are now built once instead of several times.",
-            "Glass is drawn again on AMD cards, where a step of it was being skipped automatically. A second launcher design is added, and saves move to the library page."
-          ]
-        },
-        {
-          "name": "Kelvaroq",
-          "repo": "fablinoo/kelvaroq",
-          "improved": [
-            "Its last version (0.3.1-test.46), published as its developers end the project: a safety step that the project says cost Radeon cards a lot of frames per second is now off by default, and a small fix file turns it off for the older prebuilt engine."
-          ]
-        },
-        {
-          "name": "victory-bogdy",
-          "repo": "ByBogdy/victory-bogdy",
-          "improved": [
-            "V2.5.0, released at its new home after the GitHub takedown: on AMD cards with 8 GB of memory or less, shaders are prepared as they are needed and video memory is saved automatically (not yet tried on a real 8 GB card), and crash reports carry more detail. Its own before-and-after figures come from one PC, do not state the ray tracing state, and are given as indicative only.",
-            "Launcher 1.8.0 installs and updates engine versions in one click and can go back to the previous one; NVIDIA's DLSS files are now downloaded by the launcher."
-          ]
-        },
-        {
-          "name": "funk-larp",
-          "repo": "funkyraptorzz/funk-larp",
-          "improved": [
-            "All recorded shaders are prepared again at start-up by default, so fewer stutters happen mid-game while shaders compile; the faster, smaller set stays an option. Shaders can also be prepared ahead without starting the game.",
-            "Weather and rain fixes are on by default, smoke, glass and particles look cleaner with DLSS (the game's reactive mask now reaches it), and anti-stutter work from Kovak is brought in. Memory is reused rather than requested again when video memory runs short."
-          ]
-        },
-        {
-          "name": "vodka",
-          "repo": "skuza-oss/vodka",
-          "improved": [
-            "Video-memory warnings appear only when memory is really short, at most once every three minutes, with advice that fits the situation."
-          ]
-        }
-      ],
-      "todo": [
-        "vodka-rdna: crashes right after loading and driver timeouts on RX 9070 XT cards, a crash at the end of a mission, and reports of higher GPU use with lower frame rates since v1.4.1.",
-        "vodka: GPU hangs on an RX 6700 when entering the car customisation garage and on camera cuts, and a crash in v0.7.6 on an 8 GB RTX 3070 Ti.",
-        "mothercore: several crashes where the graphics card is lost, a report of heavy stutter, and grainy reflections.",
-        "JAXE: picture faults with FSR frame generation since its latest update, red dot sights not showing in first person, and a crash on gunfire on an RX 6950 XT.",
-        "funk-larp: v1.6.0 crashes while preparing shaders on an RX 6750 XT, and trees pop in while textures stream.",
-        "victory-bogdy: GPU hangs on RX 9000 cards are still open, and distant trees while driving are better but not fixed."
       ]
     }
   ]
