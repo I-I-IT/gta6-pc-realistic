@@ -74,7 +74,20 @@
       "text": "Nothing is playable yet: PengVIn leads at 5 of 6 tonight (33.2 fps median with RT on, needs 35; 40 RT-on testers), after jumping from 1 to 40 PortWatch reports in a day.\n\nToday:\n- Lead: DarlingLucia lost it at 03:08 (crash rate over 3 checks 0.267 an hour, then ray tracing 69%; 2 of 6 tonight). Dagorhir (claimed, actiVIty's fair test) led at 3 of 6 until it went inactive this afternoon. PengVIn leads from 18:08; the leader note waits for a second run.\n- PengVIn fails only the frame rate: ray tracing 76%, lighting 0.95, picture 0.96, 12 GB VRAM, 10 GB RAM, 0.03 crashes an hour. Its README says Linux with AMD RDNA 2-4 only; 34 of its 40 reports are Linux, 37 AMD; PortWatch does not flag the jump as a burst. Repo on Radicle; its GitHub mirror added a PortWatch verification file today.\n- BuildWatch shut down (farewell page, domain closing within 7 days); its 16 Dec tests are still used from the cached copy.\n- larp-more-better now graded by PortWatch at 3 of 6 (46 RT-on reports). Vilocity, back at its own git site after its takedown, returns from the RT-off-only list at 0 of 6. Ravana's new README session (busiest tenth about 19 fps) moves it under 20 fps. VIctory-xmem down to 0 of 6 as PortWatch stopped publishing its crash rate and picture.\n- Went inactive: Dagorhir, Kelvaroq, ReVIve, LarpRTX, JLVI, delphinium, Kovak, RadeonVI. Due within a day unless they push: tequila (tonight), vodka, yotikz, GIMZZY, kestrel-next, DarlingLucia, larp-more-better.\n- Releases, no new RT-on figures: JAXE (AMD releases up to v2026.12.18.7), clancy-larp 1.9.9, funk-larp 1.7.0-1.7.0.1 (AMD and RTX 50 crash fixes), vodka-rdna (15 fixes merged), mothercore, LarpCity, Ravana. Stage 8 estimate moved from 18 to 29 Dec (first miss). No takedowns, no new actiVIty tests.\n\nNeeds your input:\n- New: larp-more-better released only as a tag, which the activity check does not see, so it would drop out 8 hours early: count tags too. Recommend yes.\n- PengVIn, now leader, is on Radicle: allow iris.radicle.network, or say whether its GitHub mirror may be used for activity and its link.\n- BuildWatch ended: stop grading from its last tests and share the picture weights between PortWatch and actiVIty. Recommend yes (also settles its always-pending tests and check-page retries).\n- Claimed builds ranking on rules nobody measured (mothercore second tonight): apply PortWatch's and README fails to actiVIty-graded builds. Recommend yes.\n- Feature ratings of builds PortWatch publishes with RT on (PengVIn's lighting among them) swing: read them from the stats endpoint. Recommend yes.\n- Push times: remember when a new commit is first seen. Recommend yes.\n- PortWatch drops the repo links of taken-down builds: remember the last link. Recommend yes.\n- Taken-down builds: keep only those pushed in the 48 hours before the notice, and say whether one may lead. Recommend yes to the first.\n- DMCA matching ignores aliases: match aliases too. Recommend yes.\n- 4 addresses outside GitHub never pass the activity check: skip them there; keep or drop OceanDrive, or allow oceanport.site.\n- PortWatch's 'burst' flag: keep counting those reports unless you know it marks suspect ones.\n- Returns to the standings flip: use the two-run wait for those notes too.\n- Gimmzy and GIMZZY (4.7 update) look like one build: merge if you confirm.\n- Project-Kovak's new repo: keep it separate unless you know it is the same project.\n- victory-bogdy's own git site: name it its official home and allow the host if you want it linked.\n- Proposals on hold: start with a log of repos already read.\n- Vilocity's own site: nothing needed while its backups match.\n\nCould not do: BuildWatch's data unreadable all day (cached copy used); activity of 4 repos outside GitHub unchecked (kept in); this session's network refuses Radicle, oceanport.site, git.victorybogdy.com and git.vilocity.xyz."
     }
   ],
-  "observations": [],
+  "observations": [
+    {
+      "t": "2027-01-01T12:15:38Z",
+      "text": "Suspect enters the standings for the first time, third at 5 of 6 (30.5 fps on 147 reports, up from 29.5); victory-bogdy comes back at 4 of 6 (30.9 fps). PengVIn stays at 6 of 6 (38.6 fps, 315 reports) and WingVIn second at 5 of 6 (35.8 fps, 31 reports; its 1% lows and freezes are still not measured)."
+    },
+    {
+      "t": "2027-01-01T12:15:38Z",
+      "text": "actiVIty made its picture scoring stricter ('Integrity v4') and now lists 37 builds instead of 48. Most ratings fell without the builds changing; mothercore drops from 1 to 0 of 6. GIMZZY (4.7 update) and Luna, both already inactive, are off the page because only actiVIty listed them."
+    },
+    {
+      "t": "2027-01-01T12:15:38Z",
+      "text": "PortWatch now links vodka-continued by its Radicle address, which split it into two rows at the start of this run (one showed 5 of 6); tied back with an alias, so it stays at 4 of 6. The project's next README drops its CodeFloe page."
+    }
+  ],
   "decisions": [
     {
       "since": "2026-12-14",
@@ -99,7 +112,7 @@
     {
       "since": "2026-12-14",
       "status": "open",
-      "text": "Gimmzy on PortWatch (no public repo, 3 of 6) and GIMZZY (4.7 update) on actiVIty (now with its GTA HUB repo, 2 of 6) are probably the same build, shown as two rows. Neither source links the other, so it is not confirmed.",
+      "text": "Gimmzy on PortWatch (no public repo, 3 of 6) and GIMZZY (4.7 update) on actiVIty (now with its GTA HUB repo, 2 of 6) are probably the same build, shown as two rows. Neither source links the other, so it is not confirmed. Update 1 Jan: actiVIty no longer lists GIMZZY (4.7 update), so its row is gone from the page (its repo's last push was on 28 Dec).",
       "recommend": "If you confirm, merge them, so PortWatch's reports and actiVIty's test show in one row with the GTA HUB repo."
     },
     {
@@ -257,7 +270,7 @@
     {
       "since": "2026-12-25",
       "status": "open",
-      "text": "PortWatch now links several builds by Radicle address, and the part after the @ (the server it was read from) can change while the project stays the same. update.py compares the whole address, so coroq showed as two rows on 25 Dec (iris.radicle.network, then seed.radicle.garden), after victory-bogdy and Darner were split by new Radicle links on 24 Dec. Each time a check ties the rows back by hand with an alias. Update 31 Dec: LarpCity split the same way when PortWatch gave its current page a Radicle link; tied back by an entry with no figures.",
+      "text": "PortWatch now links several builds by Radicle address, and the part after the @ (the server it was read from) can change while the project stays the same. update.py compares the whole address, so coroq showed as two rows on 25 Dec (iris.radicle.network, then seed.radicle.garden), after victory-bogdy and Darner were split by new Radicle links on 24 Dec. Each time a check ties the rows back by hand with an alias. Update 31 Dec: LarpCity split the same way when PortWatch gave its current page a Radicle link; tied back by an entry with no figures. Update 1 Jan: vodka-continued split too, from a CodeFloe link to a Radicle one, and its second row showed 5 of 6 instead of 4 until it was tied back by hand.",
       "recommend": "Let update.py compare only the project's own Radicle ID, ignoring the part after the @. It is a script change, so it needs your OK."
     },
     {
@@ -316,6 +329,12 @@
       "since": "2027-01-01",
       "text": "WingVIn, the Windows port of PengVIn, is second at 5 of 6 and only its frame rate rule is open. Its median passes by a hair (35.1 fps with ray tracing on, 29 reports), but no source gives its 1% lows or longest freeze: actiVIty has not tested it, and its own pages state none. Since 20 Dec you settle this yourself when nobody has measured it. If you say the rule is met, it becomes the second playable build, for AMD cards only. Against it for now: on its GTA HUB page, a player with an RX 9070 XT reports freezes of about 5 seconds after 15 minutes of play (31 Dec, frame generation on), and the project says an 8 GB card at 1440p can stop for a couple of seconds while the world loads.",
       "recommend": "Leave it open at 5 of 6 until it has more reports or a test that gives its 1% lows and longest freeze.",
+      "status": "open"
+    },
+    {
+      "since": "2027-01-01T12:15:38Z",
+      "text": "actiVIty's picture rating, a third of the picture rule, became much stricter on 1 Jan: a build now loses 6 to 9 points, instead of 2 or 3, for each way its code can leave out part of the picture or show frames before they are finished. coroq went from 74 to 51, tequila (recompdev) from 74 to 54, vodka-continued from 76 to 63, without changing. With PortWatch's testers at 0.90 to 0.93, all three would pass the picture rule (0.9) on PortWatch alone and fail it only because of actiVIty. It also makes builds actiVIty has not rated (PengVIn, WingVIn, Suspect) easier to pass than those it has.",
+      "recommend": "Use actiVIty's picture rating only for builds without enough PortWatch testers, and let PortWatch's testers decide the rule for the others. It is a rule and script change, so it needs your OK; until then nothing changes.",
       "status": "open"
     }
   ]

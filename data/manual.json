@@ -1,6 +1,14 @@
 {
-  "lastCheck": "2027-01-01T00:20:33Z",
+  "lastCheck": "2027-01-01T12:15:24Z",
   "notes": [
+    {
+      "t": "2027-01-01T12:15:24Z",
+      "text": "Suspect enters the standings in third place, at 5 of 6. Its RT-on median rose from 29.5 to 30.5 fps on 147 PortWatch reports, and only its frame rate is still short (35 needed). victory-bogdy comes back too, at 4 of 6 with 30.9 fps: its frame rate and its ray tracing (68% of testers say it works, 70 needed) fall short."
+    },
+    {
+      "t": "2027-01-01T12:15:24Z",
+      "text": "actiVIty now takes more points off builds that leave out part of the picture or count frames before they are finished, so most of its picture ratings fell today without the builds changing: coroq from 74 to 51, tequila from 74 to 54, vodka-continued from 76 to 63. Those three already failed the picture rule here. mothercore (94 to 88) now fails it as well, and drops to 0 of 6."
+    },
     {
       "t": "2027-01-01T00:20:33Z",
       "text": "WingVIn, the Windows port of PengVIn, enters the standings in second place, at 5 of 6. It now has 29 PortWatch reports with RT on (25 needed), and its median is 35.1 fps, just over the 35 needed. Ray tracing works for 80% of its testers, and its picture (0.91), memory use and crash rate (0.07 an hour) pass. Its frame rate rule stays open, because no test gives its 1% lows or its longest freeze yet. It only runs on AMD cards. mandy slips to third at 4 of 6: its picture is now rated 0.89, just under the 0.9 needed, and it runs at 32.6 fps. PengVIn is still the only playable build, at 37.4 fps."
@@ -115,14 +123,6 @@
     {
       "t": "2026-12-18T06:25:00Z",
       "text": "BuildWatch (buildwatch.online), whose own hands-on tests grade the builds with fewer than 25 RT-on PortWatch reports and count for a quarter of the picture rating, has shut down: its data has not been readable since the 21:08 UTC check on 17 Dec, and its site now shows only its owner's announcement that the project is ending and the domain will close within 7 days. No new or repeated BuildWatch tests will come; for now the tracker keeps showing and using its last published tests (data of 16 Dec), each with its own test date."
-    },
-    {
-      "t": "2026-12-18T06:20:00Z",
-      "text": "Dagorhir (dagorhir-larpiest/dagorhir) has headed the standings for two checks in a row, at 3 of 6, claimed: it is graded on actiVIty's fair test alone, where its picture (fidelity 92) and memory use (6.4 GB VRAM, 14.3 GB RAM at peak on an RTX 5050 Laptop) pass and the frame rate, ray tracing and crash rules stay unknown. It is not on PortWatch, and its own README's RT-on benchmark (32.96 fps, 1% lows 23.57, on an RTX 5090) would fail the frame rate rule. It ranks first because it has no known fail; seven builds graded by their PortWatch testers are also at 3 of 6, the fastest vodka (28.8 fps median with RT on). Its newest commit is from 16 Dec, 16:30 UTC, so unless it pushes again it goes inactive at about 16:30 UTC today."
-    },
-    {
-      "t": "2026-12-18T03:22:00Z",
-      "text": "larp-more-better (larp-more-better/larp-more-better, also on GTA HUB) reaches 29 RT-on PortWatch reports, so its testers now grade it in place of BuildWatch's test: it rises from 0 to 3 of 6. Its video memory (14 GB), RAM (16 GB) and crash rate (0.007 an hour over the last 3 checks) pass; its frame rate (27.2 fps median with RT on, needs 35), ray tracing (63% of RT-on testers say it works, needs 70%) and picture (0.86, needs 0.9) fail."
     }
   ],
   "entries": [
@@ -266,7 +266,7 @@
     {
       "name": "Flint-VI",
       "repo": "VexFlint/Flint-VI",
-      "checkedAt": "2026-12-29T00:16:22Z",
+      "checkedAt": "2027-01-01T12:15:24Z",
       "sourceUrl": "https://github.com/VexFlint/Flint-VI/blob/16ea3bcb3d5f5488f3df740c3ec3be6ff3960ccb/README.md",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
@@ -287,7 +287,7 @@
           "AMD"
         ]
       },
-      "skeptic": "Took the low end of the ~43-46 fps open-world range and the stated 1% low of 33 fps that the README of 10 Dec (LarpCity v1.3.1-linux-rc.3 base; linked at that version) gives for its 4K supersampling mode with Series X ray tracing on and frame generation off (rendered at 1440p with FSR 4.1.2 Quality, at 97-100% GPU load). Its README since 12 Dec (after it moved to LarpCity's 11 Dec main as its new base) states no measured frame rate, so the figure is for the previous base and may not match today's build; it is kept as the last figure the project measured. Its README of 14 Dec, which adds a Light mode for 6 to 8 GB cards (Series S profile at 1080p), says only that the processor is the main limit, at about 20 to 30 fps on most hardware: a general claim with no card, scene or RT state, not a measurement, so it is not counted (noted as the likely floor; it suggests the 43 fps is optimistic). On 28 Dec 2026 it moved again, onto vodka-continued 1.1.3; its README (read 29 Dec) still states no measured frame rate, so the figure is now two bases old. It supersedes the ~31-32 fps of an earlier version's README. Measured on the maintainer's one fast card, not a play session over time, and no worst frame time is stated. VRAM 11.2 GB is kept from the earlier README's RT-on mode at the same 1440p render, since later ones state no memory use. RT is counted as partial because the README named the Series X RT preset but did not say the lighting matches the console. 64 GB is installed RAM, not usage, so RAM is left empty. A README cannot make a build playable.",
+      "skeptic": "Took the low end of the ~43-46 fps open-world range and the stated 1% low of 33 fps that the README of 10 Dec (LarpCity v1.3.1-linux-rc.3 base; linked at that version) gives for its 4K supersampling mode with Series X ray tracing on and frame generation off (rendered at 1440p with FSR 4.1.2 Quality, at 97-100% GPU load). Its README since 12 Dec (after it moved to LarpCity's 11 Dec main as its new base) states no measured frame rate, so the figure is for the previous base and may not match today's build; it is kept as the last figure the project measured. Its README of 14 Dec, which adds a Light mode for 6 to 8 GB cards (Series S profile at 1080p), says only that the processor is the main limit, at about 20 to 30 fps on most hardware: a general claim with no card, scene or RT state, not a measurement, so it is not counted (noted as the likely floor; it suggests the 43 fps is optimistic). On 28 Dec 2026 it moved again, onto vodka-continued 1.1.3; its README (read 1 Jan 2027, also on the branch of its coming 0.7.0 beta) still states no measured frame rate, so the figure is now two bases old. It supersedes the ~31-32 fps of an earlier version's README. Measured on the maintainer's one fast card, not a play session over time, and no worst frame time is stated. VRAM 11.2 GB is kept from the earlier README's RT-on mode at the same 1440p render, since later ones state no memory use. RT is counted as partial because the README named the Series X RT preset but did not say the lighting matches the console. 64 GB is installed RAM, not usage, so RAM is left empty. A README cannot make a build playable.",
       "note": "Self-reported by the maintainer on one RX 9070 XT with a Ryzen 7 5700X3D under CachyOS Linux and Proton, Series X ray tracing on, frame generation off, 1440p render (FSR 4.1.2 Quality to 4K, shown at 1080p), open world, on an earlier base (README of 10 Dec; it has changed base twice since, and the current README states no measured figures). Only a few PortWatch RT-on reports; unverified.",
       "fpsRt": "on"
     },
@@ -322,7 +322,7 @@
     {
       "name": "ReVIve (VictoryX)",
       "repo": "VictoryX-dev/VictoryX",
-      "checkedAt": "2026-12-31T12:25:00Z",
+      "checkedAt": "2027-01-01T12:15:24Z",
       "sourceUrl": "https://github.com/VictoryX-dev/VictoryX#performance",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "In-game",
@@ -344,7 +344,7 @@
         ]
       },
       "skeptic": "Took the slowest scene of the current build's benchmark (driving, 35.6 fps average, 4K output with FSR 4 Quality, RT on, frame generation off) rather than the 38.4 mean of all seven scenes, and the worst 1% low stated (15.8, driving east). Only fixed-scene bench runs are given, no play session. 16 GB and 32 GB are the test PC's installed memory, not usage, so VRAM and RAM are left empty. RT counted as partial: ray tracing is on, but the README does not say the lighting matches the console.",
-      "note": "Self-reported by the developers' benchmark on one Radeon RX 9070 XT with a Ryzen 7 7800X3D and 32 GB under Windows 11, Series X profile, RT on, build 2026.12.08-r6 (mean of two runs). README read again on 31 Dec: still the same build's figures. 11 PortWatch RT-on reports on 31 Dec, none with a published frame rate; unverified. The project renamed itself Project ReVIve on 10 Dec; its README now links VictoryX-dev/Revive, and the old address still leads to the same repo.",
+      "note": "Self-reported by the developers' benchmark on one Radeon RX 9070 XT with a Ryzen 7 7800X3D and 32 GB under Windows 11, Series X profile, RT on, build 2026.12.08-r6 (mean of two runs). README read again on 1 Jan 2027: still the same build's figures. 11 PortWatch RT-on reports on 31 Dec, none with a published frame rate; unverified. The project renamed itself Project ReVIve on 10 Dec; its README now links VictoryX-dev/Revive, and the old address still leads to the same repo.",
       "fpsRt": "on",
       "aliases": [
         "VictoryX-dev/Revive"
@@ -1298,7 +1298,7 @@
         "gitlab.com/voidopcode0x/vilocity",
         "vilocity"
       ],
-      "checkedAt": "2026-12-31T12:25:00Z",
+      "checkedAt": "2027-01-01T12:15:24Z",
       "sourceUrl": "https://git.gtahub.st/Voidopcode/Vilocity#status",
       "route": "Project's own README (self-reported, unverified)",
       "stage": "Open world; not playable start to finish, by its own description",
@@ -1322,7 +1322,7 @@
           "AMD"
         ]
       },
-      "skeptic": "Took 39 fps, the slowest figure its README (read 31 Dec, unchanged since 18 Dec) states with ray tracing on: a busy street at 4K with DLSS Balanced on the developer's RTX 5080 16 GB (Ryzen 9 9950X3D, 64 GB, Windows 11), rather than the 49.1 rendered fps of a two-minute city flight at 1440p with DLSS Quality on Vilocity 1.0.6 (98 shown with 2x frame generation, not counted). The README does not say whether frame generation was on for the 4K figure. Both come from the developer's fast card, so weaker cards could only be slower. The other cards in its table (an RTX 4090's 42.9 fps before frame generation on a contributor's own build, an RTX 4080 SUPER's 33 fps spot reading, an RTX 3060 Ti's 25.6 fps median without the replacement shaders, so without traced light, and an RX 7800 XT's 26 to 46 fps with RT off) do not state ray tracing on, so they are not used. No 1% lows or worst frame are given with RT on (the 24.6 ms longest frame is from the RT-off run). About 6 GB at 1080p and 14 GB of free RAM at 1440p are stated requirements, not measured use. vuyp's frozen figures are not used. A README cannot make a build playable.",
+      "skeptic": "Took 39 fps, the slowest figure its README (read 1 Jan 2027 at version 1.1.1, figures unchanged since 18 Dec) states with ray tracing on: a busy street at 4K with DLSS Balanced on the developer's RTX 5080 16 GB (Ryzen 9 9950X3D, 64 GB, Windows 11), rather than the 49.1 rendered fps of a two-minute city flight at 1440p with DLSS Quality on Vilocity 1.0.6 (98 shown with 2x frame generation, not counted). The README does not say whether frame generation was on for the 4K figure. Both come from the developer's fast card, so weaker cards could only be slower. The other cards in its table (an RTX 4090's 42.9 fps before frame generation on a contributor's own build, an RTX 4080 SUPER's 33 fps spot reading, an RTX 3060 Ti's 25.6 fps median without the replacement shaders, so without traced light, and an RX 7800 XT's 26 to 46 fps with RT off) do not state ray tracing on, so they are not used. No 1% lows or worst frame are given with RT on (the 24.6 ms longest frame is from the RT-off run). About 6 GB at 1080p and 14 GB of free RAM at 1440p are stated requirements, not measured use. vuyp's frozen figures are not used. A README cannot make a build playable.",
       "note": "Self-reported by the developer on one RTX 5080 16 GB under Windows 11, RT on: 39 fps on a busy street at 4K with DLSS Balanced, 49.1 rendered fps in a two-minute city flight at 1440p with DLSS Quality (Vilocity 1.0.6). Its GitHub repo was taken down on 1 Dec; it now lives on its own git site with a GTA HUB backup. Under 15 RT-on PortWatch reports again on 31 Dec, so this README entry is used; unverified.",
       "fpsRt": "on",
       "links": [
@@ -1611,7 +1611,7 @@
     {
       "name": "qfv",
       "repo": "lewisdoesstuff/qfv",
-      "checkedAt": "2027-01-01T00:20:33Z",
+      "checkedAt": "2027-01-01T12:15:24Z",
       "sourceUrl": "https://github.com/lewisdoesstuff/qfv/blob/main/CHANGELOG.md",
       "route": "Project's own changelog (self-reported, unverified)",
       "stage": "In-game",
@@ -1635,7 +1635,7 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took 34.0 fps, from the median frame of 29.4 ms (1000 / 29.4) its changelog (read 1 Jan 2027) states for v0.5.0 on its dense-city drive, the slowest of the four scenes it gives: hardware ray tracing on, 4K output with DLSS Performance, no frame generation, on one PC (RTX 5070 Ti 16 GB). 1% lows: 22.9 fps, from the same scene's 99th percentile of 43.6 ms (1000 / 43.6). Both are the figures for all laps, not the better first lap (28.8 and 42.9 ms). They replace v0.4.4's 33.2 and 22.3 fps. Not used: its lighter scenes (23.3 to 25.1 ms). v0.5.1, out the same day, gives no new figures. Worst frame: 112 ms, from v0.4.1's scored laps, kept because v0.5.0 says only that no frame took more than 125 ms. VRAM: 13.87 GB, v0.4.1's highest use; later versions state no highest use. RAM is left empty: it says how much less is used and how much stays free, not how much is used. A README cannot make a build playable.",
+      "skeptic": "Took 34.0 fps, from the median frame of 29.4 ms (1000 / 29.4) its changelog (read 1 Jan 2027) states for v0.5.0 on its dense-city drive, the slowest of the four scenes it gives: hardware ray tracing on, 4K output with DLSS Performance, no frame generation, on one PC (RTX 5070 Ti 16 GB). 1% lows: 22.9 fps, from the same scene's 99th percentile of 43.6 ms (1000 / 43.6). Both are the figures for all laps, not the better first lap (28.8 and 42.9 ms). They replace v0.4.4's 33.2 and 22.3 fps. Not used: its lighter scenes (23.3 to 25.1 ms). v0.5.1, out the same day and still the newest version on 1 Jan (midday), gives no new figures. Worst frame: 112 ms, from v0.4.1's scored laps, kept because v0.5.0 says only that no frame took more than 125 ms. VRAM: 13.87 GB, v0.4.1's highest use; later versions state no highest use. RAM is left empty: it says how much less is used and how much stays free, not how much is used. A README cannot make a build playable.",
       "note": "Self-reported by the developer: v0.5.0's benchmark on one PC (RTX 5070 Ti 16 GB, Windows) at 4K output with DLSS Performance, hardware ray tracing on, no frame generation; worst frame and VRAM from v0.4.1; a Windows build with its own Vulkan renderer; unverified."
     },
     {
@@ -1650,7 +1650,7 @@
       "gitUrls": [
         "https://git.gtahub.st/ClemEsBot1/vodka-continued"
       ],
-      "checkedAt": "2026-12-27T12:15:15Z",
+      "checkedAt": "2027-01-01T12:15:24Z",
       "sourceUrl": null,
       "route": "No figures (repo link only)",
       "stage": null,
@@ -1666,7 +1666,10 @@
       "stabilityNote": null,
       "platforms": null,
       "skeptic": "No figures taken: the benchmark in its README (read 27 Dec 2026; version 1.0.0 on one RTX 4070 SUPER 12 GB at 1440p with DLSS Quality and frame generation off: 42.2 fps on average with 1% lows of 29.8 over the whole track, 39.6 and 27.9 on its slowest route) does not say whether ray tracing was on. It also gives averages, not medians, and no longest frame.",
-      "note": "No figures: this entry only links PortWatch's vodka-continued build (new on 27 Dec 2026, 39 RT-on reports) to its repo on GTA HUB, which its README names as one of its two official homes, with CodeFloe, a host this session's network refuses. A fork that goes on from the last version of vodka, which its README says has shut down; kept apart from vodka, as another developer runs it."
+      "note": "No figures: this entry only links PortWatch's vodka-continued build (new on 27 Dec 2026, 39 RT-on reports) to its repo on GTA HUB, which its README names as one of its two official homes, with CodeFloe, a host this session's network refuses. A fork that goes on from the last version of vodka, which its README says has shut down; kept apart from vodka, as another developer runs it. On 1 Jan 2027 PortWatch replaced its CodeFloe link with the project's Radicle address, the one its README gives, which had split it into two rows; tied back here.",
+      "aliases": [
+        "rad:z3jnQhPdrqGfy1WTBNJPwV5q1KvCt@oak.radicle.garden"
+      ]
     },
     {
       "name": "LarpCity",
