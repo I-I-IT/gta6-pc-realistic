@@ -1,6 +1,139 @@
 {
   "days": [
     {
+      "date": "2026-12-31",
+      "coveredUntil": "2027-01-01T00:00:00Z",
+      "intro": "Many projects released a new version on the last day of the year, most of them against freezes and full graphics card memory. WingVIn, the Windows port of PengVIn, moves into second place at 5 of 6 with 35 fps, on AMD cards only. PengVIn changed nothing in the game itself; it is still the only playable build, at 6 of 6 with 37 fps.",
+      "projects": [
+        {
+          "name": "WingVIn",
+          "repo": "rad:z3LpR11DDTA6XyYrPfBAXGt4DGCho@oak.radicle.garden",
+          "improved": [
+            "Far fewer stops and slowdowns when the card's memory is full, most of all at 4K and on 8 GB cards, the project says (version 0.1.22). At 1440p with high settings, an 8 GB card can still stop for a couple of seconds while the world loads.",
+            "PCs with 16 GB of RAM no longer freeze for many seconds when the world appears.",
+            "A driver crash seen on an RX 7900 XT is fixed."
+          ]
+        },
+        {
+          "name": "clancy-larp",
+          "repo": "ka1qux/clancy-larp",
+          "improved": [
+            "Radeon cards should keep their speed when their memory is full (version 3.1.15). A player with an RX 7600 confirms it: a steady 30 fps in Vice City on 3.1.16, where it fell to 10 before. Another still reports under 20 fps.",
+            "Fewer small stutters on PCs with 16 GB of RAM (3.1.16), and three crashes fixed (3.1.18).",
+            "Power lines are drawn whole on RX 7000 cards, and the light in shops no longer flickers."
+          ]
+        },
+        {
+          "name": "Suspect",
+          "repo": "DKSus17/Suspect",
+          "improved": [
+            "Fewer stutters: in its own tests, 3 frames took more than 50 ms, against 19 before. The slowest moments run at 23.2 fps instead of 19.8 (version 3.3.0, RTX 3070, 1080p).",
+            "Three very slow frames in a row should no longer close the game.",
+            "Power lines are thin again. They had been too thick since version 3.2.0."
+          ]
+        },
+        {
+          "name": "qfv",
+          "repo": "lewisdoesstuff/qfv",
+          "improved": [
+            "Uses 2.7 to 4.4 GB less RAM, by its own figures (version 0.5.0).",
+            "TVs in the game and videos on the phone no longer make it stutter.",
+            "Slightly smoother in the busiest streets: the slowest frames take 43.6 ms instead of 44.8 (RTX 5070 Ti, ray tracing on)."
+          ]
+        },
+        {
+          "name": "hyperport",
+          "repo": "mr-zetra/hyperport",
+          "improved": [
+            "Freezes of 0.5 to 1.2 seconds that came back every 8 seconds on an RTX 5060 should be gone (version 0.7.3).",
+            "On full 8 GB cards, switching between DLSS, FSR and XeSS should no longer leave the game at about 5 fps. The last part of this repair has not been tried in play yet."
+          ]
+        },
+        {
+          "name": "Vertex",
+          "repo": "git.gtahub.st/proneon/Vertex",
+          "improved": [
+            "Fewer stutters in places you have been to before: what they need now stays ready (version 4.0.0).",
+            "A crash reported by players with older AMD cards is fixed, and their first start is shorter.",
+            "Bridges and many streets should no longer look grainy."
+          ]
+        },
+        {
+          "name": "tequila (recompdev)",
+          "repo": "recompdev/tequila",
+          "improved": [
+            "Cars and buildings are drawn properly again: a change that broke them in the last test version is now off (version 1.1.0).",
+            "Cards with less than 10 GB should recover better once their memory has overflowed. The project gives no figure."
+          ]
+        },
+        {
+          "name": "Nebula",
+          "repo": "nebulabeta/NebulaLauncher",
+          "improved": [
+            "Fewer crashes expected: 29 more places where the game could crash are protected, and a save in progress is finished even if it does (engine 1.12.1).",
+            "Fixes for black skin, rooms that are too dark and roads that stay blurry. The project has not measured this version in play."
+          ]
+        },
+        {
+          "name": "PegasusVI",
+          "repo": "HellzYeahh/PegasusVI",
+          "improved": [
+            "A new engine is meant to end stutters while driving and slowdowns on full 8 GB cards (version 4.1.0). The project gives no figure."
+          ]
+        },
+        {
+          "name": "coroq",
+          "repo": "EternalEXE/coroq",
+          "improved": [
+            "Shorter freezes expected when the picture comes back after a black screen. In players' logs, half of the first images of the world lost 0.2 seconds or more this way. Not tried in the game yet (version 1.6.2)."
+          ]
+        },
+        {
+          "name": "mandy",
+          "repo": "MandyFR/mandy",
+          "improved": [
+            "Coming in version 2.2.7, not released yet that day: things that vanish or turn black when the PC runs short of memory should come back by themselves. Until now they stayed that way until a restart.",
+            "Also for 2.2.7: fog takes 13 to 34% less of an NVIDIA card's time, by a test outside the game."
+          ]
+        },
+        {
+          "name": "Vilocity",
+          "repo": "Voidopcode/Vilocity",
+          "improved": [
+            "No more white flash at the end of a loading screen, and you can move about 9 seconds sooner in many saves. Seen in the game by the project, but not in a released version yet."
+          ]
+        },
+        {
+          "name": "vcrr",
+          "repo": "sh4rron/vcrr",
+          "improved": [
+            "Water is no longer broken with full-size reflections, and the picture flickers less at night with DLSS (version 0.7.6)."
+          ]
+        },
+        {
+          "name": "ReVIve (VictoryX)",
+          "repo": "VictoryX-dev/VictoryX",
+          "improved": [
+            "Cleaner ray-traced reflections on Radeon RX 9000 cards: AMD's filter against grain was switched on but did not work until now. Seen in the game on an RX 9070 XT, not in a released version yet."
+          ]
+        }
+      ],
+      "areas": [
+        "Speed on NVIDIA cards: PengVIn, the only playable build, gives its testers about 30 fps on NVIDIA cards against 38 on AMD. WingVIn, in second place, does not run on them.",
+        "Speed in general: the nine other builds with a PortWatch frame rate and 25 or more reports run at 28 to 33 fps with ray tracing on, where 35 is needed.",
+        "Picture quality: mandy (0.89), tequila (0.87), vodka-continued (0.86) and coroq (0.85) are close, but 0.9 is needed.",
+        "8 GB cards: the memory ran out in 23 of 49 reports on vodka-continued, 12 of 27 on tequila and 8 of 17 on coroq, against 5 of 41 on PengVIn.",
+        "Intel cards: in tests run for actiVIty at the lightest console settings, mandy reaches 23 fps on one (12 in the slowest moments) and Shiraz 20."
+      ],
+      "todo": [
+        "WingVIn: on an RX 9070 XT, the picture freezes for about 5 seconds after 15 minutes, then more and more often. On Windows 10, the game can stand still with some RX 6000 cards.",
+        "clancy-larp: more than ten crash reports in one day from players with an RX 7600, on versions up to 3.1.17.",
+        "vodka-continued: on 1.1.5, an RTX 4070 Ti crashes after 10 to 30 minutes, and three players say their RX 7900 XT stops responding.",
+        "Intel Arc B570 and B580 cards: Suspect, mandy and vodka-continued stop when the world loads.",
+        "tequila (recompdev): on 1.1.0, trees can turn into blurry blobs. On a laptop with an RTX 4060, ghost images in inverted colours follow every camera move."
+      ]
+    },
+    {
       "date": "2026-12-30",
       "coveredUntil": "2026-12-31T00:00:00Z",
       "intro": "Most of the day's work went into freezes, crashes and graphics cards that run out of memory. vcrr reports the biggest speed gain, and tequila reached version 1.0.0, though players opened issues about it within hours. PengVIn only made its installation easier; it is still the only playable build, at 6 of 6 with 38 fps.",
@@ -1281,56 +1414,6 @@
         "mothercore: graphics-card crashes (device removed) and, on an RX 9060 XT under Linux, deformed faces and flickering textures on the player character.",
         "yotikz: corrupted shadows and broken lighting while driving at night on an RTX 2080 Super, and crashes after about 50,000 shaders are compiled.",
         "funk-larp: device-removed crashes on an RX 9070 XT, and trees popping in while the world streams."
-      ]
-    },
-    {
-      "date": "2026-12-17",
-      "coveredUntil": "2026-12-18T00:11:01Z",
-      "intro": "clancy-larp had the busiest day, with v1.9.7 and v1.9.8 fixing shader compiler crashes on RX 6000 cards and several crashes in missions, in-game settings changes and AMD device losses; JAXE shipped five AMD releases, turning on its fix for flickering Radeon lighting on 16 GB RX 7000 and RX 9000 cards and keeping decoded textures for later visits; vodka released v0.7.7, aimed at 8 GB cards; and DarlingLucia's launcher now shows why the game failed to start. On the tracker, DarlingLucia still heads the standings at 4 of 6 on its PortWatch testers' reports (26.7 fps median with RT on), Kelvaroq slips to 2 of 6, and no build is playable.",
-      "projects": [
-        {
-          "name": "clancy-larp",
-          "repo": "ka1qux/clancy-larp",
-          "improved": [
-            "RX 6000 cards: the driver's shader compiler no longer crashes while preparing the ray-traced lighting shaders, which a change in 1.9.6 had caused (1.9.7 goes back to the earlier way on those cards only).",
-            "1.9.8 fixes several crashes: the mission with the videogame, and other script faults on a missing object, now carry on instead of ending the game; so does a script mod asking for the closest vehicle; changing the upscaler or three shadow settings in the game now takes effect at the next start instead of crashing; and a crash on Windows while shaders are first prepared is fixed.",
-            "On AMD cards, memory is no longer freed while queued work still uses it, aimed at the device-loss crashes seen most on RX 6000 cards (one after five hours of play); the game no longer quits when the card stalls for a few seconds; and the coloured grain over the first picture after a load on AMD cards is now cleared by default.",
-            "When Windows runs out of memory the crash is now named and the launcher asks to enlarge the page file, and the low-RAM mode starts earlier. A program that makes an AMD card pass for an NVIDIA one no longer turns off the AMD fixes, and the optional limit on shader waits now really avoids multi-second freezes on 8 GB cards near their memory limit. The vignette is off by default and upscaler sharpening is lower; donation links and launcher texts do not affect play."
-          ]
-        },
-        {
-          "name": "JAXE",
-          "repo": "eikkapine/jaxe",
-          "improved": [
-            "Its fix for flickering lighting and shadows on Radeon cards is now on by default for RX 7000 and RX 9000 cards with 16 GB or more (the project reports about 1.3 GB more video memory used in its RX 9070 XT test); other AMD cards can turn it on.",
-            "Video memory is managed automatically on 6 to 12 GB cards (6 GB experimental), RX 6000 cards get crash guards and their own automatic setup, and a hang when teleporting, caused by fire and wind effects, is fixed.",
-            "Textures decoded once are kept on disk and reused on later visits to an area, even after a restart, aimed at fewer late textures while driving, especially on 8 GB cards. Saves are shared between installs, can be imported from other launchers, and are backed up first.",
-            "On RX 9000 cards, empty work is no longer sent to the card and FSR's steps are grouped (no figure stated); changes how ray tracing data and texture levels are uploaded. The launcher shows whether Resizable BAR is on and can switch between released versions."
-          ]
-        },
-        {
-          "name": "vodka",
-          "repo": "skuza-oss/vodka",
-          "improved": [
-            "v0.7.7 uses less video memory on 8 GB cards: on an RTX 3070 8 GB its own test reports about 0.9 GB less, no low-memory events, 6 to 13% higher frame rates and far fewer long hitches when driving fast (longest frame 74 ms instead of 3.4 seconds); the ray tracing state of that test is not stated.",
-            "Settings can be saved as profiles, shared and switched in the launcher, Photo Mode saves full-resolution PNG pictures, and each stick's sensitivity can be tuned. Faster processor-side drawing, uploads and audio, and fixes for water, reflections and device-loss reports, come in the same release."
-          ]
-        },
-        {
-          "name": "DarlingLucia",
-          "repo": "Praisser/DarlingLucia",
-          "improved": [
-            "v2.4.19 and v2.4.20: the launcher now shows the error when the game crashes at start-up, finds the game's executable more reliably, and warns on the first start that shaders are being prepared. README and documentation changes do not affect play."
-          ]
-        }
-      ],
-      "todo": [
-        "clancy-larp: many crash reports since 1.9.8 where the graphics card is lost, a PC that restarted by itself after about 80 minutes, and a report of drops to 11 fps with slow textures in towns.",
-        "vodka: crashes in cutscenes and missions and after about 3 hours on v0.7.7, a GPU hang on an RTX 5060 Ti, flickering shadows and clothing on NVIDIA cards, dark and blurry underwater scenes, and an 8 GB laptop card still at its memory limit at native 1080p.",
-        "mothercore: crashes where the graphics card is lost, a report of heavy stutter, foamy reflections, and a back button that sticks in the car shop menu.",
-        "JAXE: saves reported lost, picture faults with FSR frame generation, AMD's neural upscaler not working, and red dot sights missing in first person.",
-        "Dagorhir: a report that the game does not start, and DLSS frame generation failing on an RTX 4080.",
-        "ReVIve: a crash on the way from the motel to Ambrosia in chapter 2."
       ]
     }
   ]

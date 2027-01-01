@@ -1,6 +1,10 @@
 {
-  "lastCheck": "2026-12-31T12:25:00Z",
+  "lastCheck": "2027-01-01T00:20:33Z",
   "notes": [
+    {
+      "t": "2027-01-01T00:20:33Z",
+      "text": "WingVIn, the Windows port of PengVIn, enters the standings in second place, at 5 of 6. It now has 29 PortWatch reports with RT on (25 needed), and its median is 35.1 fps, just over the 35 needed. Ray tracing works for 80% of its testers, and its picture (0.91), memory use and crash rate (0.07 an hour) pass. Its frame rate rule stays open, because no test gives its 1% lows or its longest freeze yet. It only runs on AMD cards. mandy slips to third at 4 of 6: its picture is now rated 0.89, just under the 0.9 needed, and it runs at 32.6 fps. PengVIn is still the only playable build, at 37.4 fps."
+    },
     {
       "t": "2026-12-31T12:25:00Z",
       "text": "mandy moves up to second place at 5 of 6: only its frame rate is still short, at 33.1 fps with RT on where 35 is needed (30.6 fps at the last check). Its crash rate now averages 0.25 an hour over three checks, exactly at the limit, and the latest reading is lower (0.12). Ray tracing works for 82% of its testers. It has 39 PortWatch reports, so these figures can still move. PengVIn is still the only playable build, at 38.1 fps."
@@ -119,10 +123,6 @@
     {
       "t": "2026-12-18T03:22:00Z",
       "text": "larp-more-better (larp-more-better/larp-more-better, also on GTA HUB) reaches 29 RT-on PortWatch reports, so its testers now grade it in place of BuildWatch's test: it rises from 0 to 3 of 6. Its video memory (14 GB), RAM (16 GB) and crash rate (0.007 an hour over the last 3 checks) pass; its frame rate (27.2 fps median with RT on, needs 35), ray tracing (63% of RT-on testers say it works, needs 70%) and picture (0.86, needs 0.9) fail."
-    },
-    {
-      "t": "2026-12-18T03:22:00Z",
-      "text": "Vilocity, whose GitHub repo was taken down by the 1 Dec notice, is back on its own git site with a backup on GTA HUB (Voidopcode/Vilocity), and is new on PortWatch (1 RT-on report). Its README now gives frame rates with ray tracing on, so it returns from the RT-off-only list: the figure used is the slowest stated, 39 fps on a busy street at 4K with DLSS Balanced on the developer's RTX 5080 (49.1 rendered fps in a 1440p city flight), unverified. With no 1% lows or worst frame given, the frame rate rule stays unknown, and its README does not say the ray-traced lighting matches the console, so the RT rule fails; it sits in the 0 of 6 watchlist."
     }
   ],
   "entries": [
@@ -1364,6 +1364,43 @@
       "note": "No figures: this entry only links a readable copy of PengVIn's Radicle repo on GTA HUB (same main as the GitHub mirror, plus its unstable branch and release tags), added at the site owner's request on 18 Dec 2026, as this session's network refuses Radicle."
     },
     {
+      "name": "WingVIn",
+      "repo": "rad:z3LpR11DDTA6XyYrPfBAXGt4DGCho@oak.radicle.garden",
+      "links": [
+        {
+          "label": "Repo (GTA HUB)",
+          "url": "https://git.gtahub.st/wingvindev/WingVIn"
+        }
+      ],
+      "gitUrls": [
+        "https://git.gtahub.st/wingvindev/WingVIn"
+      ],
+      "checkedAt": "2027-01-01T00:20:33Z",
+      "sourceUrl": "https://git.gtahub.st/wingvindev/WingVIn",
+      "route": "No figures (repo link only)",
+      "stage": null,
+      "medianFps": null,
+      "low1": null,
+      "vram": null,
+      "ram": null,
+      "fpsRt": null,
+      "rt": null,
+      "artefacts": null,
+      "artefactNote": null,
+      "stability": null,
+      "stabilityNote": null,
+      "platforms": {
+        "os": [
+          "Windows"
+        ],
+        "gpu": [
+          "AMD"
+        ]
+      },
+      "skeptic": "No figures taken: its README and its list of differences from PengVIn (read 1 Jan 2027, version 0.1.22) state no frame rate, 1% low or longest frame.",
+      "note": "No figures: this entry only links WingVIn's own repo page on GTA HUB, the one its README names, as PortWatch links its Radicle copy. Its README says it was played on Radeon RX 6000, 7000 and 9000 cards, and that the game does not start on NVIDIA cards."
+    },
+    {
       "name": "vesper",
       "repo": "monte-alt/vesper",
       "checkedAt": "2026-12-26T12:15:16Z",
@@ -1544,7 +1581,7 @@
       "aliases": [
         "VIctory Suspect"
       ],
-      "checkedAt": "2026-12-30T00:19:30Z",
+      "checkedAt": "2027-01-01T00:20:33Z",
       "sourceUrl": "https://github.com/DKSus17/Suspect/blob/main/TEST_RESULTS.md",
       "route": "Project's own test results (self-reported, unverified)",
       "stage": "In-game",
@@ -1568,24 +1605,24 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took 19.51 fps, the lower of the two sessions its test page (read 29 Dec 2026) states for version 3.1.0's Native engine with ray tracing on: seven benchmark flights with the Series X profile at 3840x2160 with DLSS Quality, no frame generation, on an RTX 3070 8 GB with a Ryzen 5 5600X. It is an average, not a median, and 4K is heavy for an 8 GB card. 1% lows: 7.33 fps, the worse of the same two sessions. It replaces 22.2 fps, the night part of 2.4.0's test route at 1080p. Version 3.1.1 (29 Dec) states 20.1 fps from a single run in the same conditions and says one run does not show a gain, so the lower figure is kept. Version 3.2.0 (29 Dec, late) states 20.5 fps with 1% lows of 9.6 from one run, against 19.8 fps and 10.2 for 3.1.1 in the same conditions: again one run, so nothing changes. Not used: the Classic engine's 18.99 and 19.10 fps (1% lows 2.56 and 3.61), because the project says one of its two 3.1.0 sessions was not valid without saying which. No worst frame is recorded: the 84 ms it states is for places the game had already been through, and it says new places may still pause. VRAM: 12.1 GB, the worst stated, from the first beta's runs on a 16 GB card. A README cannot make a build playable.",
+      "skeptic": "Took 19.51 fps, the lower of the two sessions its test page (read 29 Dec 2026) states for version 3.1.0's Native engine with ray tracing on: seven benchmark flights with the Series X profile at 3840x2160 with DLSS Quality, no frame generation, on an RTX 3070 8 GB with a Ryzen 5 5600X. It is an average, not a median, and 4K is heavy for an 8 GB card. 1% lows: 7.33 fps, the worse of the same two sessions. It replaces 22.2 fps, the night part of 2.4.0's test route at 1080p. Version 3.1.1 (29 Dec) states 20.1 fps from a single run in the same conditions and says one run does not show a gain, so the lower figure is kept. Version 3.2.0 (29 Dec, late) states 20.5 fps with 1% lows of 9.6 from one run, against 19.8 fps and 10.2 for 3.1.1 in the same conditions: again one run, so nothing changes. Not used: the Classic engine's 18.99 and 19.10 fps (1% lows 2.56 and 3.61), because the project says one of its two 3.1.0 sessions was not valid without saying which. Version 3.3.0 (31 Dec) states 34.5 fps with 1% lows of 23.2, against 34.0 and 19.8 for 3.2.2, over three runs at 1080p with the lighter Series S profile; its page does not say whether ray tracing was on, so they are not used. No worst frame is recorded: the 84 ms it states is for places the game had already been through, and it says new places may still pause. VRAM: 12.1 GB, the worst stated, from the first beta's runs on a 16 GB card. A README cannot make a build playable.",
       "note": "Self-reported by the project, unverified: 19.5 fps on average over seven benchmark flights with ray tracing on, on an RTX 3070 8 GB at 4K with DLSS Quality and the Series X profile (version 3.1.0, Native engine)."
     },
     {
       "name": "qfv",
       "repo": "lewisdoesstuff/qfv",
-      "checkedAt": "2026-12-31T00:22:09Z",
+      "checkedAt": "2027-01-01T00:20:33Z",
       "sourceUrl": "https://github.com/lewisdoesstuff/qfv/blob/main/CHANGELOG.md",
       "route": "Project's own changelog (self-reported, unverified)",
       "stage": "In-game",
-      "medianFps": 33.2,
-      "low1": 22.3,
+      "medianFps": 34.0,
+      "low1": 22.9,
       "maxFrameMs": 112,
       "vram": 13.87,
       "ram": null,
       "fpsRt": "on",
       "rt": "partial",
-      "rtNote": "Its v0.4.0 to v0.4.4 benchmarks are measured with hardware ray tracing on; it does not say the lighting was compared with the console",
+      "rtNote": "Its v0.4.0 to v0.5.0 benchmarks are measured with hardware ray tracing on; it does not say the lighting was compared with the console",
       "artefacts": null,
       "artefactNote": "Not rated; v0.4.0 says it fixes white flicker on trees at 1080p and abrupt detail changes, and that roads can stay coarse for a while on fast drives unless an optional setting is turned on",
       "stability": null,
@@ -1598,8 +1635,8 @@
           "NVIDIA"
         ]
       },
-      "skeptic": "Took 33.2 fps, from the median frame of 30.1 ms (1000 / 30.1) its changelog (read 31 Dec 2026) states for v0.4.4 on its dense-city drive, the slowest of the four scenes it gives: hardware ray tracing on, 4K output with DLSS Performance, no frame generation, on one PC (RTX 5070 Ti 16 GB). 1% lows: 22.3 fps, from the same scene's 99th percentile of 44.8 ms (1000 / 44.8). It replaces v0.4.2's 34.7 and 23.9 fps on its own dense-city drive: the newer version's figures are a little lower, though the project presents 0.4.4 as smoother. Not used: its lighter scenes (22.8 to 24.4 ms). Worst frame: 112 ms, from v0.4.1's scored laps, kept because v0.4.4 says only that no frame took more than 125 ms. VRAM: 13.87 GB, v0.4.1's highest use; later versions say only that they use less. RAM is left empty: only reserved memory is stated. A README cannot make a build playable.",
-      "note": "Self-reported by the developer: v0.4.4's benchmark on one PC (RTX 5070 Ti 16 GB, Windows) at 4K output with DLSS Performance, hardware ray tracing on, no frame generation; worst frame and VRAM from v0.4.1; a Windows build with its own Vulkan renderer; unverified."
+      "skeptic": "Took 34.0 fps, from the median frame of 29.4 ms (1000 / 29.4) its changelog (read 1 Jan 2027) states for v0.5.0 on its dense-city drive, the slowest of the four scenes it gives: hardware ray tracing on, 4K output with DLSS Performance, no frame generation, on one PC (RTX 5070 Ti 16 GB). 1% lows: 22.9 fps, from the same scene's 99th percentile of 43.6 ms (1000 / 43.6). Both are the figures for all laps, not the better first lap (28.8 and 42.9 ms). They replace v0.4.4's 33.2 and 22.3 fps. Not used: its lighter scenes (23.3 to 25.1 ms). v0.5.1, out the same day, gives no new figures. Worst frame: 112 ms, from v0.4.1's scored laps, kept because v0.5.0 says only that no frame took more than 125 ms. VRAM: 13.87 GB, v0.4.1's highest use; later versions state no highest use. RAM is left empty: it says how much less is used and how much stays free, not how much is used. A README cannot make a build playable.",
+      "note": "Self-reported by the developer: v0.5.0's benchmark on one PC (RTX 5070 Ti 16 GB, Windows) at 4K output with DLSS Performance, hardware ray tracing on, no frame generation; worst frame and VRAM from v0.4.1; a Windows build with its own Vulkan renderer; unverified."
     },
     {
       "name": "vodka-continued",

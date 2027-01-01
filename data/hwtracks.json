@@ -1,6 +1,6 @@
 {
   "about": "Hardware support tracks (site owner, 8 Dec 2026), kept by hand by the scheduled check from tracked projects' issues and pull requests (scripts/hw_watch.py finds leads). Plain-language summaries, repo links only, figures are the authors' or testers' own with their RT state. Never graded. See CLAUDE.md.",
-  "checkedAt": "2026-12-31T00:22:09Z",
+  "checkedAt": "2027-01-01T00:20:33Z",
   "reddit": {
     "reachable": false,
     "note": "Reddit is not read yet: the cloud check cannot reach it."
@@ -77,6 +77,78 @@
         "note": "Its README's own figure (v0.4.0, a 120-second open-world run on the Series S preset, 1080p from a 720p render, no frame generation; 1% lows 23.4 fps), unverified. A tester on the same card reports 18-26 fps on the heavier Series X preset with the RT state not stated."
       },
       "items": [
+        {
+          "date": "2026-12-31",
+          "project": "clancy-larp",
+          "repo": "ka1qux/clancy-larp",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "Versions 3.1.15 to 3.1.17 are meant to keep the speed of Radeon cards whose memory is full, and make the game's effects lighter on RX 6000 and RX 7000 cards. The project gives no frame rate."
+        },
+        {
+          "date": "2026-12-31",
+          "project": "clancy-larp",
+          "repo": "ka1qux/clancy-larp",
+          "kind": "issue",
+          "number": 2390,
+          "state": "open",
+          "text": "On an RX 7600 8 GB, version 3.1.16 ends the falls to 10 fps in Vice City: the player now gets a steady 30 fps with FSR Balanced. Tattoos still look wrong. RT state and frame generation not stated."
+        },
+        {
+          "date": "2026-12-31",
+          "project": "clancy-larp",
+          "repo": "ka1qux/clancy-larp",
+          "kind": "issue",
+          "number": 2368,
+          "state": "open",
+          "text": "On an RX 6600 8 GB with ray tracing on, version 3.1.14 runs at 26 to 28 fps without counting generated frames (Series S profile, 1080p with FSR Quality), then falls to 3 to 6 for good after about 30 minutes. With ray tracing off, the same PC ran version 3.1.1 for 6 hours without a drop."
+        },
+        {
+          "date": "2026-12-31",
+          "project": "WingVIn",
+          "repo": "rad:z3LpR11DDTA6XyYrPfBAXGt4DGCho@oak.radicle.garden",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "Version 0.1.22 brings textures back to the card as soon as there is room, for far fewer stops on 8 GB Radeon cards, the project says. At 1440p with high settings, such a card can still stop for a couple of seconds while the world loads. No frame rate given."
+        },
+        {
+          "date": "2026-12-31",
+          "project": "Suspect",
+          "repo": "DKSus17/Suspect",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "Version 3.3.0 runs at 34.5 fps on the project's RTX 3070 8 GB, against 34.0 before, with 1% lows up from 19.8 to 23.2 (Series S profile, 1080p with DLSS Quality, no frame generation). RT state not stated; the project's own figures."
+        },
+        {
+          "date": "2026-12-31",
+          "project": "Suspect",
+          "repo": "DKSus17/Suspect",
+          "kind": "issue",
+          "number": 179,
+          "state": "open",
+          "text": "On an RTX 3050 8 GB, version 3.2.2 runs at about 22 fps without counting generated frames, and closes after 20 to 25 minutes. The player sees this only with frame generation on. RT state not stated."
+        },
+        {
+          "date": "2026-12-31",
+          "project": "Suspect",
+          "repo": "DKSus17/Suspect",
+          "kind": "issue",
+          "number": 152,
+          "state": "open",
+          "text": "On a laptop with an RTX 5060 8 GB under Linux, version 3.2.0's older engine crashes within 6 minutes of reaching the world, four times out of four, even with more than 1 GB of the card free. RT state not stated."
+        },
+        {
+          "date": "2026-12-31",
+          "project": "hyperport",
+          "repo": "mr-zetra/hyperport",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "Versions 0.7.0 to 0.7.4 stop a search through stored effects that froze an RTX 5060 8 GB for 0.5 to 1.2 seconds every 8 seconds, and change how memory is shared out when the upscaler is switched, which could leave the game at about 5 fps. No frame rate after the change is given."
+        },
         {
           "date": "2026-12-30",
           "project": "clancy-larp",
@@ -992,6 +1064,33 @@
       },
       "items": [
         {
+          "date": "2026-12-31",
+          "project": "vodka-continued",
+          "repo": "codefloe.com/ClemEsBot1/vodka-continued",
+          "kind": "issue",
+          "number": 1156,
+          "state": "open",
+          "text": "On a laptop with an RTX 3050 A 4 GB, version 1.1.5 runs at 20 to 22 fps in the countryside of chapter 2 but 12 to 15 in Vice City, where the card's memory overflows (1280x800 with DLSS Balanced, quarter textures, no frame generation). On the project's GTA HUB repo. RT state not stated."
+        },
+        {
+          "date": "2026-12-31",
+          "project": "Suspect",
+          "repo": "DKSus17/Suspect",
+          "kind": "issue",
+          "number": 189,
+          "state": "open",
+          "text": "On a laptop with an RTX 3060 6 GB, version 3.1.0's older engine answers late: the map, the phone and drawing a weapon take noticeably long, because textures are thrown out and loaded again all the time. No frame rate given."
+        },
+        {
+          "date": "2026-12-31",
+          "project": "tequila (recompdev)",
+          "repo": "recompdev/tequila",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "Version 1.1.0 gives 4 GB cards memory limits of their own, and lets cards under 10 GB step back down after an overflow. No frame rate given."
+        },
+        {
           "date": "2026-12-30",
           "project": "tequila (recompdev)",
           "repo": "recompdev/tequila",
@@ -1589,15 +1688,6 @@
           "number": 50,
           "state": "open",
           "text": "On a GTX 1060 5 GB it reaches the world with mesh shaders emulated, but at 2-5 fps with missing faces and blurry buildings."
-        },
-        {
-          "date": "2026-12-01",
-          "project": "victory-rx580",
-          "repo": "bymsec/victory-rx580",
-          "kind": "issue",
-          "number": 14,
-          "state": "open",
-          "text": "A GTX 1060 6 GB owner reports it runs, with rendering and lighting faults."
         }
       ]
     }
