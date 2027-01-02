@@ -1,6 +1,142 @@
 {
   "days": [
     {
+      "date": "2027-01-01",
+      "coveredUntil": "2027-01-02T00:00:00Z",
+      "intro": "More than a dozen projects released a new version on New Year's Day, mostly with fewer crashes and with reflections and shadows that no longer have parts missing. PengVIn announced version 0.3.4 just before midnight, but its public copy does not show it yet, so its changes will be in the next summary. PengVIn is still the only playable build, at 6 of 6 with 38 fps, ahead of its Windows port WingVIn at 5 of 6 with 36 fps.",
+      "projects": [
+        {
+          "name": "VIcious Cycle",
+          "repo": "BvtterFvcker/VIcious-Cycle",
+          "improved": [
+            "Faster with the same picture: the lighter shaders bring the project's test drive from 31.4 to about 34.5 fps, on a laptop with an RTX 5060 (version 4.0).",
+            "Car windows, wet ground and shiny surfaces show their reflections at once. They used to fill in slowly, so windows looked patchy.",
+            "When the card's memory overflows, the game slows down less: one of its tests went from 6 to 9 fps up to 11 to 12."
+          ]
+        },
+        {
+          "name": "clancy-larp",
+          "repo": "ka1qux/clancy-larp",
+          "improved": [
+            "8 GB cards get memory back sooner when they are full: about 500 MB instead of 120 in the project's test (version 3.1.19).",
+            "Radeon cards should stop responding less often, because the game no longer relies on answers AMD's driver gets wrong. It costs about 1% of the speed. Players with an RX 7600 still report such crashes.",
+            "The game no longer closes when it loads too many files at once (3.1.20)."
+          ]
+        },
+        {
+          "name": "mandy",
+          "repo": "MandyFR/mandy",
+          "improved": [
+            "Version 2.2.7 is out: fog takes about a third less of an RTX card's time, except in thick mist.",
+            "Fewer crashes in crowds: a full crowd could end the game.",
+            "For the next version, not released yet: 12 GB NVIDIA cards should need about 1.8 GB less memory at 1440p. Nobody has tried it on such a card."
+          ]
+        },
+        {
+          "name": "Shiraz",
+          "repo": "2archiver/Shiraz",
+          "improved": [
+            "Shorter freezes when the game meets something new: a quarter of a second at most, where it was up to a second (version 4.2).",
+            "More cars stay in view in busy streets.",
+            "About 40 more places where the game closed or stood still are now guarded."
+          ]
+        },
+        {
+          "name": "LarpRTX",
+          "repo": "cixxwastaken/larp-rtx",
+          "improved": [
+            "Reflections and lighting are complete: some objects could be missing from them for up to 40 seconds (version 0.6.0). The project says this is not a speed update.",
+            "A driver crash seen on RTX 5060 and 5060 Ti cards is now guarded against.",
+            "On some AMD cards, unused memory could fill 20 GB within a minute. It is now given back."
+          ]
+        },
+        {
+          "name": "Suspect",
+          "repo": "DKSus17/Suspect",
+          "improved": [
+            "Stops of about a second when glass and other see-through objects first appear should be gone: none in 14 test runs, against 3 in 24 before (version 3.3.1). The project says that is too few runs to be sure. The frame rate is the same."
+          ]
+        },
+        {
+          "name": "Vilocity",
+          "repo": "Voidopcode/Vilocity",
+          "improved": [
+            "Version 1.1.1 is out: no white flash after a loading screen, and play starts about 9 seconds sooner in many saves.",
+            "Less black grain in the shade.",
+            "Many crashes and freezes in missions, in traffic and after a teleport should be gone. The project found most of them in the code and never saw them in play."
+          ]
+        },
+        {
+          "name": "Darner",
+          "repo": "rad:z3ULDktgDAGeQZNxJa1e6gfoNzFzt@oak.radicle.garden",
+          "improved": [
+            "Ray-traced shadows and reflections should no longer vanish from some objects (version of 1 January).",
+            "Faster on NVIDIA cards with more than 8 GB when ray tracing is on. The project gives no figure.",
+            "A crash near boats should be gone."
+          ]
+        },
+        {
+          "name": "VIctory-MA",
+          "repo": "MahanYTT/VIctory-MA",
+          "improved": [
+            "Slightly faster: single changes gain 1.7 to 2.8% each in the project's own tests (version of 1 January).",
+            "Waves no longer move 2 to 5 times too fast above 30 fps.",
+            "Light no longer flickers around shop shelves."
+          ]
+        },
+        {
+          "name": "Nebula",
+          "repo": "nebulabeta/NebulaLauncher",
+          "improved": [
+            "Trees, people and objects no longer vanish for a moment and come back (engine 2.2). The project has not played this version yet.",
+            "Fewer short stops on 8 GB cards: everything the game has already drawn once is made ready during loading. In one recorded session on an RTX 4060, about 280 pieces had to be loaded during play."
+          ]
+        },
+        {
+          "name": "qfv",
+          "repo": "lewisdoesstuff/qfv",
+          "improved": [
+            "Not released yet: about 5% faster in its busiest city test at 4K, by its own runs (31.9 ms a frame instead of 33.4)."
+          ]
+        },
+        {
+          "name": "coroq",
+          "repo": "EternalEXE/coroq",
+          "improved": [
+            "With ray tracing, the shadow behind a moving car no longer flashes pale (version 1.6.3)."
+          ]
+        },
+        {
+          "name": "yotikz",
+          "repo": "Kosko4578/yotikz",
+          "improved": [
+            "Overhead cables look clean, where they looked frayed (version 4.6.2)."
+          ]
+        },
+        {
+          "name": "ReVIve (VictoryX)",
+          "repo": "VictoryX-dev/VictoryX",
+          "improved": [
+            "In its test versions, on an RTX 3080 Ti: mirrors are no longer blocky, floors and ceilings no longer speckled, and dark or blue walls are fixed."
+          ]
+        }
+      ],
+      "areas": [
+        "Speed on NVIDIA cards: PengVIn, the only playable build, gives its testers about 32 fps on NVIDIA cards against 41 on AMD. WingVIn, in second place, does not run on them.",
+        "Speed in general: the six builds behind WingVIn that have a PortWatch frame rate run at 30.5 to 32.4 fps with ray tracing on, where 35 is needed.",
+        "Picture quality: mandy (0.87), vodka-continued (0.82), tequila (0.80) and coroq (0.77) miss the 0.9 needed. The last three lost points on 1 January because actiVIty now rates more strictly, not because they changed.",
+        "8 GB cards: the memory ran out in 23 of 49 reports on vodka-continued, 12 of 27 on tequila and 9 of 18 on Suspect, against 5 of 41 on PengVIn.",
+        "Intel cards: in tests run for actiVIty at the lightest console settings, mandy reaches 23 fps (12 in the slowest moments), clancy-larp and Shiraz about 20, and LarpRTX 19."
+      ],
+      "todo": [
+        "clancy-larp: six of the seven crash reports in the first three hours of version 3.1.20 come from players with an RX 7600. Most say the graphics card stopped responding.",
+        "WingVIn: on an RX 7800 XT the graphics card stops after 1 to 15 minutes, in 7 of 8 runs. On an RX 9070 XT the game still stands still for a few seconds, even with the latest test version.",
+        "vodka-continued: the frame rate falls after about 20 minutes, to 30 and later 20 fps on an RTX 5090. Two laptops with an RTX 4070 crash after the same time, and the world can freeze for 2 to 5 seconds in fast driving.",
+        "Suspect: an RX 7800 XT stops responding, after 2.5 minutes on 3.3.0. On an RTX 2060, version 3.3.1 can freeze for 30 seconds and close.",
+        "tequila (recompdev): on an RTX 5080 the older engine crashed five times on 1.1.0. On an 8 GB RTX 5060, play falls to about 18 fps once the card's memory is nearly full."
+      ]
+    },
+    {
       "date": "2026-12-31",
       "coveredUntil": "2027-01-01T00:00:00Z",
       "intro": "Many projects released a new version on the last day of the year, most of them against freezes and full graphics card memory. WingVIn, the Windows port of PengVIn, moves into second place at 5 of 6 with 35 fps, on AMD cards only. PengVIn changed nothing in the game itself; it is still the only playable build, at 6 of 6 with 37 fps.",
@@ -1353,67 +1489,6 @@
         "funk-larp: device-removed crashes on an RX 9070 XT, crashes a few minutes into play, and trees popping in while the world streams.",
         "tequila: the wheels and shadows of moving vehicles flicker with DLSS frame generation, and starting through Steam shows a white screen.",
         "vodka: on 8 GB cards video memory goes over budget during long sessions and the frame rate collapses until a restart (an RX 6600 with RT on fell from about 27 to under 10 fps after 53 minutes)."
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "coveredUntil": "2026-12-19T00:17:18Z",
-      "intro": "PengVIn, now at the top of the standings, released 0.3.0 with separate quality settings for ray tracing, shadows, lighting and textures and work on stutter; funk-larp shipped its 1.7.0 work, with crash fixes for Radeon and RTX 50 cards and a fix for sudden slowdowns on 16 GB cards; clancy-larp 1.9.9 fixes a slowdown that could last days after a graphics card crash and the videogame mission crash; and Palmline no longer shows a black picture when DLSS fails to start. On the tracker, PengVIn leads at 5 of 6 on 78 RT-on PortWatch reports (33.7 fps median with RT on, needs 35), Palmline enters the standings at 3 of 6, and no build is playable.",
-      "projects": [
-        {
-          "name": "PengVIn",
-          "repo": "git.gtahub.st/Panzanella/PengVIn",
-          "improved": [
-            "0.3.0 adds graphics presets with separate quality settings for ray tracing, shadows, lighting and textures, and AMD's and NVIDIA's ray tracing denoisers (Ray Regeneration, DLSS Ray Reconstruction); FSR multi-frame generation and an experimental faster shader mode are optional (frame generation output does not count on this site).",
-            "The project reports quicker shader preparation, better texture streaming and video memory use, steadier frame pacing with less stutter, and fixes for rendering faults, crashes and freezes on AMD and NVIDIA cards; no figures stated.",
-            "Benchmarks no longer risk overwriting the player's saves; the first-person camera, field of view, controller remapping and DualSense features are improved, mods now run natively on Linux with a mod manager, and SteamOS, Bazzite and Fedora Atomic are better supported. It still runs on Linux only; NVIDIA support is planned."
-          ]
-        },
-        {
-          "name": "funk-larp",
-          "repo": "funkyraptorzz/funk-larp",
-          "improved": [
-            "Fixes two shaders that read an uninitialised value, behind 'device hung' crashes on AMD cards and out-of-memory crashes on RTX 50 cards.",
-            "On 16 GB cards, video memory is trimmed earlier and in smaller blocks, aimed at the sudden slowdown when the card filled up; frame generation pauses while the F10 menu is open.",
-            "The 1.7.0 work speeds up the shaders that gather global illumination (the author reports about half the stalls in one of them), sharpens the picture and fixes shadows; underwater effects now load on AMD cards, which had skipped their replacement shaders.",
-            "The game starts at normal priority and leaves two processor cores free while shaders are prepared, so the desktop stays responsive; an outside shader optimiser is off by default and old versions of it are refused; forced weather no longer fights the game's scripts. A shader-ready chime, HUD placement and extra draw distance steps are options."
-          ]
-        },
-        {
-          "name": "clancy-larp",
-          "repo": "ka1qux/clancy-larp",
-          "improved": [
-            "1.9.9: after the graphics card crashed, an extra crash-data mode stayed on for three days and slowed play (an RX 6650 XT ran at 18 fps instead of 30); it is now off unless asked for.",
-            "The videogame mission, which could still end the run on 1.9.8, now carries on past the script fault.",
-            "On processors with 12 threads or fewer, texture reads are no longer queued behind the game's own threads (they waited 120-165 ms each on a six-core PC), so textures arrive sooner.",
-            "GTX cards are now refused with a message instead of starting the game (it supports RTX 20 and newer on NVIDIA); cutscene bars span ultrawide screens, HUD edges look right in HDR10, phone photos are read correctly, and memory, upscaler and drawing fixes from the 1.9.9 work branches are merged."
-          ]
-        },
-        {
-          "name": "Palmline",
-          "repo": "DismalWraps/Palmline",
-          "improved": [
-            "When DLSS refuses to start, Palmline retries with its default setting and then falls back to the game's own upscaler, instead of showing a black picture; when a shader is not ready in time, only scene geometry is skipped, so the frame no longer goes black or unlit.",
-            "Shaders use native 16-bit maths by default on cards that pass a check at start (may be faster) and the shader cache is written in the background; 8 GB cards get a larger texture streaming budget and unused memory is given back.",
-            "Fixes for crashes when leaving an area as people and vehicles are removed, for AMD pixel shaders, and for PlayStation controllers' trigger motors; Linux setup fixes under Proton; the project's own radio stations can appear on the car's radio wheel as an option."
-          ]
-        },
-        {
-          "name": "mothercore",
-          "repo": "motherforge/mothercore",
-          "improved": [
-            "Large texture copies are split across up to four threads with the same result, which may cut hitches when big textures load, and a lock is released before waiting on queued graphics work (merged fix #15), which may reduce stalls.",
-            "The launcher no longer harms the game's state when preloading is cancelled, the ultra preset is off by default, mod downloads work again and language names in Asian scripts display; README, logs and branding clean-up does not affect play."
-          ]
-        }
-      ],
-      "todo": [
-        "clancy-larp: a burst of graphics-card crash reports (device removed) overnight on 1.9.9, and a frame rate that drops and stays low during police chases.",
-        "vodka: crashes on v0.7.7, including device-removed errors after loading or in the cutscene after the dock capture on an RX 9060 XT with the Series S profile and a crash after nearly 5 hours on an RTX 5080; on Linux with NVIDIA, the frame rate can drop to 13-15 fps and stay there with frame generation on.",
-        "larp-more-better: square artefacts and blocky sky textures after its 0.7.0 hotfix 2, flickering trees, slow texture loading while driving, crashes on first start, and no published source for the experimental 0.7.0 releases.",
-        "mothercore: graphics-card crashes (device removed) and, on an RX 9060 XT under Linux, deformed faces and flickering textures on the player character.",
-        "yotikz: corrupted shadows and broken lighting while driving at night on an RTX 2080 Super, and crashes after about 50,000 shaders are compiled.",
-        "funk-larp: device-removed crashes on an RX 9070 XT, and trees popping in while the world streams."
       ]
     }
   ]

@@ -1,6 +1,6 @@
 {
   "about": "Hardware support tracks (site owner, 8 Dec 2026), kept by hand by the scheduled check from tracked projects' issues and pull requests (scripts/hw_watch.py finds leads). Plain-language summaries, repo links only, figures are the authors' or testers' own with their RT state. Never graded. See CLAUDE.md.",
-  "checkedAt": "2027-01-01T00:20:33Z",
+  "checkedAt": "2027-01-02T00:22:40Z",
   "reddit": {
     "reachable": false,
     "note": "Reddit is not read yet: the cloud check cannot reach it."
@@ -77,6 +77,78 @@
         "note": "Its README's own figure (v0.4.0, a 120-second open-world run on the Series S preset, 1080p from a 720p render, no frame generation; 1% lows 23.4 fps), unverified. A tester on the same card reports 18-26 fps on the heavier Series X preset with the RT state not stated."
       },
       "items": [
+        {
+          "date": "2027-01-01",
+          "project": "clancy-larp",
+          "repo": "ka1qux/clancy-larp",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "Version 3.1.19 lets pictures the game no longer needs leave a full card sooner: about 500 MB instead of 120, in the project's test with a card limited to 8 GB. It also adds a choice without traced rays that frees more memory (1.9 GB at 1440p), with a simpler picture. No frame rate given."
+        },
+        {
+          "date": "2027-01-01",
+          "project": "clancy-larp",
+          "repo": "ka1qux/clancy-larp",
+          "kind": "issue",
+          "number": 2465,
+          "state": "open",
+          "text": "On an RX 7600 8 GB, version 3.1.20 still closes because the graphics card stops responding, here with FSR Balanced and no frame generation. Other RX 7600 players report the same that evening. RT state not stated."
+        },
+        {
+          "date": "2027-01-01",
+          "project": "VIcious Cycle",
+          "repo": "BvtterFvcker/VIcious-Cycle",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "Version 4.0 moves parts of the city to the PC's memory piece by piece when the card is full: one test on an overfull card went from 8.6 and 6.1 fps to 11.2 and 11.6. In normal play on a laptop with an RTX 5060 8 GB, the developer reports 29.5 fps with a limit of 30 (RT on, 1080p from a 720p render, no frame generation)."
+        },
+        {
+          "date": "2027-01-01",
+          "project": "mandy",
+          "repo": "MandyFR/mandy",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "Version 2.2.7 asks Windows to keep the card's memory for the game, so a browser or a recorder gives way first on 8 GB cards. No frame rate given."
+        },
+        {
+          "date": "2027-01-01",
+          "project": "Nebula",
+          "repo": "nebulabeta/NebulaLauncher",
+          "kind": null,
+          "number": null,
+          "state": "merged",
+          "text": "Engine 2.2 makes ready during loading everything the game has already drawn once; on 8 GB cards part of it was left for later and caused short stops in play. Not yet played by the project, and no frame rate given."
+        },
+        {
+          "date": "2027-01-01",
+          "project": "tequila (recompdev)",
+          "repo": "recompdev/tequila",
+          "kind": "issue",
+          "number": 652,
+          "state": "open",
+          "text": "On a laptop with an RTX 5060 8 GB, version 1.0.0 runs at about 31 fps without counting generated frames, with 1% lows of 25 to 26, and stays under 6.7 GB (Series S profile with several settings raised, 1600p with DLSS Balanced). With Series X or PS5 Pro settings the card fills up and the 1% lows fall to 16 to 19. RT state not stated."
+        },
+        {
+          "date": "2027-01-01",
+          "project": "tequila (recompdev)",
+          "repo": "recompdev/tequila",
+          "kind": "issue",
+          "number": 597,
+          "state": "open",
+          "text": "On an RTX 5060 8 GB with ray tracing on, the game plays for hours without a crash but falls to about 18 fps once the card's memory is nearly full (Series S profile, limit of 30 fps, no frame generation)."
+        },
+        {
+          "date": "2027-01-01",
+          "project": "vodka-continued",
+          "repo": "codefloe.com/ClemEsBot1/vodka-continued",
+          "kind": "issue",
+          "number": 1230,
+          "state": "open",
+          "text": "On a laptop with an RTX 4070 8 GB, the newer engine of the 1.1.6 test version crashes after about 20 minutes; the player has had no crash with the older one (Series S profile, 1080p with DLSS Quality and frame generation). RT state not stated. On the project's GTA HUB repo."
+        },
         {
           "date": "2026-12-31",
           "project": "clancy-larp",
@@ -1064,6 +1136,24 @@
       },
       "items": [
         {
+          "date": "2027-01-01",
+          "project": "tequila (recompdev)",
+          "repo": "recompdev/tequila",
+          "kind": "issue",
+          "number": 640,
+          "state": "open",
+          "text": "On a laptop with an RTX 3050 6 GB, version 1.1.0 runs at 22 to 23 fps, then 17 to 18 and at times 14 once the player enters one apartment: the card's memory fills up there and is only freed by a restart (Series S profile, 1080p with DLSS Quality). RT state not stated."
+        },
+        {
+          "date": "2027-01-01",
+          "project": "Suspect",
+          "repo": "DKSus17/Suspect",
+          "kind": "issue",
+          "number": 226,
+          "state": "open",
+          "text": "On an RTX 2060 6 GB, version 3.3.1 can freeze for about 30 seconds after a while and then close, even when the card's memory is not full (1080p with DLSS Performance, textures two levels down, no frame generation). No frame rate given."
+        },
+        {
           "date": "2026-12-31",
           "project": "vodka-continued",
           "repo": "codefloe.com/ClemEsBot1/vodka-continued",
@@ -1476,15 +1566,6 @@
           "number": 42,
           "state": "open",
           "text": "A GTX 1650 4 GB laptop plays 28 minutes at 720p with a median of 8.8 fps; about 6 GB spills into shared memory."
-        },
-        {
-          "date": "2026-12-02",
-          "project": "VIctory-Hydra",
-          "repo": "ToLIManl/VIctory-Hydra",
-          "kind": "issue",
-          "number": 36,
-          "state": "open",
-          "text": "A GTX 1050 2 GB with 8 GB of RAM reaches the menus, then fails on memory within about 15 minutes; offered as a test machine for low-memory work."
         }
       ]
     },
@@ -1500,6 +1581,15 @@
         "note": "Testers' reports in its issues, worst taken: 14-15 fps at native resolution with FSR 4 while driving in the streets; others measure 23-26 fps on average (1% lows 19) or 15-30 fps at a lower render size, without frame generation. These cards cannot run ray tracing; the pack replaces it with stand-in lighting. The author states 15-22 fps on a GTX 1080 at a 768x432 render; unverified."
       },
       "items": [
+        {
+          "date": "2027-01-01",
+          "project": "coroq",
+          "repo": "InternalEXE/coroq",
+          "kind": "issue",
+          "number": 32,
+          "state": "open",
+          "text": "A GTX 1070 Ti 8 GB drives through the city on versions 1.6.2 and 1.6.3, after support for these cards was added on 24 Dec without a test on a real one. With FSR frame generation, car wheels, bumpers and shadows jump about (Series S profile, 1080p from a 720p render; ray tracing stays off on these cards). The frame rate without generated frames is not stated."
+        },
         {
           "date": "2026-12-29",
           "project": "tequila (recompdev)",
